@@ -27,6 +27,7 @@ const autoresRanking = require('./autores');
 const revistaGate = require('./revista-gate');
 const promo = require('./promo-tracking');
 const encuesta = require('./encuesta-baja');
+const avisos = require('./avisos');
 
 // --- Ghost API helpers ---
 
@@ -1132,7 +1133,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.12.0', revista: revistaGate.status(), promo: promo.status(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.13.0', revista: revistaGate.status(), promo: promo.status(), avisos: avisos.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -2091,6 +2092,8 @@ app.get('/api/revista/estado', revistaGate.estado);
 // la cortan las listas de bloqueo, y ahí se pierde justo lo que queremos medir.
 promo.init({ ghostRequest });
 encuesta.init({ ghostRequest });
+avisos.init({ ghostRequest });
+avisos.cron();
 app.options('/api/pza/e', promo.preflight);
 // express.json() global no toca un body text/plain (sendBeacon manda así para
 // evitar el preflight), por eso el parser de texto va acá.
