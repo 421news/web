@@ -1,0 +1,53 @@
+name: Revista → EPUB
+
+# Genera el EPUB de los números que todavía no lo tienen. Corre solo cada 6 horas,
+# así subir un número nuevo a Ghost es lo único que hay que hacer a mano.
+#
+# Es idempotente: pregunta qué números existen y cuáles ya tienen EPUB, y hace la
+# diferencia. Si no falta ninguno, termina en segundos sin tocar nada.
+#
+# Acá y no en Render porque el conversor necesita Python con pymupdf, y el runner
+# de GitHub ya lo trae; el servicio de Render es Node.
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      numero:
+        description: 'Rehacer un número puntual (vacío = los que falten)'
+        required: false
+      forzar:
+        description: 'Rehacer aunque ya tenga EPUB'
+        type: boolean
+        default: false
+
+concurrency:
+  group: revista-epub
+  cancel-in-progress: false
+
+jobs:
+  epub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar pymupdf y pillow
+        run: pip install --quiet pymupdf pillow
+
+      - name: Generar y publicar los que falten
+        env:
+          GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          REVISTA_KEY: ${{ secrets.REVISTA_KEY }}
+        run: |
+          node scripts/revista-epub/sincronizar.js \
+            ${{ inputs.numero && format('--numero {0}', inputs.numero) || '' }} \
+            ${{ inputs.forzar && '--forzar' || '' }}
