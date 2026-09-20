@@ -237,13 +237,13 @@ function registrarDescarga(numero, email) {
 
 // --- Descarga ---
 
-function pipeUpstream(url, res, fileName, depth) {
+function pipeUpstream(url, res, fileName, depth, tipo) {
   if (depth > 3) { res.status(502).json({ error: 'demasiados redirects' }); return; }
   https.get(url, (up) => {
     // /content/files/ hace 301 a storage.ghost.io: hay que seguirlo a mano.
     if (up.statusCode >= 300 && up.statusCode < 400 && up.headers.location) {
       up.resume();
-      pipeUpstream(new URL(up.headers.location, url).toString(), res, fileName, depth + 1);
+      pipeUpstream(new URL(up.headers.location, url).toString(), res, fileName, depth + 1, tipo);
       return;
     }
     if (up.statusCode !== 200) {
@@ -251,7 +251,7 @@ function pipeUpstream(url, res, fileName, depth) {
       res.status(502).json({ error: `upstream ${up.statusCode}` });
       return;
     }
-    res.set('Content-Type', 'application/pdf');
+    res.set('Content-Type', tipo || 'application/pdf');
     if (up.headers['content-length']) res.set('Content-Length', up.headers['content-length']);
     res.set('Content-Disposition', `attachment; filename="${String(fileName).replace(/[""\\]/g, '')}"`);
     res.set('Cache-Control', 'private, no-store'); // nunca en una cache compartida
@@ -280,10 +280,66 @@ function estado(req, res) {
   loadStore()
     .then(() => res.json({
       gated: store.gated ? store.gated.numero : null,
+      epubs: numerosConEpub(),
       descargas: resumenDescargas(),
       lastSync: lastResult
     }))
     .catch(e => res.status(500).json({ error: e.message }));
+}
+
+// --- EPUB: un beneficio más de la suscripción (2026-09-20) ---
+// El PDF es una pieza diseñada a página fija; el EPUB es el mismo número en
+// texto que se reacomoda, para leerlo en un e-reader o en el teléfono. A
+// diferencia del PDF, NINGÚN número se libera: es sólo para los que pagan.
+// Se genera a mano con contenido/revista/pdf-a-epub.py, se sube a Ghost y se
+// registra acá; la URL vive en el store privado y no aparece en ningún HTML.
+const REVISTA_KEY = process.env.REVISTA_KEY || process.env.EMAILS_RUN_KEY || '';
+
+function numerosConEpub() {
+  return Object.keys((store && store.epubs) || {}).map(Number).sort((a, b) => b - a);
+}
+
+// POST /api/revista/epub/registrar  { numero, url, bytes }  (header x-webhook-key)
+async function registrarEpub(req, res) {
+  cors(res);
+  if (!REVISTA_KEY || req.get('x-webhook-key') !== REVISTA_KEY) { res.status(403).json({ error: 'forbidden' }); return; }
+  const numero = parseInt((req.body || {}).numero, 10);
+  const url = String((req.body || {}).url || '');
+  if (!Number.isFinite(numero) || !/^https:\/\/[\w.-]+\/.*\.epub$/i.test(url)) {
+    res.status(400).json({ error: 'numero o url inválidos' }); return;
+  }
+  try {
+    await loadStore();
+    if (!store.epubs) store.epubs = {};
+    store.epubs[String(numero)] = { url, bytes: Number((req.body || {}).bytes) || null, alta: new Date().toISOString() };
+    await saveStore();
+    console.log(`[revista-gate] epub #${numero} registrado`);
+    res.json({ ok: true, epubs: numerosConEpub() });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+}
+
+// GET /api/revista/epub/:numero → el EPUB, sólo si el member paga.
+async function descargarEpub(req, res) {
+  cors(res);
+  const numero = parseInt(req.params.numero, 10);
+  if (!Number.isFinite(numero)) { res.status(400).json({ error: 'numero inválido' }); return; }
+  try {
+    await loadStore();
+    const epub = (store.epubs || {})[String(numero)];
+    if (!epub) { res.status(404).json({ error: 'ese número no tiene epub' }); return; }
+    let claims = null;
+    try { claims = await deps.verifyMemberToken(req); } catch (e) { claims = null; }
+    if (!claims) { res.status(401).json({ error: 'login requerido' }); return; }
+    const member = await resolverMember(claims);
+    if (!member || !member.paga) { res.status(403).json({ error: 'solo suscriptores' }); return; }
+
+    registrarDescarga(`epub-${numero}`, member.email);
+    pipeUpstream(epub.url, res, `Revista 421 #${numero}.epub`, 0, 'application/epub+zip');
+  } catch (e) {
+    if (!res.headersSent) res.status(500).json({ error: e.message });
+  }
 }
 
 // GET /api/revista/descarga/:numero → el PDF, solo si el member paga.
@@ -306,7 +362,7 @@ async function descargar(req, res) {
 
     registrarDescarga(numero, member.email);
     const node = store.gated.node;
-    pipeUpstream(node.src, res, node.fileName || `Revista 421 #${numero}.pdf`, 0);
+    pipeUpstream(node.src, res, node.fileName || `Revista 421 #${numero}.pdf`, 0, 'application/pdf');
   } catch (e) {
     if (!res.headersSent) res.status(500).json({ error: e.message });
   }
@@ -322,9 +378,10 @@ function preflight(req, res) {
 function status() {
   return {
     gated: store && store.gated ? store.gated.numero : null,
+    epubs: numerosConEpub().length,
     descargas: resumenDescargas(),
     lastSync: lastResult
   };
 }
 
-module.exports = { init, syncPage, estado, descargar, preflight, status };
+module.exports = { init, syncPage, estado, descargar, descargarEpub, registrarEpub, preflight, status };

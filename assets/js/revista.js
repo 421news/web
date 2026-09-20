@@ -9,6 +9,10 @@
   var isMember = false;
   var isPaid = false;
   var gatedNum = null;   // número que todavía no se liberó (adelanto de suscriptores)
+  // Números que tienen EPUB. A diferencia del PDF, el EPUB NO se libera nunca:
+  // es un beneficio de la suscripción. La URL del archivo no viaja al navegador,
+  // se pide al server con el JWT del member, igual que el PDF del mes.
+  var epubNums = [];
 
   // --- i18n ---------------------------------------------------------------
   // La página en inglés (/en/magazine/) lee EXACTAMENTE la misma página de Ghost
@@ -22,12 +26,14 @@
       badgeAdelanto: 'Adelanto suscriptores', descargar: 'Descargar PDF',
       suscribite: 'Suscribite para leerlo ya', registrate: 'Registrate para descargar',
       verTapa: 'Ver tapa', preparando: 'Preparando...', falloDescarga: 'No se pudo, reintentá',
+      epub: 'Bajar EPUB', epubLocked: 'EPUB para suscriptores',
       nombre: 'Revista 421', subscribeUrl: '/es/suscribite/'
     },
     en: {
       badgeAdelanto: 'Subscriber early access', descargar: 'Download PDF',
       suscribite: 'Subscribe to read it now', registrate: 'Sign up to download',
       verTapa: 'View cover', preparando: 'Preparing...', falloDescarga: 'Failed, try again',
+      epub: 'Download EPUB', epubLocked: 'EPUB for subscribers',
       nombre: '421 Magazine', subscribeUrl: '/en/subscribe/'
     }
   }[LANG];
@@ -221,6 +227,15 @@
       }
     }
 
+    // El EPUB es siempre para los que pagan, esté o no liberado el PDF de ese número.
+    var epubBtn = '';
+    if (epubNums.indexOf(issue.numero) !== -1) {
+      epubBtn = isPaid
+        ? '<a href="#" class="revista-btn-epub" data-epub="' + issue.numero + '">' + svgDownload + ' ' + T.epub + '</a>'
+        : '<a href="' + T.subscribeUrl + '" class="revista-btn-epub revista-btn-epub-locked" data-locked="' + issue.numero + '">' +
+          svgLock + ' ' + T.epubLocked + '</a>';
+    }
+
     return '<div class="revista-card' + (esGateado ? ' revista-card-gated' : '') + '">' +
       '<div class="revista-card-cover">' +
         '<a href="' + issue.cover + '" target="_blank">' +
@@ -237,6 +252,7 @@
         '<div class="revista-card-credits">' + creditsHtml + '</div>' +
         '<div class="revista-card-actions">' +
           downloadBtn +
+          epubBtn +
           '<a href="' + issue.cover + '" target="_blank" class="revista-btn-cover">' +
             svgExpand + ' ' + T.verTapa +
           '</a>' +
@@ -245,14 +261,15 @@
     '</div>';
   }
 
-  // El PDF gateado no es un href: se pide con el JWT del member y se baja como blob.
-  function descargarGateado(numero, btn) {
+  // Ni el PDF gateado ni el EPUB son un href: se piden con el JWT del member y se
+  // bajan como blob, así la URL del archivo nunca aparece en el HTML.
+  function descargarProtegido(ruta, numero, btn, ext, evento) {
     var original = btn.innerHTML;
     btn.innerHTML = svgDownload + ' ' + T.preparando;
     fetch('/members/api/session', { credentials: 'same-origin' })
       .then(function (r) { return r.text(); })
       .then(function (token) {
-        return fetch(PROXY + '/api/revista/descarga/' + numero, {
+        return fetch(PROXY + ruta + numero, {
           headers: { 'Authorization': 'Bearer ' + token.trim() }
         });
       })
@@ -264,12 +281,12 @@
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
-        a.download = T.nombre + ' #' + numero + '.pdf';
+        a.download = T.nombre + ' #' + numero + '.' + ext;
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
-        track('revista_download', numero, 'wizard');
+        track(evento, numero, 'wizard');
         btn.innerHTML = original;
       })
       .catch(function () {
@@ -282,7 +299,14 @@
     var gated = e.target.closest('.revista-btn-gated');
     if (gated) {
       e.preventDefault();
-      descargarGateado(parseInt(gated.getAttribute('data-gated'), 10), gated);
+      descargarProtegido('/api/revista/descarga/', parseInt(gated.getAttribute('data-gated'), 10), gated, 'pdf', 'revista_download');
+      return;
+    }
+
+    var epub = e.target.closest('.revista-btn-epub');
+    if (epub && !epub.classList.contains('revista-btn-epub-locked')) {
+      e.preventDefault();
+      descargarProtegido('/api/revista/epub/', parseInt(epub.getAttribute('data-epub'), 10), epub, 'epub', 'revista_epub_download');
       return;
     }
 
@@ -320,7 +344,11 @@
   // que es la misma conclusión por otro camino.
   var gatedPromise = fetch(PROXY + '/api/revista/estado')
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) { if (d && typeof d.gated === 'number') gatedNum = d.gated; })
+    .then(function (d) {
+      if (!d) return;
+      if (typeof d.gated === 'number') gatedNum = d.gated;
+      if (Array.isArray(d.epubs)) epubNums = d.epubs;
+    })
     .catch(function () {});
 
   Promise.all([memberPromise, gatedPromise])

@@ -2543,6 +2543,43 @@ footer {
 }
 
 
+.revista-btn-epub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: 1.5px solid var(--amarillo);
+  border-radius: var(--radius);
+  color: var(--amarillo);
+  padding: 8px 16px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.revista-btn-epub:hover {
+  background: var(--amarillo);
+  color: var(--negro);
+}
+
+/* Para quien no paga es un cartel, no un botón: mismo lugar, menos peso. */
+.revista-btn-epub-locked {
+  border-color: rgba(234, 230, 225, 0.2);
+  color: var(--crema);
+  opacity: 0.75;
+}
+
+.revista-btn-epub-locked:hover {
+  background: none;
+  color: var(--crema);
+  border-color: var(--amarillo);
+  opacity: 1;
+}
+
+.revista-btn-epub svg,
 .revista-btn-cover svg,
 .revista-btn-download svg {
   width: 16px;
