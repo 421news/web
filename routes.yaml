@@ -83,6 +83,11 @@ routes:
   # depende de una página de Ghost; el gate y el noindex están en la plantilla.
   /es/equipo/:
     template: equipo
+  # Resultados de la encuesta de bajas. Página propia, linkeada desde el hub.
+  # Sin `data:` (no depende de una página de Ghost): el gate, el noindex y los
+  # datos (vía /api/encuesta/baja/equipo) están en la plantilla.
+  /es/equipo/encuesta-bajas/:
+    template: equipo-encuesta
   /es/analytics/:
     template: analytics
     data: page.analytics
