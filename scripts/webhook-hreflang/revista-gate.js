@@ -36,8 +36,16 @@ function init(d) { deps = d; }
 // --- Store privado (página draft de Ghost, mismo patrón que revenue-data-store) ---
 // NOTA: ghostRequest devuelve el body parseado y TIRA en cualquier no-2xx (incluido 404).
 
+// El store se relee cada tanto y no una sola vez por proceso: los EPUB se
+// registran desde afuera (CI), y una copia en memoria de hace horas servía una
+// lista vacía aunque el archivo estuviera bien.
+const TTL_STORE = 5 * 60 * 1000;
+let cargadoEn = 0;
+
 async function loadStore(force) {
-  if (store && !force) return store;
+  const vencido = Date.now() - cargadoEn > TTL_STORE;
+  // Con un guardado pendiente en el debounce, releer pisaría descargas no escritas.
+  if (store && !force && (!vencido || saveTimer)) return store;
   try {
     const data = await deps.ghostRequest('GET', `/ghost/api/admin/pages/slug/${STORE_SLUG}/`);
     const page = data && data.pages && data.pages[0];
@@ -49,17 +57,23 @@ async function loadStore(force) {
         store = {
           gated: obj.gated || null,
           history: Array.isArray(obj.history) ? obj.history : [],
-          stats: (obj.stats && typeof obj.stats === 'object') ? obj.stats : {}
+          stats: (obj.stats && typeof obj.stats === 'object') ? obj.stats : {},
+          // 🚨 Sin esta línea, cada relectura borraba los EPUB de la memoria y el
+          // siguiente guardado los borraba del archivo. Pasó el 2026-09-21.
+          epubs: (obj.epubs && typeof obj.epubs === 'object') ? obj.epubs : {}
         };
+        cargadoEn = Date.now();
         return store;
       }
     }
   } catch (e) { /* 404 = todavía no existe */ }
-  store = { gated: null, history: [], stats: {} };
+  store = { gated: null, history: [], stats: {}, epubs: {} };
+  cargadoEn = Date.now();
   return store;
 }
 
 async function saveStore() {
+  cargadoEn = Date.now();
   const blob = JSON.stringify(store);
   let page = null;
   try {
