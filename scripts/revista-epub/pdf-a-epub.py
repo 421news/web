@@ -52,7 +52,11 @@ MARGEN_BORDE = 8
 # Y una puesta a menos de 80pt es un adorno (el "421" entre secciones), no una foto.
 MIN_PT_COLOCADA = 80
 
-BASURA = re.compile(r'^(#?\d{1,3}|[·—\-–|]+|www\.421\.news|421\.news)$', re.I)
+# Morralla de página: folios, filetes y el pie de la revista, que se cuela como
+# párrafo suelto en cada nota.
+BASURA = re.compile(r'^(#?\d{1,3}|[·—\-–|]+|www\.421\.news|421\.news'
+                    r'|(421\.?\s*news\s*)?broadcasting network'
+                    r'|421 broadcasting network)$', re.I)
 # El staff está suelto al lado del editorial; va a su propia sección al final.
 # Con dos puntos o sin ellos, pero siempre como rótulo: "Diseño: Fulano" es
 # crédito y "corrección de lo que escribiste" no, aunque empiece parecido.
@@ -142,11 +146,20 @@ def extraer(doc):
     cita = []
 
     def cerrar():
+        # La morralla también se filtra sobre el párrafo YA ARMADO: el pie de la
+        # revista viene partido en dos renglones ("BROADCASTING" / "NETWORK") y
+        # ninguno de los dos, por separado, se parece a basura.
         nonlocal parrafo, cita
         if parrafo:
-            elementos.append({'tipo': 'p', 'texto': unir(parrafo)}); parrafo = []
+            t = unir(parrafo)
+            if t and not BASURA.match(t):
+                elementos.append({'tipo': 'p', 'texto': t})
+            parrafo = []
         if cita:
-            elementos.append({'tipo': 'cita', 'texto': unir(cita)}); cita = []
+            t = unir(cita)
+            if t and not BASURA.match(t):
+                elementos.append({'tipo': 'cita', 'texto': t})
+            cita = []
 
     def unir(lineas):
         out = ''
@@ -195,7 +208,7 @@ def extraer(doc):
                     cerrar(); elementos.append({'tipo': 'credito', 'texto': t}); continue
                 if size >= TITULO_PT and (es_cita_pagina or (pagina_cargada and len(entero.split()) > 6)):
                     if parrafo:
-                        elementos.append({'tipo': 'p', 'texto': unir(parrafo)}); parrafo = []
+                        cerrar()
                     cita.append(t)
                 elif size >= TITULO_PT:
                     if not any(c.isalpha() for c in t):
@@ -207,11 +220,11 @@ def extraer(doc):
                     cerrar(); elementos.append({'tipo': 'h2', 'texto': t})
                 elif size >= CITA_PT:
                     if parrafo:
-                        elementos.append({'tipo': 'p', 'texto': unir(parrafo)}); parrafo = []
+                        cerrar()
                     cita.append(t)
                 else:
                     if cita:
-                        elementos.append({'tipo': 'cita', 'texto': unir(cita)}); cita = []
+                        cerrar()
                     # Un renglón que termina sin puntuación sigue el párrafo;
                     # el corte real de párrafo lo marca el bloque, no el renglón.
                     parrafo.append(t)
@@ -379,6 +392,8 @@ def xhtml(titulo, cuerpo):
 
 def armar_epub(caps, imagenes, meta, salida):
     ident = f"urn:421news:revista:{meta['numero']}"
+    # Los lectores viejos leen la portada de este meta, no de properties="cover-image".
+    cover_legacy = '<meta name="cover" content="img0"/>' if meta.get('tapa') else ''
     ahora = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     archivos_cap = []
     with zipfile.ZipFile(salida, 'w') as z:
@@ -390,9 +405,6 @@ def armar_epub(caps, imagenes, meta, salida):
 
         for img in imagenes:
             z.writestr('OEBPS/' + img['nombre'], img['bytes'])
-
-        if meta.get('tapa'):
-            z.writestr('OEBPS/tapa.xhtml', xhtml('Tapa', f'<div class="tapa"><img src="{meta["tapa"]}" alt="Tapa"/></div>'))
 
         for i, cap in enumerate(caps):
             partes = []
@@ -416,9 +428,6 @@ def armar_epub(caps, imagenes, meta, salida):
         manifest = ['<item id="css" href="estilo.css" media-type="text/css"/>',
                     '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>']
         spine = []
-        if meta.get('tapa'):
-            manifest.append('<item id="tapa" href="tapa.xhtml" media-type="application/xhtml+xml"/>')
-            spine.append('<itemref idref="tapa"/>')
         for j, img in enumerate(imagenes):
             props = ' properties="cover-image"' if img['nombre'] == meta.get('tapa') else ''
             tipo = 'image/jpeg' if img['ext'] in ('jpg', 'jpeg') else f'image/{img["ext"]}'
@@ -433,6 +442,7 @@ def armar_epub(caps, imagenes, meta, salida):
         z.writestr('OEBPS/contenido.opf', f'''<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id" xml:lang="es">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    {cover_legacy}
     <dc:identifier id="pub-id">{ident}</dc:identifier>
     <dc:title>{html.escape(meta['titulo'])}</dc:title>
     <dc:language>es</dc:language>
