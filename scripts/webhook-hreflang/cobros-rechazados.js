@@ -29,6 +29,10 @@ const STORE_SLUG = 'cobros-store';
 const CADA_MS = 12 * 60 * 60 * 1000;      // dos veces por día alcanza: MP reintenta durante días
 const REAVISO_DIAS = 14;                  // si sigue caído, se insiste una vez
 const TOPE_POR_CORRIDA = 15;              // guarda contra un error de la API que "encuentre" 200 caídos
+// Un cobro que rebotó hace meses no se recupera con un mail de "no pudimos
+// cobrarte": esa sub está muerta hace rato y el aviso llega descolgado. Esos
+// casos van igual en el resumen a admin@, que es donde hay que decidir.
+const VENTANA_DIAS = 30;
 const MI_SUSCRIPCION = 'https://www.421.news/es/mi-suscripcion/';
 const MP_SUSCRIPCIONES = 'https://www.mercadopago.com.ar/subscriptions';
 
@@ -179,7 +183,7 @@ function mailAlSuscriptor(c) {
   };
 }
 
-function mailAdmin(nuevos, sinEmail) {
+function mailAdmin(nuevos, sinEmail, viejos) {
   const fila = c => `<li>${c.nombre || '—'} · ${c.email || '<em>sin email en la suscripción</em>'} · ${c.canal} · ${c.motivo} · desde ${c.desde}${c.monto ? ' · ' + c.monto : ''}</li>`;
   return {
     subject: `Cobros rechazados: ${nuevos.length} aviso${nuevos.length === 1 ? '' : 's'}`,
@@ -188,6 +192,9 @@ function mailAdmin(nuevos, sinEmail) {
       '<ul>' + nuevos.map(fila).join('') + '</ul>',
       sinEmail.length
         ? `<p><strong>${sinEmail.length} no se pudieron avisar</strong> porque su suscripción de MercadoPago no trae el mail:</p><ul>${sinEmail.map(fila).join('')}</ul>`
+        : '',
+      viejos.length
+        ? `<p><strong>${viejos.length} con el cobro caído hace más de ${VENTANA_DIAS} días.</strong> No se les escribe porque el aviso llegaría descolgado, pero siguen figurando como suscriptores:</p><ul>${viejos.map(fila).join('')}</ul>`
         : ''
     ].join('\n')
   };
@@ -205,14 +212,16 @@ async function correr({ dry = false } = {}) {
   const todos = [...mpCaidos, ...stripeCaidos];
 
   const ahora = Date.now();
+  const reciente = c => c.desde && (ahora - new Date(c.desde).getTime()) < VENTANA_DIAS * 86400000;
+  const viejos = todos.filter(c => !reciente(c));
   const nuevos = todos.filter(c => {
-    if (!c.email) return false;
+    if (!c.email || !reciente(c)) return false;
     const antes = store.avisados[`${c.email}|${c.id}`];
     return !antes || (ahora - new Date(antes).getTime()) > REAVISO_DIAS * 86400000;
   });
-  const sinEmail = todos.filter(c => !c.email);
+  const sinEmail = todos.filter(c => !c.email && reciente(c));
 
-  if (dry) return { dry: true, caidos: todos.length, aAvisar: nuevos.length, sinEmail: sinEmail.length, detalle: todos };
+  if (dry) return { dry: true, caidos: todos.length, aAvisar: nuevos.length, sinEmail: sinEmail.length, viejos: viejos.length, detalle: todos };
 
   if (nuevos.length > TOPE_POR_CORRIDA) {
     console.error(`[cobros] ABORT: ${nuevos.length} avisos > tope ${TOPE_POR_CORRIDA} — nada enviado`);
@@ -235,8 +244,8 @@ async function correr({ dry = false } = {}) {
   }
   if (enviados) await saveStore();
 
-  if (enviados || sinEmail.length) {
-    const r = mailAdmin(nuevos.slice(0, enviados), sinEmail);
+  if (enviados || sinEmail.length || viejos.length) {
+    const r = mailAdmin(nuevos.slice(0, enviados), sinEmail, viejos);
     await mandar(COPIA, r.subject, r.html);
   }
   console.log(`[cobros] ${todos.length} caídos · ${enviados} avisados · ${sinEmail.length} sin email`);
