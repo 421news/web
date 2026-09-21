@@ -40,8 +40,21 @@ SUBTITULO_PT = 18.5 # antetítulo, bajada, "Episodio I"
 CITA_PT = 13.5      # cita destacada: va como blockquote, no como cuerpo
 MIN_IMG_PX = 140    # menos que esto es un ícono o un filete, no una ilustración
 MAX_IMG_PX = 1400   # a más ancho que esto no le sirve a ningún lector, y pesa
+# Una imagen que tapa media página o más es una portada de artículo o un fondo a
+# sangre: en el PDF lleva el título encima y en el EPUB, suelta, no se entiende.
+MAX_COBERTURA = 0.40
+# Una página sin texto (o casi) es publicidad, arte a página completa o la
+# contratapa: en un EPUB queda como una imagen colgada sin contexto.
+MIN_PALABRAS_PAGINA = 12
 
 BASURA = re.compile(r'^(#?\d{1,3}|[·—\-–|]+|www\.421\.news|421\.news)$', re.I)
+# El staff está suelto al lado del editorial; va a su propia sección al final.
+# Con dos puntos o sin ellos, pero siempre como rótulo: "Diseño: Fulano" es
+# crédito y "corrección de lo que escribiste" no, aunque empiece parecido.
+CREDITO = re.compile(r'^(portada|ilustraci[óo]n(es)?( de portada| con IA)?|dise[ñn]o|edici[óo]n|'
+                     r'correcci[óo]n|fotograf[íi]a|redacci[óo]n)\s*:'
+                     r'|^a[ñn]o \d{4}\b|^buenos aires\b|^leenos en\b|^por inquietudes\b'
+                     r'|[\w.+-]+@[\w.-]+\.\w+', re.I)
 SECCIONES = {'juegos', 'tecnologia', 'tecnología', 'cultura', 'vida real'}
 
 
@@ -141,8 +154,15 @@ def extraer(doc):
 
     vistas_img = set()
     for n, pagina in enumerate(doc):
+        if n > 0 and len(pagina.get_text().split()) < MIN_PALABRAS_PAGINA:
+            continue                      # publicidad, arte a página completa o contratapa
         imagenes = imagenes_de(doc, pagina, n, vistas_img)
         for b in bloques_ordenados(pagina):
+            entero = normalizar(' '.join(t for t, _, _ in lineas_de(b)))
+            if entero and len(entero) < 120 and CREDITO.search(entero) \
+                    and max([sz for _, sz, _ in lineas_de(b)] or [0]) < SUBTITULO_PT:
+                cerrar(); elementos.append({'tipo': 'credito', 'texto': entero})
+                continue
             for texto, size, fuente in lineas_de(b):
                 t = normalizar(texto)
                 if not t or BASURA.match(t):
@@ -209,7 +229,7 @@ def imagenes_de(doc, pagina, n, vistas):
             continue
         if n > 0:  # la tapa sí puede ocupar toda la página
             cajas = pagina.get_image_rects(xref)
-            if cajas and (cajas[0].width * cajas[0].height) > area_pagina * 0.85:
+            if cajas and (cajas[0].width * cajas[0].height) > area_pagina * MAX_COBERTURA:
                 continue
         firma = hashlib.sha1(base['image']).hexdigest()
         if firma in vistas:
@@ -228,6 +248,11 @@ def unir_titulos(elementos):
     """
     out = []
     for e in elementos:
+        # Una cita destacada cruza varios bloques del PDF y volvía partida en
+        # tres o cuatro blockquotes seguidos: es una sola.
+        if out and e['tipo'] == 'cita' and out[-1]['tipo'] == 'cita':
+            out[-1]['texto'] = (out[-1]['texto'] + ' ' + e['texto']).strip()
+            continue
         if out and e['tipo'] in ('h1', 'h2') and out[-1]['tipo'] == e['tipo']:
             if e['texto'].lower() == out[-1]['texto'].lower():
                 continue
@@ -261,6 +286,8 @@ def capitulos(elementos):
     escritores" x5), así que cuando se repite, el capítulo se nombra con su bajada
     ("Episodio I: Cuentos, con Luciano Lamberti"): si no, el índice es inservible.
     """
+    creditos = [e for e in elementos if e['tipo'] == 'credito']
+    elementos = [e for e in elementos if e['tipo'] != 'credito']
     caps, actual = [], {'titulo': 'Apertura', 'h1': None, 'elementos': []}
     for e in elementos:
         if e['tipo'] == 'h1' and actual['elementos']:
@@ -275,6 +302,12 @@ def capitulos(elementos):
             actual['elementos'].append(e)
     if actual['elementos']:
         caps.append(actual)
+    if creditos:
+        # Aparte del editorial, como en la revista: son el staff del número.
+        vistos = set()
+        unicos = [c for c in creditos if not (c['texto'].lower() in vistos or vistos.add(c['texto'].lower()))]
+        caps.append({'titulo': 'Quiénes hacen este número', 'h1': None,
+                     'elementos': [{'tipo': 'h1', 'texto': 'Quiénes hacen este número'}] + unicos})
     # Si dos capítulos seguidos quedaron con el mismo nombre, se numeran.
     vistos = {}
     for c in caps:
@@ -292,6 +325,7 @@ p{margin:0 0 .85em;text-align:justify;hyphens:auto}
 blockquote{margin:1.2em 0;padding-left:.9em;border-left:3px solid #fcd221;font-size:1.05em;font-style:italic}
 img{max-width:100%;height:auto;margin:1em auto;display:block}
 .tapa{padding:0;margin:0;text-align:center}
+.credito{margin:.15em 0;text-align:left;font-size:.95em;opacity:.85}
 """
 
 
@@ -328,6 +362,8 @@ def armar_epub(caps, imagenes, meta, salida):
                     partes.append(f'<h1>{html.escape(e["texto"])}</h1>')
                 elif e['tipo'] == 'h2':
                     partes.append(f'<h2>{html.escape(acomodar_episodio(e["texto"]))}</h2>')
+                elif e['tipo'] == 'credito':
+                    partes.append(f'<p class="credito">{html.escape(e["texto"])}</p>')
                 elif e['tipo'] == 'cita':
                     partes.append(f'<blockquote><p>{html.escape(e["texto"])}</p></blockquote>')
                 elif e['tipo'] == 'img':

@@ -41,7 +41,7 @@ const COPYS = {
 ${CORE}
 <p>Además, una vez por mes nos juntamos a charlar en el <strong>Concilio</strong>: una videollamada de alrededor de una hora donde hablamos de lo que estamos leyendo, de cómo va 421, de lo que viene y de cómo mejorar lo que hacemos.</p>
 <p>El próximo es <strong>este {{CONCILIO_DIA}} a las {{CONCILIO_HORA}}</strong> (hora de Argentina). Si te suscribís antes, el link te espera en tu cuenta.</p>
-<p>Suscribirte también te da la Revista 421 un mes antes que al resto y la posibilidad de comentar en las notas.</p>
+<p>Suscribirte también te da la Revista 421 un mes antes que al resto, todos los números en EPUB para el e-reader, y la posibilidad de comentar en las notas.</p>
 <p>Contamos con vos para que 421 siga creciendo.</p>
 ${cta('Suscribirme', 'seg-concilio')}
 ${FIRMA}`.trim()
@@ -125,7 +125,7 @@ ${FIRMA}`.trim()
 <p>Ya llevás un mes leyendo 421, así que te cuento cómo funciona por dentro.</p>
 ${CORE}
 <p>A los suscriptores los veo una vez por mes en el <strong>Concilio</strong>: una videollamada de alrededor de una hora donde charlamos de lo que estamos leyendo, de cómo va 421 y de en qué nos equivocamos. No queda grabado, así que lo que se dice ahí queda entre los que están.</p>
-<p>Suscribirte también te da la Revista 421 un mes antes que al resto y la posibilidad de comentar en las notas.</p>
+<p>Suscribirte también te da la Revista 421 un mes antes que al resto, todos los números en EPUB para el e-reader, y la posibilidad de comentar en las notas.</p>
 {{PRECIO}}
 ${cta('Suscribirme', 'drip-concilio')}
 ${FIRMA}`.trim()
@@ -138,7 +138,7 @@ ${FIRMA}`.trim()
 <p>Hola,</p>
 <p>Es la última vez que te escribo para invitarte a suscribirte. Si no es el momento, está todo bien: 421 sigue abierto y vas a poder leer todo igual.</p>
 ${CORE}
-<p>Con la suscripción entrás al Concilio (una videollamada por mes conmigo), leés la revista un mes antes y podés comentar en las notas.</p>
+<p>Con la suscripción entrás al Concilio (una videollamada por mes conmigo), leés la revista un mes antes —y en EPUB, si la leés en el e-reader— y podés comentar en las notas.</p>
 {{PRECIO}}
 ${cta('Suscribirme', 'drip-cierre')}
 <p>Gracias por leer.</p>
