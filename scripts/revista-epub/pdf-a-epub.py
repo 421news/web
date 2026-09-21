@@ -51,6 +51,8 @@ MIN_PALABRAS_PAGINA = 12
 MARGEN_BORDE = 8
 # Y una puesta a menos de 80pt es un adorno (el "421" entre secciones), no una foto.
 MIN_PT_COLOCADA = 80
+# Menos texto que esto no da para una página propia en el lector.
+MIN_PALABRAS_CAPITULO = 25
 
 # Morralla de página: folios, filetes y el pie de la revista, que se cuela como
 # párrafo suelto en cada nota.
@@ -354,6 +356,20 @@ def capitulos(elementos):
     if actual['elementos']:
         caps.append(actual)
     caps = [c for c in caps if any(e['tipo'] in ('p', 'cita', 'img') for e in c['elementos'])]
+
+    # Un capítulo de tres palabras no es un capítulo: es un pedazo de título que
+    # el PDF partió entre dos páginas. Se pega al anterior en vez de abrir una
+    # página suelta con una frase colgada.
+    def palabras(c):
+        return sum(len(e.get('texto', '').split()) for e in c['elementos'] if e['tipo'] in ('p', 'cita'))
+    fusionados = []
+    for c in caps:
+        if fusionados and palabras(c) < MIN_PALABRAS_CAPITULO and not any(e['tipo'] == 'img' for e in c['elementos']):
+            for e in c['elementos']:
+                fusionados[-1]['elementos'].append({'tipo': 'p', 'texto': e['texto']} if e['tipo'] in ('h1', 'h2') else e)
+        else:
+            fusionados.append(c)
+    caps = fusionados
     if creditos:
         # Aparte del editorial y ADELANTE, como en la revista: tapa, equipo, contenido.
         vistos = set()

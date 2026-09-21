@@ -28,6 +28,7 @@ const revistaGate = require('./revista-gate');
 const promo = require('./promo-tracking');
 const encuesta = require('./encuesta-baja');
 const avisos = require('./avisos');
+const cobros = require('./cobros-rechazados');
 
 // --- Ghost API helpers ---
 
@@ -1133,7 +1134,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.14.1', revista: revistaGate.status(), promo: promo.status(), avisos: avisos.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.15.0', revista: revistaGate.status(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -2098,6 +2099,8 @@ promo.init({ ghostRequest });
 encuesta.init({ ghostRequest });
 avisos.init({ ghostRequest });
 avisos.cron();
+cobros.init({ ghostRequest });
+cobros.cron();
 app.options('/api/pza/e', promo.preflight);
 // express.json() global no toca un body text/plain (sendBeacon manda así para
 // evitar el preflight), por eso el parser de texto va acá.
@@ -2738,6 +2741,20 @@ app.get('/api/emails/preview', async (req, res) => {
   } catch (e) {
     res.status(500).json({ ok: false, error: e.message });
   }
+});
+
+// Cobros rechazados: preview sin mandar nada (trae mails, así que pide key) y
+// corrida manual. El cron hace lo mismo dos veces por día.
+app.get('/api/cobros/preview', async (req, res) => {
+  if (!process.env.EMAILS_RUN_KEY || req.query.key !== process.env.EMAILS_RUN_KEY) return res.status(403).json({ error: 'forbidden' });
+  try { res.json(await cobros.correr({ dry: true })); }
+  catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/cobros/run', async (req, res) => {
+  if (!process.env.EMAILS_RUN_KEY || req.get('x-webhook-key') !== process.env.EMAILS_RUN_KEY) return res.status(403).json({ error: 'forbidden' });
+  try { res.json(await cobros.correr({})); }
+  catch (e) { res.status(500).json({ error: e.message }); }
 });
 
 app.post('/api/emails/run', async (req, res) => {
