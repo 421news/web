@@ -244,9 +244,20 @@ async function correr({ dry = false } = {}) {
   }
   if (enviados) await saveStore();
 
-  if (enviados || sinEmail.length || viejos.length) {
-    const r = mailAdmin(nuevos.slice(0, enviados), sinEmail, viejos);
+  // El resumen a admin@ sale sólo cuando hay algo NUEVO. Los caídos viejos y los
+  // que no tienen mail siguen apareciendo corrida tras corrida: mandarlos todos
+  // los días sería el mismo mail repetido, que es lo que vinimos a sacar.
+  const sinEmailNuevos = sinEmail.filter(c => {
+    const k = `admin|${c.id}`;
+    const antes = store.avisados[k];
+    if (antes && (ahora - new Date(antes).getTime()) < REAVISO_DIAS * 86400000) return false;
+    store.avisados[k] = new Date().toISOString();
+    return true;
+  });
+  if (enviados || sinEmailNuevos.length) {
+    const r = mailAdmin(nuevos.slice(0, enviados), sinEmailNuevos, viejos);
     await mandar(COPIA, r.subject, r.html);
+    await saveStore();
   }
   console.log(`[cobros] ${todos.length} caídos · ${enviados} avisados · ${sinEmail.length} sin email`);
   return { caidos: todos.length, enviados, sinEmail: sinEmail.length };
