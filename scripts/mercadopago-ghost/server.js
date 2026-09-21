@@ -351,7 +351,7 @@ function buildCancelledLabels(existingLabels) {
 // --- Routes ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.9.0' });
+  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.10.0' });
 });
 
 // GET /prices — what we will ACTUALLY debit, in ARS.
@@ -919,12 +919,57 @@ async function reconcileComped() {
   console.log(`[reconcile] done: ${orphans.length} uncomped, ${aExtender.length} extendidos (comped=${comped.length}, active=${activeEmails.size}, cancelled=${cancelledEmails.size})`);
 }
 
+// --- Labels de los que pagan por Stripe ---------------------------------------
+// A los de MercadoPago se las pone este webhook en cada alta. A los de Stripe no
+// les corre nada nuestro: se las venía poniendo un servicio ajeno
+// (mercado-pago-ghost.onrender.com, de cuando Gian era el dev), que además les
+// estampaba un label `Stripe` que no significa nada y manda mails por EmailJS.
+// Esto hace la parte que sirve, para poder apagar aquello.
+async function etiquetarStripe() {
+  const cambios = [];
+  let page = 1, pages = 1;
+  do {
+    const { data } = await ghostRequest('GET', `/ghost/api/admin/members/?filter=${encodeURIComponent('status:paid')}&limit=100&page=${page}&include=labels,tiers,subscriptions`);
+    for (const m of (data.members || [])) {
+      const sub = (m.subscriptions || []).find(s => ['active', 'trialing', 'past_due'].includes(s.status) && s.price && s.price.amount > 0);
+      if (!sub) continue;
+      const anual = sub.price.interval === 'year';
+      const esMecenas = (sub.tier && sub.tier.slug === MECENAS_TIER_SLUG)
+        || (m.tiers || []).some(t => t.slug === MECENAS_TIER_SLUG);
+      const planType = `${esMecenas ? 'mecenas' : 'wizard'}-${anual ? 'yearly' : 'monthly'}`;
+      const nuevas = buildActiveLabels(planType, m.labels);
+      const antes = (m.labels || []).map(l => l.name).sort().join('|');
+      const despues = nuevas.map(l => l.name).sort().join('|');
+      if (antes !== despues) cambios.push({ m, nuevas, planType });
+    }
+    pages = (data.meta && data.meta.pagination && data.meta.pagination.pages) || 1; page++;
+  } while (page <= pages);
+
+  if (cambios.length > 25) {
+    console.error(`[stripe-labels] ABORT: ${cambios.length} > cap 25`);
+    return;
+  }
+  for (const c of cambios) {
+    try {
+      await updateMember(c.m.id, { labels: c.nuevas });
+      console.log(`[stripe-labels] ${c.m.email}: ${c.nuevas.map(l => l.name).join('/')}`);
+    } catch (e) { console.error(`[stripe-labels] ${c.m.email}: ${e.message}`); }
+    await sleep(300);
+  }
+  if (cambios.length) console.log(`[stripe-labels] ${cambios.length} actualizados`);
+}
+
 function scheduleReconcileCron() {
   // First run 1h after boot (let the service settle), then every 7 days.
   // Idempotent + safety-capped, so re-running on restarts is harmless.
   setTimeout(() => {
     reconcileComped().catch(e => console.error(`[reconcile] error: ${e.message}`));
     setInterval(() => reconcileComped().catch(e => console.error(`[reconcile] error: ${e.message}`)), 7 * 24 * 60 * 60 * 1000);
+    // Las labels de Stripe van cada 6 horas, no cada semana: un alta nueva no
+    // puede quedarse siete días sin el label con el que se cuenta quién paga.
+    const labels = () => etiquetarStripe().catch(e => console.error(`[stripe-labels] error: ${e.message}`));
+    labels();
+    setInterval(labels, 6 * 60 * 60 * 1000);
   }, 60 * 60 * 1000);
 }
 
