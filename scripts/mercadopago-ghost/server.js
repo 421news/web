@@ -959,17 +959,21 @@ async function etiquetarStripe() {
   if (cambios.length) console.log(`[stripe-labels] ${cambios.length} actualizados`);
 }
 
+// Las labels de Stripe van cada 6 horas, no cada semana: un alta nueva no puede
+// quedarse siete días sin el label con el que se cuenta quién paga. Y arranca a
+// los 3 minutos, no a la hora: es sólo lectura salvo que haya algo que corregir.
+function scheduleStripeLabelsCron() {
+  const pasada = () => etiquetarStripe().catch(e => console.error(`[stripe-labels] error: ${e.message}`));
+  setTimeout(() => { pasada(); setInterval(pasada, 6 * 60 * 60 * 1000); }, 3 * 60 * 1000);
+}
+
 function scheduleReconcileCron() {
   // First run 1h after boot (let the service settle), then every 7 days.
   // Idempotent + safety-capped, so re-running on restarts is harmless.
   setTimeout(() => {
     reconcileComped().catch(e => console.error(`[reconcile] error: ${e.message}`));
     setInterval(() => reconcileComped().catch(e => console.error(`[reconcile] error: ${e.message}`)), 7 * 24 * 60 * 60 * 1000);
-    // Las labels de Stripe van cada 6 horas, no cada semana: un alta nueva no
-    // puede quedarse siete días sin el label con el que se cuenta quién paga.
-    const labels = () => etiquetarStripe().catch(e => console.error(`[stripe-labels] error: ${e.message}`));
-    labels();
-    setInterval(labels, 6 * 60 * 60 * 1000);
+
   }, 60 * 60 * 1000);
 }
 
@@ -1078,6 +1082,7 @@ app.listen(PORT, () => {
   console.log(`[mp] Wizard tier: ${WIZARD_TIER_ID}`);
   console.log(`[keep-alive] Self-ping every 14min`);
   scheduleReconcileCron();
+scheduleStripeLabelsCron();
   console.log(`[reconcile] Weekly comped reconciliation scheduled (first run in 1h)`);
   schedulePricePegCron();
   console.log(`[peg] Monthly price peg scheduled (oficial, only-raises; first run in 2h)`);
