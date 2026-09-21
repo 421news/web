@@ -46,6 +46,11 @@ MAX_COBERTURA = 0.40
 # Una página sin texto (o casi) es publicidad, arte a página completa o la
 # contratapa: en un EPUB queda como una imagen colgada sin contexto.
 MIN_PALABRAS_PAGINA = 12
+# Una imagen que llega al borde lateral está a sangre o es media doble página:
+# en un Kindle se ve cortada al medio y no se entiende.
+MARGEN_BORDE = 8
+# Y una puesta a menos de 80pt es un adorno (el "421" entre secciones), no una foto.
+MIN_PT_COLOCADA = 80
 
 BASURA = re.compile(r'^(#?\d{1,3}|[·—\-–|]+|www\.421\.news|421\.news)$', re.I)
 # El staff está suelto al lado del editorial; va a su propia sección al final.
@@ -54,7 +59,9 @@ BASURA = re.compile(r'^(#?\d{1,3}|[·—\-–|]+|www\.421\.news|421\.news)$', re
 CREDITO = re.compile(r'^(portada|ilustraci[óo]n(es)?( de portada| con IA)?|dise[ñn]o|edici[óo]n|'
                      r'correcci[óo]n|fotograf[íi]a|redacci[óo]n)\s*:'
                      r'|^a[ñn]o \d{4}\b|^buenos aires\b|^leenos en\b|^por inquietudes\b'
-                     r'|[\w.+-]+@[\w.-]+\.\w+', re.I)
+                     r'|[\w.+-]+@[\w.-]+\.\w+'
+                     , re.I)
+FECHA_EJEMPLAR = re.compile(r'^[A-Za-zÁÉÍÓÚÑáéíóúñ]+\s+\d{4}\s*#\s*\d{1,3}$')
 SECCIONES = {'juegos', 'tecnologia', 'tecnología', 'cultura', 'vida real'}
 
 
@@ -130,6 +137,7 @@ def lineas_de(bloque):
 def extraer(doc):
     """PDF → lista de elementos {tipo, texto|img} en orden de lectura."""
     elementos = []
+    tapa = []             # la imagen de la tapa, aparte del flujo
     parrafo = []          # líneas del párrafo en curso
     cita = []
 
@@ -156,18 +164,42 @@ def extraer(doc):
     for n, pagina in enumerate(doc):
         if n > 0 and len(pagina.get_text().split()) < MIN_PALABRAS_PAGINA:
             continue                      # publicidad, arte a página completa o contratapa
+        # Una página donde CASI TODO está en cuerpo de título no es la apertura de
+        # una nota: es una cita a página completa. El título de una apertura es una
+        # quinta parte de sus palabras; la cita, todas.
+        palabras_pagina = len(pagina.get_text().split())
+        grandes = sum(len(t.split()) for b in pagina.get_text('dict')['blocks']
+                      for t, sz, _ in lineas_de(b) if sz >= TITULO_PT)
+        es_cita_pagina = palabras_pagina < 60 and grandes >= palabras_pagina * 0.7
+        # Un título vive en la apertura de la nota, donde casi no hay texto. En una
+        # página cargada, lo único que aparece en cuerpo grande y LARGO es una cita
+        # destacada; un título ahí es corto ("Editorial").
+        pagina_cargada = palabras_pagina > 150
+
         imagenes = imagenes_de(doc, pagina, n, vistas_img)
+        if n == 0:
+            # La tapa se usa como portada del EPUB; si además entra acá, sale dos veces.
+            tapa.extend(imagenes)
+            imagenes = []
         for b in bloques_ordenados(pagina):
             entero = normalizar(' '.join(t for t, _, _ in lineas_de(b)))
-            if entero and len(entero) < 120 and CREDITO.search(entero) \
-                    and max([sz for _, sz, _ in lineas_de(b)] or [0]) < SUBTITULO_PT:
+            grande = max([sz for _, sz, _ in lineas_de(b)] or [0])
+            if entero and len(entero) < 120 and CREDITO.search(entero) and grande < SUBTITULO_PT:
                 cerrar(); elementos.append({'tipo': 'credito', 'texto': entero})
                 continue
             for texto, size, fuente in lineas_de(b):
                 t = normalizar(texto)
                 if not t or BASURA.match(t):
                     continue
-                if size >= TITULO_PT:
+                if FECHA_EJEMPLAR.match(t):
+                    cerrar(); elementos.append({'tipo': 'credito', 'texto': t}); continue
+                if size >= TITULO_PT and (es_cita_pagina or (pagina_cargada and len(entero.split()) > 6)):
+                    if parrafo:
+                        elementos.append({'tipo': 'p', 'texto': unir(parrafo)}); parrafo = []
+                    cita.append(t)
+                elif size >= TITULO_PT:
+                    if not any(c.isalpha() for c in t):
+                        continue          # comillas sueltas, filetes tipográficos
                     cerrar(); elementos.append({'tipo': 'h1', 'texto': t})
                 elif size >= SUBTITULO_PT:
                     if es_seccion(t):
@@ -187,7 +219,7 @@ def extraer(doc):
         for img in imagenes:
             elementos.append({'tipo': 'img', 'img': img})
     cerrar()
-    return elementos
+    return elementos, tapa
 
 
 def achicar(datos, ext):
@@ -227,10 +259,16 @@ def imagenes_de(doc, pagina, n, vistas):
             continue
         if base['width'] < MIN_IMG_PX or base['height'] < MIN_IMG_PX:
             continue
-        if n > 0:  # la tapa sí puede ocupar toda la página
+        if n > 0:  # la tapa es la excepción: ocupa la página entera y va como portada
             cajas = pagina.get_image_rects(xref)
-            if cajas and (cajas[0].width * cajas[0].height) > area_pagina * MAX_COBERTURA:
-                continue
+            r = cajas[0] if cajas else None
+            if r:
+                if (r.width * r.height) > area_pagina * MAX_COBERTURA:
+                    continue
+                if r.x0 < MARGEN_BORDE or r.x1 > pagina.rect.width - MARGEN_BORDE:
+                    continue        # a sangre o mitad de una doble página
+                if r.width < MIN_PT_COLOCADA or r.height < MIN_PT_COLOCADA:
+                    continue        # adorno
         firma = hashlib.sha1(base['image']).hexdigest()
         if firma in vistas:
             continue
@@ -302,12 +340,13 @@ def capitulos(elementos):
             actual['elementos'].append(e)
     if actual['elementos']:
         caps.append(actual)
+    caps = [c for c in caps if any(e['tipo'] in ('p', 'cita', 'img') for e in c['elementos'])]
     if creditos:
-        # Aparte del editorial, como en la revista: son el staff del número.
+        # Aparte del editorial y ADELANTE, como en la revista: tapa, equipo, contenido.
         vistos = set()
         unicos = [c for c in creditos if not (c['texto'].lower() in vistos or vistos.add(c['texto'].lower()))]
-        caps.append({'titulo': 'Quiénes hacen este número', 'h1': None,
-                     'elementos': [{'tipo': 'h1', 'texto': 'Quiénes hacen este número'}] + unicos})
+        caps.insert(0, {'titulo': 'Quiénes hacen este número', 'h1': None,
+                        'elementos': [{'tipo': 'h1', 'texto': 'Quiénes hacen este número'}] + unicos})
     # Si dos capítulos seguidos quedaron con el mismo nombre, se numeran.
     vistos = {}
     for c in caps:
@@ -430,13 +469,14 @@ def main():
     titulo = a.titulo or f'Revista 421 · #{numero}' + (f' · {fecha}' if fecha else '')
     salida = a.salida or re.sub(r'\.pdf$', '', a.pdf, flags=re.I) + '.epub'
 
-    elementos = unir_titulos(extraer(doc))
-    imagenes, vistas = [], set()
+    crudos, tapa = extraer(doc)
+    elementos = unir_titulos(crudos)
+    imagenes, vistas = list(tapa[:1]), {t['nombre'] for t in tapa[:1]}
     for e in elementos:
         if e['tipo'] == 'img' and e['img']['nombre'] not in vistas:
             vistas.add(e['img']['nombre']); imagenes.append(e['img'])
     meta = {'numero': numero, 'titulo': titulo, 'fecha': fecha,
-            'tapa': imagenes[0]['nombre'] if imagenes else None}
+            'tapa': tapa[0]['nombre'] if tapa else None}
     caps = capitulos(elementos)
     armar_epub(caps, imagenes, meta, salida)
 
