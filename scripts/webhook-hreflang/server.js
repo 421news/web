@@ -1150,7 +1150,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.17.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.17.1', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -1174,19 +1174,10 @@ app.post('/webhook/hreflang', async (req, res) => {
     }
   }
 
-  // Traducción al inglés (fire-and-forget). Sólo notas ES recién publicadas: el
-  // webhook también dispara al editar, y una corrección en una nota vieja no
-  // tiene que generar una traducción nueva. Las guardas de idioma, exclusiones y
-  // "ya tiene inglés" viven en traductor-en.js.
-  {
-    const p = req.body?.post?.current;
-    const reciente = p && p.published_at && Date.now() - new Date(p.published_at).getTime() < 48 * 3600 * 1000;
-    if (p && p.id && p.status === 'published' && reciente) {
-      traductorEn.traducir(p.id).then(r => {
-        if (!r.ok && r.motivo) console.log(`[traductor-en] ${p.slug}: no se traduce (${r.motivo})`);
-      }).catch(err => console.error(`[traductor-en] Error: ${err.message}`));
-    }
-  }
+  // Traducción al inglés (fire-and-forget). Ver dispararTraduccion(): la vía
+  // principal es el webhook "post.scheduled" en /webhook/traducir; acá queda la
+  // red para una nota que se publica sin haber pasado por programada.
+  dispararTraduccion(req.body);
 
   // Focal point for this post's feature image (fire-and-forget, only the new one)
   if (FOCAL_ENABLED) {
@@ -2110,6 +2101,32 @@ function teamPreflight(req, res) {
 revistaGate.init({ ghostRequest, verifyMemberToken, emailFromClaims });
 
 // --- Traductor ES → EN (ver traductor-en.js) ---
+/**
+ * Dispara la traducción al inglés desde un payload de webhook de Ghost.
+ *
+ * Acepta `scheduled` y `published`: el webhook que usa el equipo es
+ * **post.scheduled**, para que el borrador en inglés esté listo antes de que la
+ * nota salga. La ventana de fechas evita que una edición vieja re-traduzca:
+ * desde 48 h antes (ya publicada) hasta 30 días adelante (programada).
+ * Las guardas de idioma, exclusiones y "ya tiene inglés" viven en traductor-en.js.
+ */
+function dispararTraduccion(payload) {
+  const p = payload?.post?.current;
+  if (!p || !p.id || !['scheduled', 'published'].includes(p.status)) return;
+  const cuando = p.published_at ? new Date(p.published_at).getTime() : 0;
+  if (!cuando || cuando < Date.now() - 48 * 3600 * 1000 || cuando > Date.now() + 30 * 86400 * 1000) return;
+  traductorEn.traducir(p.id).then(r => {
+    if (!r.ok && r.motivo) console.log(`[traductor-en] ${p.slug}: no se traduce (${r.motivo})`);
+  }).catch(err => console.error(`[traductor-en] Error: ${err.message}`));
+}
+
+// El webhook de Ghost "post.scheduled" pega acá y NADA MÁS: el de hreflang no
+// tiene que tocar una nota que todavía no se publicó.
+app.post('/webhook/traducir', (req, res) => {
+  res.status(200).json({ received: true });
+  dispararTraduccion(req.body);
+});
+
 traductorEn.init({ ghostRequest, shouldAutoTranslate, postPorSlug, escribirMetaPar, syncCluster });
 // A mano, para probar o re-traducir: { post_id, forzar?, seco?, modo? }. `seco`
 // devuelve lo que crearía sin escribir nada en Ghost.
