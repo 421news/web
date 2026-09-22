@@ -11,15 +11,6 @@
 <div class="page-wrapper">
   {{> "general-styling"}}
   {{> "site-nav-es"}}
-
-  {{!-- Wizards early-access announcement bar (visible to non-paid members only) --}}
-  {{#unless @member.paid}}
-  <div class="revista-wizard-announce">
-    <div class="revista-wizard-announce-inner">
-      <span>📕 Los <strong>suscriptores</strong> leen cada nuevo n&uacute;mero <strong>un mes antes</strong> que el p&uacute;blico.</span>
-      <a href="/es/suscribite/" onclick="if(typeof gtag==='function')gtag('event','revista_wizard_cta_click',{event_category:'engagement',event_label:'revista_page'});">Hacete Wizard &rarr;</a>
-    </div>
-  </div>
   {{/unless}}
 
   {{> "section-hero"
