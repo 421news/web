@@ -29,6 +29,7 @@ const promo = require('./promo-tracking');
 const encuesta = require('./encuesta-baja');
 const avisos = require('./avisos');
 const cobros = require('./cobros-rechazados');
+const lecturas = require('./lecturas');
 
 // --- Ghost API helpers ---
 
@@ -1134,7 +1135,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.15.2', revista: revistaGate.status(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.16.0', revista: revistaGate.status(), lecturas: lecturas.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -2078,6 +2079,10 @@ function teamPreflight(req, res) {
 // verifyMemberToken/emailFromClaims/ghostRequest son function declarations (hoisted), así
 // que ya están disponibles acá.
 revistaGate.init({ ghostRequest, verifyMemberToken, emailFromClaims });
+
+// --- Mis lecturas: progreso e historial por miembro (Render Postgres, ver lecturas.js) ---
+lecturas.init({ verifyMemberToken, emailFromClaims });
+lecturas.registrar(app);
 
 // Lo dispara Ghost (page.published.edited) cuando se guarda la página de la revista.
 // Respondemos 200 al toque y trabajamos después: Ghost reintenta si tarda.

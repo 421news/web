@@ -37,6 +37,10 @@ routes:
   /en/my-subscription/:
     template: my-subscription
     data: page.my-subscription
+  /es/mis-lecturas/:
+    template: mis-lecturas
+  /en/my-reading/:
+    template: my-reading
   /en/routes/:
     template: routes
     data: page.routes

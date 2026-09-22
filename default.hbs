@@ -338,6 +338,11 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
     <script src="{{asset "js/lang-selector.js"}}" defer></script>
     <script src="{{asset "js/hide-show-nav.js"}}" defer></script>
     <script src="{{asset "js/file-browser.js"}}" defer></script>
+    {{#if @member}}
+    {{!-- Mis lecturas: progreso, historial y marcas de leído. Sólo con sesión. --}}
+    <link rel="stylesheet" href="{{asset "css/mis-lecturas.css"}}" media="print" onload="this.media='all'">
+    <script src="{{asset "js/mis-lecturas.js"}}" defer></script>
+    {{/if}}
     <script>
     if (window.innerWidth >= 1024) {
       var s = document.createElement('script');

@@ -1,0 +1,20 @@
+{{!-- Página del historial de Mis lecturas (/es/mis-lecturas/ y /en/my-reading/).
+      La lista la arma mis-lecturas.js en #ml-page; ese script sólo se carga con
+      sesión iniciada, así que sin sesión queda el mensaje de #ml-page-anon. --}}
+<main class="ml-page">
+  <div class="ml-page-ey">{{#if en}}Your account{{else}}Tu cuenta{{/if}}</div>
+  <h1>{{#if en}}My reading{{else}}Mis lecturas{{/if}}</h1>
+  {{#if @member}}
+    <div id="ml-page" hidden></div>
+  {{else}}
+    <div id="ml-page-anon" class="ml-anon">
+      {{#if en}}
+        <p>Sign in to see what you’ve read and pick up where you left off, on any device.</p>
+        <a href="#/portal/signin" data-portal="signin" class="ml-pill">Sign in</a>
+      {{else}}
+        <p>Iniciá sesión para ver lo que leíste y retomar donde dejaste, desde cualquier dispositivo.</p>
+        <a href="#/portal/signin" data-portal="signin" class="ml-pill">Iniciar sesión</a>
+      {{/if}}
+    </div>
+  {{/if}}
+</main>

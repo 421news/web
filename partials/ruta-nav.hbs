@@ -1,8 +1,11 @@
 {{!-- Navegación de rutas: la franja va entre la cabecera y el texto; la tarjeta
       del final la pinta el mismo script en #r421-end (antes del autor).
       Se incluye en post-es, post-en y post-intl, dentro del contexto del post.
-      El JS y el CSS se cargan SOLO si la nota tiene un tag interno #ruta-{id}. --}}
+      El JS y el CSS se cargan SOLO si la nota tiene un tag interno #ruta-{id}.
+      El id y el slug de la nota los usa también mis-lecturas.js, en TODAS las
+      notas: este div está siempre, aunque la nota no sea de ninguna ruta. --}}
 <div id="r421-band" hidden
+     data-post-id="{{id}}" data-slug="{{slug}}"
      data-tags="{{#foreach tags visibility="internal"}}{{slug}} {{/foreach}}"
      data-json="{{asset "data/rutas.json"}}"
      data-css="{{asset "css/ruta-nav.css"}}"></div>
