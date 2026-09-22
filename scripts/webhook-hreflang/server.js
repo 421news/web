@@ -30,6 +30,7 @@ const encuesta = require('./encuesta-baja');
 const avisos = require('./avisos');
 const cobros = require('./cobros-rechazados');
 const lecturas = require('./lecturas');
+const traductorEn = require('./traductor-en');
 
 // --- Ghost API helpers ---
 
@@ -334,6 +335,20 @@ async function handleWebhook(payload) {
   console.log(`[hreflang] Post: "${post.title}" (${lang}, slug: ${post.slug})`);
 
   let esPost = await notaBaseDe(post);
+
+  // Una nota EN que ya trae su spanish-version (la deja el traductor en el borrador)
+  // pero cuyo ES todavía no apunta a ella: sin esto, syncCluster arma el cluster
+  // desde el ES y la EN queda afuera. Sólo si el ES no tiene par: si apunta a
+  // OTRA nota EN es un conflicto y no se pisa.
+  if (esPost && lang === 'en') {
+    const enDelEs = C.metaValue(esPost.codeinjection_head, 'english-version');
+    if (!enDelEs) {
+      await escribirMetaPar(esPost, post);
+      esPost = await postPorSlug(esPost.slug);
+    } else if (enDelEs !== post.slug) {
+      console.error(`[hreflang] CONFLICTO: "${esPost.slug}" ya apunta a "${enDelEs}", no a "${post.slug}"`);
+    }
+  }
 
   // Solo se busca par por heurística cuando todavía no hay uno registrado. Si ya
   // existe el meta, manda el meta: es la fuente única y no se pisa con un score.
@@ -1135,7 +1150,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.16.1', revista: revistaGate.status(), lecturas: lecturas.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.17.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -1156,6 +1171,20 @@ app.post('/webhook/hreflang', async (req, res) => {
       autoTranslatePost(post.id).catch(err => {
         console.error(`[translate] Error: ${err.message}`);
       });
+    }
+  }
+
+  // Traducción al inglés (fire-and-forget). Sólo notas ES recién publicadas: el
+  // webhook también dispara al editar, y una corrección en una nota vieja no
+  // tiene que generar una traducción nueva. Las guardas de idioma, exclusiones y
+  // "ya tiene inglés" viven en traductor-en.js.
+  {
+    const p = req.body?.post?.current;
+    const reciente = p && p.published_at && Date.now() - new Date(p.published_at).getTime() < 48 * 3600 * 1000;
+    if (p && p.id && p.status === 'published' && reciente) {
+      traductorEn.traducir(p.id).then(r => {
+        if (!r.ok && r.motivo) console.log(`[traductor-en] ${p.slug}: no se traduce (${r.motivo})`);
+      }).catch(err => console.error(`[traductor-en] Error: ${err.message}`));
     }
   }
 
@@ -2079,6 +2108,17 @@ function teamPreflight(req, res) {
 // verifyMemberToken/emailFromClaims/ghostRequest son function declarations (hoisted), así
 // que ya están disponibles acá.
 revistaGate.init({ ghostRequest, verifyMemberToken, emailFromClaims });
+
+// --- Traductor ES → EN (ver traductor-en.js) ---
+traductorEn.init({ ghostRequest, shouldAutoTranslate, postPorSlug, escribirMetaPar, syncCluster });
+// A mano, para probar o re-traducir: { post_id, forzar?, seco?, modo? }. `seco`
+// devuelve lo que crearía sin escribir nada en Ghost.
+app.post('/api/traductor-en/run', async (req, res) => {
+  if (!process.env.EMAILS_RUN_KEY || req.headers['x-webhook-key'] !== process.env.EMAILS_RUN_KEY) return res.status(403).json({ error: 'nope' });
+  const b = req.body || {};
+  if (!/^[0-9a-f]{24}$/.test(b.post_id || '')) return res.status(400).json({ error: 'post_id' });
+  res.json(await traductorEn.traducir(b.post_id, { forzar: !!b.forzar, seco: !!b.seco, modo: b.modo }));
+});
 
 // --- Mis lecturas: progreso e historial por miembro (Render Postgres, ver lecturas.js) ---
 lecturas.init({ verifyMemberToken, emailFromClaims });
