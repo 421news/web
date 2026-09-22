@@ -8,6 +8,15 @@
   if (!postId) return;
 
   var ARCHIMAGO_UUIDS = { '93ff5ef7-b45c-4bcf-8bd5-58cea146b410': 1 };
+  // Badge WIZARD = solo miembros con label `equipo` (la Members API no expone labels).
+  // Al sumar/sacar a alguien del equipo, actualizar esta lista con su uuid.
+  var EQUIPO_UUIDS = {
+    '43925f81-6128-4ac4-8ed7-0a4d7e46b010': 1, '800012f1-6923-42d8-86a2-a60ad8a10dc9': 1,
+    '83bad802-033f-4361-b391-d4f28dba6ce3': 1, '71d3bef2-a5f7-44e7-b20e-7c662ad688e3': 1,
+    '8fb668c8-2eb2-4896-a550-8d847a8ae8bd': 1, '91d4681c-b4fa-48eb-be8d-28f60043769b': 1,
+    '7a712ef8-1f1b-40c4-ae6d-ddb7467d695f': 1, '8d7a16fb-4d11-4113-b332-a1feaf10e40a': 1,
+    '93ff5ef7-b45c-4bcf-8bd5-58cea146b410': 1
+  };
 
   var langMatch = location.pathname.match(/^\/([a-z]{2})\//);
   var lang = langMatch ? langMatch[1] : 'es';
@@ -19,8 +28,8 @@
       save: 'Publicar', cancel: 'Cancelar', saving: 'Publicando...',
       edited: 'editado', deleted: 'Este comentario fue eliminado.',
       login: 'Iniciá sesión para comentar',
-      paidOnly: 'Los comentarios son exclusivos para Wizards.',
-      become: 'Hacete Wizard', noComments: 'Sé el primero en comentar.',
+      paidOnly: 'Los comentarios son exclusivos para suscriptores.',
+      become: 'Suscribite', noComments: 'Sé el primero en comentar.', badge: 'SUSCRIPTOR',
       confirmDelete: '¿Eliminar este comentario?', loadMore: 'Cargar más',
       ago: { s: 'hace un momento', m: 'hace 1 min', mm: 'hace %d min', h: 'hace 1 hora', hh: 'hace %d horas', d: 'hace 1 día', dd: 'hace %d días' }
     },
@@ -30,8 +39,8 @@
       save: 'Post', cancel: 'Cancel', saving: 'Posting...',
       edited: 'edited', deleted: 'This comment has been removed.',
       login: 'Sign in to comment',
-      paidOnly: 'Comments are exclusive to Wizards.',
-      become: 'Become a Wizard', noComments: 'Be the first to comment.',
+      paidOnly: 'Comments are exclusive to subscribers.',
+      become: 'Subscribe', noComments: 'Be the first to comment.', badge: 'SUBSCRIBER',
       confirmDelete: 'Delete this comment?', loadMore: 'Load more',
       ago: { s: 'just now', m: '1 min ago', mm: '%d min ago', h: '1 hour ago', hh: '%d hours ago', d: '1 day ago', dd: '%d days ago' }
     }
@@ -115,7 +124,7 @@
       '<div class="c421-body">' +
         '<div class="c421-header">' +
           '<span class="c421-author">' + esc(c.member.name || 'Anónimo') + '</span>' +
-          (isPaid ? (ARCHIMAGO_UUIDS[c.member.uuid] ? '<span class="c421-badge c421-badge-archimago">ARCHIMAGO</span>' : '<span class="c421-badge">WIZARD</span>') : '') +
+          (isPaid ? (ARCHIMAGO_UUIDS[c.member.uuid] ? '<span class="c421-badge c421-badge-archimago">ARCHIMAGO</span>' : EQUIPO_UUIDS[c.member.uuid] ? '<span class="c421-badge">WIZARD</span>' : '<span class="c421-badge">' + t.badge + '</span>') : '') +
           '<span class="c421-time">' + timeAgo(c.created_at) + edited + '</span>' +
         '</div>' +
         '<div class="c421-text">' + c.html + '</div>' +
