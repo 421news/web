@@ -41,6 +41,9 @@ let pool = null;
 let listo = false;
 let ultimoError = null;
 let tamano = null;
+// Contadores de POST /progreso por resultado: sin esto un 401 o un 400 son
+// mudos (el theme no muestra errores) y el historial queda vacío sin explicación.
+const guardados = { ok: 0, sinSesion: 0, invalido: 0, limite: 0, lleno: 0, error: 0, ultimoRechazo: null };
 
 const apagado = () => String(process.env.LECTURAS || '').toLowerCase() === 'off';
 
@@ -128,10 +131,18 @@ function ruta(fn) {
     if (apagado() || !listo) return res.status(503).json({ error: 'no disponible' });
     let m;
     try { m = await miembro(req); } catch (e) { m = null; }
-    if (!m) return res.status(401).json({ error: 'sin sesión' });
+    if (!m) {
+      if (req.path.endsWith('/progreso')) {
+        guardados.sinSesion++;
+        const a = req.get('authorization') || '';
+        guardados.ultimoRechazo = `${new Date().toISOString()} sin sesión (${a ? 'token no verifica' : 'sin token'}; content-type ${req.get('content-type') || '-'})`;
+      }
+      return res.status(401).json({ error: 'sin sesión' });
+    }
     try { await fn(req, res, m); }
     catch (e) {
       ultimoError = e.message;
+      if (req.path.endsWith('/progreso')) guardados.error++;
       console.error(`[lecturas] ${req.method} ${req.path}: ${e.message}`);
       if (!res.headersSent) res.status(500).json({ error: 'error' });
     }
@@ -160,14 +171,19 @@ const entero = v => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
 const progreso = ruta(async (req, res, m) => {
   const b = req.body || {};
   const id = String(b.id || ''), slug = String(b.slug || '').toLowerCase();
-  if (!ID_RE.test(id) || !SLUG_RE.test(slug)) return res.status(400).json({ error: 'datos inválidos' });
-  if (!permitido(m)) return res.status(429).json({ error: 'demasiadas escrituras' });
+  if (!ID_RE.test(id) || !SLUG_RE.test(slug)) {
+    guardados.invalido++;
+    guardados.ultimoRechazo = `${new Date().toISOString()} inválido (id ${id.slice(0, 30)}, slug ${slug.slice(0, 60)})`;
+    return res.status(400).json({ error: 'datos inválidos' });
+  }
+  if (!permitido(m)) { guardados.limite++; return res.status(429).json({ error: 'demasiadas escrituras' }); }
   if (await store.cuantas(m) >= MAX_FILAS) {
     // Si ya llegó al tope, sólo se actualizan las que existen.
     const existe = (await store.todas(m)).some(r => r.post_id === id);
-    if (!existe) return res.status(409).json({ error: 'historial lleno' });
+    if (!existe) { guardados.lleno++; return res.status(409).json({ error: 'historial lleno' }); }
   }
   await store.guardar(m, id, slug, entero(b.pct), entero(b.pos));
+  guardados.ok++;
   res.json({ ok: true });
 });
 
@@ -282,7 +298,7 @@ function registrar(app) {
 function estado() {
   if (apagado()) return 'off';
   if (!process.env.LECTURAS_DB_URL) return 'sin base';
-  return { listo, tamano, error: ultimoError };
+  return { listo, tamano, error: ultimoError, guardados };
 }
 
 module.exports = { init, registrar, estado, store };

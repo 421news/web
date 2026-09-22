@@ -93,3 +93,8 @@ a.pc.ml-leida .pc__img { filter: saturate(.4) brightness(.78); }
 @media (prefers-reduced-motion: reduce) {
   .ml-toast, .ml-prow, .ml-pill { transition: none; }
 }
+
+/* La página del historial puede ser corta: el footer va siempre al pie de la
+   pantalla, no a mitad con el fondo vacío abajo. */
+.ml-wrap { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.ml-wrap > .ml-page { flex: 1 0 auto; width: 100%; }
