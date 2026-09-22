@@ -1,0 +1,79 @@
+/* Navegación de rutas dentro de una nota. La carga ruta-nav.js, sólo en notas
+   que pertenecen a una ruta. Colores por variable: en light-mode.css
+   --amarillo pasa a verde, así la franja respeta "nada amarillo sobre claro". */
+
+/* --- franja entre la cabecera y el texto --- */
+.r421-band { background: var(--amarillo); color: var(--negro); font-family: 'Nunito Sans', sans-serif; }
+.r421-band-in { display: flex; align-items: center; gap: 18px; padding: 14px 56px; flex-wrap: wrap; }
+.r421-k { font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.r421-band .r421-n { font-style: italic; font-weight: 800; font-size: 1.05rem; color: var(--negro); text-decoration: none; white-space: nowrap; }
+.r421-steps { display: flex; gap: 4px; }
+.r421-steps a { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(18,18,18,.35); display: grid; place-items: center; font-size: .6rem; font-weight: 800; line-height: 1; color: rgba(18,18,18,.7); text-decoration: none; }
+.r421-steps a:hover { background: rgba(18,18,18,.1); }
+.r421-steps a.cur { background: var(--negro); border-color: var(--negro); color: var(--amarillo); }
+.r421-pos { font-size: .8rem; opacity: .72; white-space: nowrap; }
+.r421-sp { flex: 1; }
+.r421-band .r421-nx { font-size: .85rem; font-weight: 700; color: var(--negro); text-decoration: none; }
+.r421-band .r421-nx b { border-bottom: 1.5px solid var(--negro); }
+.r421-band .r421-pill { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: .45rem 1rem; border-radius: 999px; border: 1.5px solid var(--negro); color: var(--negro); text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
+.r421-band .r421-pill:hover { background: var(--negro); color: var(--amarillo); }
+
+/* --- barra fija: aparece cuando la franja sale de pantalla --- */
+.r421-sticky { position: fixed; left: 0; right: 0; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 8px 28px; background: var(--amarillo); color: var(--negro); font: 600 .82rem 'Nunito Sans', sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s, top .2s; }
+.r421-sticky.on { opacity: 1; visibility: visible; transform: none; }
+.r421-sticky .r421-n { font-weight: 800; white-space: nowrap; }
+.r421-sticky .r421-steps a { width: 18px; height: 18px; font-size: .56rem; }
+.r421-sticky .r421-nx { color: var(--negro); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.r421-bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--negro); }
+
+/* --- tarjeta del final, antes del autor --- */
+.r421-card { margin: 2.5rem 0; border-radius: 16px; padding: 2px; background: var(--gradient-main); }
+.r421-in { background: #222; color: var(--crema); border-radius: 14px; padding: 26px 28px; font-family: 'Nunito Sans', sans-serif; }
+.r421-in .r421-k { color: var(--amarillo); }
+.r421-h { font: italic 800 1.6rem/1.2 'Nunito Sans', sans-serif; margin: .3rem 0 .2rem; color: var(--crema); }
+.r421-ts { font-family: 'Lora', serif; opacity: .62; margin: 0 0 18px; line-height: 1.5; font-size: .98rem; }
+.r421-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px; }
+/* El cuerpo del sitio pinta los links con gradiente como color de texto:
+   se neutraliza igual que en subscribe-card-base.hbs. */
+.r421-card a { -webkit-text-fill-color: currentColor; -webkit-background-clip: border-box; background-clip: border-box; font-style: normal; text-decoration: none; border-bottom: none; }
+.r421-next { display: block; border-radius: 12px; overflow: hidden; background: #2a2a2a; border: 1px solid #333; color: var(--crema); transition: transform .18s; }
+.r421-next:hover { transform: translateY(-2px); }
+.r421-next img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; margin: 0; }
+.r421-next-b { display: block; padding: 14px 16px 16px; }
+.r421-next-l { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--amarillo); }
+.r421-next-t { display: block; font-weight: 800; font-size: 1.12rem; margin: .3rem 0; line-height: 1.25; }
+.r421-next-a { display: block; font-size: .78rem; opacity: .62; }
+.r421-list { list-style: none; margin: 0; padding: 0; }
+.r421-list li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; margin: 0; font-size: .86rem; line-height: 1.3; border-bottom: 1px dashed #3a3a3a; }
+.r421-list li::before { content: none; display: none; }
+.r421-list .r421-tt { color: var(--crema); }
+.r421-list a.r421-tt:hover { color: var(--amarillo); }
+.r421-c { flex: none; line-height: 1; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #444; display: grid; place-items: center; font-size: .6rem; font-weight: 800; }
+.r421-list li.cur { font-weight: 800; }
+.r421-list li.cur .r421-c { border-color: var(--amarillo); color: var(--amarillo); }
+.r421-here { margin-left: auto; font-size: .6rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--amarillo); white-space: nowrap; }
+.r421-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 12px; flex-wrap: wrap; font-size: .85rem; }
+.r421-prev { opacity: .62; font-weight: 700; color: var(--crema); }
+.r421-prev:hover { opacity: 1; }
+.r421-in .r421-pill { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .5rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--amarillo); color: var(--amarillo); transition: background .15s, color .15s; }
+.r421-in .r421-pill:hover { background: var(--amarillo); color: var(--negro); }
+
+body.light-mode .r421-in { background: #fbfaf8; color: var(--negro); }
+body.light-mode .r421-h, body.light-mode .r421-list .r421-tt, body.light-mode .r421-prev { color: var(--negro); }
+body.light-mode .r421-next { background: #f1ede8; border-color: #ddd6cd; color: var(--negro); }
+body.light-mode .r421-list li { border-color: #ddd6cd; }
+body.light-mode .r421-c { border-color: #c9c1b6; }
+
+@media (max-width: 900px) {
+  .r421-band-in { padding: 12px 20px; gap: 10px 14px; }
+  .r421-band .r421-sp, .r421-band .r421-pill { display: none; }
+  .r421-band .r421-nx { flex-basis: 100%; }
+  .r421-grid { grid-template-columns: 1fr; }
+  .r421-sticky { padding: 8px 14px; gap: 10px; }
+  .r421-sticky .r421-steps, .r421-sticky .r421-prv, .r421-sticky .r421-sp { display: none; }
+  .r421-sticky .r421-n { overflow: hidden; text-overflow: ellipsis; flex: 1; }
+  .r421-in { padding: 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r421-sticky, .r421-next { transition: none; }
+}

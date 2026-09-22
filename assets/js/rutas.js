@@ -211,7 +211,7 @@
         };
         var rl = routeLabels[pageLang] || routeLabels.en;
         var num = String(index + 1).length < 2 ? '0' + (index + 1) : String(index + 1);
-        var html = '<div class="ruta-section">';
+        var html = '<div class="ruta-section" data-ruta="' + esc(ruta.id) + '">';
         html += '<div class="ruta-header">';
         html += '<div class="ruta-number">' + rl.route + ' ' + num + '</div>';
         if (ruta.link) {
@@ -231,5 +231,13 @@
     }
 
     function esc(s) { return window.escHtml(s); }
+
+    // Una nota puede estar en dos rutas: al entrar desde acá, ruta-nav.js
+    // muestra la ruta desde la que vino el lector y no la primera de rutas.json.
+    document.addEventListener('click', function (e) {
+        var sec = e.target.closest && e.target.closest('.ruta-section[data-ruta] a');
+        if (!sec) return;
+        try { sessionStorage.setItem('r421-ruta', sec.closest('.ruta-section').getAttribute('data-ruta')); } catch (err) {}
+    });
 
 })();
