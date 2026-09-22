@@ -40,8 +40,7 @@
         title="Las notas de 421"
         titleAccent="no tienen paywall"
         text="Y a cada colaborador se le paga por su trabajo. Las dos cosas dependen de los suscriptores."
-        btn="Suscribite →"
-        priceNote="US$10 por mes"
+        btn="Suscribite"
         href="/es/suscribite/"
         place="post-es" camp="sub-mid-post" ev="midpost_subscribe"}}
   </div>
@@ -63,25 +62,25 @@
   var I18N = {
     en: { eyebrow: 'Subscribe', title: 'No 421 article', accent: 'is behind a paywall',
           text: 'And every contributor is paid for their work. Both things depend on our subscribers.',
-          btn: 'Subscribe →', price: 'US$10 a month', href: '/en/subscribe/' },
+          btn: 'Subscribe', href: '/en/subscribe/' },
     pt: { eyebrow: 'Assine', title: 'Nenhuma matéria da 421', accent: 'tem paywall',
           text: 'E cada colaborador é pago pelo seu trabalho. As duas coisas dependem dos assinantes.',
-          btn: 'Assine →', price: 'US$10 por mês', href: '/pt/subscribe/' },
+          btn: 'Assine', href: '/pt/subscribe/' },
     fr: { eyebrow: 'Abonnez-vous', title: 'Aucun article de 421', accent: 'n’a de paywall',
           text: 'Et chaque collaborateur est payé pour son travail. Les deux dépendent des abonnés.',
-          btn: 'S’abonner →', price: 'US$10 par mois', href: '/fr/subscribe/' },
+          btn: 'S’abonner', href: '/fr/subscribe/' },
     zh: { eyebrow: '订阅', title: '421 的文章', accent: '没有付费墙',
           text: '每一位撰稿人都会因其工作获得报酬。这两件事都依靠订阅者。',
-          btn: '订阅 →', price: '每月 10 美元', href: '/zh/subscribe/' },
+          btn: '订阅', href: '/zh/subscribe/' },
     ja: { eyebrow: '購読', title: '421 の記事に', accent: 'ペイウォールはない',
           text: 'そして寄稿者には必ず報酬を支払っています。どちらも購読者に支えられています。',
-          btn: '購読する →', price: '月額 10 ドル', href: '/ja/subscribe/' },
+          btn: '購読する', href: '/ja/subscribe/' },
     ko: { eyebrow: '구독', title: '421의 기사에는', accent: '페이월이 없습니다',
           text: '그리고 모든 기고자에게 원고료를 지급합니다. 두 가지 모두 구독자에게 달려 있습니다.',
-          btn: '구독하기 →', price: '월 10달러', href: '/ko/subscribe/' },
+          btn: '구독하기', href: '/ko/subscribe/' },
     tr: { eyebrow: 'Abone ol', title: '421’in yazılarında', accent: 'paywall yok',
           text: 'Ve her katkı sunana emeğinin karşılığı ödeniyor. İkisi de abonelere bağlı.',
-          btn: 'Abone ol →', price: 'Aylık 10 US$', href: '/tr/subscribe/' }
+          btn: 'Abone ol', href: '/tr/subscribe/' }
   };
 
 
@@ -116,7 +115,6 @@
       nodo.querySelector('.hwc-title').firstChild.nodeValue = t.title + ' ';
       nodo.querySelector('.hwc-grad').textContent = t.accent;
       nodo.querySelector('.hwc-text').textContent = t.text;
-      nodo.querySelector('.hwc-price').textContent = t.price;
       var btn = nodo.querySelector('.hwc-btn');
       btn.textContent = t.btn;
       btn.href = t.href;
