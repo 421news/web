@@ -453,4 +453,33 @@ async function traducir(postId, opts = {}) {
   }
 }
 
-module.exports = { init, traducir, estado, _test: { recolectar, serializar, parsear, limpiarSlug, linksEnHtml } };
+/**
+ * Barrido cada 10 minutos de las notas ES programadas sin versión en inglés.
+ *
+ * Por qué existe además del webhook: Ghost no le avisa a la misma integración que
+ * hizo el cambio, los webhooks se pueden borrar sin querer (pasó el 2026-09-22) y
+ * un 500 nuestro no se reintenta. Con esto el borrador aparece igual, a lo sumo
+ * 10 minutos más tarde. Es idempotente: la guarda de "ya tiene inglés" lo ataja.
+ */
+async function barrer() {
+  if (!client || modo() === 'off') return;
+  try {
+    const hasta = new Date(Date.now() + 120 * 86400 * 1000).toISOString();
+    const desde = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+    const filtro = `status:[scheduled,published]+tag:hash-es+published_at:>'${desde}'+published_at:<'${hasta}'`;
+    const d = await deps.ghostRequest('GET', `/ghost/api/admin/posts/?limit=20&order=published_at%20asc&fields=id,slug,status&filter=${encodeURIComponent(filtro)}`);
+    for (const p of (d.posts || [])) {
+      const r = await traducir(p.id);
+      if (r.ok) console.log(`[traductor-en] barrido: ${p.slug} → ${r.en}`);
+    }
+  } catch (e) {
+    console.error(`[traductor-en] barrido: ${e.message}`);
+  }
+}
+
+function cron() {
+  setTimeout(barrer, 3 * 60 * 1000).unref();
+  setInterval(barrer, 10 * 60 * 1000).unref();
+}
+
+module.exports = { init, traducir, estado, cron, barrer, _test: { recolectar, serializar, parsear, limpiarSlug, linksEnHtml } };
