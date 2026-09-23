@@ -337,10 +337,21 @@ async function tagsEn(esTags) {
 
 async function yaTieneIngles(esPost) {
   if (/<meta\s+name="english-version"/i.test(esPost.codeinjection_head || '')) return 'la nota ES ya tiene english-version';
-  // Un borrador nuestro de antes (o uno hecho a mano) con spanish-version apuntando acá.
-  const d = await deps.ghostRequest('GET', `/ghost/api/admin/posts/?limit=100&order=created_at%20desc&filter=${encodeURIComponent('tag:hash-en+status:[draft,scheduled,published]')}&fields=id,slug,status,codeinjection_head`);
-  const ya = (d.posts || []).find(p => (p.codeinjection_head || '').includes(`name="spanish-version" content="${esPost.slug}"`));
-  return ya ? `ya existe ${ya.status} en inglés: ${ya.slug}` : null;
+  const d = await deps.ghostRequest('GET', `/ghost/api/admin/posts/?limit=100&order=created_at%20desc&filter=${encodeURIComponent('tag:hash-en+status:[draft,scheduled,published]')}&fields=id,slug,status,title,canonical_url,codeinjection_head`);
+  const posts = d.posts || [];
+  // 1. Un borrador nuestro de antes, o uno ya apareado por el hreflang.
+  const meta = posts.find(p => (p.codeinjection_head || '').includes(`name="spanish-version" content="${esPost.slug}"`));
+  if (meta) return `ya existe ${meta.status} en inglés: ${meta.slug}`;
+  // 2. 🚨 Una versión del servicio VIEJO (translate-api). No dejaba ninguna marca
+  // que la vincule con la nota ES salvo el canonical a 421bn.ghost.io y el slug
+  // `{es}-en`. Sin este chequeo se duplican las notas que el equipo ya revisó y
+  // programó: pasó el 2026-09-22 con 8 notas.
+  const viejo = posts.find(p =>
+    (p.canonical_url || '').includes(`/${esPost.slug}/`) ||
+    p.slug === `${esPost.slug}-en` ||
+    p.slug.startsWith(`${esPost.slug}-en-`));
+  if (viejo) return `ya existe ${viejo.status} en inglés del traductor viejo: ${viejo.slug}`;
+  return null;
 }
 
 // ---------------------------------------------------------------------------
