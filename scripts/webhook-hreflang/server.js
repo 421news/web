@@ -1150,7 +1150,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.17.1', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.17.2', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -2112,9 +2112,18 @@ revistaGate.init({ ghostRequest, verifyMemberToken, emailFromClaims });
  */
 function dispararTraduccion(payload) {
   const p = payload?.post?.current;
-  if (!p || !p.id || !['scheduled', 'published'].includes(p.status)) return;
+  if (!p || !p.id) return;
+  // Los descartes se loguean: un webhook que no hace nada en silencio es
+  // indistinguible de uno que no llegó (pasó en la primera prueba).
+  if (!['scheduled', 'published'].includes(p.status)) {
+    console.log(`[traductor-en] ${p.slug}: ignorado (status ${p.status})`);
+    return;
+  }
   const cuando = p.published_at ? new Date(p.published_at).getTime() : 0;
-  if (!cuando || cuando < Date.now() - 48 * 3600 * 1000 || cuando > Date.now() + 30 * 86400 * 1000) return;
+  if (!cuando || cuando < Date.now() - 48 * 3600 * 1000 || cuando > Date.now() + 120 * 86400 * 1000) {
+    console.log(`[traductor-en] ${p.slug}: ignorado (published_at ${p.published_at || 'vacío'} fuera de la ventana)`);
+    return;
+  }
   traductorEn.traducir(p.id).then(r => {
     if (!r.ok && r.motivo) console.log(`[traductor-en] ${p.slug}: no se traduce (${r.motivo})`);
   }).catch(err => console.error(`[traductor-en] Error: ${err.message}`));
