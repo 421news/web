@@ -1150,7 +1150,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.18.1', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.19.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -1456,6 +1456,44 @@ app.post('/api/curaduria/sync', async (req, res) => {
 //                bidireccional pero no rompe nada. No se reporta como error.
 // Se ignoran los hermanos numerados (post-2, post-3...): son las traducciones intl, que
 // heredan el meta del original y no pueden todas recibir el apunte de vuelta.
+/**
+ * Limpia los canonical cruzados. El campo va VACÍO en todo el sitio (ver CLAUDE.md):
+ * un canonical de la nota EN a la ES le dice a Google que la inglesa es un duplicado
+ * y contradice al hreflang, que exige que cada idioma se autorreferencie.
+ *
+ * Los ponía el traductor viejo (`translate-api`) en cada nota que creaba, y
+ * reaparecían cada vez que alguien lo re-enchufaba: ya se limpiaron a mano el
+ * 2026-09-02 (14 notas) y el 2026-09-08 (5). Esto lo cierra solo.
+ *
+ * Qué borra: los que apuntan al dominio interno `421bn.ghost.io` y los que apuntan
+ * a OTRA nota del sitio. Un canonical a sí misma o a un dominio externo (una nota
+ * sindicada) no se toca.
+ */
+async function limpiarCanonicales() {
+  try {
+    const d = await ghostRequest('GET', `/ghost/api/admin/posts/?limit=100&fields=id,slug,status,canonical_url,updated_at&filter=${encodeURIComponent('canonical_url:-null')}`);
+    const limpiados = [];
+    for (const p of (d.posts || [])) {
+      const url = p.canonical_url || '';
+      let cruzado = url.includes('421bn.ghost.io');
+      if (!cruzado && /(^|\/\/)(www\.)?421\.news\//.test(url)) {
+        const slug = url.replace(/\/+$/, '').split('/').pop();
+        cruzado = slug !== p.slug;
+      }
+      if (!cruzado) continue;
+      await ghostRequest('PUT', `/ghost/api/admin/posts/${p.id}/`, { posts: [{ canonical_url: null, updated_at: p.updated_at }] });
+      limpiados.push(`${p.slug} (${p.status}) ← ${url}`);
+    }
+    if (limpiados.length) console.log(`[canonical] limpiados ${limpiados.length}: ${limpiados.join(' | ')}`);
+    return { revisados: (d.posts || []).length, limpiados };
+  } catch (e) {
+    console.error(`[canonical] ${e.message}`);
+    return { error: e.message };
+  }
+}
+setTimeout(() => { limpiarCanonicales(); }, 4 * 60 * 1000);
+setInterval(() => { limpiarCanonicales(); }, 24 * 60 * 60 * 1000);
+
 async function auditarHreflang() {
   const parDe = (head) => {
     const m = (head || '').match(/name="(?:english|spanish)-version" content="([^"]+)"/);
@@ -1520,7 +1558,8 @@ setTimeout(() => {
 // A demanda, para no esperar al cron. Público: solo devuelve slugs ya públicos.
 app.get('/api/hreflang/audit', async (req, res) => {
   try {
-    res.json(await auditarHreflang());
+    const [audit, canon] = [await auditarHreflang(), await limpiarCanonicales()];
+    res.json({ ...audit, canonicales: canon });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
