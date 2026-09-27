@@ -511,6 +511,7 @@
     var userData = series.map(function(m) { return m.u; });
     var txtData = series.map(function(m) { return m.txt; });
     var mtgData = series.map(function(m) { return m.mtg; });
+    var totalData = series.map(function(m) { return m.pv + m.txt; }); // 421 + mtg (GA4) + txt
 
     if (chartMonthly) {
       chartMonthly.data.labels = labels;
@@ -519,6 +520,7 @@
       chartMonthly.data.datasets[2].data = userData;
       chartMonthly.data.datasets[3].data = txtData;
       chartMonthly.data.datasets[4].data = mtgData;
+      chartMonthly.data.datasets[5].data = totalData;
       chartMonthly.update();
       return;
     }
@@ -533,7 +535,8 @@
           { label: 'Usuarios', data: userData, borderColor: '#e07c24', backgroundColor: 'transparent', tension: 0.3, borderDash: [5, 5], pointRadius: 2, pointHoverRadius: 4, yAxisID: 'y1' },
           // Los otros sitios de 421, en el mismo eje que las pageviews de 421 para compararlos.
           { label: 'Pageviews txt', data: txtData, borderColor: '#5cd6ff', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, pointHoverRadius: 5, yAxisID: 'y' },
-          { label: 'Pageviews mtg', data: mtgData, borderColor: '#b48cff', backgroundColor: 'transparent', tension: 0.3, pointRadius: 2, pointHoverRadius: 4, yAxisID: 'y' }
+          { label: 'Pageviews mtg', data: mtgData, borderColor: '#b48cff', backgroundColor: 'transparent', tension: 0.3, pointRadius: 2, pointHoverRadius: 4, yAxisID: 'y' },
+          { label: 'Pageviews total', data: totalData, borderColor: '#eae6e1', backgroundColor: 'transparent', tension: 0.3, borderWidth: 2.5, borderDash: [2, 3], pointRadius: 3, pointHoverRadius: 5, yAxisID: 'y' }
         ]
       },
       options: {
