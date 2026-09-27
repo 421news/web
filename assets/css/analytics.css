@@ -835,3 +835,133 @@
 .au-eq { opacity: 0.45; }
 body.light-mode .au-up { color: #3f7f99; }
 body.light-mode .au-down { color: #bd6141; }
+
+/* =============================================================================
+   REDISEÑO 2026-09-27 (mockup: 03_claude/mockups/421-analytics-rediseno.html)
+   Criterio único para las cuatro pestañas:
+   - Dos niveles de botones: las secciones (cabecera, degradé de 421 en la activa)
+     y todo lo demás como pill chica (período, Día/Semana/Mes, filtros, paginación),
+     amarilla llena cuando está activa.
+   - Cada bloque es una caja con título, nota y controles a la derecha.
+   - Paratexto en color sólido (--an-tenue), no crema con opacidad.
+   Va al final a propósito: pisa las reglas viejas sin reescribirlas.
+   ============================================================================= */
+.analytics-page {
+  --an-texto: var(--crema);
+  --an-fondo: var(--negro);
+  --an-caja: #222120;
+  --an-caja-2: #2a2927;
+  --an-linea: #3a3835;
+  --an-tenue: #a9a39b;
+  --an-radio: 14px;
+  color: var(--an-texto);
+}
+body.light-mode .analytics-page {
+  --an-texto: var(--negro);
+  --an-fondo: var(--crema);
+  --an-caja: #f4f1ed;
+  --an-caja-2: #e9e4dd;
+  --an-linea: #d6cfc6;
+  --an-tenue: #5f5a54;
+}
+
+/* Cabecera y secciones */
+.an-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 0 0 18px; border-bottom: 1.5px solid var(--an-linea); margin-bottom: 18px; }
+.an-marca { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.an-marca img { height: 34px; width: auto; display: block; }
+.an-kicker { font: 700 .72rem 'Nunito Sans', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--an-tenue); }
+.analytics-page .analytics-toptabs { display: flex; gap: 4px; padding: 4px; margin: 0; border: 1.5px solid var(--an-linea); border-radius: 999px; overflow: visible; }
+.analytics-page .analytics-toptab { font: 800 .8rem 'Nunito Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: .65rem 1.3rem; border-radius: 999px; color: var(--an-texto); opacity: 1; }
+.analytics-page .analytics-toptab:hover { color: var(--amarillo); opacity: 1; }
+.analytics-page .analytics-toptab.active { background: var(--gradient-main); color: var(--negro); }
+
+/* Pills: el único estilo de botón secundario */
+.an-pills, .analytics-page .analytics-filters, .analytics-page .analytics-granularity,
+.analytics-page .analytics-tabs, .analytics-page .analytics-lang-selector { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border: 0; background: none; padding: 0; margin: 0; border-radius: 0; overflow: visible; }
+.an-pill, .analytics-page .analytics-gran, .analytics-page .analytics-tab, .analytics-page .analytics-lang,
+.analytics-page .analytics-page-btn, .analytics-page .analytics-filters select, .analytics-page .analytics-collapse-bar {
+  font: 700 .7rem 'Nunito Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  padding: .45rem .95rem; border-radius: 999px; border: 1.5px solid var(--an-linea);
+  background: none; color: var(--an-texto); opacity: 1; cursor: pointer; white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s; line-height: 1.2; height: auto; min-width: 0;
+}
+.an-pill:hover, .analytics-page .analytics-gran:hover, .analytics-page .analytics-tab:hover, .analytics-page .analytics-lang:hover,
+.analytics-page .analytics-page-btn:hover, .analytics-page .analytics-filters select:hover, .analytics-page .analytics-collapse-bar:hover { border-color: var(--an-texto); background: none; opacity: 1; }
+.an-pill[aria-pressed="true"], .analytics-page .analytics-gran.active, .analytics-page .analytics-tab.active,
+.analytics-page .analytics-lang.active, .analytics-page .analytics-page-btn.active {
+  background: var(--amarillo); border-color: var(--amarillo); color: var(--negro); opacity: 1;
+}
+.analytics-page .analytics-filters select {
+  appearance: none; -webkit-appearance: none; padding-right: 2rem; min-width: 10.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a9a39b' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right .9rem center;
+}
+.analytics-page .analytics-filters select option { background: var(--an-fondo); color: var(--an-texto); }
+.analytics-page .analytics-filters label { display: none; }
+.an-sep { width: 1.5px; height: 22px; background: var(--an-linea); margin: 0 2px; }
+
+/* Barra de período (fija arriba en la computadora) */
+.an-periodo { position: sticky; top: 0; z-index: 20; background: var(--an-fondo); padding: 10px 0 14px; border-bottom: 1.5px solid var(--an-linea); margin-bottom: 8px; }
+.an-periodo-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+/* Títulos: iguales en las cuatro pestañas, sin degradé */
+.analytics-page .analytics-hero { padding: 1.5rem 0 0; }
+.analytics-page .analytics-hero h1, .analytics-page .analytics-title {
+  font: italic 800 2.2rem/1.1 'Nunito Sans', sans-serif; margin: 0;
+  background: none; -webkit-text-fill-color: currentColor; color: var(--an-texto);
+}
+.analytics-page .analytics-subtitle { color: var(--an-tenue); opacity: 1; font-size: .88rem; margin: .4rem 0 1.4rem; }
+.analytics-page .analytics-gradient-divider { display: none; }
+
+/* Tarjetas */
+.analytics-page .analytics-cards { gap: 14px; margin-bottom: 20px; }
+.analytics-page .analytics-card { background: var(--an-caja); border: 1.5px solid var(--an-linea); border-radius: var(--an-radio); padding: 18px; text-align: left; }
+.analytics-page .analytics-card-value { font-size: 1.85rem; color: var(--an-texto); font-variant-numeric: tabular-nums; }
+.analytics-page .analytics-card-label { font-size: .68rem; letter-spacing: .16em; color: var(--an-tenue); opacity: 1; }
+.analytics-page .analytics-card-sub { color: var(--an-tenue); opacity: 1; }
+
+/* Secciones: cajas */
+.analytics-page .analytics-section { background: var(--an-caja); border: 1.5px solid var(--an-linea); border-radius: var(--an-radio); padding: 22px; margin: 0 0 20px; min-width: 0; }
+.analytics-page .analytics-section h2 { font: 800 1.15rem/1.2 'Nunito Sans', sans-serif; font-style: normal; color: var(--an-texto); margin: 0; }
+.analytics-page .analytics-section-header { border: 0; padding: 0; margin: 0 0 16px; gap: 12px; }
+.analytics-page .analytics-subhead { font: 700 .68rem 'Nunito Sans', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--an-tenue); opacity: 1; margin: 0 0 10px; }
+.an-subhead-sep { margin-top: 24px !important; }
+.an-nota { letter-spacing: 0; text-transform: none; font-weight: 400; margin-left: 6px; }
+.an-chart-bajo { height: 230px; }
+.analytics-page .analytics-collapse-btn { color: var(--an-tenue); opacity: 1; }
+.analytics-page .analytics-empty { color: var(--an-tenue); opacity: 1; }
+
+/* Buscador con forma de pill */
+.analytics-page .analytics-search-input { border-radius: 999px; border: 1.5px solid var(--an-linea); background: none; color: var(--an-texto); padding: .45rem 1rem; font-size: .82rem; }
+.analytics-page .analytics-search-input::placeholder { color: var(--an-tenue); opacity: 1; }
+
+/* Tablas compactas y barras finas de un solo color */
+.analytics-page .analytics-table { font-size: .86rem; }
+.analytics-page .analytics-table th { font-size: .66rem; letter-spacing: .14em; color: var(--an-tenue); opacity: 1; border-bottom: 1.5px solid var(--an-linea); padding: 0 10px 10px; }
+.analytics-page .analytics-table td { padding: 10px; border-bottom: 1px solid var(--an-linea); color: var(--an-texto); }
+.analytics-page .analytics-table tbody tr:hover { background: var(--an-caja-2); }
+.analytics-page .analytics-pos, .analytics-page .analytics-article-slug, .analytics-page .analytics-page-info,
+.analytics-page .analytics-channel-stats, .analytics-page .analytics-cta-pct, .analytics-page .au-soft, .analytics-page .au-cmp { color: var(--an-tenue); opacity: 1; }
+.analytics-page .analytics-bar-track { height: 3px; background: none; }
+.analytics-page .analytics-bar-fill, .analytics-page .analytics-funnel-bar-fill { background: var(--amarillo); }
+.analytics-page .analytics-funnel-bar { background: var(--an-caja-2); }
+.analytics-page .analytics-pagination { gap: 6px; }
+
+@media (max-width: 760px) {
+  .an-cabecera { flex-direction: column; align-items: stretch; }
+  /* Las cuatro secciones en 2 x 2, sin scroll de costado */
+  .analytics-page .analytics-toptabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 22px; }
+  .analytics-page .analytics-toptab { padding: .7rem .5rem; text-align: center; }
+}
+@media (max-width: 600px) {
+  .an-periodo { position: static; } /* fija ocuparía media pantalla */
+  .an-sep { display: none; }
+  .analytics-page .analytics-filters { width: 100%; }
+  .analytics-page .analytics-filters select { flex: 1 1 100%; }
+  .analytics-page .analytics-cards { grid-template-columns: 1fr; gap: 10px; }
+  .analytics-page .analytics-card-value { font-size: 1.6rem; }
+  .analytics-page .analytics-section { padding: 16px 14px; }
+  .analytics-page .analytics-hero h1, .analytics-page .analytics-title { font-size: 1.8rem; }
+  .analytics-page .analytics-table td { padding: 9px 6px; }
+  .analytics-page .analytics-table th { padding: 0 6px 8px; }
+  .analytics-page .analytics-search-input { width: 100%; }
+}

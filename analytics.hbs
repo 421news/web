@@ -50,25 +50,40 @@ document.documentElement.classList.add('is-analytics');
       <!-- Dashboard -->
       <div id="dashboard" style="display:none;">
 
-        <!-- View tabs: Analytics | Revenue -->
-        <div class="analytics-toptabs">
-          <button class="analytics-toptab active" data-view="analytics">Analytics</button>
-          <button class="analytics-toptab" data-view="revenue">Revenue</button>
-          <button class="analytics-toptab" data-view="autores">Autores</button>
-          <button class="analytics-toptab" data-view="buscadores">Motores de b&uacute;squeda</button>
-        </div>
+        <!-- Cabecera: marca y las cuatro secciones (navegación principal, con el degradé de 421).
+             Rediseño 2026-09-27: los controles de período van en otra barra, abajo, para que
+             no se peguen con estas pestañas. Mockup: 03_claude/mockups/421-analytics-rediseno.html -->
+        <header class="an-cabecera">
+          <a class="an-marca" href="/es/"><img src="{{asset "images/frame-2.svg"}}" alt="421" width="72" height="34"><span class="an-kicker">Panel del equipo</span></a>
+          <nav class="analytics-toptabs" aria-label="Secciones del panel">
+            <button class="analytics-toptab active" data-view="analytics">Tr&aacute;fico</button>
+            <button class="analytics-toptab" data-view="revenue">Revenue</button>
+            <button class="analytics-toptab" data-view="autores">Autores</button>
+            <button class="analytics-toptab" data-view="buscadores">Buscadores</button>
+          </nav>
+        </header>
 
         <!-- ===== ANALYTICS VIEW ===== -->
         <div id="analytics-view">
-        <div class="analytics-hero">
-          <h1 class="analytics-title">Analytics</h1>
-          <p class="analytics-subtitle">Datos del <span id="analytics-range"></span> &middot; Actualizado <span id="analytics-generated"></span></p>
+        <!-- Período: vale para toda la pestaña. Fija arriba en la computadora. -->
+        <div class="an-periodo">
+          <span class="an-kicker">Per&iacute;odo</span>
+          <div class="an-periodo-fila">
+            <div class="an-pills" id="range-presets">
+              <button class="an-pill" data-rango="1">Este mes</button>
+              <button class="an-pill" data-rango="3">3 meses</button>
+              <button class="an-pill" data-rango="12">12 meses</button>
+              <button class="an-pill" data-rango="0" aria-pressed="true">Todo</button>
+              <span class="an-sep" aria-hidden="true"></span>
+              <div class="analytics-filters" id="month-filters"></div>
+            </div>
+            <div class="analytics-granularity" id="granularity-toggle"></div>
+          </div>
         </div>
-        <hr class="analytics-gradient-divider">
 
-        <!-- Global month filters -->
-        <div class="analytics-global-filters">
-          <div class="analytics-filters" id="month-filters"></div>
+        <div class="analytics-hero">
+          <h1 class="analytics-title">Tr&aacute;fico</h1>
+          <p class="analytics-subtitle">421.news, txt.421.news y mtg.421.news &middot; Datos del <span id="analytics-range"></span> &middot; Actualizado <span id="analytics-generated"></span></p>
         </div>
 
         <!-- Summary cards -->
@@ -81,11 +96,17 @@ document.documentElement.classList.add('is-analytics');
               <h2>Tr&aacute;fico</h2>
               <button class="analytics-collapse-btn" data-collapse="traffic-body" aria-label="Contraer secci&oacute;n">&#x25BE;</button>
             </div>
-            <div class="analytics-granularity" id="granularity-toggle"></div>
           </div>
           <div id="traffic-body">
+            <!-- Dos gráficos en vez de uno con eje doble: páginas vistas por sitio, y aparte
+                 sesiones y usuarios (otra escala). -->
+            <h3 class="analytics-subhead">P&aacute;ginas vistas por sitio</h3>
             <div class="analytics-chart-container">
               <canvas id="monthly-chart"></canvas>
+            </div>
+            <h3 class="analytics-subhead an-subhead-sep">Sesiones y usuarios <span class="an-nota">421 y mtg (txt no mide sesiones)</span></h3>
+            <div class="analytics-chart-container an-chart-bajo">
+              <canvas id="sessions-chart"></canvas>
             </div>
             <div class="analytics-subsection">
               <button class="analytics-collapse-bar is-collapsed" data-collapse="monthly-table-wrap">
@@ -307,7 +328,7 @@ document.documentElement.classList.add('is-analytics');
              vivo: ver assets/js/buscadores-dashboard.js. -->
         <div id="buscadores-view" style="display:none;">
           <div class="analytics-hero">
-            <h1>Motores de b&uacute;squeda</h1>
+            <h1 class="analytics-title">Buscadores</h1>
             <p class="analytics-subtitle">Google Search Console, dominio actual y anterior consolidados</p>
           </div>
           <div id="buscadores-body"></div>

@@ -211,7 +211,9 @@
     // Sort
     var key = state.sort;
     var dir = state.sortDir === 'desc' ? -1 : 1;
-    aggregated.sort(function(a, b) { return (b[key] - a[key]) * dir; });
+    // dir = -1 es de mayor a menor. Antes decía (b - a) * dir y quedaba al revés: la tabla
+    // arrancaba por la nota menos leída.
+    aggregated.sort(function(a, b) { return (a[key] - b[key]) * dir; });
     return aggregated;
   }
 
@@ -299,7 +301,7 @@
     // Daily/weekly only offered when the JSON includes daily data
     var grans = hasDaily() ? [['day', 'Día'], ['week', 'Semana'], ['month', 'Mes']] : [['month', 'Mes']];
     el.innerHTML = grans.map(function(g) {
-      return '<button class="analytics-gran' + (g[0] === state.granularity ? ' active' : '') + '" data-gran="' + g[0] + '">' + g[1] + '</button>';
+      return '<button class="analytics-gran an-pill' + (g[0] === state.granularity ? ' active' : '') + '" data-gran="' + g[0] + '">' + g[1] + '</button>';
     }).join('');
     var btns = el.querySelectorAll('.analytics-gran');
     for (var i = 0; i < btns.length; i++) {
@@ -409,12 +411,14 @@
   // === Month Filters ===
   function renderMonthFilters() {
     var container = document.getElementById('month-filters');
-    var options = DATA.monthly.map(function(m, i) {
-      return '<option value="' + i + '">' + m.label + '</option>';
-    }).join('');
+    var options = function(prefijo) {
+      return DATA.monthly.map(function(m, i) {
+        return '<option value="' + i + '">' + prefijo + ' ' + m.label + '</option>';
+      }).join('');
+    };
     container.innerHTML =
-      '<label>Desde </label><select id="filter-from">' + options + '</select>' +
-      '<label> hasta </label><select id="filter-to">' + options + '</select>';
+      '<select id="filter-from" class="an-pill" aria-label="Desde">' + options('Desde') + '</select>' +
+      '<select id="filter-to" class="an-pill" aria-label="Hasta">' + options('Hasta') + '</select>';
     document.getElementById('filter-from').value = state.monthFrom;
     document.getElementById('filter-to').value = state.monthTo;
     document.getElementById('filter-from').addEventListener('change', function() {
@@ -423,6 +427,7 @@
       if (f > t) { document.getElementById('filter-to').value = f; state.monthTo = f; }
       state.monthFrom = f;
       state.page = 1;
+      marcarRango(null);
       onFilterChange();
     });
     document.getElementById('filter-to').addEventListener('change', function() {
@@ -431,8 +436,33 @@
       if (t < f) { document.getElementById('filter-from').value = t; state.monthFrom = t; }
       state.monthTo = t;
       state.page = 1;
+      marcarRango(null);
       onFilterChange();
     });
+    setupRangePresets();
+  }
+
+  // Atajos de período (Este mes, 3 meses, 12 meses, Todo): mueven los dos selectores de mes.
+  function marcarRango(boton) {
+    var bs = document.querySelectorAll('#range-presets [data-rango]');
+    for (var i = 0; i < bs.length; i++) bs[i].removeAttribute('aria-pressed');
+    if (boton) boton.setAttribute('aria-pressed', 'true');
+  }
+  function setupRangePresets() {
+    var bs = document.querySelectorAll('#range-presets [data-rango]');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].addEventListener('click', function() {
+        var n = parseInt(this.getAttribute('data-rango'), 10);
+        var ultimo = DATA.monthly.length - 1;
+        state.monthTo = ultimo;
+        state.monthFrom = n ? Math.max(0, ultimo - n + 1) : 0;
+        document.getElementById('filter-from').value = state.monthFrom;
+        document.getElementById('filter-to').value = state.monthTo;
+        state.page = 1;
+        marcarRango(this);
+        onFilterChange();
+      });
+    }
   }
 
   // === Tabs ===
@@ -503,60 +533,58 @@
   }
 
   // === Monthly Chart ===
+  // Dos gráficos (rediseño 2026-09-27): páginas vistas por sitio en uno, sesiones y usuarios
+  // en otro. Antes iban juntos con dos ejes y dos escalas en el mismo cuadro.
+  var chartSesiones = null;
+  function opcionesLinea() {
+    var k = function(v) { return v >= 1000 ? (v / 1000) + 'k' : v; };
+    return {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { labels: { color: '#eae6e1', usePointStyle: true, boxWidth: 8, padding: 16 } },
+        tooltip: {
+          backgroundColor: '#1a1a1a', titleColor: '#eae6e1', bodyColor: '#eae6e1',
+          borderColor: 'rgba(234,230,225,0.2)', borderWidth: 1,
+          callbacks: { label: function(item) { return item.dataset.label + ': ' + item.parsed.y.toLocaleString('es-AR'); } }
+        }
+      },
+      scales: {
+        x: { ticks: { color: '#a9a39b', maxRotation: 0, autoSkip: true, maxTicksLimit: 12 }, grid: { display: false } },
+        y: { beginAtZero: true, ticks: { color: '#a9a39b', callback: k }, grid: { color: 'rgba(234,230,225,0.08)' } }
+      }
+    };
+  }
+  function linea(label, data, color, extra) {
+    var d = { label: label, data: data, borderColor: color, backgroundColor: 'transparent', borderWidth: 2, tension: 0.3, pointRadius: 2.5, pointHoverRadius: 5 };
+    for (var k in (extra || {})) d[k] = extra[k];
+    return d;
+  }
+
   function renderMonthlyChart() {
     var series = getTrafficSeries();
     var labels = series.map(function(m) { return m.label; });
-    var pvData = series.map(function(m) { return m.pv421; });
-    var sessData = series.map(function(m) { return m.s; });
-    var userData = series.map(function(m) { return m.u; });
-    var txtData = series.map(function(m) { return m.txt; });
-    var mtgData = series.map(function(m) { return m.mtg; });
-    var totalData = series.map(function(m) { return m.pv + m.txt; }); // 421 + mtg (GA4) + txt
-
+    var sitios = [
+      linea('421', series.map(function(m) { return m.pv421; }), '#fcd221', { fill: true, backgroundColor: 'rgba(252,210,33,0.07)' }),
+      linea('txt', series.map(function(m) { return m.txt; }), '#5cd6ff'),
+      linea('mtg', series.map(function(m) { return m.mtg; }), '#b48cff'),
+      linea('Total', series.map(function(m) { return m.pv + m.txt; }), '#eae6e1', { borderDash: [3, 4], pointRadius: 0 })
+    ];
+    var ses = [
+      linea('Sesiones', series.map(function(m) { return m.s; }), '#17a583'),
+      linea('Usuarios', series.map(function(m) { return m.u; }), '#e07c24')
+    ];
     if (chartMonthly) {
       chartMonthly.data.labels = labels;
-      chartMonthly.data.datasets[0].data = pvData;
-      chartMonthly.data.datasets[1].data = sessData;
-      chartMonthly.data.datasets[2].data = userData;
-      chartMonthly.data.datasets[3].data = txtData;
-      chartMonthly.data.datasets[4].data = mtgData;
-      chartMonthly.data.datasets[5].data = totalData;
+      sitios.forEach(function(d, i) { chartMonthly.data.datasets[i].data = d.data; });
       chartMonthly.update();
+      chartSesiones.data.labels = labels;
+      ses.forEach(function(d, i) { chartSesiones.data.datasets[i].data = d.data; });
+      chartSesiones.update();
       return;
     }
-
-    chartMonthly = new Chart(document.getElementById('monthly-chart'), {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [
-          { label: 'Pageviews 421', data: pvData, borderColor: '#fcd221', backgroundColor: 'rgba(252,210,33,0.08)', fill: true, tension: 0.3, pointRadius: 3, pointHoverRadius: 5, yAxisID: 'y' },
-          { label: 'Sesiones', data: sessData, borderColor: '#17a583', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, pointHoverRadius: 5, yAxisID: 'y1' },
-          { label: 'Usuarios', data: userData, borderColor: '#e07c24', backgroundColor: 'transparent', tension: 0.3, borderDash: [5, 5], pointRadius: 2, pointHoverRadius: 4, yAxisID: 'y1' },
-          // Los otros sitios de 421, en el mismo eje que las pageviews de 421 para compararlos.
-          { label: 'Pageviews txt', data: txtData, borderColor: '#5cd6ff', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, pointHoverRadius: 5, yAxisID: 'y' },
-          { label: 'Pageviews mtg', data: mtgData, borderColor: '#b48cff', backgroundColor: 'transparent', tension: 0.3, pointRadius: 2, pointHoverRadius: 4, yAxisID: 'y' },
-          { label: 'Pageviews total', data: totalData, borderColor: '#eae6e1', backgroundColor: 'transparent', tension: 0.3, borderWidth: 2.5, borderDash: [2, 3], pointRadius: 3, pointHoverRadius: 5, yAxisID: 'y' }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: {
-          legend: { labels: { color: '#eae6e1', usePointStyle: true, padding: 20 } },
-          tooltip: {
-            backgroundColor: '#1a1a1a', titleColor: '#eae6e1', bodyColor: '#eae6e1',
-            borderColor: 'rgba(234,230,225,0.2)', borderWidth: 1,
-            callbacks: { label: function(item) { return item.dataset.label + ': ' + item.parsed.y.toLocaleString('es-AR'); } }
-          }
-        },
-        scales: {
-          x: { ticks: { color: 'rgba(234,230,225,0.6)', maxRotation: 45 }, grid: { color: 'rgba(234,230,225,0.06)' } },
-          y: { type: 'linear', position: 'left', ticks: { color: '#fcd221', callback: function(v) { return v >= 1000 ? (v/1000)+'k' : v; } }, grid: { color: 'rgba(234,230,225,0.06)' }, title: { display: true, text: 'Pageviews', color: '#fcd221', font: { size: 11 } } },
-          y1: { type: 'linear', position: 'right', ticks: { color: '#17a583', callback: function(v) { return v >= 1000 ? (v/1000)+'k' : v; } }, grid: { drawOnChartArea: false }, title: { display: true, text: 'Sesiones / Usuarios', color: '#17a583', font: { size: 11 } } }
-        }
-      }
-    });
+    chartMonthly = new Chart(document.getElementById('monthly-chart'), { type: 'line', data: { labels: labels, datasets: sitios }, options: opcionesLinea() });
+    chartSesiones = new Chart(document.getElementById('sessions-chart'), { type: 'line', data: { labels: labels, datasets: ses }, options: opcionesLinea() });
   }
 
   // === Monthly Table ===
