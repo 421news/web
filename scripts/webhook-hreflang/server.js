@@ -2309,9 +2309,12 @@ async function enrichArticleTitles(data) {
 }
 
 // Solo los dominios de 421 (2026-09-26): el 7/9 entraron 1.000 pageviews falsas con hostName
-// "cuatroveintiuno.com" (el dominio viejo, que hoy redirige y no puede cargar GA) desde trafficheap.cc.
-// Es spam que se manda directo a la propiedad: se descarta todo host que no sea nuestro.
-const GA4_HOSTS = ['www.421.news', '421.news', 'mtg.421.news', 'www-421-news.translate.goog'];
+// "cuatroveintiuno.com" (sin www; hoy redirige y no puede cargar GA) desde trafficheap.cc. Es spam
+// que se manda directo a la propiedad: se descarta todo host que no sea nuestro.
+// 🚨 www.cuatroveintiuno.com SÍ va: fue el sitio real de 421 antes del cambio de dominio (~279k pv
+// históricas). Fuera quedan localhost, 421bn.ghost.io (vistas previas) y proxies ajenos.
+const GA4_HOSTS = ['www.421.news', '421.news', 'mtg.421.news', 'www-421-news.translate.goog',
+  'www.cuatroveintiuno.com', 'www-cuatroveintiuno-com.translate.goog'];
 function soloNuestros(body) {
   const hosts = { filter: { fieldName: 'hostName', inListFilter: { values: GA4_HOSTS } } };
   return { ...body, dimensionFilter: body.dimensionFilter ? { andGroup: { expressions: [hosts, body.dimensionFilter] } } : hosts };
