@@ -473,6 +473,16 @@ __revenueResp.then(function(x) {
       if (view === 'revenue' && window.initRevenueDashboard) window.initRevenueDashboard();
       if (view === 'autores' && window.initAutoresDashboard) window.initAutoresDashboard();
       if (view === 'buscadores' && window.initBuscadoresDashboard) window.initBuscadoresDashboard();
+      if (history.replaceState) history.replaceState(null, '', '#' + view);
+    });
+  }
+  // Link directo a una pestaña (/es/analytics/#revenue), lo usan los accesos de /es/equipo/.
+  // Se espera a que carguen los scripts de cada tablero (van con defer).
+  var inicial = (location.hash || '').slice(1);
+  if (inicial && inicial !== 'analytics') {
+    window.addEventListener('load', function() {
+      var t = document.querySelector('.analytics-toptab[data-view="' + inicial + '"]');
+      if (t) t.click();
     });
   }
 })();

@@ -51,100 +51,88 @@ document.documentElement.classList.add('is-analytics');
 
       <div id="hub" style="display:none;">
 
-        <header class="eq-header">
-          <span class="eq-eyebrow">&#10022; Interno</span>
-          <h1 class="eq-titulo">Equipo 421</h1>
-          <p class="analytics-subtitle">Todo lo que no es el sitio p&uacute;blico: los tableros, los documentos comerciales y lo que se comparte con terceros.</p>
-          <div class="eq-quien"><span class="eq-punto"></span> <span id="eq-mail">Sesi&oacute;n verificada</span></div>
+        {{!-- Rediseño 2026-09-27 (opción A "Tablero" del mockup 03_claude/mockups/421-equipo-rediseno.html):
+              números del día arriba, lo más leído y el estado de los servicios, y los accesos en listas.
+              Mismo estilo que /es/analytics/ (clases an-* de analytics.css). --}}
+        <header class="an-cabecera">
+          <a class="an-marca" href="/es/"><img src="{{asset "images/frame-2.svg"}}" alt="421" width="72" height="34"><span class="an-kicker">Panel del equipo</span></a>
+          <span class="eq-quien"><span class="eq-punto"></span> <span id="eq-mail">Sesi&oacute;n verificada</span></span>
         </header>
 
-        <h2 class="eq-seccion">Tableros</h2>
-        <div class="eq-grid">
-          <a class="eq-tarjeta" href="/es/analytics/">
-            <span class="eq-ico">&#128202;</span>
-            <h3>Analytics</h3>
-            <p>Tr&aacute;fico, canales, contenido y conversiones. Cuatro pesta&ntilde;as: Analytics, Revenue, Autores y Motores de b&uacute;squeda.</p>
-            <span class="eq-ruta">/es/analytics/</span>
-          </a>
-          <a class="eq-tarjeta" href="/es/analytics/">
-            <span class="eq-ico">&#128184;</span>
-            <h3>Revenue</h3>
-            <p>Suscriptores pagos, MRR y la serie hist&oacute;rica semanal. Vive adentro de Analytics.</p>
-            <span class="eq-ruta">/es/analytics/ &rarr; Revenue</span>
-          </a>
-          <a class="eq-tarjeta" href="/es/analytics/">
-            <span class="eq-ico">&#128269;</span>
-            <h3>Motores de b&uacute;squeda</h3>
-            <p>Search Console de los dos dominios, mes a mes, con el ranking de notas separado por b&uacute;squeda y Discover.</p>
-            <span class="eq-ruta">/es/analytics/ &rarr; Motores</span>
-          </a>
+        <div class="analytics-hero">
+          <h1 class="analytics-title">Equipo 421</h1>
+          <p class="analytics-subtitle">C&oacute;mo viene todo y los accesos a lo que no es el sitio p&uacute;blico.</p>
+        </div>
 
-          <a class="eq-tarjeta" href="/es/equipo/encuesta-bajas/">
-            <span class="eq-ico">&#128172;</span>
-            <h3>Encuesta de bajas</h3>
-            <p>Por qu&eacute; se fueron los ex suscriptores: motivos, si siguen leyendo, qu&eacute; precio pagar&iacute;an y lo que escribieron.</p>
-            <span class="eq-ruta">/es/equipo/encuesta-bajas/</span>
+        <div class="eq-kpis">
+          <a class="eq-caja eq-kpi" href="/es/analytics/#analytics">
+            <span class="eq-v" id="k-pv">&mdash;</span>
+            <span class="an-kicker">P&aacute;ginas vistas &middot; 30 d&iacute;as</span>
+            <span class="eq-d" id="k-pv-d"></span>
+            <svg class="eq-spark" id="k-spark" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </a>
+          <a class="eq-caja eq-kpi" href="/es/analytics/#revenue">
+            <span class="eq-v" id="k-pagos">&mdash;</span>
+            <span class="an-kicker">Suscriptores pagos</span>
+            <span class="eq-d" id="k-pagos-d"></span>
+          </a>
+          <a class="eq-caja eq-kpi" href="/es/analytics/#revenue">
+            <span class="eq-v" id="k-mrr">&mdash;</span>
+            <span class="an-kicker">MRR</span>
+            <span class="eq-d" id="k-mrr-d"></span>
+          </a>
+          <a class="eq-caja eq-kpi" href="https://txt.421.news/mod/estadisticas" target="_blank" rel="noopener">
+            <span class="eq-v" id="k-txt">&mdash;</span>
+            <span class="an-kicker">txt &middot; visitas del &uacute;ltimo d&iacute;a</span>
+            <span class="eq-d" id="k-txt-d"></span>
           </a>
         </div>
 
-        <h2 class="eq-seccion">Comercial</h2>
-        <div class="eq-grid">
-          <a class="eq-tarjeta" href="/es/media-kit/">
-            <span class="eq-ico">&#128196;</span>
-            <h3>Media kit</h3>
-            <p>La presentaci&oacute;n de 421 para anunciantes: audiencia, alcance y formatos.</p>
-            <span class="eq-ruta">/es/media-kit/</span>
-          </a>
-          <a class="eq-tarjeta" href="/es/tarifario/">
-            <span class="eq-ico">&#127991;</span>
-            <h3>Tarifario</h3>
-            <p>La grilla de precios. Los montos se sirven gateados: no est&aacute;n en el HTML p&uacute;blico.</p>
-            <span class="eq-ruta">/es/tarifario/</span>
-          </a>
+        <div class="eq-fila2">
+          <div class="eq-caja">
+            <h2 class="eq-h2">Lo m&aacute;s le&iacute;do del mes <a href="/es/analytics/#analytics">Ver en Analytics &rarr;</a></h2>
+            <ol class="eq-top" id="eq-top"><li class="eq-vacio">Cargando&hellip;</li></ol>
+          </div>
+          <div class="eq-caja">
+            <h2 class="eq-h2">Servicios</h2>
+            <ul class="eq-estado" id="eq-estado">
+              <li data-servicio="webhook">Webhook (Render) <span class="eq-st">&hellip;</span></li>
+              <li data-servicio="mp">MercadoPago (Render) <span class="eq-st">&hellip;</span></li>
+              <li data-servicio="txt">txt (Railway) <span class="eq-st">&hellip;</span></li>
+              <li data-servicio="mtg">Magic 421 (Railway) <span class="eq-st">&hellip;</span></li>
+              <li data-servicio="ga4">Datos de GA4 <span class="eq-st">&hellip;</span></li>
+            </ul>
+          </div>
         </div>
 
-        <h2 class="eq-seccion">Documentos para terceros</h2>
-        <div class="eq-grid">
-          <a class="eq-tarjeta eq-externa" href="/es/quilmes-rock/">
-            <span class="eq-chip">PopArt</span>
-            <h3>Quilmes Rock</h3>
-            <p>Propuesta de cobertura. Se comparte por link, no est&aacute; enlazada desde ning&uacute;n lado.</p>
-            <span class="eq-ruta">/es/quilmes-rock/</span>
-          </a>
-          <a class="eq-tarjeta eq-externa" href="/es/quilmes-rock-anexo/">
-            <span class="eq-chip">PopArt</span>
-            <h3>Quilmes Rock &middot; anexo</h3>
-            <p>El detalle que acompa&ntilde;a a la propuesta.</p>
-            <span class="eq-ruta">/es/quilmes-rock-anexo/</span>
-          </a>
-        </div>
-
-        <h2 class="eq-seccion">Herramientas</h2>
-        <div class="eq-grid">
-          <a class="eq-tarjeta" href="/es/revista-421/">
-            <span class="eq-ico">&#128213;</span>
-            <h3>Revista 421</h3>
-            <p>El archivo p&uacute;blico. El n&uacute;mero m&aacute;s nuevo est&aacute; gateado un mes para suscriptores.</p>
-            <span class="eq-ruta">/es/revista-421/</span>
-          </a>
-          <a class="eq-tarjeta" href="https://mtg.421.news" target="_blank" rel="noopener">
-            <span class="eq-ico">&#127183;</span>
-            <h3>Magic 421</h3>
-            <p>La app de colecci&oacute;n, uno de los beneficios de la suscripci&oacute;n.</p>
-            <span class="eq-ruta">mtg.421.news</span>
-          </a>
-          <a class="eq-tarjeta" href="https://421bn.ghost.io/ghost/" target="_blank" rel="noopener">
-            <span class="eq-chip eq-gris">Ghost</span>
-            <h3>Panel de Ghost</h3>
-            <p>El admin del CMS: notas, miembros, newsletters, integraciones.</p>
-            <span class="eq-ruta">421bn.ghost.io/ghost/</span>
-          </a>
+        <div class="eq-grupos">
+          <div class="eq-caja">
+            <h2 class="eq-h2">N&uacute;meros</h2>
+            <a class="eq-acceso" href="/es/analytics/#analytics"><span class="eq-t">Tr&aacute;fico</span><span class="eq-s">Visitas, canales, conversiones y contenido.</span><span class="eq-f">&rarr;</span></a>
+            <a class="eq-acceso" href="/es/analytics/#revenue"><span class="eq-t">Revenue</span><span class="eq-s">Suscriptores pagos, MRR y serie semanal.</span><span class="eq-f">&rarr;</span></a>
+            <a class="eq-acceso" href="/es/analytics/#autores"><span class="eq-t">Autores</span><span class="eq-s">Qui&eacute;n trae el tr&aacute;fico.</span><span class="eq-f">&rarr;</span></a>
+            <a class="eq-acceso" href="/es/analytics/#buscadores"><span class="eq-t">Buscadores</span><span class="eq-s">Search Console de los dos dominios.</span><span class="eq-f">&rarr;</span></a>
+            <a class="eq-acceso" href="/es/equipo/encuesta-bajas/"><span class="eq-t">Encuesta de bajas</span><span class="eq-s">Por qu&eacute; se fueron los ex suscriptores.</span><span class="eq-f">&rarr;</span></a>
+          </div>
+          <div class="eq-caja">
+            <h2 class="eq-h2">Comercial</h2>
+            <a class="eq-acceso" href="/es/media-kit/"><span class="eq-t">Media kit</span><span class="eq-s">Audiencia, alcance y formatos.</span><span class="eq-f">&rarr;</span></a>
+            <a class="eq-acceso" href="/es/tarifario/"><span class="eq-t">Tarifario</span><span class="eq-s">La grilla de precios, gateada.</span><span class="eq-f">&rarr;</span></a>
+            <a class="eq-acceso" href="/es/quilmes-rock/"><span class="eq-t">Quilmes Rock <span class="eq-chip eq-chip-verde">PopArt</span></span><span class="eq-s">Propuesta de cobertura. Solo por link.</span><span class="eq-f">&rarr;</span></a>
+            <a class="eq-acceso" href="/es/quilmes-rock-anexo/"><span class="eq-t">Quilmes Rock &middot; anexo <span class="eq-chip eq-chip-verde">PopArt</span></span><span class="eq-s">El detalle de la propuesta.</span><span class="eq-f">&rarr;</span></a>
+          </div>
+          <div class="eq-caja">
+            <h2 class="eq-h2">Productos y herramientas</h2>
+            <a class="eq-acceso" href="https://421bn.ghost.io/ghost/" target="_blank" rel="noopener"><span class="eq-t">Panel de Ghost <span class="eq-chip">Externo</span></span><span class="eq-s">Notas, miembros, newsletters.</span><span class="eq-f">&#8599;</span></a>
+            <a class="eq-acceso" href="https://txt.421.news/mod" target="_blank" rel="noopener"><span class="eq-t">txt &middot; moderaci&oacute;n <span class="eq-chip">Externo</span></span><span class="eq-s">Cola, reportes, estad&iacute;sticas y filtro.</span><span class="eq-f">&#8599;</span></a>
+            <a class="eq-acceso" href="https://mtg.421.news" target="_blank" rel="noopener"><span class="eq-t">Magic 421 <span class="eq-chip">Externo</span></span><span class="eq-s">La app de colecci&oacute;n.</span><span class="eq-f">&#8599;</span></a>
+            <a class="eq-acceso" href="/es/revista-421/"><span class="eq-t">Revista 421</span><span class="eq-s">Archivo; el &uacute;ltimo n&uacute;mero, gateado.</span><span class="eq-f">&rarr;</span></a>
+          </div>
         </div>
 
         <p class="eq-pie">
-          Acceso restringido a los miembros con la etiqueta <code>equipo</code> en Ghost,
-          el mismo gate que usa <code>/es/analytics/</code>. Para dar o sacar acceso se
-          agrega o se quita esa etiqueta.
+          Acceso para los miembros con la etiqueta <code>equipo</code> en Ghost, el mismo que usa
+          <code>/es/analytics/</code>. Para dar o sacar acceso se agrega o se quita esa etiqueta.
         </p>
 
       </div><!-- /#hub -->
@@ -156,38 +144,58 @@ document.documentElement.classList.add('is-analytics');
 </div>
 
 <style>
-  .eq-header { padding: 1rem 0 1.5rem; border-bottom: 1px solid rgba(234,230,225,.14); margin-bottom: 1rem; }
-  .eq-eyebrow { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--amarillo); display: block; margin-bottom: .5rem; }
-  .eq-titulo { font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 800; font-style: italic; margin: 0 0 .4rem; line-height: 1.1; }
-  .eq-quien { margin-top: 1.2rem; font-size: .85rem; opacity: .6; display: flex; align-items: center; gap: .55rem; }
+  /* Usa las variables --an-* y las clases an-* de analytics.css (rediseño 2026-09-27). */
+  .eq-quien { font-size: .82rem; color: var(--an-tenue); display: flex; align-items: center; gap: .55rem; }
   .eq-punto { width: 8px; height: 8px; border-radius: 999px; background: var(--verde); flex: 0 0 auto; }
-
-  .eq-seccion { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin: 2.4rem 0 1rem; }
-
-  .eq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
-  .eq-tarjeta {
-    display: flex; flex-direction: column; gap: .45rem;
-    padding: 1.3rem 1.3rem 1.4rem;
-    background: #191817; border: 1px solid rgba(234,230,225,.14); border-radius: 12px;
-    text-decoration: none; color: inherit;
-    transition: border-color .16s, transform .16s;
+  .eq-caja { background: var(--an-caja); border: 1.5px solid var(--an-linea); border-radius: var(--an-radio); padding: 20px; min-width: 0; color: inherit; text-decoration: none; }
+  .eq-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .eq-kpi { display: flex; flex-direction: column; gap: 6px; transition: border-color .15s; }
+  .eq-kpi:hover { border-color: var(--amarillo); }
+  .eq-v { font: 800 1.8rem/1.1 'Nunito Sans', sans-serif; font-variant-numeric: tabular-nums; }
+  .eq-d { font-size: .78rem; color: var(--an-tenue); }
+  .eq-d b { color: var(--verde); }
+  .eq-d b.baja { color: #e07c24; }
+  .eq-spark { display: block; width: 100%; height: 34px; margin-top: 4px; }
+  .eq-fila2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .eq-h2 { font: 800 1.05rem 'Nunito Sans', sans-serif; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .eq-h2 a { font: 700 .68rem 'Nunito Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--an-tenue); text-decoration: none; }
+  .eq-h2 a:hover { color: var(--amarillo); }
+  .eq-top { list-style: none; margin: 0; padding: 0; counter-reset: top; }
+  .eq-top li { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--an-linea); font-size: .88rem; counter-increment: top; }
+  .eq-top li::before { content: counter(top); color: var(--an-tenue); }
+  .eq-top li.eq-vacio::before { content: none; }
+  .eq-top li:last-child { border: 0; }
+  .eq-top a { color: inherit; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .eq-top a:hover { color: var(--amarillo); }
+  .eq-top .eq-n { font-variant-numeric: tabular-nums; }
+  .eq-estado { list-style: none; margin: 0; padding: 0; }
+  .eq-estado li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--an-linea); font-size: .88rem; }
+  .eq-estado li:last-child { border: 0; }
+  .eq-st { font-size: .78rem; font-weight: 700; color: var(--an-tenue); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .eq-st.ok { color: var(--verde); } .eq-st.mal { color: #e07c24; }
+  .eq-st.ok::before, .eq-st.mal::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .eq-grupos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .eq-acceso { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 10px; margin: 0 -10px; border-radius: 10px; border-bottom: 1px solid var(--an-linea); color: inherit; text-decoration: none; }
+  .eq-acceso:last-child { border-bottom: 0; }
+  .eq-acceso:hover { background: var(--an-caja-2); }
+  .eq-acceso:hover .eq-f { color: var(--amarillo); transform: translateX(2px); }
+  .eq-acceso:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 2px; }
+  .eq-t { font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .eq-s { grid-column: 1; font-size: .8rem; color: var(--an-tenue); }
+  .eq-f { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--an-tenue); font-weight: 800; transition: transform .15s, color .15s; }
+  .eq-chip { font: 800 .6rem 'Nunito Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1.5px solid var(--an-linea); color: var(--an-tenue); }
+  .eq-chip-verde { border-color: var(--verde); color: var(--verde); }
+  .eq-pie { margin-top: 36px; padding-top: 16px; border-top: 1.5px solid var(--an-linea); font-size: .8rem; color: var(--an-tenue); }
+  @media (max-width: 900px) {
+    .eq-kpis { grid-template-columns: 1fr 1fr; }
+    .eq-fila2, .eq-grupos { grid-template-columns: 1fr; }
   }
-  .eq-tarjeta:hover { border-color: var(--amarillo); transform: translateY(-2px); }
-  .eq-tarjeta:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 3px; }
-  .eq-tarjeta h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
-  .eq-tarjeta p { margin: 0; font-size: .85rem; opacity: .62; line-height: 1.45; }
-  .eq-ico { font-size: 1.5rem; line-height: 1; margin-bottom: .2rem; }
-  .eq-ruta { margin-top: .5rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .72rem; opacity: .45; }
-
-  /* Los documentos de un cliente se leen distinto sin gritar */
-  .eq-tarjeta.eq-externa { border-style: dashed; }
-  .eq-chip { align-self: flex-start; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .15rem .5rem; border-radius: 999px; background: rgba(23,165,131,.16); color: var(--verde); }
-  .eq-chip.eq-gris { background: rgba(148,141,132,.18); opacity: .8; color: inherit; }
-
-  .eq-pie { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid rgba(234,230,225,.14); font-size: .82rem; opacity: .55; }
-
-  body.light-mode .eq-tarjeta { background: rgba(255,255,255,.6); }
-  @media (prefers-reduced-motion: reduce) { .eq-tarjeta { transition: none; } .eq-tarjeta:hover { transform: none; } }
+  @media (max-width: 560px) {
+    .eq-kpis { grid-template-columns: 1fr; gap: 10px; }
+    .eq-v { font-size: 1.55rem; }
+    .eq-caja { padding: 16px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .eq-acceso .eq-f, .eq-kpi { transition: none; } }
 </style>
 
 <script>
@@ -214,6 +222,93 @@ document.documentElement.classList.add('is-analytics');
       .catch(function () {});
   }
 
+  // --- Tablero (2026-09-27): números reales del día --------------------------------------
+  var WEBHOOK = 'https://webhook-hreflang.onrender.com';
+  var fmt = function (n) { return Math.round(n).toLocaleString('es-AR'); };
+  var poner = function (id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; };
+  var escapar = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+  function servicio(nombre, ok, texto) {
+    var el = document.querySelector('[data-servicio="' + nombre + '"] .eq-st');
+    if (!el) return;
+    el.className = 'eq-st ' + (ok ? 'ok' : 'mal');
+    el.textContent = texto || (ok ? 'Responde' : 'No responde');
+  }
+  // Solo si el servidor responde (no-cors: no se lee la respuesta, alcanza con que llegue).
+  function sondear(nombre, url) {
+    var c = new AbortController();
+    var t = setTimeout(function () { c.abort(); }, 8000);
+    fetch(url, { mode: 'no-cors', cache: 'no-store', signal: c.signal })
+      .then(function () { clearTimeout(t); servicio(nombre, true); })
+      .catch(function () { clearTimeout(t); servicio(nombre, false); });
+  }
+
+  function cargarTablero(token) {
+    sondear('mp', 'https://mercadopago-ghost.onrender.com/prices');
+    sondear('txt', 'https://txt.421.news/robots.txt');
+    sondear('mtg', 'https://mtg-api-production-9de3.up.railway.app/api/health');
+
+    // Tráfico (público): 421 + txt, últimos 30 días contra los 30 anteriores.
+    fetch(WEBHOOK + '/api/ga4-data.json')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        servicio('webhook', true);
+        servicio('ga4', true, 'Actualizados ' + d.generated.split('-').reverse().join('/'));
+        var dias = (d.alcance && d.alcance.dias) || {};
+        var serie = (d.daily || []).map(function (x) { var t = dias[x.date] && dias[x.date].txt; return x.pv + (t ? t.pv : 0); });
+        var ult = serie.slice(-30), prev = serie.slice(-60, -30);
+        var suma = function (a) { return a.reduce(function (s, v) { return s + v; }, 0); };
+        var pv = suma(ult), pvPrev = suma(prev);
+        poner('k-pv', fmt(pv));
+        if (pvPrev) {
+          var dif = Math.round(((pv - pvPrev) / pvPrev) * 100);
+          poner('k-pv-d', '<b' + (dif < 0 ? ' class="baja"' : '') + '>' + (dif >= 0 ? '+' : '') + dif + '%</b> contra los 30 días anteriores · 421 + txt');
+        }
+        var max = Math.max.apply(null, ult.concat([1]));
+        var pts = ult.map(function (v, i) { return ((i / Math.max(1, ult.length - 1)) * 300).toFixed(1) + ',' + (32 - (v / max) * 30).toFixed(1); }).join(' ');
+        poner('k-spark', '<polyline points="0,34 ' + pts + ' 300,34" fill="rgba(252,210,33,.1)" stroke="none"/><polyline points="' + pts + '" fill="none" stroke="var(--amarillo)" stroke-width="2" vector-effect="non-scaling-stroke"/>');
+
+        // txt: el último día con datos.
+        var claves = Object.keys(dias).filter(function (k) { return dias[k].txt; }).sort();
+        if (claves.length) {
+          var k = claves[claves.length - 1], tx = dias[k].txt;
+          poner('k-txt', fmt(tx.pv));
+          poner('k-txt-d', fmt(tx.u) + ' visitantes · ' + (+k.slice(6)) + '/' + (+k.slice(4, 6)));
+        }
+
+        // Lo más leído del mes en curso.
+        var mes = d.monthly.length ? d.monthly[d.monthly.length - 1].month : '';
+        var top = (d.articles || []).map(function (a) { return { t: a.title, s: a.slug, en: a.en, pv: (a.m[mes] || {}).pv || 0 }; })
+          .filter(function (a) { return a.pv; }).sort(function (a, b) { return b.pv - a.pv; }).slice(0, 5);
+        poner('eq-top', top.length ? top.map(function (a) {
+          return '<li><a href="/' + (a.en ? 'en' : 'es') + '/' + encodeURIComponent(a.s) + '/">' + escapar(a.t) + '</a><span class="eq-n">' + fmt(a.pv) + '</span></li>';
+        }).join('') : '<li class="eq-vacio">Sin datos del mes todavía.</li>');
+      })
+      .catch(function () {
+        servicio('webhook', false); servicio('ga4', false, 'Sin datos');
+        poner('eq-top', '<li class="eq-vacio">No se pudieron cargar los datos.</li>');
+      });
+
+    // Revenue (solo equipo, con el token de la sesión).
+    fetch(WEBHOOK + '/api/revenue-data.json', { headers: { Authorization: 'Bearer ' + token } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var hist = data.history || data.hist || [];
+        var cur = data.current || (hist.length ? hist[hist.length - 1] : {});
+        var prev = hist.length > 1 ? hist[hist.length - 2] : null;
+        if (cur.pagos != null) poner('k-pagos', fmt(cur.pagos));
+        var partes = [];
+        if (prev && prev.pagos != null && cur.pagos != null) {
+          var dp = cur.pagos - prev.pagos;
+          partes.push('<b' + (dp < 0 ? ' class="baja"' : '') + '>' + (dp >= 0 ? '+' : '') + dp + '</b> contra la semana anterior');
+        }
+        if (cur.ratio != null) partes.push(cur.ratio.toFixed(1).replace('.', ',') + '% de los registrados');
+        poner('k-pagos-d', partes.join(' · '));
+        if (cur.rev_usd_m != null) poner('k-mrr', 'US$' + fmt(cur.rev_usd_m));
+        if (cur.total != null) poner('k-mrr-d', fmt(cur.total) + ' miembros en total');
+      })
+      .catch(function () { poner('k-pagos-d', 'No se pudo cargar'); poner('k-mrr-d', 'No se pudo cargar'); });
+  }
+
   function saludar() {
     fetch('/members/api/member/', { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -229,7 +324,7 @@ document.documentElement.classList.add('is-analytics');
       if (!token) { estado('auth-signin'); return; }
       return fetch(CHECK, { headers: { Authorization: 'Bearer ' + token } })
         .then(function (r) {
-          if (r.status === 200) { estado('hub'); saludar(); return; }
+          if (r.status === 200) { estado('hub'); saludar(); cargarTablero(token); return; }
           if (r.status === 401) { estado('auth-signin'); return; }
           estado('auth-denied'); quienSoy();
         })
