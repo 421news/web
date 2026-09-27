@@ -351,19 +351,44 @@
   }
 
   // === Cards ===
+  // Alcance total: GA4 (421 + mtg.421.news, misma propiedad) + txt.421.news, que no tiene GA4 y
+  // cuenta sus visitas en su propio servidor (DATA.alcance, lo arma el webhook). Sesiones y
+  // duración son solo de GA4: txt no las mide.
+  function alcanceRango() {
+    var meses = DATA.alcance && DATA.alcance.meses;
+    if (!meses) return null;
+    var r = { mtg: { pv: 0, u: 0 }, txt: { pv: 0, u: 0, estimado: false } };
+    for (var i = state.monthFrom; i <= state.monthTo; i++) {
+      var m = meses[DATA.monthly[i].month];
+      if (!m) continue;
+      if (m.mtg) { r.mtg.pv += m.mtg.pv; r.mtg.u += m.mtg.u; }
+      if (m.txt) { r.txt.pv += m.txt.pv; r.txt.u += m.txt.u; if (m.txt.estimado) r.txt.estimado = true; }
+    }
+    return r;
+  }
+
   function renderCards() {
     var pv = sumMonthlyRange('pv');
     var sess = sumMonthlyRange('s');
     var users = sumMonthlyRange('u');
     var dur = avgMonthlyRange('d');
+    var a = alcanceRango();
+    var conSitios = a && (a.mtg.pv || a.txt.pv);
+    var desglose = function(total421, mtg, txt, aprox) {
+      return '421: ' + fmt(total421) + ' \u00b7 mtg: ' + fmt(mtg) + ' \u00b7 txt: ' + (aprox ? '~' : '') + fmt(txt);
+    };
     var cards = [
-      { label: 'Pageviews', value: fmt(pv) },
-      { label: 'Sesiones', value: fmt(sess) },
-      { label: 'Usuarios', value: fmt(users) },
-      { label: 'Duraci\u00f3n promedio', value: fmtDuration(dur) }
+      { label: 'Pageviews', value: fmt(pv + (conSitios ? a.txt.pv : 0)),
+        sub: conSitios ? desglose(pv - a.mtg.pv, a.mtg.pv, a.txt.pv, a.txt.estimado) : '' },
+      { label: 'Sesiones', value: fmt(sess), sub: conSitios ? '421 y mtg (txt no mide sesiones)' : '' },
+      { label: 'Usuarios', value: fmt(users + (conSitios ? a.txt.u : 0)),
+        sub: conSitios ? desglose(users - a.mtg.u, a.mtg.u, a.txt.u, true) : '',
+        nota: conSitios && a.txt.u ? 'txt: visitantes \u00fanicos por d\u00eda sumados (cuenta de m\u00e1s a quien vuelve varios d\u00edas)' : '' },
+      { label: 'Duraci\u00f3n promedio', value: fmtDuration(dur), sub: conSitios ? '421 y mtg' : '' }
     ];
     document.getElementById('analytics-cards').innerHTML = cards.map(function(c) {
-      return '<div class="analytics-card"><div class="analytics-card-value">' + c.value + '</div><div class="analytics-card-label">' + c.label + '</div></div>';
+      return '<div class="analytics-card"' + (c.nota ? ' title="' + c.nota + '"' : '') + '><div class="analytics-card-value">' + c.value + '</div><div class="analytics-card-label">' + c.label + '</div>' +
+        (c.sub ? '<div class="analytics-card-sub">' + c.sub + '</div>' : '') + '</div>';
     }).join('');
   }
 

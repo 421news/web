@@ -109,6 +109,15 @@
   letter-spacing: 0.05em;
 }
 
+/* Desglose del alcance por sitio (421 · mtg · txt) debajo de cada total. */
+.analytics-card-sub {
+  font-size: 0.72rem;
+  color: var(--crema);
+  opacity: 0.62;
+  margin-top: 0.4rem;
+  line-height: 1.35;
+}
+
 /* Sections */
 .analytics-section {
   margin-bottom: 3rem;

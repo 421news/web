@@ -2379,6 +2379,18 @@ async function refreshGA4Data() {
 
   ga4Data.team = await getTeamHashes();
 
+  // Alcance total (2026-09-26): los subdominios de 421 que no son la sección de contenido. mtg usa
+  // la misma propiedad de GA4 (ya está en los totales; acá se separa por host) y txt no tiene GA4
+  // (no rastrea a nadie): sus visitas salen de su propio conteo, /api/alcance.json con clave.
+  // Va aparte de `monthly` a propósito, para no cambiar los números del media kit ni el tarifario.
+  const alcancePrevio = ga4Data.alcance || null;
+  try {
+    ga4Data.alcance = await calcularAlcance(accessToken, endDate);
+  } catch (err) {
+    ga4Data.alcance = alcancePrevio;
+    console.error(`[alcance] no se pudo calcular: ${err.message}`);
+  }
+
   // Ranking de autores: reusa las MISMAS filas de pagePath que ya se pidieron
   // arriba, así que no agrega ninguna query a GA4. Lo único que suma es traer los
   // posts de Ghost (~16 requests paginados) para saber idioma, tags y firma.
@@ -2401,6 +2413,46 @@ async function refreshGA4Data() {
   ga4LastUpdate = new Date().toISOString();
   const elapsed = ((Date.now() - start) / 1000).toFixed(1);
   console.log(`[ga4] Refresh complete in ${elapsed}s: ${ga4Data.articles.length} articles, ${ga4Data.pages.length} pages`);
+}
+
+// --- Alcance: txt.421.news y mtg.421.news ---
+// Devuelve { meses: { 'YYYYMM': { mtg: { pv, s, u }, txt: { pv, u, estimado } } }, generado }.
+// txt.u es la suma de visitantes únicos por día (no hay únicos por mes): cuenta de más a quien
+// vuelve varios días. txt.estimado = algún día del mes es una estimación (antes del conteo propio).
+async function calcularAlcance(accessToken, endDate) {
+  const meses = {};
+  const mes = (ym) => (meses[ym] = meses[ym] || {});
+  const hosts = await ga4RunReport(accessToken, {
+    dateRanges: [{ startDate: '2024-09-18', endDate }],
+    dimensions: [{ name: 'hostName' }, { name: 'yearMonth' }],
+    metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }, { name: 'totalUsers' }],
+    dimensionFilter: { filter: { fieldName: 'hostName', stringFilter: { matchType: 'EXACT', value: 'mtg.421.news' } } },
+  });
+  for (const row of hosts.rows || []) {
+    mes(row.dimensionValues[1].value).mtg = {
+      pv: parseInt(row.metricValues[0].value),
+      s: parseInt(row.metricValues[1].value),
+      u: parseInt(row.metricValues[2].value),
+    };
+  }
+  const clave = process.env.TXT_ALCANCE_KEY;
+  if (clave) {
+    const r = await fetch(process.env.TXT_ALCANCE_URL || 'https://txt.421.news/api/alcance.json', {
+      headers: { authorization: `Bearer ${clave}` },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!r.ok) throw new Error(`txt respondió ${r.status}`);
+    const { dias } = await r.json();
+    for (const d of dias || []) {
+      const m = mes(d.dia.slice(0, 4) + d.dia.slice(5, 7));
+      m.txt = m.txt || { pv: 0, u: 0, estimado: false };
+      m.txt.pv += d.vistas;
+      m.txt.u += d.visitantes;
+      if (d.estimado) m.txt.estimado = true;
+    }
+  }
+  console.log(`[alcance] ${Object.keys(meses).length} meses (txt ${clave ? 'sí' : 'sin clave'})`);
+  return { meses, generado: new Date().toISOString() };
 }
 
 // --- GA4 endpoint ---
