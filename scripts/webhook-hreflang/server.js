@@ -2308,6 +2308,15 @@ async function enrichArticleTitles(data) {
   }
 }
 
+// Solo los dominios de 421 (2026-09-26): el 7/9 entraron 1.000 pageviews falsas con hostName
+// "cuatroveintiuno.com" (el dominio viejo, que hoy redirige y no puede cargar GA) desde trafficheap.cc.
+// Es spam que se manda directo a la propiedad: se descarta todo host que no sea nuestro.
+const GA4_HOSTS = ['www.421.news', '421.news', 'mtg.421.news', 'www-421-news.translate.goog'];
+function soloNuestros(body) {
+  const hosts = { filter: { fieldName: 'hostName', inListFilter: { values: GA4_HOSTS } } };
+  return { ...body, dimensionFilter: body.dimensionFilter ? { andGroup: { expressions: [hosts, body.dimensionFilter] } } : hosts };
+}
+
 // --- Full GA4 refresh ---
 
 async function refreshGA4Data() {
@@ -2319,50 +2328,50 @@ async function refreshGA4Data() {
 
   // Run queries in parallel
   const [pageResult, channelResult, monthlyResult, dailyResult, eventResult, deviceResult, geoResult] = await Promise.all([
-    ga4RunReport(accessToken, {
+    ga4RunReport(accessToken, soloNuestros({
       dateRanges: [{ startDate: '2024-09-18', endDate }],
       dimensions: [{ name: 'pagePath' }, { name: 'yearMonth' }],
       metrics: [{ name: 'screenPageViews' }, { name: 'totalUsers' }, { name: 'averageSessionDuration' }],
       limit: 25000,
       orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }]
-    }),
-    ga4RunReport(accessToken, {
+    })),
+    ga4RunReport(accessToken, soloNuestros({
       dateRanges: [{ startDate: '2024-09-18', endDate }],
       dimensions: [{ name: 'sessionDefaultChannelGroup' }, { name: 'yearMonth' }],
       metrics: [{ name: 'sessions' }, { name: 'totalUsers' }],
       orderBys: [{ metric: { metricName: 'sessions' }, desc: true }]
-    }),
-    ga4RunReport(accessToken, {
+    })),
+    ga4RunReport(accessToken, soloNuestros({
       dateRanges: [{ startDate: '2024-09-18', endDate }],
       dimensions: [{ name: 'yearMonth' }],
       metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }, { name: 'totalUsers' }, { name: 'averageSessionDuration' }, { name: 'bounceRate' }],
       orderBys: [{ dimension: { dimensionName: 'yearMonth', orderType: 'ALPHANUMERIC' }, desc: false }]
-    }),
-    ga4RunReport(accessToken, {
+    })),
+    ga4RunReport(accessToken, soloNuestros({
       dateRanges: [{ startDate: '2024-09-18', endDate }],
       dimensions: [{ name: 'date' }],
       metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }, { name: 'totalUsers' }, { name: 'averageSessionDuration' }, { name: 'bounceRate' }],
       orderBys: [{ dimension: { dimensionName: 'date', orderType: 'ALPHANUMERIC' }, desc: false }]
-    }),
-    ga4RunReport(accessToken, {
+    })),
+    ga4RunReport(accessToken, soloNuestros({
       dateRanges: [{ startDate: '2024-09-18', endDate }],
       dimensions: [{ name: 'eventName' }, { name: 'yearMonth' }],
       metrics: [{ name: 'eventCount' }],
       dimensionFilter: { filter: { fieldName: 'eventName', inListFilter: { values: GA4_CONVERSION_EVENTS } } },
       limit: 5000
-    }),
-    ga4RunReport(accessToken, {
+    })),
+    ga4RunReport(accessToken, soloNuestros({
       dateRanges: [{ startDate: '2024-09-18', endDate }],
       dimensions: [{ name: 'deviceCategory' }, { name: 'yearMonth' }],
       metrics: [{ name: 'sessions' }, { name: 'totalUsers' }]
-    }),
-    ga4RunReport(accessToken, {
+    })),
+    ga4RunReport(accessToken, soloNuestros({
       dateRanges: [{ startDate: '2024-09-18', endDate }],
       dimensions: [{ name: 'country' }, { name: 'yearMonth' }],
       metrics: [{ name: 'sessions' }, { name: 'totalUsers' }],
       limit: 5000,
       orderBys: [{ metric: { metricName: 'sessions' }, desc: true }]
-    })
+    }))
   ]);
 
   console.log(`[ga4] Queries done: pages=${pageResult.rowCount}, channels=${channelResult.rowCount}, monthly=${monthlyResult.rowCount}, daily=${dailyResult.rowCount}, events=${eventResult.rowCount}, devices=${deviceResult.rowCount}, geo=${geoResult.rowCount}`);
@@ -2416,25 +2425,24 @@ async function refreshGA4Data() {
 }
 
 // --- Alcance: txt.421.news y mtg.421.news ---
-// Devuelve { meses: { 'YYYYMM': { mtg: { pv, s, u }, txt: { pv, u, estimado } } }, generado }.
+// Devuelve { meses: { 'YYYYMM': { mtg: { pv, s, u }, txt: { pv, u, estimado } } }, dias: { 'YYYYMMDD': igual },
+// generado }. Los días alimentan el gráfico de tráfico por día y por semana.
 // txt.u es la suma de visitantes únicos por día (no hay únicos por mes): cuenta de más a quien
 // vuelve varios días. txt.estimado = algún día del mes es una estimación (antes del conteo propio).
 async function calcularAlcance(accessToken, endDate) {
   const meses = {};
+  const dias = {};
   const mes = (ym) => (meses[ym] = meses[ym] || {});
-  const hosts = await ga4RunReport(accessToken, {
-    dateRanges: [{ startDate: '2024-09-18', endDate }],
-    dimensions: [{ name: 'hostName' }, { name: 'yearMonth' }],
-    metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }, { name: 'totalUsers' }],
-    dimensionFilter: { filter: { fieldName: 'hostName', stringFilter: { matchType: 'EXACT', value: 'mtg.421.news' } } },
-  });
-  for (const row of hosts.rows || []) {
-    mes(row.dimensionValues[1].value).mtg = {
-      pv: parseInt(row.metricValues[0].value),
-      s: parseInt(row.metricValues[1].value),
-      u: parseInt(row.metricValues[2].value),
-    };
-  }
+  const dia = (ymd) => (dias[ymd] = dias[ymd] || {});
+  const soloMtg = { filter: { fieldName: 'hostName', stringFilter: { matchType: 'EXACT', value: 'mtg.421.news' } } };
+  const metricas = [{ name: 'screenPageViews' }, { name: 'sessions' }, { name: 'totalUsers' }];
+  const [porMes, porDia] = await Promise.all([
+    ga4RunReport(accessToken, { dateRanges: [{ startDate: '2024-09-18', endDate }], dimensions: [{ name: 'yearMonth' }], metrics: metricas, dimensionFilter: soloMtg }),
+    ga4RunReport(accessToken, { dateRanges: [{ startDate: '2024-09-18', endDate }], dimensions: [{ name: 'date' }], metrics: metricas, dimensionFilter: soloMtg, limit: 5000 }),
+  ]);
+  const fila = (row) => ({ pv: parseInt(row.metricValues[0].value), s: parseInt(row.metricValues[1].value), u: parseInt(row.metricValues[2].value) });
+  for (const row of porMes.rows || []) mes(row.dimensionValues[0].value).mtg = fila(row);
+  for (const row of porDia.rows || []) dia(row.dimensionValues[0].value).mtg = fila(row);
   const clave = process.env.TXT_ALCANCE_KEY;
   if (clave) {
     const r = await fetch(process.env.TXT_ALCANCE_URL || 'https://txt.421.news/api/alcance.json', {
@@ -2442,17 +2450,17 @@ async function calcularAlcance(accessToken, endDate) {
       signal: AbortSignal.timeout(10000),
     });
     if (!r.ok) throw new Error(`txt respondió ${r.status}`);
-    const { dias } = await r.json();
-    for (const d of dias || []) {
+    for (const d of (await r.json()).dias || []) {
       const m = mes(d.dia.slice(0, 4) + d.dia.slice(5, 7));
       m.txt = m.txt || { pv: 0, u: 0, estimado: false };
       m.txt.pv += d.vistas;
       m.txt.u += d.visitantes;
       if (d.estimado) m.txt.estimado = true;
+      dia(d.dia.replace(/-/g, '')).txt = { pv: d.vistas, u: d.visitantes, estimado: !!d.estimado };
     }
   }
-  console.log(`[alcance] ${Object.keys(meses).length} meses (txt ${clave ? 'sí' : 'sin clave'})`);
-  return { meses, generado: new Date().toISOString() };
+  console.log(`[alcance] ${Object.keys(meses).length} meses, ${Object.keys(dias).length} días (txt ${clave ? 'sí' : 'sin clave'})`);
+  return { meses, dias, generado: new Date().toISOString() };
 }
 
 // --- GA4 endpoint ---

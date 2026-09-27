@@ -80,10 +80,23 @@
 
   // === Traffic series by granularity (day / week / month) ===
   // Returns array of { label, pv, s, u, d, b } bounded by the selected month range.
+  // Pageviews de mtg.421.news (ya incluidas en pv, misma propiedad GA4) y de txt.421.news (aparte:
+  // sin GA4) para una clave de mes 'YYYYMM' o de día 'YYYYMMDD'. Ver DATA.alcance en el webhook.
+  function sitios(clave) {
+    var a = DATA.alcance && (clave.length === 6 ? DATA.alcance.meses : DATA.alcance.dias);
+    var x = a && a[clave];
+    return { mtg: x && x.mtg ? x.mtg.pv : 0, txt: x && x.txt ? x.txt.pv : 0 };
+  }
+  function conSitios(p, clave) {
+    var st = sitios(clave);
+    p.mtg = st.mtg; p.txt = st.txt; p.pv421 = p.pv - st.mtg;
+    return p;
+  }
+
   function getTrafficSeries() {
     if (state.granularity === 'month' || !hasDaily()) {
       return DATA.monthly.slice(state.monthFrom, state.monthTo + 1).map(function(m) {
-        return { label: m.label, pv: m.pv, s: m.s, u: m.u, d: m.d, b: m.b };
+        return conSitios({ label: m.label, pv: m.pv, s: m.s, u: m.u, d: m.d, b: m.b }, m.month);
       });
     }
     var fromYM = ALL_MONTHS[state.monthFrom];
@@ -92,7 +105,7 @@
 
     if (state.granularity === 'day') {
       return days.map(function(d) {
-        return { label: fmtDayLabel(d.date), pv: d.pv, s: d.s, u: d.u, d: d.d, b: d.b };
+        return conSitios({ label: fmtDayLabel(d.date), pv: d.pv, s: d.s, u: d.u, d: d.d, b: d.b }, d.date);
       });
     }
 
@@ -104,16 +117,17 @@
       var monday = new Date(dt);
       monday.setDate(dt.getDate() - dow);
       var key = monday.getFullYear() + pad2(monday.getMonth() + 1) + pad2(monday.getDate());
-      if (!buckets[key]) buckets[key] = { date: key, pv: 0, s: 0, u: 0, dw: 0, bw: 0 };
+      if (!buckets[key]) buckets[key] = { date: key, pv: 0, s: 0, u: 0, dw: 0, bw: 0, mtg: 0, txt: 0 };
       var bk = buckets[key];
-      bk.pv += d.pv; bk.s += d.s; bk.u += d.u;
+      var st = sitios(d.date);
+      bk.pv += d.pv; bk.s += d.s; bk.u += d.u; bk.mtg += st.mtg; bk.txt += st.txt;
       bk.dw += (d.d || 0) * d.pv; bk.bw += (d.b || 0) * d.s;
     });
     return Object.keys(buckets).sort().map(function(k) {
       var bk = buckets[k];
       return {
         label: 'Sem ' + fmtDayLabel(bk.date),
-        pv: bk.pv, s: bk.s, u: bk.u,
+        pv: bk.pv, s: bk.s, u: bk.u, mtg: bk.mtg, txt: bk.txt, pv421: bk.pv - bk.mtg,
         d: bk.pv ? Math.round(bk.dw / bk.pv) : 0,
         b: bk.s ? bk.bw / bk.s : 0
       };
@@ -492,15 +506,19 @@
   function renderMonthlyChart() {
     var series = getTrafficSeries();
     var labels = series.map(function(m) { return m.label; });
-    var pvData = series.map(function(m) { return m.pv; });
+    var pvData = series.map(function(m) { return m.pv421; });
     var sessData = series.map(function(m) { return m.s; });
     var userData = series.map(function(m) { return m.u; });
+    var txtData = series.map(function(m) { return m.txt; });
+    var mtgData = series.map(function(m) { return m.mtg; });
 
     if (chartMonthly) {
       chartMonthly.data.labels = labels;
       chartMonthly.data.datasets[0].data = pvData;
       chartMonthly.data.datasets[1].data = sessData;
       chartMonthly.data.datasets[2].data = userData;
+      chartMonthly.data.datasets[3].data = txtData;
+      chartMonthly.data.datasets[4].data = mtgData;
       chartMonthly.update();
       return;
     }
@@ -510,9 +528,12 @@
       data: {
         labels: labels,
         datasets: [
-          { label: 'Pageviews', data: pvData, borderColor: '#fcd221', backgroundColor: 'rgba(252,210,33,0.08)', fill: true, tension: 0.3, pointRadius: 3, pointHoverRadius: 5, yAxisID: 'y' },
+          { label: 'Pageviews 421', data: pvData, borderColor: '#fcd221', backgroundColor: 'rgba(252,210,33,0.08)', fill: true, tension: 0.3, pointRadius: 3, pointHoverRadius: 5, yAxisID: 'y' },
           { label: 'Sesiones', data: sessData, borderColor: '#17a583', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, pointHoverRadius: 5, yAxisID: 'y1' },
-          { label: 'Usuarios', data: userData, borderColor: '#e07c24', backgroundColor: 'transparent', tension: 0.3, borderDash: [5, 5], pointRadius: 2, pointHoverRadius: 4, yAxisID: 'y1' }
+          { label: 'Usuarios', data: userData, borderColor: '#e07c24', backgroundColor: 'transparent', tension: 0.3, borderDash: [5, 5], pointRadius: 2, pointHoverRadius: 4, yAxisID: 'y1' },
+          // Los otros sitios de 421, en el mismo eje que las pageviews de 421 para compararlos.
+          { label: 'Pageviews txt', data: txtData, borderColor: '#5cd6ff', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, pointHoverRadius: 5, yAxisID: 'y' },
+          { label: 'Pageviews mtg', data: mtgData, borderColor: '#b48cff', backgroundColor: 'transparent', tension: 0.3, pointRadius: 2, pointHoverRadius: 4, yAxisID: 'y' }
         ]
       },
       options: {
@@ -540,21 +561,30 @@
     var months = getTrafficSeries();
     var wrap = document.getElementById('monthly-table-wrap');
     var firstCol = state.granularity === 'day' ? 'Día' : (state.granularity === 'week' ? 'Semana' : 'Mes');
-    var totalPV = 0, totalSess = 0, totalUsers = 0, totalDur = 0;
-    months.forEach(function(m) { totalPV += m.pv; totalSess += m.s; totalUsers += m.u; totalDur += m.d; });
+    var totalPV = 0, totalSess = 0, totalUsers = 0, totalDur = 0, total421 = 0, totalMtg = 0, totalTxt = 0;
+    months.forEach(function(m) {
+      totalPV += m.pv + m.txt; totalSess += m.s; totalUsers += m.u; totalDur += m.d;
+      total421 += m.pv421; totalMtg += m.mtg; totalTxt += m.txt;
+    });
     var avgDur = months.length ? totalDur / months.length : 0;
     var rows = months.map(function(m) {
       return '<tr><td>' + m.label + '</td>' +
-        '<td class="analytics-num">' + fmt(m.pv) + '</td>' +
+        '<td class="analytics-num">' + fmt(m.pv421) + '</td>' +
+        '<td class="analytics-num">' + fmt(m.txt) + '</td>' +
+        '<td class="analytics-num">' + fmt(m.mtg) + '</td>' +
+        '<td class="analytics-num">' + fmt(m.pv + m.txt) + '</td>' +
         '<td class="analytics-num">' + fmt(m.s) + '</td>' +
         '<td class="analytics-num">' + fmt(m.u) + '</td>' +
         '<td class="analytics-num">' + fmtDuration(m.d) + '</td>' +
         '<td class="analytics-num">' + fmtPct(m.b) + '</td></tr>';
     }).join('');
     wrap.innerHTML = '<div class="analytics-table-scroll"><table class="analytics-table">' +
-      '<thead><tr><th>' + firstCol + '</th><th class="analytics-num">Pageviews</th><th class="analytics-num">Sesiones</th><th class="analytics-num">Usuarios</th><th class="analytics-num">Duraci\u00f3n</th><th class="analytics-num">Bounce</th></tr></thead>' +
+      '<thead><tr><th>' + firstCol + '</th><th class="analytics-num">PV 421</th><th class="analytics-num">PV txt</th><th class="analytics-num">PV mtg</th><th class="analytics-num">PV total</th><th class="analytics-num">Sesiones</th><th class="analytics-num">Usuarios</th><th class="analytics-num">Duraci\u00f3n</th><th class="analytics-num">Bounce</th></tr></thead>' +
       '<tbody>' + rows + '</tbody>' +
       '<tfoot><tr class="analytics-total-row"><td><strong>Total / Prom.</strong></td>' +
+        '<td class="analytics-num"><strong>' + fmt(total421) + '</strong></td>' +
+        '<td class="analytics-num"><strong>' + fmt(totalTxt) + '</strong></td>' +
+        '<td class="analytics-num"><strong>' + fmt(totalMtg) + '</strong></td>' +
         '<td class="analytics-num"><strong>' + fmt(totalPV) + '</strong></td>' +
         '<td class="analytics-num"><strong>' + fmt(totalSess) + '</strong></td>' +
         '<td class="analytics-num"><strong>' + fmt(totalUsers) + '</strong></td>' +
