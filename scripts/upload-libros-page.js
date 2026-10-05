@@ -11,7 +11,9 @@ const path = require('path');
 const jwt = require('jsonwebtoken');
 
 const MOCKUP = path.join(__dirname, '..', 'testeo', 'mockup-juan-ruocco-libros-v4.html');
-const ADMIN_KEY = '680be497f896280001455172:50f2d88ff42197eb96adf838b5c4b4baccc3ff6ff2e7772390b16ca4bcc6d967';
+const ADMIN_KEY = (process.env.GHOST_ADMIN_API_KEY ||
+  require('fs').readFileSync(require('path').join(__dirname, '..', '..', '421-web', '.env'), 'utf8')
+    .match(/GHOST_ADMIN_API_KEY\s*=\s*"?([^"\n\r]+)"?/)[1]).trim();
 const GHOST_HOST = 'https://421bn.ghost.io';
 
 const [keyId, keySecret] = ADMIN_KEY.split(':');

@@ -29,7 +29,7 @@ if (fs.existsSync(envPath)) {
   });
 }
 
-const ADMIN_KEY = process.env.GHOST_ADMIN_API_KEY || '680be497f896280001455172:50f2d88ff42197eb96adf838b5c4b4baccc3ff6ff2e7772390b16ca4bcc6d967';
+const ADMIN_KEY = process.env.GHOST_ADMIN_API_KEY;
 const HOST = '421bn.ghost.io';
 
 const jwt = require(path.join(WEB_DIR, 'node_modules', 'jsonwebtoken'));
