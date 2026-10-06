@@ -238,3 +238,137 @@ body.light-mode .hwc-grad { color: var(--amarillo-fijo) !important; -webkit-text
 body.light-mode .home-wizard-cta .hwc-grad { color: var(--amarillo-fijo) !important; -webkit-text-fill-color: var(--amarillo-fijo) !important; background: none !important; }
 body.light-mode .home-wizard-cta .hwc-btn { background: var(--amarillo-fijo) !important; border-color: var(--amarillo-fijo) !important; color: var(--negro) !important; }
 body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta .hwc-title, body.light-mode .home-wizard-cta .hwc-text { color: var(--crema) !important; }
+
+/* ==========================================================================
+   Etapa 2b · nota
+   ========================================================================== */
+
+/* ── Cabecera: texto a la izquierda, foto a la derecha en semitono (vuelve al color con el mouse) ── */
+.nota-cab { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg2); color: var(--ink); }
+.nota-cab-txt { padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.nota-cab-titulo { font: 900 clamp(32px, 3.6vw, 50px)/1.08 var(--sans); letter-spacing: -.015em; margin: 0; color: var(--ink); }
+.nota-cab-por a { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.nota-cab-acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.btn.neutro { border-color: var(--linea) !important; color: var(--ink) !important; }
+.btn.neutro:hover { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
+.btn svg { width: 15px; height: 15px; }
+.nota-cab-traduccion:empty { display: none; }
+.nota-cab-traduccion .btn-translate { display: inline-flex; align-items: center; gap: 8px; font: 800 13px var(--sans); letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none; border: 1.5px solid var(--linea); color: var(--ink); background: none; border-radius: 999px; padding: 10px 20px; }
+.nota-cab-traduccion .btn-translate:hover { background: var(--ink); color: var(--bg); }
+.nota-cab-img { position: relative; min-height: 520px; margin: 0; overflow: hidden; cursor: pointer; background: var(--bg3); }
+.nota-cab-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12); transition: filter .5s ease; }
+.nota-cab-img::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; transition: opacity .5s ease;
+  background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,.32) 1px, transparent 1px); background-size: 3px 3px; }
+.nota-cab-img:hover img { filter: grayscale(0) contrast(1.02); }
+.nota-cab-img:hover::after { opacity: 0; }
+@media (max-width: 767px) {
+  .nota-cab { grid-template-columns: 1fr; }
+  .nota-cab-img { min-height: 300px; order: -1; }
+  .nota-cab-txt { padding: 26px 18px 32px; }
+}
+
+/* ── Cuerpo: columna de lectura en Lora ── */
+.rich-text { max-width: 700px; margin: 0 auto; font-family: var(--serif) !important; font-size: 20px !important; line-height: 1.72 !important; color: var(--ink) !important; }
+.rich-text p { margin: 0 0 1.1em !important; }
+.rich-text h2 { font: 900 28px/1.2 var(--sans) !important; font-style: normal !important; text-transform: none !important; margin: 1.6em 0 .5em !important; color: var(--ink) !important; }
+.rich-text h3 { font: 800 22px/1.3 var(--sans) !important; font-style: normal !important; text-transform: none !important; margin: 1.4em 0 .4em !important; }
+.rich-text a, body.light-mode .rich-text a { color: var(--ink) !important; background: none !important; text-decoration: underline !important; text-decoration-color: var(--acc) !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
+.rich-text blockquote { margin: 1.8em 0 !important; padding: 0 0 0 24px !important; border-left: 3px solid var(--acc) !important; background: none !important;
+  font: 400 26px/1.4 var(--serif) !important; font-style: normal !important; color: var(--ink) !important; }
+.rich-text ul, .rich-text ol { padding-left: 1.2em; margin: 0 0 1.2em; }
+.rich-text li { margin-bottom: .45em; }
+.rich-text li::marker { color: var(--acc); font-weight: 800; }
+.rich-text figure { margin: 2em -60px !important; }
+.rich-text figure img { width: 100%; border-radius: 8px; }
+.rich-text figcaption { font: 400 14px var(--sans) !important; font-style: normal !important; color: var(--muted) !important; text-align: center; margin-top: 10px; }
+/* Tarjetas de Ghost: link a otra nota (bookmark), video/embeds, galería. */
+.rich-text .kg-bookmark-card { margin: 2em 0 !important; }
+.rich-text .kg-bookmark-container { display: grid !important; grid-template-columns: minmax(0, 1fr) 190px; border: 1.5px solid var(--linea) !important; border-radius: 12px !important;
+  overflow: hidden; background: var(--bg2) !important; text-decoration: none !important; color: var(--ink) !important; min-height: 0 !important; }
+.rich-text .kg-bookmark-container:hover { border-color: var(--acc) !important; }
+.rich-text .kg-bookmark-content { padding: 18px 20px !important; font-family: var(--sans); }
+.rich-text .kg-bookmark-title { font: 600 19px/1.3 var(--serif) !important; color: var(--ink) !important; }
+.rich-text .kg-bookmark-description { font: 400 14px/1.45 var(--sans) !important; color: var(--muted) !important; margin-top: 6px !important; }
+.rich-text .kg-bookmark-metadata { font: 800 11px var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--acc) !important; margin-top: 10px !important; }
+.rich-text .kg-bookmark-thumbnail { position: relative; min-height: 130px; }
+.rich-text .kg-bookmark-thumbnail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; }
+.rich-text .kg-embed-card { margin: 2em -60px !important; }
+.rich-text .kg-embed-card iframe { width: 100% !important; aspect-ratio: 16 / 9; height: auto !important; border-radius: 8px; }
+.rich-text .kg-embed-card .twitter-tweet { margin: 0 auto !important; }
+.rich-text .kg-gallery-card { margin: 2em -60px !important; }
+.rich-text .kg-gallery-image img { border-radius: 6px; }
+@media (max-width: 767px) {
+  .rich-text { font-size: 18px !important; }
+  .rich-text figure, .rich-text .kg-embed-card, .rich-text .kg-gallery-card { margin: 1.6em 0 !important; }
+  .rich-text blockquote { font-size: 21px !important; }
+  .rich-text .kg-bookmark-container { grid-template-columns: 1fr; }
+  .rich-text .kg-bookmark-thumbnail { order: -1; min-height: 160px; }
+}
+
+/* ── Caja de suscripción en la mitad de la nota: bloque de color pleno al ancho del texto ── */
+.rich-text .home-wizard-cta, .pv-large > .home-wizard-cta { border-radius: 14px !important; padding: 30px 32px !important; }
+
+/* ── Autor ── */
+.post-author-card { display: grid !important; grid-template-columns: 84px 1fr; gap: 22px; padding: 32px 0 !important; max-width: 700px; margin: 0 auto;
+  border: 0 !important; border-top: 1px solid var(--linea) !important; border-bottom: 1px solid var(--linea) !important; border-radius: 0 !important; background: none !important; }
+.post-author-photo { width: 84px !important; height: 84px !important; border-radius: 50% !important; border: 0 !important; object-fit: cover; }
+.post-author-label { color: var(--acc) !important; font: 800 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
+.post-author-name, .post-author-name a { font: 900 24px var(--sans) !important; color: var(--ink) !important; text-decoration: none; }
+.post-author-bio { font: 400 16px/1.55 var(--serif) !important; color: var(--suave) !important; font-style: normal !important; }
+.post-author-libros { color: var(--ink) !important; font-weight: 800; text-decoration-color: var(--acc) !important; }
+
+/* ── Comentarios ── */
+.post-comments { max-width: 1280px; margin: 0 auto; }
+.c421-title { font: 900 30px var(--sans) !important; color: var(--ink) !important; }
+.c421-gate { background: var(--bg2) !important; border: 0 !important; border-radius: 14px !important; padding: 32px !important; text-align: center; }
+.c421-gate p { font: 400 17px var(--serif) !important; color: var(--suave) !important; }
+.c421-gate-btn, .c421-btn-submit { font: 800 13px var(--sans) !important; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px !important;
+  background: var(--acc) !important; color: var(--acc-txt) !important; border: 1.5px solid var(--acc) !important; padding: 10px 20px !important; background-image: none !important; }
+body.light-mode .c421-gate-btn, body.light-mode .c421-btn-submit { background: var(--verde) !important; border-color: var(--verde) !important; color: var(--negro) !important; }
+.c421-compose { background: var(--bg2) !important; border-radius: 14px !important; border: 0 !important; }
+.c421-input { font-family: var(--serif) !important; background: var(--bg) !important; color: var(--ink) !important; border: 1.5px solid var(--linea) !important; border-radius: 10px !important; }
+.c421-comment { border-top: 1px solid var(--linea) !important; }
+.c421-author { font-weight: 900 !important; }
+.c421-text { font: 400 17px/1.55 var(--serif) !important; }
+.c421-badge { background: var(--acc) !important; color: var(--acc-txt) !important; border-radius: 4px !important; font: 800 10px var(--sans) !important; letter-spacing: .08em; }
+body.light-mode .c421-badge { background: var(--verde) !important; color: var(--negro) !important; }
+.c421-action { font: 800 13px var(--sans) !important; color: var(--muted) !important; }
+
+/* ── Relacionados ── */
+.related-header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.related-more { font: 800 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 1.5px solid var(--linea); color: var(--ink); border-radius: 999px; padding: 7px 14px; }
+.related-more:hover { background: var(--ink); color: var(--bg); }
+
+/* Ajustes tras la primera revisión de la nota */
+/* La barra es fija: las cabeceras arrancan debajo de ella. */
+.nota-cab, .c-lead { margin-top: var(--nav-h, 96px); }
+/* Links del cuerpo: un estilo viejo dejaba el texto transparente (degradé recortado al texto). */
+.rich-text a, .rich-text a * { -webkit-text-fill-color: currentColor !important; background-image: none !important; }
+.rich-text blockquote { border-image: none !important; }
+/* Popup de suscripción: sin emojis, sin degradé, sin flecha. */
+.sub-popup-card { background: var(--bg2) !important; color: var(--ink) !important; border: 0 !important; border-radius: 18px !important; box-shadow: 0 24px 60px rgba(0,0,0,.5) !important; padding: 36px 32px 24px !important; }
+.sub-popup-emoji { display: none !important; }
+.sub-popup-badge { background: none !important; color: var(--acc) !important; font: 800 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; padding: 0 !important; border: 0 !important; }
+.sub-popup-title { font: 900 28px/1.12 var(--sans) !important; font-style: normal !important; color: var(--ink) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+.sub-popup-text { font: 400 17px/1.5 var(--serif) !important; font-style: normal !important; color: var(--suave) !important; }
+.sub-popup-btn-primary { background: var(--acc) !important; background-image: none !important; color: var(--acc-txt) !important; border: 1.5px solid var(--acc) !important; border-radius: 999px !important;
+  font: 800 13px var(--sans) !important; letter-spacing: .06em; text-transform: uppercase; }
+body.light-mode .sub-popup-btn-primary { background: var(--verde) !important; border-color: var(--verde) !important; color: var(--negro) !important; }
+.sub-popup-later { color: var(--muted) !important; font: 400 14px var(--sans) !important; }
+/* Caja de suscripción dentro de la nota: las reglas del cuerpo (links, colores) no tienen que tocarla. */
+.rich-text .home-wizard-cta .hwc-eyebrow, .rich-text .home-wizard-cta .hwc-title, .rich-text .home-wizard-cta .hwc-text,
+.rich-text .home-wizard-cta .hwc-grad { color: var(--banda-txt) !important; -webkit-text-fill-color: var(--banda-txt) !important; }
+body.light-mode .rich-text .home-wizard-cta .hwc-grad { color: var(--amarillo-fijo) !important; -webkit-text-fill-color: var(--amarillo-fijo) !important; }
+.rich-text .home-wizard-cta a.hwc-btn, body.light-mode .rich-text .home-wizard-cta a.hwc-btn {
+  background: var(--banda-btn) !important; color: var(--banda-btn-txt) !important; -webkit-text-fill-color: var(--banda-btn-txt) !important;
+  border-color: var(--banda-btn) !important; text-decoration: none !important; }
+body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amarillo-fijo) !important; border-color: var(--amarillo-fijo) !important; color: var(--negro) !important; -webkit-text-fill-color: var(--negro) !important; }
+.rich-text .home-wizard-cta { background: var(--banda) !important; }
+/* Títulos de bloque sin la rayita de acento ni la línea de abajo. */
+.related-header, .c421-header { border-bottom: 0 !important; padding-bottom: 0 !important; }
+.related-header::after, .related-header::before, .c421-header::after, .c421-header::before, .related-title::after, .c421-title::after { display: none !important; }
+/* Progreso de lectura: 3 px de acento, horizontal (antes: riel vertical con degradé a la izquierda). */
+.progress, .progress--vertical, .progress--left.progress--vertical { top: 0 !important; left: 0 !important; width: 100% !important; height: 3px !important; z-index: 9999; }
+.progress__bar, .progress--vertical .progress__bar { background: var(--amarillo-fijo) !important; transform: scaleX(var(--progress, 0)) !important; }
+.nav-mobile .nav-mobile-tema { font-weight: 600 !important; color: #cfc9be !important; }

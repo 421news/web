@@ -155,13 +155,13 @@
     var html = '<h2 class="c421-title">' + t.title + countText + '</h2>';
 
     if (!member && commentsEnabled === 'paid') {
-      html += '<div class="c421-gate"><p>' + t.paidOnly + '</p><a href="' + subscribePath + '" class="c421-gate-btn">' + t.become + ' &rarr;</a></div>';
+      html += '<div class="c421-gate"><p>' + t.paidOnly + '</p><a href="' + subscribePath + '" class="c421-gate-btn">' + t.become + '</a></div>';
     } else if (!member) {
       html += '<div class="c421-gate"><p>' + t.login + '</p><button class="c421-gate-btn" onclick="window.location.hash=\'#/portal/signin\'">' + t.login + '</button></div>';
     // `comped` cuenta como pago: 216 de los 225 que pagan lo hacen por MercadoPago
     // y en Ghost figuran comped, no paid. Misma red de seguridad que revista.js:313.
     } else if (commentsEnabled === 'paid' && member.status !== 'paid' && member.status !== 'comped') {
-      html += '<div class="c421-gate"><p>' + t.paidOnly + '</p><a href="' + subscribePath + '" class="c421-gate-btn">' + t.become + ' &rarr;</a></div>';
+      html += '<div class="c421-gate"><p>' + t.paidOnly + '</p><a href="' + subscribePath + '" class="c421-gate-btn">' + t.become + '</a></div>';
     } else {
       html += renderCompose();
     }
