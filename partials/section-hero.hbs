@@ -1,16 +1,14 @@
 {{!-- params: eyebrow, title, meta, tesis (HTML allowed)
-     optional: titleId, tesisId, eyebrowId, metaId (for JS i18n hooks) --}}
-<section class="preview-section home-ruta-section section-hero-block">
-  <div class="global-container">
-    <div class="pv-huge">
-      <div class="home-ruta-header">
-        <div class="home-ruta-header-main">
-          {{#if eyebrow}}<div class="home-ruta-eyebrow"{{#if eyebrowId}} id="{{eyebrowId}}"{{/if}}>{{eyebrow}}</div>{{/if}}
-          <h1 class="home-ruta-title"{{#if titleId}} id="{{titleId}}"{{/if}}>{{title}}</h1>
-          {{#if meta}}<div class="home-ruta-meta"{{#if metaId}} id="{{metaId}}"{{/if}}>{{meta}}</div>{{/if}}
-        </div>
-        {{#if tesis}}<p class="home-ruta-tesis"{{#if tesisId}} id="{{tesisId}}"{{/if}}>{{{tesis}}}</p>{{/if}}
-      </div>
+     optional: titleId, tesisId, eyebrowId, metaId (for JS i18n hooks)
+     Rediseño C: la misma cabecera que las secciones (c-sec-cab): título grande a la
+     izquierda, tesis a la derecha, línea abajo. --}}
+<section class="c-sec-cab section-hero-block">
+  <div class="global-container c-sec-cab-in">
+    <div>
+      {{#if eyebrow}}<span class="c-fino"{{#if eyebrowId}} id="{{eyebrowId}}"{{/if}}>{{eyebrow}}</span>{{/if}}
+      <h1{{#if titleId}} id="{{titleId}}"{{/if}}>{{title}}</h1>
+      {{#if meta}}<span class="c-meta"{{#if metaId}} id="{{metaId}}"{{/if}}>{{meta}}</span>{{/if}}
     </div>
+    {{#if tesis}}<p class="c-dek"{{#if tesisId}} id="{{tesisId}}"{{/if}}>{{{tesis}}}</p>{{/if}}
   </div>
 </section>

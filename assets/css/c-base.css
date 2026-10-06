@@ -406,3 +406,5 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
   .c-tag-cab-in { padding-top: 28px !important; padding-bottom: 20px !important; }
   .c-tag-lista { padding-top: 24px; }
 }
+/* Rutas y canon: etiquetas con el acento del tema (amarillo en oscuro, verde de texto en claro). */
+.ruta-number, .canon-tag { color: var(--acc) !important; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
