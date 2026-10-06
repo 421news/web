@@ -43,6 +43,9 @@
             // ordenarlo contra la lista en español.
             function slugCanonico(p) {
                 if (orden[p.slug] !== undefined) return p.slug;
+                // Las traducciones con slug propio (EN, e intl desde webhook v2.21.0) traen el slug ES en un meta.
+                var m = /<meta\s+name="spanish-version"\s+content="([^"]+)"/.exec(p.codeinjection_head || '');
+                if (m) return m[1];
                 for (var i = 0; i < esSlugs.length; i++) {
                     var base = esSlugs[i];
                     if (p.slug.indexOf(base) === 0 && /^-\d+$/.test(p.slug.slice(base.length))) return base;

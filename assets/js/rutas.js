@@ -92,11 +92,11 @@
     //   intl -> prefijo de slug: la traduccion se postea con el slug del ES y Ghost
     //           la deduplica agregando -2 / -3.
     function canonicalSlug(post, knownEsSlugs) {
-        if (isEN) {
-            var m = /<meta\s+name="spanish-version"\s+content="([^"]+)"/.exec(post.codeinjection_head || '');
-            return m ? m[1] : null;
-        }
+        // EN y las intl con slug en su idioma (desde webhook v2.21.0) traen el meta spanish-version.
+        var m = /<meta\s+name="spanish-version"\s+content="([^"]+)"/.exec(post.codeinjection_head || '');
+        if (isEN) return m ? m[1] : null;
         if (!isIntl) return post.slug;
+        if (m) return m[1];
         for (var i = 0; i < knownEsSlugs.length; i++) {
             var es = knownEsSlugs[i];
             if (post.slug === es) return es;

@@ -67,11 +67,11 @@
     }
     // Misma lógica que rutas.js: el orden vive en los slugs ES de rutas.json.
     function canonicalSlug(post, esSlugs) {
-        if (isEN) {
-            var m = /<meta\s+name="spanish-version"\s+content="([^"]+)"/.exec(post.codeinjection_head || '');
-            return m ? m[1] : null;
-        }
+        // EN y las intl con slug en su idioma (desde webhook v2.21.0) traen el meta spanish-version.
+        var m = /<meta\s+name="spanish-version"\s+content="([^"]+)"/.exec(post.codeinjection_head || '');
+        if (isEN) return m ? m[1] : null;
         if (!isIntl) return post.slug;
+        if (m) return m[1];
         for (var i = 0; i < esSlugs.length; i++) {
             var es = esSlugs[i];
             if (post.slug === es) return es;

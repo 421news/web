@@ -10,7 +10,10 @@
  *
  * Reglas de vínculo, en orden:
  *   ES <-> EN  : meta english-version / spanish-version del codeinjection_head.
- *   ES -> intl : prefijo de slug + tag de idioma + published_at idéntico.
+ *   ES <-> intl: meta {idioma}-version en la ES (portuguese-version, french-version…) y
+ *                spanish-version en la intl. Así nacen las traducciones desde el webhook
+ *                v2.21.0, con el slug en su propio idioma.
+ *   ES -> intl (las 482 viejas): prefijo de slug + tag de idioma + published_at idéntico.
  *
  * Las tres partes de la clave intl hacen falta: Ghost deduplica el slug de la
  * traducción con -2/-3, hay 33 slugs ES que ya terminan en -N, y 27 notas ES
@@ -20,6 +23,8 @@
 const LANGS = ['es', 'en', 'pt', 'fr', 'zh', 'ja', 'ko', 'tr'];
 const INTL = ['pt', 'fr', 'zh', 'ja', 'ko', 'tr'];
 const SITE = 'https://www.421.news';
+// Nombre del meta que, en la nota ES, apunta a cada traducción.
+const META_DE = { en: 'english-version', pt: 'portuguese-version', fr: 'french-version', zh: 'chinese-version', ja: 'japanese-version', ko: 'korean-version', tr: 'turkish-version' };
 
 function postLang(post) {
   const tags = (post.tags || []).map(t => t.slug);
@@ -34,8 +39,11 @@ function metaValue(head, name) {
   return m ? m[1] : null;
 }
 
-/** ¿`cand` es la traducción intl de `base`? Clave compuesta, las 3 partes. */
+/** ¿`cand` es la traducción intl de `base`? Por el meta, o (las viejas) por la clave compuesta de 3 partes. */
 function esTraduccionDe(cand, base) {
+  const lang = postLang(cand);
+  if (META_DE[lang] && metaValue(base.codeinjection_head, META_DE[lang]) === cand.slug) return true;
+  if (metaValue(cand.codeinjection_head, 'spanish-version') === base.slug) return true;
   if (cand.slug.indexOf(base.slug) !== 0) return false;
   if (!/^(-\d+)?$/.test(cand.slug.slice(base.slug.length))) return false;
   return cand.published_at === base.published_at;
@@ -94,9 +102,11 @@ function clustersFrom(posts) {
   for (const es of pub) {
     if (postLang(es) !== 'es') continue;
     const cands = (byBase.get(es.slug) || []).filter(p => p.id !== es.id);
-    const enSlug = metaValue(es.codeinjection_head, 'english-version');
-    const en = enSlug ? bySlug.get(enSlug) : null;
-    if (en && !cands.some(p => p.id === en.id)) cands.push(en);
+    for (const name of Object.values(META_DE)) {
+      const slug = metaValue(es.codeinjection_head, name);
+      const p = slug ? bySlug.get(slug) : null;
+      if (p && !cands.some(c => c.id === p.id)) cands.push(p);
+    }
     out.push(clusterFrom(es, cands));
   }
   return out;
@@ -129,4 +139,4 @@ function mismoBloque(a, b) {
   return set(a) === set(b) && resto(a) === resto(b);
 }
 
-module.exports = { LANGS, INTL, SITE, postLang, metaValue, esTraduccionDe, clusterFrom, clustersFrom, linksFor, applyToHead, mismoBloque };
+module.exports = { LANGS, INTL, SITE, META_DE, postLang, metaValue, esTraduccionDe, clusterFrom, clustersFrom, linksFor, applyToHead, mismoBloque };

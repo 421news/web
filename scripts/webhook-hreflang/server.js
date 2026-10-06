@@ -173,14 +173,15 @@ async function postPorSlug(slug) {
   return (d.posts || [])[0] || null;
 }
 
-/** Candidatos a miembros del cluster: comparten prefijo de slug con el ES, más el EN del meta. */
+/** Candidatos a miembros del cluster: comparten prefijo de slug con el ES, más los que nombran sus metas {idioma}-version. */
 async function candidatosDe(esPost) {
   const d = await ghostRequest('GET', `/ghost/api/admin/posts/?limit=100&include=tags&filter=${encodeURIComponent(`slug:~^'${esPost.slug}'`)}`);
   const out = d.posts || [];
-  const enSlug = C.metaValue(esPost.codeinjection_head, 'english-version');
-  if (enSlug && !out.some(p => p.slug === enSlug)) {
-    const en = await postPorSlug(enSlug);
-    if (en) out.push(en);
+  for (const name of Object.values(C.META_DE)) {
+    const slug = C.metaValue(esPost.codeinjection_head, name);
+    if (!slug || out.some(p => p.slug === slug)) continue;
+    const p = await postPorSlug(slug);
+    if (p) out.push(p);
   }
   return out;
 }
@@ -199,8 +200,14 @@ async function notaBaseDe(post) {
     const es = await postPorSlug(esSlug);
     return es && C.postLang(es) === 'es' ? es : null;
   }
+  // Intl con slug en su idioma (desde v2.21.0): el meta spanish-version manda.
+  const esMeta = C.metaValue(post.codeinjection_head, 'spanish-version');
+  if (esMeta) {
+    const es = await postPorSlug(esMeta);
+    return es && C.postLang(es) === 'es' ? es : null;
+  }
   const base = post.slug.replace(/-\d+$/, '');
-  if (base === post.slug) return null;             // slug traducido: no vinculable
+  if (base === post.slug) return null;             // slug traducido sin meta: no vinculable
   const es = await postPorSlug(base);
   if (!es || C.postLang(es) !== 'es') return null;
   return es.published_at === post.published_at ? es : null;
@@ -358,6 +365,22 @@ async function handleWebhook(payload) {
     if (en && C.postLang(en) === 'en' && !C.metaValue(en.codeinjection_head, 'spanish-version')) {
       await escribirMetaPar(post, en);
       esPost = await postPorSlug(post.slug);
+    }
+  }
+
+  // Una intl con slug propio (trae spanish-version) cuya ES todavía no la nombra: sin el
+  // meta {idioma}-version en la ES, candidatosDe no la encuentra y queda afuera del hreflang.
+  const metaIntl = C.META_DE[lang];
+  if (esPost && C.INTL.includes(lang) && C.metaValue(post.codeinjection_head, 'spanish-version') === esPost.slug) {
+    const actual = C.metaValue(esPost.codeinjection_head, metaIntl);
+    if (!actual) {
+      const full = await ghostRequest('GET', `/ghost/api/admin/posts/${esPost.id}/`).then(d => d.posts[0]);
+      await ghostRequest('PUT', `/ghost/api/admin/posts/${esPost.id}/`, {
+        posts: [{ codeinjection_head: [`<meta name="${metaIntl}" content="${post.slug}" />`, (full.codeinjection_head || '').trim()].filter(Boolean).join('\n'), updated_at: full.updated_at }]
+      });
+      esPost = await postPorSlug(esPost.slug);
+    } else if (actual !== post.slug) {
+      console.error(`[hreflang] CONFLICTO: "${esPost.slug}" ya apunta a "${actual}" en ${lang}, no a "${post.slug}"`);
     }
   }
 
@@ -1161,7 +1184,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.20.2', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.21.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -2200,6 +2223,7 @@ app.post('/api/traductor-en/run', async (req, res) => {
 // --- Mis lecturas: progreso e historial por miembro (Render Postgres, ver lecturas.js) ---
 lecturas.init({ verifyMemberToken, emailFromClaims });
 lecturas.registrar(app);
+
 
 // Lo dispara Ghost (page.published.edited) cuando se guarda la página de la revista.
 // Respondemos 200 al toque y trabajamos después: Ghost reintenta si tarda.
