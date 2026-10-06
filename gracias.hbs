@@ -16,30 +16,35 @@
   })();
 </script>
 
-    <link href="{{asset "css/suscribite.css"}}" rel="stylesheet" type="text/css">
     <div class="page-wrapper">
       {{> "general-styling"}}
       {{> "site-nav-es"}}
 
-      <div class="subscription-section">
-        <main class="global-container" style="margin-bottom: 50px;">
-          <div class="pv-huge">
-            <h2
-              class="title"
-              style="
-                text-align: center;
-                margin-top: 50px;
-              "
-            >
-              ¡Gracias por suscribirte!
-            </h2>
+      {{!-- Rediseño C: bienvenida con tres pasos. Sirve para el registro gratis y para el pago
+           (?type=paid o vuelta del checkout): el texto cambia por JS con el mismo criterio que el evento de GA4. --}}
+      <main class="c-gracias">
+        <div class="global-container">
+          <span class="c-fino">Bienvenida</span>
+          <h1 id="gracias-titulo">Ya sos parte de 421</h1>
+          <p class="c-dek" id="gracias-dek">Gracias por registrarte. Por dónde empezar:</p>
+          <div class="c-pasos3">
+            <a class="c-paso3" href="/es/revista-421/"><span class="n" aria-hidden="true">1</span><b>Bajate las revistas</b><p id="gracias-revista">Los números anteriores de la revista, en PDF, ya son tuyos.</p></a>
+            <a class="c-paso3" href="/es/rutas/"><span class="n" aria-hidden="true">2</span><b>Seguí una ruta</b><p>Recorridos de lectura armados por el equipo para entrar en un tema.</p></a>
+            <a class="c-paso3" href="/es/mis-lecturas/"><span class="n" aria-hidden="true">3</span><b>Retomá donde dejaste</b><p>Con tu cuenta, Mis lecturas guarda lo que leíste y por dónde ibas.</p></a>
           </div>
-        </main>
-      </div>
+          <p class="c-nota" id="gracias-sub">Si querés bancar 421, <a href="/es/suscribite/">suscribite</a>: las notas no tienen paywall y a cada colaborador se le paga por su trabajo.</p>
+        </div>
+      </main>
+      <script>
+        (function () {
+          var params = new URLSearchParams(window.location.search);
+          if (!(params.get('type') === 'paid' || /portal\/checkout/.test(document.referrer || ''))) return;
+          document.getElementById('gracias-titulo').textContent = 'Gracias por suscribirte';
+          document.getElementById('gracias-dek').textContent = 'Tu suscripción es lo que nos deja pagarle a cada persona que escribe en 421. Por dónde empezar:';
+          document.getElementById('gracias-revista').textContent = 'La revista del mes y todos los números en EPUB ya son tuyos.';
+          document.getElementById('gracias-sub').hidden = true;
+        })();
+      </script>
 
-      <!-- FILE BROWSER NAVIGATION -->
-      <div class="global-container pt-small pb-small">
-        {{> "file-browser"}}
-      </div>
       {{> "site-footer"}}
     </div>

@@ -515,3 +515,24 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-caja .acct-field.editing .acct-field-static { display: none !important; }
 .c-salir .account-logout { width: auto !important; margin: 0 !important; color: var(--ink) !important; opacity: 1 !important; border: 1.5px solid var(--linea) !important; }
 .c-salir .account-logout:hover { background: var(--acc) !important; border-color: var(--acc) !important; color: var(--acc-txt) !important; }
+
+/* ── Etapa 4: Gracias ── */
+.c-gracias { padding: calc(var(--nav-h) + 64px) 0 72px; color: var(--ink); }
+.c-gracias h1 { font: 900 clamp(40px, 6vw, 72px)/1.02 var(--sans); letter-spacing: -.02em; margin: 8px 0 14px; color: var(--ink); font-style: normal; }
+.c-gracias > .global-container > .c-dek { max-width: 60ch; }
+.c-pasos3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 40px 0 28px; }
+.c-paso3 { display: block; background: var(--bg2); border: 1.5px solid var(--linea); border-radius: 16px; padding: 26px; text-decoration: none; color: var(--ink) !important; transition: border-color .15s; }
+.c-paso3:hover { border-color: var(--acc); }
+.c-paso3 .n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--acc); color: var(--acc-txt); font: 900 15px var(--sans); margin-bottom: 16px; }
+.c-paso3 b { display: block; font: 900 20px var(--sans); margin-bottom: 6px; }
+.c-paso3 p { margin: 0; font: 15px/1.5 var(--serif); color: var(--suave); }
+@media (max-width: 767px) { .c-gracias { padding-top: calc(var(--nav-h) + 32px); } .c-pasos3 { grid-template-columns: 1fr; } }
+/* Links dentro de la tesis de una cabecera (Colaborá tenía uno azul de navegador). */
+.c-sec-cab .c-dek a { color: var(--ink) !important; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; -webkit-text-fill-color: currentColor; }
+/* Colaborá: categorías y badge con el acento del tema */
+.pitch-category-card { border-radius: 16px !important; background: var(--bg2) !important; border: 1.5px solid var(--linea) !important; }
+.pitch-category-card.is-active { border-color: var(--acc) !important; box-shadow: inset 0 -3px 0 var(--acc) !important; background: var(--bg2) !important; }
+.pitch-category-card:hover { border-color: var(--acc) !important; }
+.pitch-category-name { color: var(--ink) !important; font-weight: 900 !important; }
+.pitch-form-badge { background: var(--acc) !important; color: var(--acc-txt) !important; border-radius: 999px !important; }
+.pitch-iframe-container { border-radius: 16px !important; border: 1.5px solid var(--linea) !important; }
