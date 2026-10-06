@@ -470,7 +470,9 @@ async function traducir(postId, opts = {}) {
       title: meta.title,
       slug,
       lexical: JSON.stringify(lexical),
-      status: publicar ? 'published' : 'draft',
+      // Si el original todavía está programado, la traducción sale a la misma hora (no antes).
+      status: !publicar ? 'draft' : es.status === 'scheduled' ? 'scheduled' : 'published',
+      ...(publicar && es.status === 'scheduled' ? { published_at: es.published_at } : {}),
       tags: await tagsDestino(es.tags || [], d),
       authors: (es.authors || []).map(a => ({ id: a.id })),
       featured: !!es.featured,
