@@ -473,6 +473,9 @@ async function traducirA(es, d, opts = {}) {
   try {
     const m2 = opts.modo || modo(d);
     if (m2 === 'off' && !seco) return { ok: false, motivo: `${d.env}=off` };
+    // Intl: recién cuando la ES se publica, no al programarla (decisión del usuario, 2026-10-05). El inglés sí sale
+    // al programar, para que el equipo lo tenga listo. El barrido de 10 minutos agarra la nota apenas se publica.
+    if (d.intl && es.status !== 'published' && !forzar) return { ok: false, motivo: 'intl: espera a que la nota ES se publique' };
     // shouldAutoTranslate descarta las EN de entrada: se le pasa la nota sin el tag de idioma para las otras exclusiones.
     if (!deps.shouldAutoTranslate({ ...es, tags: (es.tags || []).filter(t => t.slug !== 'hash-en') })) return { ok: false, motivo: 'excluida (email, promo, newsletter…)' };
     if (!forzar) {
