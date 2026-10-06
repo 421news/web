@@ -7,96 +7,43 @@
       {{> "general-styling"}}
       {{> "site-nav-es"}}
 
-      <div class="sub-page">
-        <div class="sub-container">
+      <div class="sub-page c-cuenta">
 
           <!-- Loading -->
-          <div id="account-loading" style="text-align: center; padding: 4rem 0;">
-            <div style="font-size: var(--fs-3xl); opacity: 0.5;">Cargando...</div>
-          </div>
+          <div id="account-loading" class="c-cuenta-cargando">Cargando…</div>
 
-          <!-- LOGGED IN -->
+          <!-- LOGGED IN (rediseño C: cabecera + dos columnas de cajas) -->
           <div id="account-in" style="display: none;">
-            <div class="sub-hero">
-              <h1 class="sub-hero-title">Mi cuenta</h1>
-              <p class="sub-hero-subtitle">Hola <span id="acct-greet"></span>, gracias por ser parte de 421.</p>
-            </div>
-            <hr class="sub-gradient-divider">
-
-            <div class="sub-card" style="max-width: 600px;">
-              <div class="sub-card-label" id="acct-status">Suscripci&oacute;n activa</div>
-
-              <!-- Profile (inline editable) -->
-              <div class="acct-field" data-field="name">
-                <div class="acct-field-static">
-                  <span class="acct-field-label">Nombre</span>
-                  <span class="acct-field-value" id="val-name">&mdash;</span>
-                  <button class="acct-field-edit" data-edit="name">editar</button>
-                </div>
-                <form class="acct-field-form" id="form-name">
-                  <input type="text" id="input-name" autocomplete="name" placeholder="Tu nombre">
-                  <div class="acct-field-row">
-                    <button type="submit" class="btn-pill-sm">Guardar</button>
-                    <button type="button" class="acct-field-cancel" data-cancel>Cancelar</button>
-                  </div>
-                </form>
-                <div class="acct-field-msg" data-msg="name"></div>
+            <section class="c-sec-cab">
+              <div class="global-container c-cuenta-cab">
+                <span class="c-fino">Tu cuenta</span>
+                <h1>Hola, <span id="acct-greet"></span></h1>
+                <p class="c-dek" id="acct-dek">Gracias por ser parte de 421.</p>
+                <span class="c-cuenta-estado" id="acct-status">Suscripci&oacute;n activa</span>
               </div>
+            </section>
 
-              <div class="acct-field" data-field="email">
-                <div class="acct-field-static">
-                  <span class="acct-field-label">Email</span>
-                  <span class="acct-field-value" id="val-email">&mdash;</span>
-                  <button class="acct-field-edit" data-edit="email">cambiar</button>
-                </div>
-                <form class="acct-field-form" id="form-email">
-                  <input type="email" id="input-email" autocomplete="email" placeholder="tu@email.com">
-                  <div class="acct-field-row">
-                    <button type="submit" class="btn-pill-sm">Enviar confirmaci&oacute;n</button>
-                    <button type="button" class="acct-field-cancel" data-cancel>Cancelar</button>
-                  </div>
-                  <p class="acct-field-hint">Te mandamos un link a la nueva direcci&oacute;n para confirmar el cambio.</p>
-                </form>
-                <div class="acct-field-msg" data-msg="email"></div>
-              </div>
-
-              <!-- Newsletters (inline, sin modal) -->
-              <div class="acct-field acct-newsletters" id="acct-newsletters" style="display:none;">
-                <span class="acct-field-label" style="display:block; margin-bottom:.7rem;">Emails de 421</span>
-                <div id="newsletter-list"></div>
-                <div class="acct-field-msg" data-msg="nl"></div>
-              </div>
-
-
-              <!-- Mis lecturas: para cualquier miembro logueado, pague o no -->
-              <div class="account-app-link" style="margin-top: 1.6rem;">
-                <a href="/es/mis-lecturas/" class="account-app-btn">
-                  <span class="account-app-icon">&#x1F4D6;</span>
-                  <span class="account-app-text">
-                    <strong>Mis lecturas</strong>
-                    <small>Retom&aacute; donde dejaste y mir&aacute; lo que ya le&iacute;ste</small>
-                  </span>
-                  <span class="account-app-arrow">&rarr;</span>
-                </a>
-              </div>
-
-              <!-- PAID block -->
-              <div id="block-paid" style="display:none;">
-
-                <!-- El Concilio: fecha y link de Meet a mano, actualizar cada mes (y CONCILIO_DETALLES en emails-automaticos.js) -->
-                <div class="concilio">
-                  <div class="concilio-head">
-                    <p class="account-section-title" style="margin:0;">El Concilio</p>
-                    <span class="concilio-badge">Mensual</span>
-                  </div>
-                  <p class="account-desc">Videollamada mensual por Google Meet, de alrededor de una hora. Exclusiva para suscriptores, no queda grabada.</p>
-                  <a class="concilio-next" id="concilio-next" href="https://meet.google.com/joj-vrcy-swr" target="_blank" rel="noopener">
-                    <div class="concilio-meta">
-                      <p class="concilio-title">Pr&oacute;ximo Concilio</p>
-                      <p class="concilio-date"><span class="concilio-live">Viernes 18/9 &middot; 20:30</span> (hora de Argentina) &middot; entrar a la videollamada</p>
+            <div class="global-container c-cuenta-grid">
+              <div class="c-col">
+                <!-- PAID block -->
+                <div id="block-paid" style="display:none;">
+                  <div class="c-caja acento">
+                    <span class="c-fino">Tu suscripci&oacute;n</span>
+                    <h2>Suscripci&oacute;n de 421</h2>
+                    <div class="c-acciones">
+                      <a class="c-btn lleno" id="acct-tarjeta" href="https://www.mercadopago.com.ar/subscriptions" target="_blank" rel="noopener">Actualizar tarjeta</a>
                     </div>
-                  </a>
-                </div>
+                    <p class="c-nota">Para pasar al plan anual, cambiar el medio de pago o cualquier otra cosa, escribinos a <a href="mailto:admin@421.news">admin@421.news</a>.</p>
+                  </div>
+
+                  <!-- El Concilio: fecha y link de Meet a mano, actualizar cada mes (y CONCILIO_DETALLES en emails-automaticos.js) -->
+                  <div class="c-caja concilio">
+                    <span class="c-fino">El Concilio · mensual</span>
+                    <a class="concilio-next" id="concilio-next" href="https://meet.google.com/joj-vrcy-swr" target="_blank" rel="noopener">
+                      <p class="concilio-date"><span class="concilio-live">Viernes 18/9 &middot; 20:30</span> (hora de Argentina) &middot; entrar a la videollamada</p>
+                    </a>
+                    <p class="c-nota">Videollamada mensual con Juan Ruocco por Google Meet, de alrededor de una hora. Exclusiva para suscriptores, no queda grabada.</p>
+                  </div>
                 <script>
                   // Próximos Concilios: se muestra el primero que no terminó. Mismo dato que
                   // CONCILIO_DETALLES en scripts/webhook-hreflang/emails-automaticos.js.
@@ -117,69 +64,109 @@
                   })();
                 </script>
 
-                <div class="account-app-link" style="margin-top: 1.6rem;">
-                  <a href="https://mtg.421.news" target="_blank" rel="noopener" class="account-app-btn">
-                    <span class="account-app-icon">&#x1F0CF;</span>
-                    <span class="account-app-text">
-                      <strong>MTG Collection</strong>
-                      <small>Tu colecci&oacute;n de cartas Magic</small>
-                    </span>
-                    <span class="account-app-arrow">&rarr;</span>
-                  </a>
+                  <div class="c-caja">
+                    <span class="c-fino">Tu revista</span>
+                    <p class="c-nota" style="margin-top:8px">Con tu suscripci&oacute;n ten&eacute;s la revista del mes apenas sale y todos los n&uacute;meros en EPUB.</p>
+                    <div class="c-acciones"><a class="c-btn" href="/es/revista-421/">Ver las revistas</a></div>
+                  </div>
                 </div>
 
-                <p class="account-section-title">Tu suscripci&oacute;n</p>
-                <p class="account-desc">Para actualizar la tarjeta, entr&aacute; al panel de tu proveedor:</p>
-                <div class="account-options">
-                  <a href="https://www.mercadopago.com.ar/subscriptions" target="_blank" rel="noopener" class="btn-solid" style="text-align:center; text-decoration:none;">
-                    MercadoPago (pesos argentinos)
-                  </a>
-                  <button class="btn-solid" onclick="window.location.hash='#/portal/account';">
-                    Stripe (tarjeta internacional)
-                  </button>
+                <!-- FREE block -->
+                <div id="block-free" style="display:none;">
+                  <div class="c-caja acento">
+                    <span class="c-fino">Suscribite</span>
+                    <h2>Las notas de 421 no tienen paywall</h2>
+                    <p class="c-nota">Y a cada colaborador se le paga por su trabajo. Con tu suscripci&oacute;n, adem&aacute;s:</p>
+                    <ul class="c-beneficios">
+                      <li>La revista del mes, apenas sale</li>
+                      <li>Todas las revistas en EPUB</li>
+                      <li>Comentarios en las notas</li>
+                      <li>El Concilio, una charla por mes con Juan Ruocco</li>
+                      <li>La app de colecci&oacute;n de Magic</li>
+                    </ul>
+                    <div class="c-acciones"><a href="/es/suscribite/" class="c-btn lleno">Suscribite</a></div>
+                  </div>
+                  <div class="c-caja">
+                    <span class="c-fino">Tus revistas</span>
+                    <p class="c-nota" style="margin-top:8px">Con tu cuenta pod&eacute;s descargar los n&uacute;meros anteriores en PDF. El &uacute;ltimo es para suscriptores.</p>
+                    <div class="c-acciones"><a class="c-btn" href="/es/revista-421/">Ver las revistas</a></div>
+                  </div>
                 </div>
-                <p class="account-desc" style="margin-top: 1rem;">&iquest;Quer&eacute;s cambiar de plan (mensual/anual) o de m&eacute;todo de pago, o necesit&aacute;s ayuda? Escribinos a <a href="mailto:admin@421.news" style="color:var(--amarillo);">admin@421.news</a> y lo resolvemos.</p>
               </div>
 
-              <!-- FREE block -->
-              <div id="block-free" style="display:none;">
-                <p class="account-section-title" style="margin-top: 1.6rem;">Suscribite</p>
-                <p class="account-desc">Acced&eacute; a la revista un mes antes y en EPUB, comentarios, concilio mensual y la app de Magic.</p>
-                <a href="/es/suscribite/" class="btn-gradient" style="display:block; text-align:center; text-decoration:none;">
-                  Suscribite
-                </a>
-                <p class="account-help" style="margin-top: 1.2rem;">&iquest;Necesit&aacute;s ayuda? Escrib&iacute;nos a <a href="mailto:admin@421.news">admin@421.news</a></p>
-              </div>
+              <div class="c-col">
+                <div class="c-caja">
+                  <span class="c-fino">Tus datos</span>
+                  <div class="acct-field" data-field="name">
+                    <div class="acct-field-static">
+                      <span class="acct-field-label">Nombre</span>
+                      <span class="acct-field-value" id="val-name">&mdash;</span>
+                      <button class="acct-field-edit" data-edit="name">Editar</button>
+                    </div>
+                    <form class="acct-field-form" id="form-name">
+                      <input type="text" id="input-name" autocomplete="name" placeholder="Tu nombre" aria-label="Nombre">
+                      <div class="acct-field-row">
+                        <button type="submit" class="c-btn lleno">Guardar</button>
+                        <button type="button" class="c-btn" data-cancel>Cancelar</button>
+                      </div>
+                    </form>
+                    <div class="acct-field-msg" data-msg="name" role="status"></div>
+                  </div>
 
-              <button class="btn-outline account-logout" data-logout style="margin-top: 1.5rem;">
-                Cerrar sesi&oacute;n
-              </button>
+                  <div class="acct-field" data-field="email">
+                    <div class="acct-field-static">
+                      <span class="acct-field-label">Email</span>
+                      <span class="acct-field-value" id="val-email">&mdash;</span>
+                      <button class="acct-field-edit" data-edit="email">Cambiar</button>
+                    </div>
+                    <form class="acct-field-form" id="form-email">
+                      <input type="email" id="input-email" autocomplete="email" placeholder="tu@email.com" aria-label="Email nuevo">
+                      <div class="acct-field-row">
+                        <button type="submit" class="c-btn lleno">Enviar confirmaci&oacute;n</button>
+                        <button type="button" class="c-btn" data-cancel>Cancelar</button>
+                      </div>
+                      <p class="acct-field-hint">Te mandamos un link a la nueva direcci&oacute;n para confirmar el cambio.</p>
+                    </form>
+                    <div class="acct-field-msg" data-msg="email" role="status"></div>
+                  </div>
+                </div>
+
+                <!-- Newsletters (inline, sin modal) -->
+                <div class="c-caja acct-newsletters" id="acct-newsletters" style="display:none;">
+                  <span class="c-fino">Emails de 421</span>
+                  <div id="newsletter-list"></div>
+                  <div class="acct-field-msg" data-msg="nl" role="status"></div>
+                </div>
+
+                <div class="c-caja">
+                  <span class="c-fino">Accesos</span>
+                  <a href="/es/mis-lecturas/" class="c-acceso"><div><b>Mis lecturas</b><small>Retom&aacute; donde dejaste y mir&aacute; lo que ya le&iacute;ste</small></div><span aria-hidden="true">›</span></a>
+                  <a href="https://mtg.421.news" target="_blank" rel="noopener" class="c-acceso" id="acceso-mtg" hidden><div><b>MTG Collection</b><small>Tu colecci&oacute;n de cartas Magic</small></div><span aria-hidden="true">›</span></a>
+                </div>
+
+                <div class="c-caja c-salir">
+                  <p class="c-nota" style="margin:0">&iquest;Necesit&aacute;s ayuda? Escribinos a <a href="mailto:admin@421.news">admin@421.news</a></p>
+                  <button class="c-btn account-logout" data-logout>Salir</button>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- NOT LOGGED IN -->
           <div id="account-anon" style="display: none;">
-            <div class="sub-hero">
-              <h1 class="sub-hero-title">Mi cuenta</h1>
-              <p class="sub-hero-subtitle">Ingres&aacute; tu email y te mandamos un link para entrar. Sin contrase&ntilde;a.</p>
-            </div>
-            <hr class="sub-gradient-divider">
-
-            <div class="sub-card" style="max-width: 480px;">
-              <form id="anon-login-form" class="inline-login open" style="margin-top:0;">
-                <input type="email" id="anon-login-email" placeholder="tu@email.com" required autocomplete="email">
-                <button type="submit" class="btn-gradient" id="anon-login-submit">Enviar link de acceso</button>
-                <div class="login-msg" id="anon-login-msg"></div>
+            <div class="c-login">
+              <span class="c-fino">Tu cuenta</span>
+              <h1>Mi cuenta</h1>
+              <p class="c-dek">Ingres&aacute; tu email y te mandamos un link para entrar. Sin contrase&ntilde;a.</p>
+              <form id="anon-login-form">
+                <input type="email" id="anon-login-email" placeholder="tu@email.com" required autocomplete="email" aria-label="Email">
+                <button type="submit" class="c-btn lleno" id="anon-login-submit">Envi&aacute; el link de acceso</button>
+                <div class="login-msg" id="anon-login-msg" role="status"></div>
               </form>
-
-              <div class="free-tier-link">
-                <p>&iquest;No ten&eacute;s cuenta?</p>
-                <a href="/es/suscribite/" class="btn-outline" style="text-decoration:none;">Registrate</a>
-              </div>
+              <p class="c-meta" style="margin-top:18px">&iquest;No ten&eacute;s cuenta? <a href="/es/suscribite/">Registrate gratis</a></p>
             </div>
           </div>
 
-        </div>
       </div>
 
       {{> "site-footer"}}
@@ -206,7 +193,15 @@
       document.getElementById('input-name').value = name;
       document.getElementById('input-email').value = email;
       var hasPaid = member.paid || (member.subscriptions && member.subscriptions.length > 0);
-      document.getElementById('acct-status').textContent = hasPaid ? 'Suscripción activa' : 'Cuenta gratuita';
+      document.getElementById('acct-status').textContent = hasPaid ? 'Suscripción activa' : 'Cuenta gratis';
+      document.getElementById('acct-dek').textContent = hasPaid ? 'Gracias por bancar 421. Tu suscripción es lo que nos deja pagarle a cada persona que escribe.' : 'Gracias por ser parte de 421.';
+      document.getElementById('acceso-mtg').hidden = !hasPaid;
+      // Un solo botón para la tarjeta: Stripe si tiene una suscripción paga ahí; si no, paga por MercadoPago.
+      var stripe = (member.subscriptions || []).some(function(s) { return s.price && s.price.amount > 0 && s.status !== 'canceled'; });
+      if (stripe) {
+        var t = document.getElementById('acct-tarjeta');
+        t.removeAttribute('target'); t.href = '#/portal/account';
+      }
       document.getElementById('block-paid').style.display = hasPaid ? '' : 'none';
       document.getElementById('block-free').style.display = hasPaid ? 'none' : '';
 
@@ -219,7 +214,7 @@
           if (!nls.length) return;
           document.getElementById('newsletter-list').innerHTML = nls.map(function(n) {
             var checked = subIds.indexOf(n.id) !== -1 ? ' checked' : '';
-            return '<label class="nl-row"><input type="checkbox" data-nl-id="' + n.id + '"' + checked + '><span class="nl-name">' + n.name + '</span></label>';
+            return '<label class="c-switch"><span class="nl-name">' + n.name + '</span><input type="checkbox" role="switch" data-nl-id="' + n.id + '"' + checked + '><span class="switch" aria-hidden="true"></span></label>';
           }).join('');
           document.getElementById('acct-newsletters').style.display = '';
         })
