@@ -536,3 +536,5 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .pitch-category-name { color: var(--ink) !important; font-weight: 900 !important; }
 .pitch-form-badge { background: var(--acc) !important; color: var(--acc-txt) !important; border-radius: 999px !important; }
 .pitch-iframe-container { border-radius: 16px !important; border: 1.5px solid var(--linea) !important; }
+/* Explorar: sólo en compu (el explorador flotante no existe debajo de 1024px). */
+@media (max-width: 1023px) { [data-explorar], #nav-explore-btn { display: none !important; } }

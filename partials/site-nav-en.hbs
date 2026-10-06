@@ -37,6 +37,7 @@
           <img src='{{asset "images/moon.svg"}}' class="is-moon" alt="Dark mode" />
           <img src='{{asset "images/sun.svg"}}' class="is-sun" alt="Light mode" style="display:none;" />
         </button>
+        <a href="#/portal/signin" data-portal="signin" class="nav-icon-btn nav-cuenta" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg></a>
       </div>
     </nav>
 
@@ -52,10 +53,7 @@
         <img src='{{asset "images/frame-2.svg"}}' alt="421" />
       </a>
       <div class="nav-mobile-right">
-        <button id="mode-switch-mobile" class="nav-icon-btn" aria-label="Toggle theme">
-          <img src='{{asset "images/moon.svg"}}' class="is-moon-m" alt="" />
-          <img src='{{asset "images/sun.svg"}}' class="is-sun-m" alt="" style="display:none;" />
-        </button>
+        <a href="#/portal/signin" data-portal="signin" class="nav-icon-btn nav-cuenta" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg></a>
         <button class="nav-icon-btn" data-ghost-search aria-label="Search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
@@ -75,6 +73,7 @@
     <a href="/en/magazine/">Magazine</a>
     <a href="/en/podcast/">Podcast</a>
     <a href="/en/pitch-us/">Pitch us</a>
+    <a href="#" class="nav-mobile-tema" data-tema-toggle>Light / dark mode</a>
     <a href="/en/subscribe/" class="nav-mobile-subscribe" onclick="if(typeof gtag==='function')gtag('event','nav_subscribe_click',{event_category:'engagement',event_label:location.pathname});">Subscribe</a>
   </nav>
 </header>
@@ -113,18 +112,30 @@
       }
     });
 
-    // Logged-in: the "Subscribe" button becomes the account entry
+    // Account (redesign C): when signed in the icon becomes a circle with the initial and links to the account.
+    // "Subscribe" stays for free members and is hidden only for paying ones (paid = Stripe, comped = Mercado Pago).
     fetch('/members/api/member/', { credentials: 'same-origin' })
       .then(function(r) { return (!r.ok || r.status === 204) ? null : r.json(); })
       .then(function(member) {
         if (!member) return;
-        document.querySelectorAll('.nav-subscribe-btn, .nav-mobile-subscribe').forEach(function(btn) {
-          btn.textContent = 'My session';
-          btn.setAttribute('href', '/en/my-subscription/');
-          btn.removeAttribute('onclick');
+        var inicial = ((member.name || member.email || '?').trim().charAt(0) || '?').toUpperCase();
+        document.querySelectorAll('.nav-cuenta').forEach(function(a) {
+          a.classList.add('con-sesion');
+          a.removeAttribute('data-portal');
+          a.setAttribute('href', '/en/my-subscription/');
+          a.setAttribute('aria-label', 'Your account');
+          a.textContent = inicial;
         });
+        if (member.status === 'paid' || member.status === 'comped') {
+          document.querySelectorAll('.nav-subscribe-btn, .nav-mobile-subscribe').forEach(function(btn) { btn.style.display = 'none'; });
+        }
       })
       .catch(function() {});
+
+    // Mobile (redesign C): the theme switch lives in the menu and clicks the desktop button.
+    document.querySelectorAll('[data-tema-toggle]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); var d = document.getElementById('mode-switch'); if (d) d.click(); });
+    });
 
     // Sync mobile mode-switch with desktop
     var mobileSwitch = document.getElementById('mode-switch-mobile');

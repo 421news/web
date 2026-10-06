@@ -346,6 +346,10 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
     <link rel="stylesheet" href="{{asset "css/mis-lecturas.css"}}" media="print" onload="this.media='all'">
     <script src="{{asset "js/mis-lecturas.js"}}" defer></script>
     {{/if}}
+    {{!-- Explorador de archivos (rediseño C): sólo como ventana flotante desde Más+, y sólo en compu.
+         Ya no se incluye al pie de cada página: window-manager.js lo clona de estos templates. --}}
+    <template id="fb-fuente-es">{{> "file-browser"}}</template>
+    <template id="fb-fuente-en">{{> "file-browser-en"}}</template>
     <script>
     if (window.innerWidth >= 1024) {
       var s = document.createElement('script');

@@ -37,15 +37,14 @@
     if (!isDesktop) return;
     document.body.classList.add('wm-desktop');
 
-    // Nav bar "Explorar" button triggers file browser
-    var navExplore = document.getElementById('nav-explore-btn');
-    if (navExplore) {
-      navExplore.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        WM.openFileBrowser();
-      });
-    }
+    // "Explorar" de Más+ y cualquier [data-explorar] (p. ej. "Explorar todo" en los tags) abren el explorador.
+    document.addEventListener('click', function(e) {
+      var t = e.target.closest && e.target.closest('#nav-explore-btn, [data-explorar]');
+      if (!t) return;
+      e.preventDefault();
+      e.stopPropagation();
+      WM.openFileBrowser();
+    });
   }
 
   // ---- Create Window (shell only) ----
@@ -146,7 +145,11 @@
 
   // ---- Open File Browser (single window, in-window navigation) ----
   WM.openFileBrowser = function() {
-    var sourceWindow = document.querySelector('.fb-window');
+    // Rediseño C: el explorador ya no va al pie de cada página. Vive una sola vez en
+    // default.hbs, dentro de un <template> por idioma (no se pinta ni se lee), y se clona de ahí.
+    var lang = window.location.pathname.indexOf('/es/') === 0 ? 'es' : 'en';
+    var tpl = document.getElementById('fb-fuente-' + lang) || document.getElementById('fb-fuente-es');
+    var sourceWindow = tpl && tpl.content ? tpl.content.querySelector('.fb-window') : document.querySelector('.fb-window');
     if (!sourceWindow) return;
 
     var baseTitle = isEnglish ? '421 — File Browser' : '421 — Explorador de archivos';

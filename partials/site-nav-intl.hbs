@@ -27,6 +27,7 @@
           <img src='{{asset "images/moon.svg"}}' class="is-moon" alt="Dark mode" />
           <img src='{{asset "images/sun.svg"}}' class="is-sun" alt="Light mode" style="display:none;" />
         </button>
+        <a href="#/portal/signin" data-portal="signin" class="nav-icon-btn nav-cuenta" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg></a>
       </div>
     </nav>
 
@@ -42,10 +43,7 @@
         <img src='{{asset "images/frame-2.svg"}}' alt="421" />
       </a>
       <div class="nav-mobile-right">
-        <button id="mode-switch-mobile" class="nav-icon-btn" aria-label="Toggle theme">
-          <img src='{{asset "images/moon.svg"}}' class="is-moon-m" alt="" />
-          <img src='{{asset "images/sun.svg"}}' class="is-sun-m" alt="" style="display:none;" />
-        </button>
+        <a href="#/portal/signin" data-portal="signin" class="nav-icon-btn nav-cuenta" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg></a>
         <button class="nav-icon-btn" data-ghost-search aria-label="Search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
@@ -62,6 +60,7 @@
     <a href="/" class="intl-nav-link" data-path="/tag/real-life/">Real life</a>
     <a href="/es/rutas/" class="intl-nav-link" data-path="/rutas/">Routes</a>
     <a href="/es/canon/" class="intl-nav-link" data-path="/canon/">Canon</a>
+    <a href="#" class="nav-mobile-tema" data-tema-toggle>Light / dark mode</a>
     <a href="/" class="nav-mobile-subscribe intl-nav-link" data-path="/subscribe/" onclick="if(typeof gtag==='function')gtag('event','nav_subscribe_click',{event_category:'engagement',event_label:location.pathname});">Subscribe</a>
   </nav>
 </header>
@@ -130,19 +129,30 @@
       }
     });
 
-    // Logged-in: the "Subscribe" button becomes the account entry
-    // (no per-lang account page → English account page as fallback)
-    var sessionLabel = { en:'My session', pt:'Minha sessão', fr:'Ma session', tr:'Oturumum', zh:'我的账户', ja:'マイアカウント', ko:'내 계정' };
+    // Account (redesign C): same as ES/EN. No per-language account page, so it links to the English one.
+    var accountLabel = { en:'Your account', pt:'Sua conta', fr:'Votre compte', tr:'Hesab\u0131n\u0131z', zh:'\u6211\u7684\u8d26\u6237', ja:'\u30de\u30a4\u30a2\u30ab\u30a6\u30f3\u30c8', ko:'\ub0b4 \uacc4\uc815' };
+    var signinLabel = { en:'Sign in', pt:'Entrar', fr:'Se connecter', tr:'Giri\u015f yap', zh:'\u767b\u5f55', ja:'\u30ed\u30b0\u30a4\u30f3', ko:'\ub85c\uadf8\uc778' };
+    var themeLabel = { en:'Light / dark mode', pt:'Modo claro / escuro', fr:'Mode clair / sombre', tr:'A\u00e7\u0131k / koyu mod', zh:'\u6d45\u8272 / \u6df1\u8272\u6a21\u5f0f', ja:'\u30e9\u30a4\u30c8 / \u30c0\u30fc\u30af', ko:'\ub77c\uc774\ud2b8 / \ub2e4\ud06c \ubaa8\ub4dc' };
+    document.querySelectorAll('.nav-cuenta').forEach(function(a) { a.setAttribute('aria-label', signinLabel[navLang] || signinLabel.en); });
+    document.querySelectorAll('[data-tema-toggle]').forEach(function(a) {
+      a.textContent = themeLabel[navLang] || themeLabel.en;
+      a.addEventListener('click', function (e) { e.preventDefault(); var d = document.getElementById('mode-switch'); if (d) d.click(); });
+    });
     fetch('/members/api/member/', { credentials: 'same-origin' })
       .then(function(r) { return (!r.ok || r.status === 204) ? null : r.json(); })
       .then(function(member) {
         if (!member) return;
-        document.querySelectorAll('.nav-subscribe-btn, .nav-mobile-subscribe').forEach(function(btn) {
-          btn.textContent = sessionLabel[navLang] || sessionLabel.en;
-          btn.removeAttribute('data-path');
-          btn.setAttribute('href', '/en/my-subscription/');
-          btn.removeAttribute('onclick');
+        var inicial = ((member.name || member.email || '?').trim().charAt(0) || '?').toUpperCase();
+        document.querySelectorAll('.nav-cuenta').forEach(function(a) {
+          a.classList.add('con-sesion');
+          a.removeAttribute('data-portal');
+          a.setAttribute('href', '/en/my-subscription/');
+          a.setAttribute('aria-label', accountLabel[navLang] || accountLabel.en);
+          a.textContent = inicial;
         });
+        if (member.status === 'paid' || member.status === 'comped') {
+          document.querySelectorAll('.nav-subscribe-btn, .nav-mobile-subscribe').forEach(function(btn) { btn.style.display = 'none'; });
+        }
       })
       .catch(function() {});
 
