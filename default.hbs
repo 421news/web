@@ -38,8 +38,8 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
     {{/is}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}
     <link href='https://fonts.googleapis.com' rel='preconnect' />
     <link href='https://fonts.gstatic.com' rel='preconnect' crossorigin='anonymous' />
-    <link rel='preload' as='style' href='https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,700;1,400;1,800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap' onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link href='https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,700;1,400;1,800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap' rel='stylesheet' /></noscript>
+    <link rel='preload' as='style' href='https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap' onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href='https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap' rel='stylesheet' /></noscript>
 {{#unless @site.icon}}<link
         href='{{asset "images/favicon.svg"}}'
         rel='shortcut icon'
@@ -104,14 +104,15 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
     <link href='{{asset "css/globals.css"}}' rel='stylesheet' />
     <link href='{{asset "css/site-nav.css"}}' rel='stylesheet' />
     <link href='{{asset "css/index.css"}}' rel='stylesheet' />
+    {{!-- Rediseño C: light-mode pasa a cargarse antes (sincrónico) para que c-base.css, que va último, le gane siempre. --}}
+    <link href='{{asset "css/light-mode.css"}}' rel='stylesheet' />
+    <link href='{{asset "css/c-base.css"}}' rel='stylesheet' />
     {{!-- Non-critical CSS (async) --}}
-    <link rel='preload' as='style' href='{{asset "css/light-mode.css"}}' onload="this.onload=null;this.rel='stylesheet'" />
     <link rel='preload' as='style' href='{{asset "css/progress-bar.css"}}' onload="this.onload=null;this.rel='stylesheet'" />
     <link rel='preload' as='style' href='{{asset "css/file-browser.css"}}' onload="this.onload=null;this.rel='stylesheet'" />
     {{!-- Print stylesheet: solo se aplica al imprimir, no afecta pantalla --}}
     <link href='{{asset "css/print.css"}}' rel='stylesheet' media='print' />
     <noscript>
-      <link href='{{asset "css/light-mode.css"}}' rel='stylesheet' />
       <link href='{{asset "css/progress-bar.css"}}' rel='stylesheet' />
       <link href='{{asset "css/file-browser.css"}}' rel='stylesheet' />
     </noscript>
@@ -143,7 +144,9 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
     <script src="{{asset "js/focal-points.js"}}" defer></script>
   </head>
   <body class='{{body_class}}'>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
     {{{body}}}
+    <script>(function(){var m=document.querySelector('main');if(m&&!m.id){m.id='contenido';m.tabIndex=-1;}})();</script>
 
     {{> "sticky-subscribe-mobile-button"}}
     <script>

@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Rediseño C · base (rama rediseno-c). Se carga AL FINAL, después de index.css,
+   light-mode.css y site-nav.css: pisa lo viejo con el sistema de C sin tener que
+   reescribir todo de una. Las próximas etapas reemplazan componente por componente.
+   Referencia: mockups/rediseno-sitio-web-completo.html y rediseno-sitio-web.md.
+   ========================================================================== */
+
+/* ── Tokens ──────────────────────────────────────────────────────────────── */
+:root {
+  --bg: var(--negro); --bg2: #232323; --bg3: #2b2b2b;
+  --ink: var(--crema); --suave: #cfc9be; --muted: #a39c90; --linea: #2e2e2e;
+  --acc: var(--amarillo); --acc-txt: var(--negro);
+  --verde-texto: #0b6450;   /* verde para TEXTO sobre crema: #17a583 da 2,5:1, éste 5,7:1 */
+  --banda: var(--amarillo); --banda-txt: var(--negro); --banda-btn: var(--negro); --banda-btn-txt: var(--amarillo);
+  --rutas-bg: #221f18;
+  --sans: 'Nunito Sans', system-ui, sans-serif;
+  --serif: 'Lora', Georgia, serif;
+  /* Sin degradés: el degradé verde→amarillo pasa a color pleno en todo el theme de una vez. */
+  --gradient-main: linear-gradient(var(--amarillo), var(--amarillo));
+}
+body.light-mode {
+  --bg: var(--crema); --bg2: #dfd9d0; --bg3: #d5cfc5;
+  --ink: var(--negro); --suave: #33302b; --muted: #5d574e; --linea: #cfc8bc;
+  --acc: var(--verde-texto); --acc-txt: var(--crema);
+  --banda: var(--negro); --banda-txt: var(--crema); --banda-btn: var(--amarillo); --banda-btn-txt: var(--negro);
+  --rutas-bg: #e1dbd0;
+  --gradient-main: linear-gradient(var(--verde), var(--verde));
+}
+
+/* ── Saltar al contenido (accesibilidad) ─────────────────────────────────── */
+.saltar { position: absolute; left: 12px; top: -60px; z-index: 1000; background: var(--amarillo); color: var(--negro);
+  font: 800 14px var(--sans); padding: 10px 16px; border-radius: 999px; text-decoration: none; }
+.saltar:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* ── Títulos: sin itálica ni mayúsculas (C). Peso 900 en los títulos de bloque. ── */
+.featured-post-title, .home-featured-title, .post-mhero-title, .hero-mobile-title, .flashy-h1,
+.last-posts-title, .related-title, .home-ruta-title, .rutas-hero-title, .ruta-nombre, .c421-title,
+.post-author-name, .sub-hero-title, .sub-faq h2, .canon-info h3 {
+  font-style: normal !important; text-transform: none !important; letter-spacing: -.015em;
+}
+.featured-post-title, .home-featured-title, .post-mhero-title, .hero-mobile-title, .flashy-h1,
+.last-posts-title, .related-title, .home-ruta-title, .rutas-hero-title, .sub-hero-title, .c421-title { font-weight: 900 !important; }
+/* Itálicas de interfaz fuera (las del cuerpo de la nota, em, quedan). */
+.hero-mobile-author, .hero-mobile-read-button, .hero-mobile-suscribite-button, .footer-slogan, .button, .plain-tags a,
+.mr-num, .mr-meta, .mobile-footer-first-box p, .rutas-hero-subtitle, .ruta-tesis, .canon-reason, .revista-btn-download,
+.pitch-cta-line, .pitch-form-hint, .filter-select, .filter-empty, .c421-empty, .c421-edited, .pc__meta,
+.qe421-quote, .qe421-remate, .sub-hero-subtitle, .rich-text blockquote { font-style: normal !important; }
+
+/* ── El único pill del sistema: el botón ─────────────────────────────────── */
+.btn, .nav-subscribe-btn, .nav-mobile-subscribe, .btn-gradient, .btn-solid, .btn-outline, .btn-pill-sm,
+.hero-mobile-suscribite-button, .hero-mobile-read-button, .revista-btn-download {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 800 13px var(--sans) !important; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  border: 1.5px solid var(--acc) !important; color: var(--acc) !important; background: none !important;
+  border-radius: 999px !important; padding: 10px 20px; cursor: pointer; white-space: nowrap; box-shadow: none !important;
+  transition: background .15s, color .15s;
+}
+.btn:hover, .nav-subscribe-btn:hover, .btn-outline:hover, .btn-pill-sm:hover, .hero-mobile-read-button:hover, .revista-btn-download:hover,
+.btn.lleno, .btn-gradient, .btn-solid, .nav-mobile-subscribe, .hero-mobile-suscribite-button {
+  background: var(--acc) !important; color: var(--acc-txt) !important;
+}
+/* En claro, los rellenos usan el verde de marca con texto negro (el verde oscuro es sólo para texto). */
+body.light-mode .btn:hover, body.light-mode .btn.lleno, body.light-mode .btn-gradient, body.light-mode .btn-solid,
+body.light-mode .nav-mobile-subscribe, body.light-mode .hero-mobile-suscribite-button, body.light-mode .btn-outline:hover,
+body.light-mode .btn-pill-sm:hover, body.light-mode .revista-btn-download:hover {
+  background: var(--verde) !important; border-color: var(--verde) !important; color: var(--negro) !important;
+}
+
+/* ── Barra: negra en los dos temas ───────────────────────────────────────── */
+.site-header, body.light-mode .site-header { background: #111 !important; color: #eae6e1; border-bottom: 1px solid #222; }
+.nav-link, body.light-mode .nav-link { font: 700 15px var(--sans); font-style: normal; text-transform: none; color: #d9d3c7 !important; }
+.nav-link:hover, .nav-link.is-active, body.light-mode .nav-link:hover, body.light-mode .nav-link.is-active { color: #fff !important; }
+.nav-link.is-active::after { background: var(--amarillo) !important; }
+.nav-dropdown-menu, body.light-mode .nav-dropdown-menu { background: #1f1f1f !important; border: 1px solid #333; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+.nav-dropdown-menu a, body.light-mode .nav-dropdown-menu a { color: #eae6e1 !important; font-weight: 700; border-radius: 8px; }
+.nav-dropdown-menu a:hover, body.light-mode .nav-dropdown-menu a:hover { background: #2b2b2b !important; color: #fcd221 !important; }
+/* El botón Suscribite de la barra siempre en amarillo (la barra es negra también en claro). */
+.site-header .nav-subscribe-btn, body.light-mode .site-header .nav-subscribe-btn { border-color: #fcd221 !important; color: #fcd221 !important; background: none !important; padding: 8px 16px; }
+.site-header .nav-subscribe-btn:hover, body.light-mode .site-header .nav-subscribe-btn:hover { background: #fcd221 !important; color: #1a1a1a !important; }
+.nav-icon-btn, body.light-mode .nav-icon-btn { width: 38px; height: 38px; border-radius: 50% !important; border: 1.5px solid #3a3a3a !important; background: none !important; color: #eae6e1 !important; }
+.nav-icon-btn:hover, body.light-mode .nav-icon-btn:hover { border-color: #fcd221 !important; color: #fcd221 !important; }
+body.light-mode .nav-icon-btn svg { stroke: currentColor !important; }
+body.light-mode .nav-icon-btn img { filter: none !important; }
+.nav-mobile, body.light-mode .nav-mobile { background: #111 !important; }
+.nav-mobile a, body.light-mode .nav-mobile a { color: #eae6e1 !important; font: 800 17px var(--sans); border-top: 1px solid #222; }
+.nav-mobile .nav-mobile-subscribe { margin: 16px; border-color: #fcd221 !important; background: #fcd221 !important; color: #1a1a1a !important; }
+/* Cuenta: ícono al final de la barra; con sesión, círculo amarillo con la inicial. */
+.nav-cuenta { text-decoration: none; }
+.nav-cuenta.con-sesion { background: #fcd221 !important; border-color: #fcd221 !important; color: #1a1a1a !important; font: 900 15px var(--sans); }
+@media (max-width: 767px) { .nav-icon-btn { width: 44px; height: 44px; } }   /* tamaño táctil mínimo */
+
+/* ── Pie (negro en los dos temas, en columnas) ───────────────────────────── */
+.pie-c, body.light-mode .pie-c, body.light-mode footer.pie-c { background: #111 !important; color: #cfc9be; border-top: 1px solid #222; font-family: var(--sans); }
+.pie-c .pie-envolt { max-width: 1280px; margin: 0 auto; padding: 56px 48px 40px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 36px; }
+.pie-c .pie-logo svg, .pie-c .pie-logo img { height: 52px; width: auto; color: #eae6e1; }
+.pie-c .pie-lema { font-family: var(--serif); font-size: 17px; line-height: 1.45; margin: 16px 0 20px; color: #eae6e1; }
+.pie-c .pie-lema a { color: inherit; text-decoration: none; }
+.pie-c h2 { margin: 0 0 12px; font: 800 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #fcd221; }
+.pie-c ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pie-c ul a { color: #cfc9be; text-decoration: none; font-size: 15px; }
+.pie-c ul a:hover { color: #fcd221; }
+.pie-c .pie-redes { display: flex; gap: 8px; flex-wrap: wrap; }
+.pie-c .pie-redes a { width: 38px; height: 38px; display: inline-grid; place-items: center; border: 1.5px solid #3a3a3a; border-radius: 50%; color: #eae6e1; }
+.pie-c .pie-redes a:hover { border-color: #fcd221; color: #fcd221; }
+.pie-c .pie-redes svg { width: 17px; height: 17px; }
+.pie-c .pie-legal { border-top: 1px solid #222; }
+.pie-c .pie-legal div { max-width: 1280px; margin: 0 auto; padding: 18px 48px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #8f887c; }
+@media (max-width: 767px) {
+  .pie-c .pie-envolt { grid-template-columns: 1fr 1fr; padding: 40px 18px 28px; gap: 28px; }
+  .pie-c .pie-envolt > :first-child { grid-column: 1 / -1; }
+  .pie-c .pie-legal div { padding: 16px 18px; }
+  .pie-c .pie-redes a { width: 44px; height: 44px; }
+}
+
+/* ── Movimiento reducido ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
