@@ -408,3 +408,41 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 }
 /* Rutas y canon: etiquetas con el acento del tema (amarillo en oscuro, verde de texto en claro). */
 .ruta-number, .canon-tag { color: var(--acc) !important; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+
+/* ── Etapa 4: Suscribite ── */
+.sub-hero-eyebrow { background: none !important; border: 0 !important; padding: 0 !important; font: 800 12px var(--sans) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) !important; }
+.sub-hero-title, .tier-name { font-family: var(--sans) !important; font-style: normal !important; font-weight: 900 !important; color: var(--ink) !important; -webkit-text-fill-color: currentColor; background: none !important; }
+.sub-hero-title { font-size: clamp(44px, 6vw, 72px) !important; letter-spacing: -.02em; line-height: 1 !important; }
+.sub-hero-subtitle { font-family: var(--serif) !important; font-style: normal !important; font-size: 19px !important; line-height: 1.55 !important; color: var(--suave) !important; }
+.sub-hero-subtitle strong { color: var(--ink); }
+.sub-hero-proof { background: none !important; border: 1px solid var(--linea) !important; color: var(--muted) !important; font: 600 13px var(--sans) !important; }
+.sub-gradient-divider { display: none !important; }
+.plan-toggle { background: none !important; border: 1.5px solid var(--linea) !important; border-radius: 999px !important; padding: 4px !important; }
+.plan-toggle-btn { border-radius: 999px !important; font: 800 13px var(--sans) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--ink) !important; background: none !important; }
+.plan-toggle-btn.active { background: var(--acc) !important; color: var(--acc-txt) !important; }
+.toggle-badge { background: var(--ink) !important; color: var(--bg) !important; }
+.tier { background: var(--bg2, #222) !important; border: 1.5px solid var(--linea) !important; border-image: none !important; border-radius: 16px !important; }
+.tier.featured { border-color: var(--acc) !important; }
+.tier-mecenas { border-color: var(--linea) !important; }
+.tier-badge { background: var(--acc) !important; color: var(--acc-txt) !important; font: 800 11px var(--sans) !important; letter-spacing: .1em; }
+.tier-tagline { font-family: var(--serif) !important; font-style: normal !important; color: var(--suave) !important; }
+.tier-price-amount { color: var(--ink) !important; font-family: var(--sans) !important; font-weight: 900 !important; -webkit-text-fill-color: currentColor; background: none !important; }
+.tier-price-period, .plan-price-detail, .tier-fine { color: var(--muted) !important; font-style: normal !important; }
+.tier-includes { color: var(--ink) !important; }
+.tier-benefits li, .tier-benefits li strong { color: var(--ink) !important; }
+.tier-benefits li::before { color: var(--acc) !important; }
+.tier-benefit-featured { background: none !important; border: 0 !important; margin: 0 !important; padding: 0.55rem 0 0.55rem 1.75rem !important; }
+.tier-benefit-featured::before { left: 0 !important; }
+.tier-benefits a { color: var(--ink) !important; text-decoration: underline; text-decoration-color: var(--acc); -webkit-text-fill-color: currentColor; }
+.btn-gradient, .btn-solid { background: var(--acc) !important; color: var(--acc-txt) !important; border: 1.5px solid var(--acc) !important; border-radius: 999px !important; font: 800 13px var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; box-shadow: none !important; }
+.btn-gradient:hover, .btn-solid:hover { filter: brightness(1.08); }
+.btn-outline { background: none !important; color: var(--ink) !important; border: 1.5px solid var(--linea) !important; border-radius: 999px !important; font: 800 13px var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; }
+.btn-outline:hover { background: var(--acc) !important; border-color: var(--acc) !important; color: var(--acc-txt) !important; }
+.btn-ghost, .btn-back, .inline-login-back { color: var(--ink) !important; font-weight: 800 !important; }
+.sub-card, .payment-method-btn { background: var(--bg2, #222) !important; border: 1.5px solid var(--linea) !important; border-radius: 14px !important; }
+.payment-method-btn:hover { border-color: var(--acc) !important; }
+.sub-card-label { color: var(--muted) !important; }
+/* Orden del mockup: Suscribite, Mecenas, Registrate (también en celular). */
+.tier-grid.sub-three > #sub-plan-card { order: 1 !important; }
+.tier-grid.sub-three > #sub-mecenas-card { order: 2 !important; }
+.tier-grid.sub-three > .tier-secondary { order: 3 !important; }
