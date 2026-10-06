@@ -542,3 +542,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 #tag-intl-posts.c-tag-lista { padding-top: 44px; margin-top: 0 !important; }
 .c-sec-cab + .preview-section .pv-huge { padding-top: 0 !important; }
 .c-sec-cab + .preview-section { padding-top: 0 !important; }
+/* Qué es 421 / What is 421: antetítulo como en el resto del sitio */
+.qe421-kicker { font: 800 12px var(--sans) !important; font-style: normal !important; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) !important; -webkit-text-fill-color: currentColor; background: none !important; }
+.qe421-grad { color: var(--acc) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+.qe421-attribution, .qe421-attribution * { color: var(--acc) !important; -webkit-text-fill-color: currentColor !important; }
