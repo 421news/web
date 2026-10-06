@@ -350,6 +350,17 @@ async function handleWebhook(payload) {
     }
   }
 
+  // Al revés: una nota ES que es traducción de una original en inglés (la deja el
+  // traductor EN → ES con su english-version) y cuya EN todavía no apunta a ella.
+  if (lang === 'es') {
+    const enSlug = C.metaValue(post.codeinjection_head, 'english-version');
+    const en = enSlug ? await postPorSlug(enSlug) : null;
+    if (en && C.postLang(en) === 'en' && !C.metaValue(en.codeinjection_head, 'spanish-version')) {
+      await escribirMetaPar(post, en);
+      esPost = await postPorSlug(post.slug);
+    }
+  }
+
   // Solo se busca par por heurística cuando todavía no hay uno registrado. Si ya
   // existe el meta, manda el meta: es la fuente única y no se pisa con un score.
   if (!esPost && (lang === 'es' || lang === 'en')) {
@@ -1150,7 +1161,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.19.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.20.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {

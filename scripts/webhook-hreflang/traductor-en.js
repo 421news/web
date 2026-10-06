@@ -1,11 +1,17 @@
 /**
- * Traductor ES → EN (webhook v2.17.0). Reemplaza al servicio `translate-api`.
+ * Traductor ES ⇄ EN (webhook v2.17.0; EN → ES desde v2.20.0). Reemplaza al servicio `translate-api`.
  *
- * Se dispara solo al publicar una nota en español (POST /webhook/hreflang) y deja
- * la versión en inglés como BORRADOR o PUBLICADA según env TRADUCCION_EN:
+ * Se dispara al programar o publicar una nota y deja la versión en el otro idioma
+ * como BORRADOR o PUBLICADA. Cada dirección tiene su env:
+ *   TRADUCCION_EN (ES → EN) y TRADUCCION_ES (EN → ES), con los valores
  *   off       → no hace nada
  *   borrador  → deja un borrador para revisar (período de prueba, default)
  *   publicar  → la publica directamente
+ *
+ * EN → ES sólo toma notas ORIGINALES en inglés: las que tienen `spanish-version` son
+ * traducciones (del traductor o apareadas por el hreflang) y no se vuelven a traducir.
+ * El borrador en castellano lleva `<meta name="english-version">`: la nota ES es siempre
+ * la base del cluster de hreflang, así que el par se arma desde ahí.
  *
  * Lo que resuelve contra el servicio viejo (lista del equipo, 2026-09-22):
  *   - Traduce el LEXICAL bloque por bloque, no pasa por HTML: no se pierden los
@@ -46,24 +52,38 @@ const PAGINAS_EN = {
   '/es/suscribite/': '/en/subscribe/', '/es/que-es-421/': '/en/what-is-421/',
   '/es/mi-suscripcion/': '/en/my-subscription/', '/es/mis-lecturas/': '/en/my-reading/',
 };
+// Lo mismo al revés, para EN → ES (en los tags gana el primero: resenas, no resena).
+const TAGS_ES = {};
+for (const [es, en] of Object.entries(TAGS_EN)) if (!TAGS_ES[en]) TAGS_ES[en] = es;
+const PAGINAS_ES = Object.fromEntries(Object.entries(PAGINAS_EN).map(([es, en]) => [en, es]));
+const VERTICALES = { en: ['culture', 'tech', 'games', 'real-life'], es: ['cultura', 'tecnologia', 'juegos', 'vida-real'] };
+
+// Todo lo que cambia según la dirección. `metaDestino` va en la traducción y apunta al
+// original; `metaFuente` en el original indica que ya tiene traducción.
+const DIR = {
+  en: { de: 'es', a: 'en', tagDe: 'hash-es', tagA: 'hash-en', env: 'TRADUCCION_EN', idioma: 'English', sufijo: '-en',
+        metaDestino: 'spanish-version', metaFuente: 'english-version', tags: TAGS_EN, paginas: PAGINAS_EN },
+  es: { de: 'en', a: 'es', tagDe: 'hash-en', tagA: 'hash-es', env: 'TRADUCCION_ES', idioma: 'Spanish', sufijo: '-es',
+        metaDestino: 'english-version', metaFuente: 'spanish-version', tags: TAGS_ES, paginas: PAGINAS_ES },
+};
 
 let deps = null;   // { ghostRequest, shouldAutoTranslate, postPorSlug, escribirMetaPar, syncCluster }
 let client = null;
 const enCurso = new Set();
 const historial = [];   // últimas corridas, para GET /
-const modo = () => {
-  const m = String(process.env.TRADUCCION_EN || 'borrador').toLowerCase();
+const modo = (d = DIR.en) => {
+  const m = String(process.env[d.env] || 'borrador').toLowerCase();
   return ['off', 'borrador', 'publicar'].includes(m) ? m : 'borrador';
 };
 
 function init(d) {
   deps = d;
   if (process.env.TRADUCTOR_API_KEY) client = new Anthropic({ apiKey: process.env.TRADUCTOR_API_KEY, maxRetries: 3 });
-  console.log(`[traductor-en] modo=${modo()}${client ? '' : ' (sin TRADUCTOR_API_KEY: apagado)'}`);
+  console.log(`[traductor-en] es→en=${modo(DIR.en)} en→es=${modo(DIR.es)}${client ? '' : ' (sin TRADUCTOR_API_KEY: apagado)'}`);
 }
 
 function estado() {
-  return { modo: modo(), clave: !!client, enCurso: [...enCurso], ultimas: historial.slice(-10) };
+  return { modo: modo(DIR.en), modoEs: modo(DIR.es), clave: !!client, enCurso: [...enCurso], ultimas: historial.slice(-10) };
 }
 
 function registrar(r) {
@@ -185,7 +205,7 @@ function recolectar(root) {
 // ---------------------------------------------------------------------------
 // Links internos
 // ---------------------------------------------------------------------------
-async function armarResolvedor(lexical, htmls) {
+async function armarResolvedor(lexical, htmls, d) {
   const urls = new Set();
   (function walk(n) {
     if (!n || typeof n !== 'object') return;
@@ -194,28 +214,32 @@ async function armarResolvedor(lexical, htmls) {
   })(lexical.root);
   for (const h of htmls) for (const m of String(h).matchAll(/href="([^"]+)"/g)) urls.add(m[1]);
 
-  const mapa = new Map();   // url original → url EN | null (se saca)
+  const mapa = new Map();   // url original → url en el idioma destino | null (se saca)
+  const esIngles = d.a === 'en';
   for (const url of urls) {
     let u;
     try { u = new URL(url, SITE); } catch (e) { mapa.set(url, url); continue; }
     if (!HOSTS.has(u.hostname)) { mapa.set(url, url); continue; }       // externo: igual
     const path = u.pathname.endsWith('/') ? u.pathname : u.pathname + '/';
-    if (path === '/' || path.startsWith('/author/') || path.startsWith('/en/') || path.startsWith('/content/')) { mapa.set(url, url); continue; }
-    if (PAGINAS_EN[path]) { mapa.set(url, SITE + PAGINAS_EN[path] + u.hash); continue; }
-    const tag = path.match(/^\/es\/tag\/([^/]+)\/$/);
+    if (path === '/' || path.startsWith('/author/') || path.startsWith('/content/') || path.startsWith(`/${d.a}/`)) { mapa.set(url, url); continue; }
+    // Las notas en castellano también viven en la raíz (/{slug}/): para EN → ES ya están en el idioma destino.
+    if (!esIngles && !path.startsWith('/en/')) { mapa.set(url, url); continue; }
+    if (d.paginas[path]) { mapa.set(url, SITE + d.paginas[path] + u.hash); continue; }
+    const tag = path.match(new RegExp(`^/${d.de}/tag/([^/]+)/$`));
     if (tag) {
-      const en = TAGS_EN[tag[1]];
-      mapa.set(url, ['culture', 'tech', 'games', 'real-life'].includes(en) ? `${SITE}/en/tag/${en}/` : null);
+      const t = d.tags[tag[1]];
+      mapa.set(url, VERTICALES[d.a].includes(t) ? `${SITE}/${d.a}/tag/${t}/` : null);
       continue;
     }
-    const nota = path.match(/^\/(?:es\/)?([a-z0-9-]+)\/$/);
+    const nota = esIngles ? path.match(/^\/(?:es\/)?([a-z0-9-]+)\/$/) : path.match(/^\/en\/([a-z0-9-]+)\/$/);
     if (!nota) { mapa.set(url, null); continue; }
     try {
-      const es = await deps.postPorSlug(nota[1]);
-      const full = es ? (await deps.ghostRequest('GET', `/ghost/api/admin/posts/${es.id}/`)).posts[0] : null;
-      const enSlug = full && (full.codeinjection_head || '').match(/<meta\s+name="english-version"\s+content="([^"]+)"/i);
-      const en = enSlug ? await deps.postPorSlug(enSlug[1]) : null;
-      mapa.set(url, en && en.status === 'published' ? `${SITE}/en/${en.slug}/${u.hash}` : null);
+      // La nota enlazada → su par por el meta (english-version en la ES, spanish-version en la EN).
+      const orig = await deps.postPorSlug(nota[1]);
+      const full = orig ? (await deps.ghostRequest('GET', `/ghost/api/admin/posts/${orig.id}/`)).posts[0] : null;
+      const par = full && (full.codeinjection_head || '').match(new RegExp(`<meta\\s+name="${d.metaFuente}"\\s+content="([^"]+)"`, 'i'));
+      const dest = par ? await deps.postPorSlug(par[1]) : null;
+      mapa.set(url, dest && dest.status === 'published' ? `${SITE}/${d.a}/${dest.slug}/${u.hash}` : null);
     } catch (e) { mapa.set(url, null); }
   }
   return url => (mapa.has(url) ? mapa.get(url) : url);
@@ -231,18 +255,22 @@ function linksEnHtml(html, resolver) {
 // ---------------------------------------------------------------------------
 // Claude
 // ---------------------------------------------------------------------------
-const SISTEMA = `You translate articles from 421.news, an independent Argentine magazine about culture, technology, games and everyday life, from Spanish into English for its English edition.
+const VOZ = {
+  en: `You translate articles from 421.news, an independent Argentine magazine about culture, technology, games and everyday life, from Spanish into English for its English edition.
 
-Voice: keep the author's register exactly — 421 is essayistic, opinionated, often ironic and colloquial. Render Argentine slang and jokes with natural American English equivalents rather than literal glosses. Keep proper nouns, brand names, usernames and quoted English phrases as they are. When a work (film, book, series, game) has an established English title, use it (e.g. "La revancha de los nerds" → "Revenge of the Nerds"). Do not add notes, explanations, disclaimers or translator's comments.
+Voice: keep the author's register exactly — 421 is essayistic, opinionated, often ironic and colloquial. Render Argentine slang and jokes with natural American English equivalents rather than literal glosses. Keep proper nouns, brand names, usernames and quoted English phrases as they are. When a work (film, book, series, game) has an established English title, use it (e.g. "La revancha de los nerds" → "Revenge of the Nerds"). Do not add notes, explanations, disclaimers or translator's comments.`,
+  es: `You translate articles from 421.news, an independent Argentine magazine about culture, technology, games and everyday life, from English into Spanish for its main Spanish edition.
 
-Markup rules for body segments:
+Voice: write in Rioplatense (Argentine) Spanish, the way 421 is written: voseo ("vos tenés", "fijate"), natural Buenos Aires register, never neutral or Spain Spanish ("vosotros", "ordenador", "móvil", "vale" are wrong; use "computadora", "celular"). Keep the author's register exactly — essayistic, opinionated, often ironic and colloquial — and render English jokes and idioms with natural Argentine equivalents rather than literal glosses. Keep proper nouns, brand names, usernames and technical terms that Argentine readers use in English (gaming, streaming, etc.) as they are. When a work (film, book, series, game) has an established title in Latin America, use it; otherwise keep the original title. Do not add notes, explanations, disclaimers or translator's comments.`,
+};
+const REGLAS = `Markup rules for body segments:
 - A segment may contain <x i="N">…</x>, <a i="N">…</a> and <br/> tags. Translate only the text inside them.
 - Keep every tag with its exact i attribute. You may move text between <x> tags or reorder tags when English word order requires it, but every <x i> and <a i> that appears in the source must appear in the output, and no new i values may be introduced.
 - Keep &lt; &gt; &amp; escaped exactly as in the source.
 - HTML segments (image captions) are plain HTML: keep every tag and attribute unchanged, translate only the visible text.
 Return one translation per input id, same ids.`;
 
-async function llamar(payload, esquema) {
+async function llamar(payload, esquema, d) {
   const stream = client.beta.messages.stream({
     model: MODEL,
     max_tokens: 64000,
@@ -250,7 +278,7 @@ async function llamar(payload, esquema) {
     fallbacks: 'default',
     thinking: { type: 'adaptive' },
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: esquema } },
-    system: SISTEMA,
+    system: `${VOZ[d.a]}\n\n${REGLAS}`,
     messages: [{ role: 'user', content: payload }],
   });
   const msg = await stream.finalMessage();
@@ -274,7 +302,7 @@ const ESQUEMA_META = {
   properties: Object.fromEntries(['title', 'slug', 'custom_excerpt', 'meta_title', 'meta_description', 'og_title', 'og_description', 'twitter_title', 'twitter_description', 'feature_image_alt', 'feature_image_caption'].map(k => [k, { type: 'string' }])),
 };
 
-async function traducirLotes(unidades, uso) {
+async function traducirLotes(unidades, uso, d) {
   const lotes = [];
   let actual = [], chars = 0;
   unidades.forEach((u, i) => {
@@ -286,7 +314,7 @@ async function traducirLotes(unidades, uso) {
   const resultado = new Array(unidades.length);
   for (const lote of lotes) {
     const items = lote.map(i => ({ id: i, kind: unidades[i].tipo === 'inline' ? 'body' : unidades[i].tipo === 'html' ? 'html' : 'plain', text: unidades[i].fuente }));
-    const { data, usage } = await llamar(`Translate these ${items.length} segments into English.\n\n${JSON.stringify(items)}`, ESQUEMA_LOTE);
+    const { data, usage } = await llamar(`Translate these ${items.length} segments into ${d.idioma}.\n\n${JSON.stringify(items)}`, ESQUEMA_LOTE, d);
     uso.push(usage);
     for (const t of data.translations) if (lote.includes(t.id)) resultado[t.id] = t.text;
     const faltan = lote.filter(i => typeof resultado[i] !== 'string');
@@ -303,10 +331,10 @@ function limpiarSlug(s) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/, '');
 }
 
-async function slugLibre(slugEn, esSlug) {
-  let s = limpiarSlug(slugEn) || `${esSlug}-en`;
-  if (s === esSlug) s = `${s}-en`;
-  if (await deps.postPorSlug(s)) s = s.endsWith('-en') ? `${s}-2` : `${s}-en`;
+async function slugLibre(slugNuevo, slugOrig, sufijo = '-en') {
+  let s = limpiarSlug(slugNuevo) || `${slugOrig}${sufijo}`;
+  if (s === slugOrig) s = `${s}${sufijo}`;
+  if (await deps.postPorSlug(s)) s = s.endsWith(sufijo) ? `${s}-2` : `${s}${sufijo}`;
   return s;
 }
 
@@ -319,29 +347,32 @@ async function tagsExistentes() {
   return _tags;
 }
 
-async function tagsEn(esTags) {
+async function tagsDestino(tagsOrig, d) {
   const existen = await tagsExistentes();
   const out = [];
   const push = slug => { if (slug && existen.has(slug) && !out.some(t => t.slug === slug)) out.push({ slug }); };
-  for (const t of esTags) {
+  for (const t of tagsOrig) {
     if (t.slug.startsWith('hash-')) continue;
-    push(TAGS_EN[t.slug]);             // públicos: sólo los que tienen par en inglés
+    push(d.tags[t.slug]);              // públicos: sólo los que tienen par en el otro idioma
   }
-  for (const t of esTags) {
+  for (const t of tagsOrig) {
     if (!t.slug.startsWith('hash-') || t.slug === 'hash-es' || t.slug === 'hash-en') continue;
     push(t.slug);                      // internos: tipo de nota, #canon, #ruta-…
   }
-  out.push({ slug: 'hash-en' });       // el tag de idioma SIEMPRE al final
+  out.push({ slug: d.tagA });          // el tag de idioma SIEMPRE al final
   return out;
 }
 
-async function yaTieneIngles(esPost) {
-  if (/<meta\s+name="english-version"/i.test(esPost.codeinjection_head || '')) return 'la nota ES ya tiene english-version';
-  const d = await deps.ghostRequest('GET', `/ghost/api/admin/posts/?limit=100&order=created_at%20desc&filter=${encodeURIComponent('tag:hash-en+status:[draft,scheduled,published]')}&fields=id,slug,status,title,canonical_url,codeinjection_head`);
+async function yaTraducida(orig, dir) {
+  if (new RegExp(`<meta\\s+name="${dir.metaFuente}"`, 'i').test(orig.codeinjection_head || ''))
+    return dir.a === 'en' ? 'la nota ES ya tiene english-version' : 'la nota EN tiene spanish-version (es una traducción o ya tiene par)';
+  const d = await deps.ghostRequest('GET', `/ghost/api/admin/posts/?limit=100&order=created_at%20desc&filter=${encodeURIComponent(`tag:${dir.tagA}+status:[draft,scheduled,published]`)}&fields=id,slug,status,title,canonical_url,codeinjection_head`);
   const posts = d.posts || [];
   // 1. Un borrador nuestro de antes, o uno ya apareado por el hreflang.
-  const meta = posts.find(p => (p.codeinjection_head || '').includes(`name="spanish-version" content="${esPost.slug}"`));
-  if (meta) return `ya existe ${meta.status} en inglés: ${meta.slug}`;
+  const meta = posts.find(p => (p.codeinjection_head || '').includes(`name="${dir.metaDestino}" content="${orig.slug}"`));
+  if (meta) return `ya existe ${meta.status} en ${dir.a}: ${meta.slug}`;
+  if (dir.a !== 'en') return null;
+  const esPost = orig;
   // 2. 🚨 Una versión del servicio VIEJO (translate-api). No dejaba ninguna marca
   // que la vincule con la nota ES salvo el canonical a 421bn.ghost.io y el slug
   // `{es}-en`. Sin este chequeo se duplican las notas que el equipo ya revisó y
@@ -360,25 +391,28 @@ async function yaTieneIngles(esPost) {
 async function traducir(postId, opts = {}) {
   const forzar = !!opts.forzar, seco = !!opts.seco;
   if (!client) return { ok: false, motivo: 'sin TRADUCTOR_API_KEY' };
-  const m = opts.modo || modo();
-  if (m === 'off' && !seco) return { ok: false, motivo: 'TRADUCCION_EN=off' };
   if (enCurso.has(postId)) return { ok: false, motivo: 'ya en curso' };
   enCurso.add(postId);
   const t0 = Date.now();
   try {
+    // `es` es la nota ORIGINAL, en el idioma que sea (el nombre quedó de cuando sólo se traducía del castellano).
     const es = (await deps.ghostRequest('GET', `/ghost/api/admin/posts/${postId}/?formats=lexical,html&include=tags,authors`)).posts[0];
     if (!es) return { ok: false, motivo: 'no existe' };
     const slugs = (es.tags || []).map(t => t.slug);
-    if (slugs.includes('hash-en') || slugs.some(s => /^hash-(pt|fr|zh|ja|ko|tr)$/.test(s))) return { ok: false, motivo: 'no es una nota en español' };
-    if (!deps.shouldAutoTranslate(es)) return { ok: false, motivo: 'excluida (email, promo, newsletter…)' };
+    if (slugs.some(s => /^hash-(pt|fr|zh|ja|ko|tr)$/.test(s))) return { ok: false, motivo: 'nota intl' };
+    const d = slugs.includes('hash-en') ? DIR.es : DIR.en;
+    const m2 = opts.modo || modo(d);
+    if (m2 === 'off' && !seco) return { ok: false, motivo: `${d.env}=off` };
+    // shouldAutoTranslate descarta las EN de entrada: se le pasa la nota sin el tag de idioma para las otras exclusiones.
+    if (!deps.shouldAutoTranslate({ ...es, tags: (es.tags || []).filter(t => t.slug !== 'hash-en') })) return { ok: false, motivo: 'excluida (email, promo, newsletter…)' };
     if (!forzar) {
-      const ya = await yaTieneIngles(es);
+      const ya = await yaTraducida(es, d);
       if (ya) return { ok: false, motivo: ya };
     }
 
     const lexical = JSON.parse(es.lexical);
     const unidades = recolectar(lexical.root);
-    const resolver = await armarResolvedor(lexical, unidades.filter(u => u.tipo === 'html').map(u => u.fuente).concat(es.feature_image_caption || ''));
+    const resolver = await armarResolvedor(lexical, unidades.filter(u => u.tipo === 'html').map(u => u.fuente).concat(es.feature_image_caption || ''), d);
     const uso = [];
 
     const metaFuente = {
@@ -389,11 +423,11 @@ async function traducir(postId, opts = {}) {
       feature_image_alt: es.feature_image_alt || '', feature_image_caption: es.feature_image_caption || '',
     };
     const { data: meta, usage } = await llamar(
-      `Translate this article metadata into English. Empty fields stay empty. "slug" must be a short, natural English URL slug for the translated title (lowercase words joined by hyphens, no stopword padding). feature_image_caption is HTML: keep its tags.\n\n${JSON.stringify(metaFuente)}`,
-      ESQUEMA_META);
+      `Translate this article metadata into ${d.idioma}. Empty fields stay empty. "slug" must be a short, natural ${d.idioma} URL slug for the translated title (lowercase words joined by hyphens, no accents, no stopword padding). feature_image_caption is HTML: keep its tags.\n\n${JSON.stringify(metaFuente)}`,
+      ESQUEMA_META, d);
     uso.push(usage);
 
-    const traducidas = await traducirLotes(unidades, uso);
+    const traducidas = await traducirLotes(unidades, uso, d);
 
     // Volcar las traducciones en el árbol. Se aplica de atrás para adelante dentro
     // de cada contenedor, así los índices de los tramos siguen valiendo.
@@ -418,14 +452,14 @@ async function traducir(postId, opts = {}) {
       if (u.tipo === 'plano') u.nodo[u.campo] = traducidas[i];
     });
 
-    const slug = await slugLibre(meta.slug, es.slug);
-    const publicar = m === 'publicar';
+    const slug = await slugLibre(meta.slug, es.slug, d.sufijo);
+    const publicar = m2 === 'publicar';
     const post = {
       title: meta.title,
       slug,
       lexical: JSON.stringify(lexical),
       status: publicar ? 'published' : 'draft',
-      tags: await tagsEn(es.tags || []),
+      tags: await tagsDestino(es.tags || [], d),
       authors: (es.authors || []).map(a => ({ id: a.id })),
       featured: !!es.featured,
       visibility: es.visibility || 'public',
@@ -437,22 +471,24 @@ async function traducir(postId, opts = {}) {
       meta_description: (meta.meta_description || '').slice(0, 500) || null,
       og_image: es.og_image || null, og_title: meta.og_title || null, og_description: meta.og_description || null,
       twitter_image: es.twitter_image || null, twitter_title: meta.twitter_title || null, twitter_description: meta.twitter_description || null,
-      codeinjection_head: `<meta name="spanish-version" content="${es.slug}" />`,
+      codeinjection_head: `<meta name="${d.metaDestino}" content="${es.slug}" />`,
     };
     const costo = uso.reduce((s, u) => s + (u.input_tokens || 0) * 5 / 1e6 + (u.output_tokens || 0) * 25 / 1e6, 0);
-    const resumen = { es: es.slug, en: slug, unidades: unidades.length, marcadoRoto: fallidas.length, usd: Math.round(costo * 1000) / 1000, segundos: Math.round((Date.now() - t0) / 1000) };
+    const resumen = { direccion: `${d.de}→${d.a}`, origen: es.slug, destino: slug, es: d.a === 'en' ? es.slug : slug, en: d.a === 'en' ? slug : es.slug, unidades: unidades.length, marcadoRoto: fallidas.length, usd: Math.round(costo * 1000) / 1000, segundos: Math.round((Date.now() - t0) / 1000) };
     if (seco) return { ok: true, seco: true, ...resumen, post, fallidas };
 
     const creado = (await deps.ghostRequest('POST', '/ghost/api/admin/posts/', { posts: [post] })).posts[0];
     if (publicar) {
       // El webhook de publicación lo arma igual; acá se cierra en la misma corrida.
       try {
-        await deps.escribirMetaPar(es, creado);
-        await deps.syncCluster(await deps.postPorSlug(es.slug));
+        // escribirMetaPar(es, en) y el cluster siempre parten de la nota en castellano.
+        const [esP, enP] = d.a === 'en' ? [es, creado] : [creado, es];
+        await deps.escribirMetaPar(esP, enP);
+        await deps.syncCluster(await deps.postPorSlug(esP.slug));
       } catch (e) { console.error(`[traductor-en] hreflang: ${e.message}`); }
     }
     const r = { ok: true, ...resumen, estado: creado.status, id: creado.id, fallidas: fallidas.slice(0, 5) };
-    console.log(`[traductor-en] ✓ ${es.slug} → ${creado.slug} (${creado.status}, ${unidades.length} segmentos, US$${resumen.usd}, ${resumen.segundos}s${fallidas.length ? `, ${fallidas.length} con marcado roto` : ''})`);
+    console.log(`[traductor-en] ✓ ${d.de}→${d.a} ${es.slug} → ${creado.slug} (${creado.status}, ${unidades.length} segmentos, US$${resumen.usd}, ${resumen.segundos}s${fallidas.length ? `, ${fallidas.length} con marcado roto` : ''})`);
     registrar(r);
     return r;
   } catch (e) {
@@ -473,18 +509,21 @@ async function traducir(postId, opts = {}) {
  * 10 minutos más tarde. Es idempotente: la guarda de "ya tiene inglés" lo ataja.
  */
 async function barrer() {
-  if (!client || modo() === 'off') return;
-  try {
-    const hasta = new Date(Date.now() + 120 * 86400 * 1000).toISOString();
-    const desde = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
-    const filtro = `status:[scheduled,published]+tag:hash-es+published_at:>'${desde}'+published_at:<'${hasta}'`;
-    const d = await deps.ghostRequest('GET', `/ghost/api/admin/posts/?limit=20&order=published_at%20asc&fields=id,slug,status&filter=${encodeURIComponent(filtro)}`);
-    for (const p of (d.posts || [])) {
-      const r = await traducir(p.id);
-      if (r.ok) console.log(`[traductor-en] barrido: ${p.slug} → ${r.en}`);
+  if (!client) return;
+  for (const d of [DIR.en, DIR.es]) {
+    if (modo(d) === 'off') continue;
+    try {
+      const hasta = new Date(Date.now() + 120 * 86400 * 1000).toISOString();
+      const desde = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+      const filtro = `status:[scheduled,published]+tag:${d.tagDe}+published_at:>'${desde}'+published_at:<'${hasta}'`;
+      const r0 = await deps.ghostRequest('GET', `/ghost/api/admin/posts/?limit=20&order=published_at%20asc&fields=id,slug,status&filter=${encodeURIComponent(filtro)}`);
+      for (const p of (r0.posts || [])) {
+        const r = await traducir(p.id);
+        if (r.ok) console.log(`[traductor-en] barrido ${d.de}→${d.a}: ${p.slug} → ${r.destino}`);
+      }
+    } catch (e) {
+      console.error(`[traductor-en] barrido ${d.de}→${d.a}: ${e.message}`);
     }
-  } catch (e) {
-    console.error(`[traductor-en] barrido: ${e.message}`);
   }
 }
 
