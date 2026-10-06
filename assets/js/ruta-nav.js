@@ -1,9 +1,10 @@
-// Navegación de rutas dentro de una nota (v3.49.0).
+// Navegación de rutas dentro de una nota (v3.49.0; vista del rediseño C).
 // La carga partials/ruta-nav.hbs SOLO si la nota tiene algún tag interno #ruta-{id}.
 // Pinta tres piezas:
 //   1. la franja entre la cabecera y el texto (#r421-band)
 //   2. la barra fija que la reemplaza cuando la franja sale de pantalla
 //   3. la tarjeta "Seguí la ruta", antes de la tarjeta del autor (#r421-end)
+//   y un panel con todos los textos que abren la cinta, la barra y la tarjeta.
 // Membresía por tag (#ruta-{id}) y orden por rutas.json: la misma fuente que
 // la landing (rutas.js). Si una nota está en dos rutas, gana la que el lector
 // eligió en la landing (sessionStorage), y si no, la primera de rutas.json.
@@ -28,14 +29,14 @@
     var ROUTES_URL = lang === 'en' ? '/en/routes/' : '/' + lang + '/rutas/';
 
     var T = {
-        es: { route: 'Ruta', of: 'Texto {n} de {t}', next: 'Siguiente', prev: 'Anterior', all: 'Ver todas las rutas', short: 'Ver rutas', follow: 'Seguí la ruta', text: 'texto', here: 'Estás acá', done: 'Terminaste la ruta', suggest: 'Te sugerimos la siguiente:' },
-        en: { route: 'Path', of: 'Text {n} of {t}', next: 'Next', prev: 'Previous', all: 'See all paths', short: 'All paths', follow: 'Keep going', text: 'text', here: 'You are here', done: 'You finished the path', suggest: 'Up next:' },
-        pt: { route: 'Rota', of: 'Texto {n} de {t}', next: 'Próximo', prev: 'Anterior', all: 'Ver todas as rotas', short: 'Ver rotas', follow: 'Siga a rota', text: 'texto', here: 'Você está aqui', done: 'Você terminou a rota', suggest: 'Sugerimos a próxima:' },
-        fr: { route: 'Parcours', of: 'Texte {n} sur {t}', next: 'Suivant', prev: 'Précédent', all: 'Voir tous les parcours', short: 'Parcours', follow: 'Continuez le parcours', text: 'texte', here: 'Vous êtes ici', done: 'Vous avez terminé le parcours', suggest: 'Nous vous suggérons le suivant :' },
-        zh: { route: '路线', of: '第 {n} 篇，共 {t} 篇', next: '下一篇', prev: '上一篇', all: '查看所有路线', short: '所有路线', follow: '继续这条路线', text: '第', here: '当前位置', done: '你已读完这条路线', suggest: '推荐下一条：' },
-        ja: { route: 'ルート', of: '{t} 本中 {n} 本目', next: '次へ', prev: '前へ', all: 'すべてのルートを見る', short: 'ルート一覧', follow: 'ルートを続ける', text: '記事', here: '現在地', done: 'ルートを読み終えました', suggest: '次のおすすめ：' },
-        ko: { route: '루트', of: '{t}개 중 {n}번째', next: '다음', prev: '이전', all: '모든 루트 보기', short: '루트 목록', follow: '루트 계속하기', text: '글', here: '현재 위치', done: '루트를 완주했습니다', suggest: '다음 추천:' },
-        tr: { route: 'Rota', of: '{t} yazıdan {n}.', next: 'Sonraki', prev: 'Önceki', all: 'Tüm rotaları gör', short: 'Rotalar', follow: 'Rotaya devam et', text: 'yazı', here: 'Buradasınız', done: 'Rotayı bitirdiniz', suggest: 'Sıradaki öneri:' }
+        es: { route: 'Ruta', of: 'Texto {n} de {t}', next: 'Siguiente', prev: 'Anterior', all: 'Ver todas las rutas', short: 'Ver rutas', follow: 'Seguí la ruta', text: 'texto', here: 'Estás acá', done: 'Terminaste la ruta', suggest: 'Te sugerimos la siguiente:', see: 'Ver la ruta', texts: '{t} textos', last: 'Último texto de la ruta', keep: 'Seguir leyendo', allN: 'Ver los {t} textos', complete: 'completa', start: 'Empezar la ruta' },
+        en: { route: 'Path', of: 'Text {n} of {t}', next: 'Next', prev: 'Previous', all: 'See all paths', short: 'All paths', follow: 'Keep going', text: 'text', here: 'You are here', done: 'You finished the path', suggest: 'Up next:', see: 'See the path', texts: '{t} texts', last: 'Last text of the path', keep: 'Keep reading', allN: 'See all {t} texts', complete: 'complete', start: 'Start the path' },
+        pt: { route: 'Rota', of: 'Texto {n} de {t}', next: 'Próximo', prev: 'Anterior', all: 'Ver todas as rotas', short: 'Ver rotas', follow: 'Siga a rota', text: 'texto', here: 'Você está aqui', done: 'Você terminou a rota', suggest: 'Sugerimos a próxima:', see: 'Ver a rota', texts: '{t} textos', last: 'Último texto da rota', keep: 'Continuar lendo', allN: 'Ver os {t} textos', complete: 'completa', start: 'Começar a rota' },
+        fr: { route: 'Parcours', of: 'Texte {n} sur {t}', next: 'Suivant', prev: 'Précédent', all: 'Voir tous les parcours', short: 'Parcours', follow: 'Continuez le parcours', text: 'texte', here: 'Vous êtes ici', done: 'Vous avez terminé le parcours', suggest: 'Nous vous suggérons le suivant :', see: 'Voir le parcours', texts: '{t} textes', last: 'Dernier texte du parcours', keep: 'Continuer la lecture', allN: 'Voir les {t} textes', complete: 'terminé', start: 'Commencer le parcours' },
+        zh: { route: '路线', of: '第 {n} 篇，共 {t} 篇', next: '下一篇', prev: '上一篇', all: '查看所有路线', short: '所有路线', follow: '继续这条路线', text: '第', here: '当前位置', done: '你已读完这条路线', suggest: '推荐下一条：', see: '查看路线', texts: '共 {t} 篇', last: '本路线最后一篇', keep: '继续阅读', allN: '查看全部 {t} 篇', complete: '已完成', start: '开始这条路线' },
+        ja: { route: 'ルート', of: '{t} 本中 {n} 本目', next: '次へ', prev: '前へ', all: 'すべてのルートを見る', short: 'ルート一覧', follow: 'ルートを続ける', text: '記事', here: '現在地', done: 'ルートを読み終えました', suggest: '次のおすすめ：', see: 'ルートを見る', texts: '全 {t} 本', last: 'ルート最後の記事', keep: '続きを読む', allN: '{t} 本すべて見る', complete: '完了', start: 'ルートを始める' },
+        ko: { route: '루트', of: '{t}개 중 {n}번째', next: '다음', prev: '이전', all: '모든 루트 보기', short: '루트 목록', follow: '루트 계속하기', text: '글', here: '현재 위치', done: '루트를 완주했습니다', suggest: '다음 추천:', see: '루트 보기', texts: '글 {t}개', last: '루트의 마지막 글', keep: '계속 읽기', allN: '글 {t}개 모두 보기', complete: '완료', start: '루트 시작하기' },
+        tr: { route: 'Rota', of: '{t} yazıdan {n}.', next: 'Sonraki', prev: 'Önceki', all: 'Tüm rotaları gör', short: 'Rotalar', follow: 'Rotaya devam et', text: 'yazı', here: 'Buradasınız', done: 'Rotayı bitirdiniz', suggest: 'Sıradaki öneri:', see: 'Rotayı gör', texts: '{t} yazı', last: 'Rotanın son yazısı', keep: 'Okumaya devam et', allN: '{t} yazının hepsi', complete: 'tamamlandı', start: 'Rotaya başla' }
     };
     var t = T[lang] || T.es;
     function of(n, total) { return t.of.replace('{n}', n).replace('{t}', total); }
@@ -61,7 +62,7 @@
     function fetchRutaPosts(id) {
         // Sin `fields`: pisaría el include de tags y hace falta codeinjection_head
         // para ordenar las notas EN (ver canonicalSlug).
-        var url = API_BASE + '/posts/?key=' + CONTENT_KEY + '&include=authors&limit=100&filter=' +
+        var url = API_BASE + '/posts/?key=' + CONTENT_KEY + '&include=authors,tags&limit=100&filter=' +
             encodeURIComponent(appendLangFilter('tag:hash-ruta-' + id));
         return fetch(url).then(function (r) { return r.json(); }).then(function (d) { return d.posts || []; });
     }
@@ -91,41 +92,93 @@
         });
     }
 
-    function steps(posts, cur, rutaId) {
-        return '<span class="r421-steps">' + posts.map(function (p, i) {
-            return '<a href="' + esc(p.url) + '" class="' + (i === cur ? 'cur' : '') + '" title="' + esc(p.title) +
-                '" data-r421="step" data-ruta="' + esc(rutaId) + '">' + (i + 1) + '</a>';
-        }).join('') + '</span>';
+    // Rediseño C: segmentos (uno por texto), cinta bajo la cabecera, barra fija con el avance
+    // del texto actual, panel con la lista y tarjeta "Seguí la ruta" al final.
+    function segs(n, cur, conAvance) {
+        var h = '<span class="r421-segs" role="img" aria-label="' + esc(of(Math.min(cur + 1, n), n)) + '">';
+        for (var i = 0; i < n; i++) {
+            h += '<span class="r421-seg' + (i < cur ? ' leido' : i === cur ? ' actual' : '') + '"' +
+                (i === cur && conAvance ? ' data-avance' : '') + '></span>';
+        }
+        return h + '</span>';
+    }
+
+    var panel = null, panelBtns = [];
+    function panelHtml(ruta, num, posts, cur) {
+        var prev = posts[cur - 1], next = posts[cur + 1];
+        return '<div class="r421-pcab"><span class="r421-k">' + esc(t.route) + ' ' + num + ' · ' + esc(t.texts.replace('{t}', posts.length)) + '</span>' +
+            '<b>' + esc(ruta.nombre) + '</b>' + segs(posts.length, cur) + '</div>' +
+            '<ol>' + posts.map(function (p, i) {
+                var cls = i < cur ? 'leido' : i === cur ? 'actual' : '';
+                return '<li class="' + cls + '"><span class="r421-marca" aria-hidden="true">' + (i < cur ? '✓' : i === cur ? '●' : i + 1) + '</span>' +
+                    (i === cur ? '<span class="r421-tt" aria-current="page">' + esc(p.title) + '</span><small>' + esc(t.here) + '</small>'
+                               : '<a class="r421-tt" href="' + esc(p.url) + '" data-r421="step">' + esc(p.title) + '</a><small>' + (p.reading_time ? p.reading_time + ' min' : '') + '</small>') +
+                    '</li>';
+            }).join('') + '</ol>' +
+            '<div class="r421-ppie">' +
+            (prev ? '<a class="r421-btn" href="' + esc(prev.url) + '" data-r421="prev">' + esc(t.prev) + '</a>' : '<span></span>') +
+            (next ? '<a class="r421-btn lleno" href="' + esc(next.url) + '" data-r421="next">' + esc(t.next) + '</a>'
+                  : '<a class="r421-btn lleno" href="' + ROUTES_URL + '" data-r421="all">' + esc(t.short) + '</a>') + '</div>';
+    }
+    function abrirPanel(btn) {
+        var abrir = panel.hidden;
+        panel.hidden = !abrir;
+        panelBtns.forEach(function (b) { b.setAttribute('aria-expanded', abrir ? 'true' : 'false'); });
+        if (!abrir) return;
+        var r = btn.getBoundingClientRect();
+        panel.style.top = Math.min(r.bottom + 8, window.innerHeight - 120) + 'px';
+        var f = panel.querySelector('a, [aria-current]');
+        if (f && f.focus) f.focus({ preventScroll: true });
+        track('ruta_panel_open', rutaElegida || '');
+    }
+    function armarPanel(ruta, num, posts, cur) {
+        panel = document.createElement('div');
+        panel.className = 'r421-panel';
+        panel.id = 'r421-panel';
+        panel.hidden = true;
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-label', t.route + ' ' + num + ': ' + ruta.nombre);
+        panel.innerHTML = panelHtml(ruta, num, posts, cur);
+        document.body.appendChild(panel);
+        document.addEventListener('click', function (e) {
+            var b = e.target.closest && e.target.closest('[data-r421-panel]');
+            if (b) { e.preventDefault(); abrirPanel(b); return; }
+            if (!panel.hidden && !panel.contains(e.target)) abrirPanel(panelBtns[0]);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !panel.hidden) { abrirPanel(panelBtns[0]); if (panelBtns[0]) panelBtns[0].focus(); }
+        });
+    }
+    function botonPanel(cls, txt) {
+        return '<button type="button" class="' + cls + '" data-r421-panel aria-controls="r421-panel" aria-expanded="false">' + esc(txt) + '</button>';
     }
 
     function renderBand(ruta, num, posts, cur) {
         var next = posts[cur + 1];
-        var nextHtml = next
-            ? '<a class="r421-nx" href="' + esc(next.url) + '" data-r421="next">' + esc(t.next) + ': <b>' + esc(next.title) + '</b> ›</a>'
-            : '';
-        slot.innerHTML = '<div class="r421-band"><div class="r421-band-in">' +
-            '<span class="r421-k">' + esc(t.route) + ' ' + num + '</span>' +
-            '<a class="r421-n" href="' + ROUTES_URL + '" data-r421="all">' + esc(ruta.nombre) + '</a>' +
-            steps(posts, cur, ruta.id) +
-            '<span class="r421-pos">' + esc(of(cur + 1, posts.length)) + '</span>' +
-            '<span class="r421-sp"></span>' + nextHtml +
-            '<a class="r421-pill" href="' + ROUTES_URL + '" data-r421="all">' + esc(t.short) + '</a>' +
-            '</div></div>';
+        slot.innerHTML = '<div class="r421-cinta"><div class="r421-cinta-in">' +
+            '<div class="r421-nombre"><span class="r421-k">' + esc(t.route) + ' ' + num + '</span>' +
+            '<a href="' + ROUTES_URL + '" data-r421="all">' + esc(ruta.nombre) + '</a></div>' +
+            '<div class="r421-avance">' + segs(posts.length, cur) + '<span class="r421-pos">' + esc(of(cur + 1, posts.length)) + '</span></div>' +
+            '<div class="r421-acciones">' +
+            (next ? '<a class="r421-sig" href="' + esc(next.url) + '" data-r421="next">' + esc(t.next) + ': <b>' + esc(next.title) + '</b> ›</a>'
+                  : '<span class="r421-pos">' + esc(t.last) + '</span>') +
+            botonPanel('r421-btn', t.see) + '</div></div></div>';
         slot.hidden = false;
 
-        var prev = posts[cur - 1];
         var bar = document.createElement('div');
-        bar.className = 'r421-sticky';
-        bar.setAttribute('aria-hidden', 'true');
-        bar.innerHTML = '<span class="r421-k">' + esc(t.route) + ' ' + num + '</span>' +
-            '<span class="r421-n">' + esc(ruta.nombre) + '</span>' + steps(posts, cur, ruta.id) +
-            '<span class="r421-sp"></span>' +
-            (prev ? '<a class="r421-nx r421-prv" href="' + esc(prev.url) + '" data-r421="prev">‹ ' + esc(t.prev) + '</a>' : '') +
-            (next ? '<a class="r421-nx" href="' + esc(next.url) + '" data-r421="next">' + esc(t.next) + ' ›</a>' : '') +
-            '<span class="r421-bar" style="width:' + Math.round((cur + 1) / posts.length * 100) + '%"></span>';
+        bar.className = 'r421-fija';
+        bar.innerHTML = '<div class="r421-fija-in"><span class="r421-k">' + esc(t.route) + ' ' + num + '</span>' +
+            '<span class="r421-fn">' + esc(ruta.nombre) + '</span>' + segs(posts.length, cur, true) +
+            '<span class="r421-pos">' + (cur + 1) + '/' + posts.length + '</span>' +
+            botonPanel('r421-ver', t.see + ' ▾') + '</div>';
+        bar.inert = true;
         document.body.appendChild(bar);
+        armarPanel(ruta, num, posts, cur);
+        panelBtns = [].slice.call(document.querySelectorAll('[data-r421-panel]'));
 
         var header = document.querySelector('.site-header');
+        var cuerpo = document.querySelector('.rich-text, .gh-content, .post-content') || endSlot;
+        var avance = bar.querySelector('[data-avance]');
         var ticking = false;
         function place() {
             ticking = false;
@@ -135,7 +188,12 @@
             bar.style.top = top + 'px';
             var on = slot.getBoundingClientRect().bottom < top;
             bar.classList.toggle('on', on);
-            bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+            bar.inert = !on;
+            if (avance && cuerpo) {
+                var r = cuerpo.getBoundingClientRect();
+                var p = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (r.height || 1)));
+                avance.style.setProperty('--avance', Math.round(p * 100) + '%');
+            }
         }
         window.addEventListener('scroll', function () {
             if (!ticking) { ticking = true; requestAnimationFrame(place); }
@@ -147,46 +205,42 @@
         place();
     }
 
-    function nextCard(p, label) {
-        var img = window.ghostImg(p.feature_image || '', 600);
+    function nextCard(p, label, boton) {
+        var img = window.ghostImg(p.feature_image || '', 1000);
         var author = (p.primary_author && p.primary_author.name || '').replace(/\s*🧙‍♂️/, '');
+        var ex = p.custom_excerpt || p.excerpt || '';
+        if (ex.length > 180) ex = ex.slice(0, 177).replace(/\s+\S*$/, '') + '…';
         return '<a class="r421-next" href="' + esc(p.url) + '" data-r421="next">' +
-            (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') +
-            '<span class="r421-next-b"><span class="r421-next-l">' + esc(label) + '</span>' +
+            '<span class="r421-next-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') + '</span>' +
+            '<span class="r421-next-b"><span class="r421-k">' + esc(label) + '</span>' +
             '<span class="r421-next-t">' + esc(p.title) + '</span>' +
-            '<span class="r421-next-a">' + esc(author) + (p.reading_time ? ' · ' + p.reading_time + ' min' : '') + '</span></span></a>';
-    }
-    function list(posts, cur) {
-        return '<ol class="r421-list">' + posts.map(function (p, i) {
-            return '<li class="' + (i === cur ? 'cur' : '') + '"><span class="r421-c">' + (i + 1) + '</span>' +
-                (i === cur ? '<span class="r421-tt">' + esc(p.title) + '</span><span class="r421-here">' + esc(t.here) + '</span>'
-                           : '<a class="r421-tt" href="' + esc(p.url) + '" data-r421="step">' + esc(p.title) + '</a>') + '</li>';
-        }).join('') + '</ol>';
+            (ex ? '<span class="r421-next-x">' + esc(ex) + '</span>' : '') +
+            '<span class="r421-next-a">' + esc(author) + (p.reading_time ? ' · ' + p.reading_time + ' min' : '') + '</span>' +
+            '<span class="r421-btn lleno">' + esc(boton) + '</span></span></a>';
     }
 
     function renderEnd(ruta, num, posts, cur, nextRuta) {
         if (!endSlot) return;
-        var prev = posts[cur - 1], next = posts[cur + 1];
-        var head = '<div class="r421-k">' + esc(t.route) + ' ' + num + ' · ' + esc(of(cur + 1, posts.length)) + '</div>' +
-            '<h3 class="r421-h">' + esc(ruta.nombre) + '</h3><p class="r421-ts">' + esc(ruta.tesis) + '</p>';
-        var foot = '<div class="r421-foot">' +
-            (prev ? '<a class="r421-prev" href="' + esc(prev.url) + '" data-r421="prev">‹ ' + esc(t.prev) + ': ' + esc(prev.title) + '</a>' : '<span></span>') +
-            '<a class="r421-pill" href="' + ROUTES_URL + '" data-r421="all">' + esc(t.all) + '</a></div>';
-        var body;
+        var next = posts[cur + 1], html;
         if (next) {
-            body = '<div class="r421-grid">' + nextCard(next, t.follow + ' · ' + t.text + ' ' + (cur + 2)) + list(posts, cur) + '</div>';
+            var tag = (next.primary_tag && next.primary_tag.visibility === 'public' && next.primary_tag.name) || (t.text + ' ' + (cur + 2));
+            html = '<div class="r421-fin"><div class="r421-fcab"><div><span class="r421-k">' + esc(t.follow) + ' · ' + esc(of(cur + 2, posts.length)) + '</span>' +
+                '<h2>' + esc(ruta.nombre) + '</h2></div>' + segs(posts.length, cur) + '</div>' +
+                nextCard(next, tag, t.keep) +
+                '<div class="r421-fpie">' + botonPanel('r421-todo', t.allN.replace('{t}', posts.length)) +
+                '<a class="r421-btn" href="' + ROUTES_URL + '" data-r421="all">' + esc(t.all) + '</a></div></div>';
         } else {
-            head = '<div class="r421-k">' + esc(t.route) + ' ' + num + '</div><h3 class="r421-h">' + esc(t.done) + ': ' + esc(ruta.nombre) + '</h3>' +
-                '<p class="r421-ts">' + esc(t.suggest) + '</p>';
-            body = nextRuta && nextRuta.posts[0]
-                ? '<div class="r421-grid">' + nextCard(nextRuta.posts[0], t.route + ' ' + nextRuta.num + ' · ' + nextRuta.ruta.nombre) +
-                  '<div><p class="r421-ts">' + esc(nextRuta.ruta.tesis) + '</p>' + list(nextRuta.posts.slice(0, 5), -1) + '</div></div>'
-                : '';
+            html = '<div class="r421-fin terminada"><span class="r421-k">' + esc(t.route) + ' ' + num + ' · ' + esc(t.complete) + '</span>' +
+                '<h2>' + esc(t.done) + ': ' + esc(ruta.nombre) + '</h2>' + segs(posts.length, posts.length) +
+                '<p class="r421-ts">' + esc(t.suggest) + '</p>' +
+                (nextRuta && nextRuta.posts[0] ? nextCard(nextRuta.posts[0], t.route + ' ' + nextRuta.num + ' · ' + nextRuta.ruta.nombre, t.start) : '') +
+                '<div class="r421-fpie"><span></span><a class="r421-btn" href="' + ROUTES_URL + '" data-r421="all">' + esc(t.all) + '</a></div></div>';
         }
-        endSlot.innerHTML = '<div class="r421-card"><div class="r421-in">' + head + body + foot + '</div></div>';
+        endSlot.innerHTML = html;
+        panelBtns = [].slice.call(document.querySelectorAll('[data-r421-panel]'));
 
         if ('IntersectionObserver' in window) {
-            // Mientras la tarjeta está a la vista, el pill fijo "Sumate" de mobile
+            // Mientras la tarjeta está a la vista, el pill fijo "Suscribite" de mobile
             // no se le monta encima.
             var pill = document.getElementById('hero-mobile-subscribe-button');
             var seen = false;

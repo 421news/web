@@ -1,79 +1,100 @@
-/* Navegación de rutas dentro de una nota. La carga ruta-nav.js, sólo en notas
-   que pertenecen a una ruta. Colores por variable: en light-mode.css
-   --amarillo pasa a verde, así la franja respeta "nada amarillo sobre claro". */
+/* Navegación de rutas dentro de una nota (rediseño C). La carga ruta-nav.js, sólo en notas
+   que pertenecen a una ruta. Cinta y tarjeta usan --rutas-bg y --acc (amarillo en oscuro,
+   verde de texto en claro); la barra fija y el panel son siempre oscuros, con amarillo fijo. */
+:root { --r421-linea: #3a3a3a; }
+body.light-mode { --r421-linea: #c9c1b6; }
 
-/* --- franja entre la cabecera y el texto --- */
-.r421-band { background: var(--amarillo); color: var(--negro); font-family: 'Nunito Sans', sans-serif; }
-.r421-band-in { display: flex; align-items: center; gap: 18px; padding: 14px 56px; flex-wrap: wrap; }
-.r421-k { font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
-.r421-band .r421-n { font-style: italic; font-weight: 800; font-size: 1.05rem; color: var(--negro); text-decoration: none; white-space: nowrap; }
-.r421-steps { display: flex; gap: 4px; }
-.r421-steps a { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(18,18,18,.35); display: grid; place-items: center; font-size: .6rem; font-weight: 800; line-height: 1; color: rgba(18,18,18,.7); text-decoration: none; }
-.r421-steps a:hover { background: rgba(18,18,18,.1); }
-.r421-steps a.cur { background: var(--negro); border-color: var(--negro); color: var(--amarillo); }
-.r421-pos { font-size: .8rem; opacity: .72; white-space: nowrap; }
-.r421-sp { flex: 1; }
-.r421-band .r421-nx { font-size: .85rem; font-weight: 700; color: var(--negro); text-decoration: none; }
-.r421-band .r421-nx b { border-bottom: 1.5px solid var(--negro); }
-.r421-band .r421-pill { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: .45rem 1rem; border-radius: 999px; border: 1.5px solid var(--negro); color: var(--negro); text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
-.r421-band .r421-pill:hover { background: var(--negro); color: var(--amarillo); }
+.r421-k { font: 800 .7rem/1.2 'Nunito Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--suave, #8f887c); white-space: nowrap; }
 
-/* --- barra fija: aparece cuando la franja sale de pantalla --- */
-.r421-sticky { position: fixed; left: 0; right: 0; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 8px 28px; background: var(--amarillo); color: var(--negro); font: 600 .82rem 'Nunito Sans', sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s, top .2s; }
-.r421-sticky.on { opacity: 1; visibility: visible; transform: none; }
-.r421-sticky .r421-n { font-weight: 800; white-space: nowrap; }
-.r421-sticky .r421-steps a { width: 18px; height: 18px; font-size: .56rem; }
-.r421-sticky .r421-nx { color: var(--negro); text-decoration: none; font-weight: 700; white-space: nowrap; }
-.r421-bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--negro); }
+/* --- segmentos: uno por texto --- */
+.r421-segs { display: inline-flex; gap: 4px; align-items: center; }
+.r421-seg { width: 26px; height: 6px; border-radius: 3px; background: var(--r421-linea); position: relative; overflow: hidden; }
+.r421-seg.leido { background: var(--acc); }
+.r421-seg.actual { background: color-mix(in srgb, var(--acc) 35%, var(--r421-linea)); outline: 2px solid var(--acc); outline-offset: 1px; }
+.r421-seg[data-avance]::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--avance, 0%); background: var(--acc); }
+
+/* --- botones (pill) --- */
+.r421-btn { display: inline-flex; align-items: center; justify-content: center; font: 800 .74rem/1 'Nunito Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: .62rem 1.15rem; border-radius: 999px; border: 1.5px solid currentColor; background: none; color: inherit; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+.r421-btn:hover { background: var(--acc); border-color: var(--acc); color: var(--acc-txt); }
+.r421-btn.lleno { background: var(--acc); border-color: var(--acc); color: var(--acc-txt); }
+.r421-btn.lleno:hover { filter: brightness(1.08); }
+
+/* --- cinta entre la cabecera y el texto --- */
+.r421-cinta { background: var(--rutas-bg); border-bottom: 1px solid var(--r421-linea); color: var(--ink); font-family: 'Nunito Sans', sans-serif; }
+.r421-cinta-in { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 28px; min-height: 68px; flex-wrap: wrap; padding: 12px 32px; }
+.r421-nombre { display: flex; flex-direction: column; gap: 2px; }
+.r421-nombre a { font-weight: 900; font-size: 1.1rem; color: inherit; text-decoration: none; }
+.r421-nombre a:hover { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.r421-avance { display: flex; align-items: center; gap: 12px; }
+.r421-pos { font-size: .82rem; color: var(--suave, #8f887c); white-space: nowrap; }
+.r421-acciones { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.r421-sig { font-size: .88rem; color: inherit; text-decoration: none; max-width: 40ch; }
+.r421-sig b { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+
+/* --- barra fija: aparece cuando la cinta sale de pantalla --- */
+.r421-fija { position: fixed; left: 0; right: 0; z-index: 40; background: #161616; border-top: 1px solid #262626; border-bottom: 1px solid #262626; color: #eae6e1; --acc: #fcd221; --acc-txt: #1a1a1a; --r421-linea: #3a3a3a; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility .2s, top .2s; }
+.r421-fija.on { opacity: 1; visibility: visible; transform: none; }
+.r421-fija-in { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 32px; font: 600 .82rem 'Nunito Sans', sans-serif; }
+.r421-fija .r421-k, .r421-fija .r421-pos { color: #8f887c; }
+.r421-fn { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.r421-fija .r421-seg { width: 34px; height: 5px; }
+.r421-ver { margin-left: auto; font: 800 .82rem 'Nunito Sans', sans-serif; color: #fcd221; background: none; border: 0; cursor: pointer; white-space: nowrap; padding: 6px 0; }
+
+/* --- panel con todos los textos --- */
+.r421-panel { position: fixed; right: max(16px, calc(50% - 624px)); z-index: 60; width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 140px); overflow: auto; background: #1f1f1f; border: 1px solid #333; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); color: #eae6e1; font-family: 'Nunito Sans', sans-serif; --acc: #fcd221; --acc-txt: #1a1a1a; --r421-linea: #3a3a3a; }
+.r421-panel[hidden] { display: none; }
+.r421-pcab { padding: 18px 18px 14px; border-bottom: 1px solid #333; display: grid; gap: 8px; }
+.r421-pcab .r421-k { color: #8f887c; }
+.r421-pcab b { font-size: 1.2rem; font-weight: 900; }
+.r421-panel ol { list-style: none; margin: 0; padding: 6px 8px; }
+.r421-panel li { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 8px; margin: 0; }
+.r421-panel li::before { content: none; }
+.r421-panel .r421-tt { font-family: 'Lora', serif; font-size: .95rem; line-height: 1.3; color: #eae6e1; text-decoration: none; }
+.r421-panel a.r421-tt:hover { text-decoration: underline; }
+.r421-panel small { color: #8f887c; font-size: .75rem; white-space: nowrap; }
+.r421-marca { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 900; border: 1.5px solid #3a3a3a; color: #8f887c; }
+.r421-panel li.leido .r421-marca { background: #fcd221; border-color: #fcd221; color: #1a1a1a; }
+.r421-panel li.leido .r421-tt { color: #a39c90; }
+.r421-panel li.actual { background: #2a2a2a; }
+.r421-panel li.actual .r421-marca { border-color: #fcd221; color: #fcd221; }
+.r421-panel li.actual .r421-tt { font-weight: 700; }
+.r421-panel li.actual small { color: #fcd221; font-weight: 800; }
+.r421-ppie { display: flex; justify-content: space-between; gap: 10px; padding: 12px 18px 16px; border-top: 1px solid #333; }
 
 /* --- tarjeta del final, antes del autor --- */
-.r421-card { margin: 2.5rem 0; border-radius: 16px; padding: 2px; background: var(--gradient-main); }
-.r421-in { background: #222; color: var(--crema); border-radius: 14px; padding: 26px 28px; font-family: 'Nunito Sans', sans-serif; }
-.r421-in .r421-k { color: var(--amarillo); }
-.r421-h { font: italic 800 1.6rem/1.2 'Nunito Sans', sans-serif; margin: .3rem 0 .2rem; color: var(--crema); }
-.r421-ts { font-family: 'Lora', serif; opacity: .62; margin: 0 0 18px; line-height: 1.5; font-size: .98rem; }
-.r421-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px; }
-/* El cuerpo del sitio pinta los links con gradiente como color de texto:
-   se neutraliza igual que en subscribe-card-base.hbs. */
-.r421-card a { -webkit-text-fill-color: currentColor; -webkit-background-clip: border-box; background-clip: border-box; font-style: normal; text-decoration: none; border-bottom: none; }
-.r421-next { display: block; border-radius: 12px; overflow: hidden; background: #2a2a2a; border: 1px solid #333; color: var(--crema); transition: transform .18s; }
-.r421-next:hover { transform: translateY(-2px); }
-.r421-next img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; margin: 0; }
-.r421-next-b { display: block; padding: 14px 16px 16px; }
-.r421-next-l { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--amarillo); }
-.r421-next-t { display: block; font-weight: 800; font-size: 1.12rem; margin: .3rem 0; line-height: 1.25; }
-.r421-next-a { display: block; font-size: .78rem; opacity: .62; }
-.r421-list { list-style: none; margin: 0; padding: 0; }
-.r421-list li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; margin: 0; font-size: .86rem; line-height: 1.3; border-bottom: 1px dashed #3a3a3a; }
-.r421-list li::before { content: none; display: none; }
-.r421-list .r421-tt { color: var(--crema); }
-.r421-list a.r421-tt:hover { color: var(--amarillo); }
-.r421-c { flex: none; line-height: 1; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #444; display: grid; place-items: center; font-size: .6rem; font-weight: 800; }
-.r421-list li.cur { font-weight: 800; }
-.r421-list li.cur .r421-c { border-color: var(--amarillo); color: var(--amarillo); }
-.r421-here { margin-left: auto; font-size: .6rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--amarillo); white-space: nowrap; }
-.r421-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 12px; flex-wrap: wrap; font-size: .85rem; }
-.r421-prev { opacity: .62; font-weight: 700; color: var(--crema); }
-.r421-prev:hover { opacity: 1; }
-.r421-in .r421-pill { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .5rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--amarillo); color: var(--amarillo); transition: background .15s, color .15s; }
-.r421-in .r421-pill:hover { background: var(--amarillo); color: var(--negro); }
+.r421-fin { background: var(--rutas-bg); border-radius: 16px; padding: 28px; margin: 2.5rem 0; overflow: hidden; font-family: 'Nunito Sans', sans-serif; color: var(--ink); }
+.r421-fcab { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.r421-fin h2 { font: 900 1.6rem/1.2 'Nunito Sans', sans-serif; font-style: normal; margin: 6px 0 0; color: inherit; }
+.r421-fin.terminada h2 { margin-bottom: 14px; }
+.r421-ts { font-family: 'Lora', serif; font-size: 1.05rem; margin: 16px 0 18px; }
+/* El cuerpo de la nota pinta los links: acá se neutraliza. */
+.r421-fin a, .r421-fin button { -webkit-text-fill-color: currentColor; background-clip: border-box; -webkit-background-clip: border-box; font-style: normal; border-bottom: none; }
+.r421-fin a { text-decoration: none; }
+.r421-next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; align-items: center; background: var(--bg); border-radius: 12px; overflow: hidden; color: inherit; }
+.r421-next-img { position: relative; align-self: stretch; min-height: 240px; background: #2a2a2a; }
+.r421-next-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; }
+.r421-next-b { display: block; padding: 20px 20px 20px 0; }
+.r421-next-t { display: block; font: 600 1.4rem/1.25 'Lora', serif; margin: 6px 0 8px; }
+.r421-next:hover .r421-next-t { text-decoration: underline; text-decoration-thickness: 1.5px; }
+.r421-next-x { display: block; font: .95rem/1.5 'Lora', serif; color: var(--suave, #a39c90); margin: 0 0 10px; }
+.r421-next-a { display: block; font-size: .8rem; color: var(--suave, #8f887c); margin-bottom: 14px; }
+.r421-fpie { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.r421-todo { font: 800 .9rem 'Nunito Sans', sans-serif; color: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
 
-body.light-mode .r421-in { background: #fbfaf8; color: var(--negro); }
-body.light-mode .r421-h, body.light-mode .r421-list .r421-tt, body.light-mode .r421-prev { color: var(--negro); }
-body.light-mode .r421-next { background: #f1ede8; border-color: #ddd6cd; color: var(--negro); }
-body.light-mode .r421-list li { border-color: #ddd6cd; }
-body.light-mode .r421-c { border-color: #c9c1b6; }
+.r421-cinta :focus-visible, .r421-fija :focus-visible, .r421-panel :focus-visible, .r421-fin :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
 
 @media (max-width: 900px) {
-  .r421-band-in { padding: 12px 20px; gap: 10px 14px; }
-  .r421-band .r421-sp, .r421-band .r421-pill { display: none; }
-  .r421-band .r421-nx { flex-basis: 100%; }
-  .r421-grid { grid-template-columns: 1fr; }
-  .r421-sticky { padding: 8px 14px; gap: 10px; }
-  .r421-sticky .r421-steps, .r421-sticky .r421-prv, .r421-sticky .r421-sp { display: none; }
-  .r421-sticky .r421-n { overflow: hidden; text-overflow: ellipsis; flex: 1; }
-  .r421-in { padding: 20px 18px; }
+  .r421-cinta-in { gap: 10px 14px; padding: 12px 20px; }
+  .r421-acciones { margin-left: 0; flex-wrap: wrap; }
+  .r421-seg { width: 18px; }
+  .r421-fija-in { padding: 0 16px; gap: 10px; }
+  .r421-fija .r421-k, .r421-fn { display: none; }
+  .r421-fija .r421-seg { width: 22px; }
+  .r421-fin { padding: 20px 16px; }
+  .r421-next { grid-template-columns: 1fr; gap: 0; }
+  .r421-next-img { min-height: 200px; }
+  .r421-next-b { padding: 16px 16px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .r421-sticky, .r421-next { transition: none; }
+  .r421-fija { transition: none; }
 }
