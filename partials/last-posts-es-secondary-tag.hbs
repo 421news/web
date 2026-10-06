@@ -1,49 +1,50 @@
-<div class="preview-section">
+{{!-- Tag secundario (rediseño C): miga, nombre, descripción del tag y cantidad de notas;
+      grilla de cuatro, "Cargar más" y al pie los otros temas.
+      `title` es opcional y solo lo pasa tag.hbs (la plantilla genérica), para mostrar el
+      nombre lindo del tag en vez del slug. Sin `title`, el nombre sale del tag en Ghost. --}}
+<section class="c-tag-cab">
+  <div class="global-container c-tag-cab-in">
+    <div>
+      <nav class="c-miga" aria-label="Migas"><a href="/es/">Inicio</a> › <span>{{#if title}}{{title}}{{else}}{{#get "tags" filter="slug:{{tag}}" limit="1" as |tn|}}{{#foreach tn}}{{name}}{{/foreach}}{{/get}}{{/if}}</span></nav>
+      <h1>{{#if title}}{{title}}{{else}}{{#get "tags" filter="slug:{{tag}}" limit="1" as |tn|}}{{#foreach tn}}{{name}}{{/foreach}}{{/get}}{{/if}}</h1>
+      {{#get "tags" filter="slug:{{tag}}" limit="1" as |td|}}{{#foreach td}}{{#if description}}<p class="c-dek">{{description}}</p>{{/if}}{{/foreach}}{{/get}}
+    </div>
+    <span class="c-fino">{{#get "posts" filter="tag:{{tag}}+tag:-'hash-en'" limit="1" fields="id" as |x pg|}}{{pg.total}} {{#match pg.total 1}}nota{{else}}notas{{/match}}{{/get}}</span>
+  </div>
+</section>
+
+<div class="preview-section c-tag-lista">
     <div class="global-container">
-        <div class="pv-huge">
-            <div class="preview-section_flex-header pb-small">
-                {{!-- `title` es opcional y solo lo pasa tag.hbs (la plantilla genérica), para
-                      mostrar el nombre lindo del tag en vez del slug: "Magic: The Gathering"
-                      y no "magic-the-gathering". Las 20 plantillas dedicadas siguen pasando
-                      solo `tag` y caen en el else, sin cambios. --}}
-                <h2 style="text-transform: capitalize">{{#if title}}{{title}}{{else}}{{tag}}{{/if}}</h2>
-            </div>
-            <div class="last-posts-section">
-                {{#get "posts"
-                    include="tags,authors"
-                    filter="tag:{{tag}}+tag:-'hash-en'"
-                    limit="15"
-                    page="1"
-                    order="published_at desc"
-                    as |articles|
-                }}
-                    {{#if articles}}
-                        {{#foreach articles}}
-                            {{> "post-card"}}
-                        {{/foreach}}
-                    {{else}}
-                        No hay posts.
-                    {{/if}}
-                {{/get}}
-            </div>
-            <button class="button" id="load-more" data-next="{{next}}" style="display: block; margin: auto; margin-top: 50px;"
-                    data-filter="tag:{{tag}}+tag:-'hash-en'" data-limit="15">
-                Cargar más
-            </button>
-            {{!-- <button
-                class="button"
-                style="display: block; margin: auto; margin-top: 50px;"
-            >
-                <a href="/ultimos-posts/" style="color: var(--crema); text-decoration: none;">
-                    Ver todas
-                </a>
-            </button> --}}
-        {{!-- <div class="post-cols w-dyn-list">
-            {{> "tps_alt-es" tag="Cultura" slug="cultura"}}
-            {{> "tps_alt-es" tag="Tecnología" slug="tecnologia"}}
-            {{> "tps_alt-es" tag="Juegos" slug="juegos"}}
-            {{> "tps_alt-es" tag="Vida real" slug="vida-real"}}
-        </div> --}}
+        <div class="last-posts-section c-grid4">
+            {{#get "posts"
+                include="tags,authors"
+                filter="tag:{{tag}}+tag:-'hash-en'"
+                limit="16"
+                page="1"
+                order="published_at desc"
+                as |articles|
+            }}
+                {{#if articles}}
+                    {{#foreach articles}}
+                        {{> "post-card"}}
+                    {{/foreach}}
+                {{else}}
+                    <p class="c-dek">Todavía no hay notas con este tema.</p>
+                {{/if}}
+            {{/get}}
         </div>
+        <button class="btn-load-more" id="load-more" data-next="{{next}}"
+                data-filter="tag:{{tag}}+tag:-'hash-en'" data-limit="16">
+            Cargar más
+        </button>
+
+        <section class="c-otros-temas">
+            <div class="c-sec-head"><h2>Otros temas</h2><a class="c-btn" href="#" data-explorar>Explorar todo</a></div>
+            <nav class="c-temas" aria-label="Otros temas">
+                {{!-- Lista fija: en Ghost varios tags se llaman en minúscula y sin tilde. --}}
+                <a href="/es/tag/argentina/">Argentina</a><a href="/es/tag/cannabis/">Cannabis</a><a href="/es/tag/cripto/">Cripto</a><a href="/es/tag/deportes/">Deportes</a><a href="/es/tag/filosofia/">Filosofía</a><a href="/es/tag/historieta/">Historieta</a><a href="/es/tag/internet/">Internet</a><a href="/es/tag/libros/">Libros</a><a href="/es/tag/magic-the-gathering/">Magic: The Gathering</a><a href="/es/tag/memes/">Memes</a><a href="/es/tag/musica/">Música</a><a href="/es/tag/peliculas/">Películas</a><a href="/es/tag/series/">Series</a><a href="/es/tag/soberania/">Soberanía</a><a href="/es/tag/tutoriales/">Tutoriales</a><a href="/es/tag/videojuegos/">Videojuegos</a><a href="/es/tag/warhammer/">Warhammer</a><a href="/es/tag/wiki/">Wiki</a>
+            </nav>
+            <script>document.querySelectorAll('.c-temas a').forEach(function (a) { if (location.pathname.indexOf(a.getAttribute('href')) === 0) a.remove(); });</script>
+        </section>
     </div>
 </div>

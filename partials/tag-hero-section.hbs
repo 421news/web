@@ -1,81 +1,48 @@
 {{!-- params: tagSlug, languageFilter, eyebrow, postsLabel
-     opcional: sinDestacados=true -> solo la cabecera, sin la tira de 4 tarjetas.
+     opcional: sinDestacados=true -> solo la cabecera, sin la destacada.
      opcional: postsLabelSingular -> etiqueta cuando el tag tiene una sola nota.
      opcional: titulo -> pisa el nombre del tag en el h1 (el nombre del tag es el que
      se ve en el chip de cada tarjeta, y ahi conviene el singular: "Reseña").
 
-     ⚠️ La tira repite tarjetas que ya salen en el listado de abajo: cuando el tag
-     no tiene ningun post con featured:true, el fallback muestra las 4 mas nuevas
-     y el listado vuelve a mostrarlas. Verificado en /es/tag/tecnologia/: de 19
-     tarjetas, 4 estan duplicadas. En una seccion recien estrenada eso significa
-     ver la misma nota dos veces, asi que las landings nuevas la ocultan. --}}
-<section class="preview-section home-ruta-section tag-hero-section">
-  <div class="global-container">
-    <div class="pv-huge">
-      <div class="home-ruta-header">
-        <div class="home-ruta-header-main">
-          <div class="home-ruta-eyebrow">{{eyebrow}}</div>
-          {{#if titulo}}
-            <h1 class="home-ruta-title">{{titulo}}</h1>
-          {{else}}
-            {{#get "tags" filter="slug:{{tagSlug}}" include="count.posts" limit="1" as |tagInfo|}}
-              {{#foreach tagInfo}}
-                <h1 class="home-ruta-title">{{name}}</h1>
-              {{/foreach}}
-            {{/get}}
-          {{/if}}
-          <div class="home-ruta-meta">
-            {{!-- postsLabelSingular es opcional: sin el, se comporta como siempre
-                  (siempre plural). Con una sola nota se leia "1 reseñas". --}}
-            {{#get "tags" filter="slug:{{tagSlug}}" include="count.posts" limit="1" as |tc|}}{{#foreach tc}}{{count.posts}} {{#match count.posts 1}}{{#if ../../postsLabelSingular}}{{../../postsLabelSingular}}{{else}}{{../../postsLabel}}{{/if}}{{else}}{{../../postsLabel}}{{/match}}{{/foreach}}{{/get}}
-          </div>
-        </div>
-        {{#get "tags" filter="slug:{{tagSlug}}" limit="1" as |tagDesc|}}
-          {{#foreach tagDesc}}
-            {{#if description}}
-              <p class="home-ruta-tesis">{{description}}</p>
-            {{/if}}
-          {{/foreach}}
-        {{/get}}
-      </div>
-
-      {{#unless sinDestacados}}
-      {{#get "posts"
-          include="tags,authors"
-          limit="4"
-          order="published_at desc"
-          filter="primary_tag:{{tagSlug}}+featured:true+tag:-'Wiki'+tag:{{languageFilter}}"
-          as |featured|
-      }}
-        {{#if featured}}
-          <div class="post-grid w-dyn-list">
-            <div role="list" class="post-cols w-dyn-items">
-              {{#foreach featured}}
-                {{> "post-card"}}
-              {{/foreach}}
-            </div>
-          </div>
-        {{else}}
-          {{#get "posts"
-              include="tags,authors"
-              limit="4"
-              order="published_at desc"
-              filter="primary_tag:{{../tagSlug}}+tag:-'Wiki'+tag:{{../languageFilter}}"
-              as |fallback|
-          }}
-            {{#if fallback}}
-              <div class="post-grid w-dyn-list">
-                <div role="list" class="post-cols w-dyn-items">
-                  {{#foreach fallback}}
-                    {{> "post-card"}}
-                  {{/foreach}}
-                </div>
-              </div>
-            {{/if}}
-          {{/get}}
-        {{/if}}
-      {{/get}}
-      {{/unless}}
+     Rediseño C: cabecera de sección (nombre, cantidad de notas y descripción del tag)
+     y una sola destacada, la más nueva, con el mismo filtro que el listado de abajo.
+     El listado la saltea con conDestacada=true, así no aparece dos veces. --}}
+<section class="c-sec-cab">
+  <div class="global-container c-sec-cab-in">
+    <div>
+      <span class="c-fino">{{eyebrow}}</span>
+      {{#if titulo}}
+        <h1>{{titulo}}</h1>
+      {{else}}
+        {{#get "tags" filter="slug:{{tagSlug}}" limit="1" as |tagInfo|}}{{#foreach tagInfo}}<h1>{{name}}</h1>{{/foreach}}{{/get}}
+      {{/if}}
+      <span class="c-meta">{{#get "tags" filter="slug:{{tagSlug}}" include="count.posts" limit="1" as |tc|}}{{#foreach tc}}{{count.posts}} {{#match count.posts 1}}{{#if ../../postsLabelSingular}}{{../../postsLabelSingular}}{{else}}{{../../postsLabel}}{{/if}}{{else}}{{../../postsLabel}}{{/match}}{{/foreach}}{{/get}}</span>
     </div>
+    {{#get "tags" filter="slug:{{tagSlug}}" limit="1" as |tagDesc|}}{{#foreach tagDesc}}{{#if description}}<p class="c-dek">{{description}}</p>{{/if}}{{/foreach}}{{/get}}
   </div>
 </section>
+
+{{#unless sinDestacados}}
+{{#get "posts" include="tags,authors" limit="1" order="published_at desc"
+    filter="primary_tag:{{tagSlug}}+tag:{{languageFilter}}" as |ultima|}}
+  {{#foreach ultima}}
+    <div class="global-container c-sec-destacada">
+      <section class="c-lead">
+        {{#if feature_image}}
+          <a href="{{url}}" class="c-lead-img" tabindex="-1" aria-hidden="true">
+            <img src="{{img_url feature_image size='l' format="webp"}}"
+                 srcset="{{img_url feature_image size='m' format="webp"}} 600w, {{img_url feature_image size='l' format="webp"}} 1000w"
+                 sizes="(max-width: 767px) 100vw, 56vw" alt="{{feature_image_alt}}" loading="eager" fetchpriority="high" />
+          </a>
+        {{/if}}
+        <div class="c-lead-txt">
+          <span class="c-fino">{{#has tag="#en"}}Latest{{else}}Lo último{{/has}}</span>
+          <a href="{{url}}" class="c-lead-titulo-link"><h2 class="c-lead-titulo">{{title}}</h2></a>
+          {{#if custom_excerpt}}<p class="c-dek">{{custom_excerpt}}</p>{{/if}}
+          <p class="c-meta">{{#foreach authors}}{{#unless @first}} · {{/unless}}<a href="{{url}}" class="c-lead-autor">{{name}}</a>{{/foreach}} · {{reading_time minute="1 min" minutes="% min"}}</p>
+        </div>
+      </section>
+    </div>
+  {{/foreach}}
+{{/get}}
+{{/unless}}

@@ -1,3 +1,4 @@
+{{!-- conDestacada=true: la primera ya salió arriba como destacada (tag-hero-section), se saltea. --}}
 <div class="preview-section">
     <div class="global-container">
         <div class="pv-huge">
@@ -14,9 +15,11 @@
                     as |articles|
                 }}
                     {{#if articles}}
-                        {{#foreach articles}}
-                            {{> "post-card"}}
-                        {{/foreach}}
+                        {{#if ../conDestacada}}
+                            {{#foreach articles from="2"}}{{> "post-card"}}{{/foreach}}
+                        {{else}}
+                            {{#foreach articles}}{{> "post-card"}}{{/foreach}}
+                        {{/if}}
                     {{else}}
                         No hay posts.
                     {{/if}}
