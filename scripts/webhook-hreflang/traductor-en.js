@@ -302,6 +302,10 @@ const ESQUEMA_META = {
   properties: Object.fromEntries(['title', 'slug', 'custom_excerpt', 'meta_title', 'meta_description', 'og_title', 'og_description', 'twitter_title', 'twitter_description', 'feature_image_alt', 'feature_image_caption'].map(k => [k, { type: 'string' }])),
 };
 
+const ESQUEMA_SLUG = { type: 'object', additionalProperties: false, required: ['slug'], properties: { slug: { type: 'string' } } };
+const palabras = (slug) => limpiarSlug(slug).split('-').filter(Boolean).length;
+const REGLA_SLUG = (slug, d) => `"slug": translate the source URL slug "${slug}" word by word into ${d.idioma}. One translated word per source word (${palabras(slug)} words), nothing added and nothing removed; reorder only where ${d.idioma} grammar needs it (e.g. adjective position: inteligencia-artificial → artificial-intelligence, animacion-argentina → argentine-animation). Names, titles and words that are the same in both languages stay as they are. Do not base it on the title. Lowercase, words joined by hyphens, no accents.`;
+
 async function traducirLotes(unidades, uso, d) {
   const lotes = [];
   let actual = [], chars = 0;
@@ -423,9 +427,17 @@ async function traducir(postId, opts = {}) {
       feature_image_alt: es.feature_image_alt || '', feature_image_caption: es.feature_image_caption || '',
     };
     const { data: meta, usage } = await llamar(
-      `Translate this article metadata into ${d.idioma}. Empty fields stay empty. "slug" must be a short, natural ${d.idioma} URL slug for the translated title (lowercase words joined by hyphens, no accents, no stopword padding). feature_image_caption is HTML: keep its tags.\n\n${JSON.stringify(metaFuente)}`,
+      `Translate this article metadata into ${d.idioma}. Empty fields stay empty. feature_image_caption is HTML: keep its tags.\n${REGLA_SLUG(es.slug, d)}\n\n${JSON.stringify(metaFuente)}`,
       ESQUEMA_META, d);
     uso.push(usage);
+    // El slug tiene que tener las mismas palabras que el original (decisión del usuario, 2026-10-05: antes se
+    // armaba desde el título y aparecían palabras de más, p. ej. animacion-argentina → argentine-animation-century).
+    if (palabras(meta.slug) !== palabras(es.slug)) {
+      const r = await llamar(`${REGLA_SLUG(es.slug, d)}\nReturn only the slug.`, ESQUEMA_SLUG, d);
+      uso.push(r.usage);
+      if (palabras(r.data.slug) !== palabras(es.slug)) console.warn(`[traductor-en] slug con otra cantidad de palabras: ${es.slug} → ${r.data.slug}`);
+      meta.slug = r.data.slug;
+    }
 
     const traducidas = await traducirLotes(unidades, uso, d);
 
