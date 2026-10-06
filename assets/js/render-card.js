@@ -1,7 +1,6 @@
 // Shared post card rendering utilities + event delegation for hover + lazy texture
-// Redesign: .pc (v1 editorial) / .pc--featured (v2 foil for canon/rutas)
+// Rediseño C: una sola tarjeta (.pc); canon y rutas llevan una chapa sobre la foto
 (function () {
-    var TEXTURA = '/assets/images/textura.webp';
     // Ghost genera variantes redimensionadas on-the-fly insertando /size/wN/ en la
     // ruta, pero la Content API devuelve SIEMPRE el original — que puede pesar MB.
     // Sin esto, cada card servia la imagen entera. Ver "Imagenes responsive" en CLAUDE.md.
@@ -89,104 +88,28 @@
         var meta = window.escHtml(author.name || '') + rt;
         var imgRaw = post.feature_image || '';
         var title = window.escHtml(post.title);
-        var overlay = '<div class="pc__overlay" style="background-size:cover;background-position:center"></div>';
         var tagSpan = '<span class="pc__tag"' + (tag.slug ? ' data-tag-url="' + window.escHtml(tagUrl) + '"' : '') + '>' + tagName + ctHtml + '</span>';
         var body = '<div class="pc__body">' + tagSpan +
             '<h3 class="pc__title">' + title + '</h3>' +
             '<div class="pc__meta">' + meta + '</div></div>';
 
-        // Foil (canon/ruta) = SIEMPRE formato magazine: imagen vertical, título sobre
-        // la imagen, foil. La grilla (auto-rows 1fr + equalize) iguala alturas por fila.
+        // Rediseño C: una sola tarjeta para todo. Canon y rutas se marcan con una chapa
+        // sobre la foto (antes eran tarjetas "foil" con título sobre la imagen y textura).
+        var chapa = '';
         if (featured) {
-            var badge = isCanon
-                ? '<span class="pc__badge" data-href="/' + lang + '/canon/"><span class="pc__star">★</span> canon</span>'
-                : '<span class="pc__badge" data-href="' + window.rutasUrl(lang) + '"><span class="pc__star">★</span> ' + window.cardLabel(lang, 'ruta') + '</span>';
-            var tagPill = tag.slug
-                ? '<span class="pc__tag pc__tag--pill" data-tag-url="' + window.escHtml(tagUrl) + '">' + tagName + ctHtml + '</span>'
-                : '';
-            return '<div role="listitem" class="w-dyn-item">' +
-                '<a href="' + post.url + '" class="pc pc__link pc--featured">' +
-                '<div class="pc__cover">' +
-                '<img src="' + window.escHtml(window.ghostImg(imgRaw, 1000)) + '" alt="' + title + '" class="pc__img" loading="lazy" width="600" height="800" />' +
-                overlay + '<div class="pc__mask"></div>' + badge + tagPill +
-                '<div class="pc__titlebox"><h3 class="pc__title">' + title + '</h3>' +
-                '<div class="pc__meta pc__meta--over">' + meta + '</div></div>' +
-                '</div></a></div>';
+            chapa = isCanon
+                ? '<span class="pc__badge" data-href="/' + lang + '/canon/">Canon</span>'
+                : '<span class="pc__badge" data-href="' + window.rutasUrl(lang) + '">' + window.cardLabel(lang, 'ruta') + '</span>';
         }
-
         return '<div role="listitem" class="w-dyn-item">' +
             '<a href="' + post.url + '" class="pc pc__link">' +
             '<div class="pc__cover">' +
-            '<img src="' + window.escHtml(window.ghostImg(imgRaw, 600)) + '" alt="' + title + '" class="pc__img" loading="lazy" width="600" height="375" />' +
-            overlay + '</div>' +
+            '<img src="' + window.escHtml(window.ghostImg(imgRaw, 600)) + '" alt="' + title + '" class="pc__img" loading="lazy" width="600" height="400" />' +
+            chapa + '</div>' +
             body + '</a></div>';
     };
 
-    // --- Lazy-load textura.webp via IntersectionObserver ---
-    var textureObserver = new IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-            if (entries[i].isIntersecting) {
-                entries[i].target.style.backgroundImage = "url('" + TEXTURA + "')";
-                textureObserver.unobserve(entries[i].target);
-            }
-        }
-    }, { rootMargin: '200px' });
-
-    function observeOverlay(el) {
-        if (!el.dataset.txObs) {
-            el.dataset.txObs = '1';
-            textureObserver.observe(el);
-        }
-    }
-
-    // .pc__overlay = redesign cards · .post-card_overlay = tag-page hero (legacy)
-    var OVERLAY_SEL = '.pc__overlay, .post-card_overlay';
-    function isOverlay(n) {
-        return n.classList && (n.classList.contains('pc__overlay') || n.classList.contains('post-card_overlay'));
-    }
-
-    // Scan overlays already in the DOM (server-rendered cards + tag hero)
-    document.querySelectorAll(OVERLAY_SEL).forEach(observeOverlay);
-
-    // Watch for new overlays added to the DOM (pagination, rutas, related posts, etc.)
-    new MutationObserver(function (mutations) {
-        for (var i = 0; i < mutations.length; i++) {
-            var added = mutations[i].addedNodes;
-            for (var j = 0; j < added.length; j++) {
-                var node = added[j];
-                if (node.nodeType !== 1) continue;
-                if (isOverlay(node)) observeOverlay(node);
-                var overlays = node.querySelectorAll && node.querySelectorAll(OVERLAY_SEL);
-                if (overlays) {
-                    for (var k = 0; k < overlays.length; k++) observeOverlay(overlays[k]);
-                }
-            }
-        }
-    }).observe(document.documentElement, { childList: true, subtree: true });
-
-    // Event delegation for post card hover (server-rendered + JS-rendered cards).
-    // Keeps mix-blend-mode:difference (set in CSS); only swaps the texture for a
-    // verde→amarillo wash, same color-inversion effect as before.
-    document.addEventListener('mouseover', function (e) {
-        var card = e.target.closest('.pc');
-        if (!card) return;
-        var overlay = card.querySelector('.pc__overlay');
-        if (overlay) {
-            overlay.style.backgroundImage = 'linear-gradient(180deg,var(--verde),var(--amarillo)),url(' + TEXTURA + ')';
-            overlay.style.backgroundBlendMode = 'overlay';
-        }
-    });
-    document.addEventListener('mouseout', function (e) {
-        var card = e.target.closest('.pc');
-        if (!card) return;
-        var related = e.relatedTarget;
-        if (related && card.contains(related)) return;
-        var overlay = card.querySelector('.pc__overlay');
-        if (overlay) {
-            overlay.style.backgroundImage = "url('" + TEXTURA + "')";
-            overlay.style.backgroundBlendMode = '';
-        }
-    });
+    // Rediseño C: sin textura ni lavado verde→amarillo al pasar el mouse (textura.webp ya no se carga).
 
     // Event delegation: tag chip → tag page · badge → canon/rutas (inside card link)
     document.addEventListener('click', function (e) {

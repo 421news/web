@@ -1,7 +1,7 @@
 <!-- sticky subscribe (pill flotante, aparece al scrollear) -->
 <a href="/es/suscribite/" class="hero-mobile-suscribite-button" id="hero-mobile-subscribe-button"
    onclick="if(typeof gtag==='function')gtag('event','sticky_subscribe_click',{event_category:'engagement',event_label:location.pathname});">
-    Sumate a 421 &rarr;
+    Suscribite
 </a>
 <script>
 // Este pill lo incluye default.hbs, o sea que sale en las 8 lenguas y en la
@@ -15,18 +15,18 @@
   var m = window.location.pathname.match(/^\/([a-z]{2})\//);
   var lang = m ? m[1] : 'es';
   var I18N = {
-    es: { texto: 'Sumate a 421', href: '/es/suscribite/' },
-    en: { texto: 'Join 421', href: '/en/subscribe/' },
-    pt: { texto: 'Junte-se ao 421', href: '/pt/subscribe/' },
-    fr: { texto: 'Rejoignez 421', href: '/fr/subscribe/' },
-    zh: { texto: '\u52a0\u5165 421', href: '/zh/subscribe/' },
-    ja: { texto: '421 \u306b\u53c2\u52a0', href: '/ja/subscribe/' },
-    ko: { texto: '421 \ud568\uaed8\ud558\uae30', href: '/ko/subscribe/' },
-    tr: { texto: '421\u2019e kat\u0131l', href: '/tr/subscribe/' }
+    es: { texto: 'Suscribite', href: '/es/suscribite/' },
+    en: { texto: 'Subscribe', href: '/en/subscribe/' },
+    pt: { texto: 'Assine', href: '/pt/subscribe/' },
+    fr: { texto: 'S\u2019abonner', href: '/fr/subscribe/' },
+    zh: { texto: '\u8ba2\u9605', href: '/zh/subscribe/' },
+    ja: { texto: '\u8cfc\u8aad\u3059\u308b', href: '/ja/subscribe/' },
+    ko: { texto: '\uad6c\ub3c5\ud558\uae30', href: '/ko/subscribe/' },
+    tr: { texto: 'Abone ol', href: '/tr/subscribe/' }
   };
   var t = I18N[lang];
   if (!t || lang === 'es') return;
   el.setAttribute('href', t.href);
-  el.textContent = t.texto + ' \u2192';
+  el.textContent = t.texto;   // rediseño C: sin flecha
 })();
 </script>

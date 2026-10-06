@@ -1,3 +1,5 @@
+{{!-- Cabecera de las homes (rediseño C): foto a la izquierda, texto a la derecha.
+     Antes: foto a pantalla completa con el título encima en mayúscula itálica. --}}
 {{#get
   'posts'
   include='tags,authors'
@@ -7,40 +9,28 @@
 }}
   {{#if featured}}
     {{#foreach featured}}
-      <div class="home-featured-post">
+      <section class="c-lead">
         {{#if feature_image}}
-          <a href="{{url}}" class="home-featured-image-link" aria-label="{{title}}">
+          <a href="{{url}}" class="c-lead-img" tabindex="-1" aria-hidden="true">
             <img
-              class="home-featured-bg"
               src="{{img_url feature_image size='l' format="webp"}}"
               srcset="{{img_url feature_image size='m' format="webp"}} 600w,
                       {{img_url feature_image size='l' format="webp"}} 1000w,
                       {{img_url feature_image size='xl' format="webp"}} 2000w"
-              sizes="100vw"
-              alt="{{title}}"
+              sizes="(max-width: 767px) 100vw, 56vw"
+              alt="{{feature_image_alt}}"
               loading="eager"
               fetchpriority="high"
             />
           </a>
         {{/if}}
-        <div class="home-featured-overlay"></div>
-        <div class="home-featured-content">
-          {{#if primary_tag}}
-            <div class="home-featured-breadcrumb">/ <a href="/{{#has tag="#en"}}en{{else}}{{#has tag="#pt"}}pt{{else}}{{#has tag="#fr"}}fr{{else}}{{#has tag="#zh"}}zh{{else}}{{#has tag="#ja"}}ja{{else}}{{#has tag="#ko"}}ko{{else}}{{#has tag="#tr"}}tr{{else}}es{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}/tag/{{primary_tag.slug}}/">{{primary_tag.name}}</a></div>
-          {{/if}}
-          <a href="{{url}}" class="home-featured-title-link">
-            <h1 class="home-featured-title">{{title}}</h1>
-          </a>
-          <div class="home-featured-byline">
-            <span class="home-featured-by">{{#has tag="#en"}}by{{else}}por{{/has}}</span>
-            {{#has tag="#en"}}{{#foreach authors}}{{#unless @first}}<span class="home-featured-by">and</span> {{/unless}}<a href="{{url}}" class="home-featured-author">{{name}}</a> {{/foreach}}{{else}}{{#foreach authors}}{{#unless @first}}<span class="home-featured-by">y</span> {{/unless}}<a href="{{url}}" class="home-featured-author">{{name}}</a> {{/foreach}}{{/has}}
-            <span class="home-featured-meta">· {{reading_time minute="1 min" minutes="% min"}} {{#has tag="#en"}}read{{else}}lectura{{/has}}</span>
-            <a href="#/share" class="home-featured-share" aria-label="Compartir">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            </a>
-          </div>
+        <div class="c-lead-txt">
+          {{#if primary_tag}}<a class="c-etiqueta" href="/{{#has tag="#en"}}en{{else}}{{#has tag="#pt"}}pt{{else}}{{#has tag="#fr"}}fr{{else}}{{#has tag="#zh"}}zh{{else}}{{#has tag="#ja"}}ja{{else}}{{#has tag="#ko"}}ko{{else}}{{#has tag="#tr"}}tr{{else}}es{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}/tag/{{primary_tag.slug}}/">{{primary_tag.name}}</a>{{/if}}
+          <a href="{{url}}" class="c-lead-titulo-link"><h2 class="c-lead-titulo">{{title}}</h2></a>
+          {{#if custom_excerpt}}<p class="c-dek">{{custom_excerpt}}</p>{{/if}}
+          <p class="c-meta">{{#has tag="#en"}}{{#foreach authors}}{{#unless @first}}<span class="c-lead-y">and</span> {{/unless}}<a href="{{url}}" class="c-lead-autor">{{name}}</a> {{/foreach}}{{else}}{{#foreach authors}}{{#unless @first}}<span class="c-lead-y">y</span> {{/unless}}<a href="{{url}}" class="c-lead-autor">{{name}}</a> {{/foreach}}{{/has}} · {{reading_time minute="1 min" minutes="% min"}}</p>
         </div>
-      </div>
+      </section>
     {{/foreach}}
   {{/if}}
 {{/get}}

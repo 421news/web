@@ -9,26 +9,29 @@
 :root {
   --bg: var(--negro); --bg2: #232323; --bg3: #2b2b2b;
   --ink: var(--crema); --suave: #cfc9be; --muted: #a39c90; --linea: #2e2e2e;
-  --acc: var(--amarillo); --acc-txt: var(--negro);
+  --acc: var(--amarillo-fijo); --acc-txt: var(--negro);
   --verde-texto: #0b6450;   /* verde para TEXTO sobre crema: #17a583 da 2,5:1, éste 5,7:1 */
-  --banda: var(--amarillo); --banda-txt: var(--negro); --banda-btn: var(--negro); --banda-btn-txt: var(--amarillo);
+  /* light-mode.css redefine --amarillo como verde en claro (regla: nada amarillo sobre claro). En C el amarillo
+     sigue siendo amarillo donde va sobre negro (barra, pie, banner, chapas): para eso, este valor fijo. */
+  --amarillo-fijo: #fcd221;
+  --banda: var(--amarillo-fijo); --banda-txt: var(--negro); --banda-btn: var(--negro); --banda-btn-txt: var(--amarillo-fijo);
   --rutas-bg: #221f18;
   --sans: 'Nunito Sans', system-ui, sans-serif;
   --serif: 'Lora', Georgia, serif;
   /* Sin degradés: el degradé verde→amarillo pasa a color pleno en todo el theme de una vez. */
-  --gradient-main: linear-gradient(var(--amarillo), var(--amarillo));
+  --gradient-main: linear-gradient(var(--amarillo-fijo), var(--amarillo-fijo));
 }
 body.light-mode {
   --bg: var(--crema); --bg2: #dfd9d0; --bg3: #d5cfc5;
   --ink: var(--negro); --suave: #33302b; --muted: #5d574e; --linea: #cfc8bc;
   --acc: var(--verde-texto); --acc-txt: var(--crema);
-  --banda: var(--negro); --banda-txt: var(--crema); --banda-btn: var(--amarillo); --banda-btn-txt: var(--negro);
+  --banda: var(--negro); --banda-txt: var(--crema); --banda-btn: var(--amarillo-fijo); --banda-btn-txt: var(--negro);
   --rutas-bg: #e1dbd0;
   --gradient-main: linear-gradient(var(--verde), var(--verde));
 }
 
 /* ── Saltar al contenido (accesibilidad) ─────────────────────────────────── */
-.saltar { position: absolute; left: 12px; top: -60px; z-index: 1000; background: var(--amarillo); color: var(--negro);
+.saltar { position: absolute; left: 12px; top: -60px; z-index: 1000; background: var(--amarillo-fijo); color: var(--negro);
   font: 800 14px var(--sans); padding: 10px 16px; border-radius: 999px; text-decoration: none; }
 .saltar:focus { top: 12px; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
@@ -71,7 +74,7 @@ body.light-mode .btn-pill-sm:hover, body.light-mode .revista-btn-download:hover 
 .site-header, body.light-mode .site-header { background: #111 !important; color: #eae6e1; border-bottom: 1px solid #222; }
 .nav-link, body.light-mode .nav-link { font: 700 15px var(--sans); font-style: normal; text-transform: none; color: #d9d3c7 !important; }
 .nav-link:hover, .nav-link.is-active, body.light-mode .nav-link:hover, body.light-mode .nav-link.is-active { color: #fff !important; }
-.nav-link.is-active::after { background: var(--amarillo) !important; }
+.nav-link.is-active::after { background: var(--amarillo-fijo) !important; }
 .nav-dropdown-menu, body.light-mode .nav-dropdown-menu { background: #1f1f1f !important; border: 1px solid #333; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
 .nav-dropdown-menu a, body.light-mode .nav-dropdown-menu a { color: #eae6e1 !important; font-weight: 700; border-radius: 8px; }
 .nav-dropdown-menu a:hover, body.light-mode .nav-dropdown-menu a:hover { background: #2b2b2b !important; color: #fcd221 !important; }
@@ -117,3 +120,121 @@ body.light-mode .nav-icon-btn img { filter: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ==========================================================================
+   Etapa 2 · tarjeta única y home
+   ========================================================================== */
+
+/* ── Tarjeta única (.pc): sin borde, foto 3:2 redondeada, sección, título en Lora, autor · min ── */
+.post-cols { gap: 36px 26px !important; }
+.pc, .pc__link, body.light-mode .pc__link {
+  border: 0 !important; background: none !important; border-radius: 0; overflow: visible; color: var(--ink) !important; transform: none !important;
+}
+.pc__cover { aspect-ratio: 3 / 2 !important; border-radius: 10px; overflow: hidden; border-bottom: 0 !important; background: var(--bg3); }
+.pc__img { transition: transform .3s; }
+.pc:hover .pc__img { transform: scale(1.03); }
+.pc__overlay, .pc__mask { display: none !important; }
+.pc__body { padding: 14px 0 0 !important; gap: 6px !important; }
+.pc__tag { color: var(--acc) !important; font: 800 12px var(--sans); letter-spacing: .1em; }
+.pc__tag::before { content: none !important; }
+.pc__type { color: var(--muted) !important; opacity: 1; }
+.pc__title, body.light-mode .pc__title { font-family: var(--serif) !important; font-weight: 600 !important; font-size: 19px !important; line-height: 1.3 !important; color: var(--ink) !important; }
+.pc:hover .pc__title { color: var(--ink) !important; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.pc__meta { margin-top: 0 !important; font: 400 13px var(--sans) !important; font-style: normal !important; opacity: 1 !important; color: var(--muted); }
+/* Chapa de canon / ruta: rectangular, negra con amarillo, igual en los dos temas (va sobre la foto). */
+.pc__badge, body.light-mode .pc__badge {
+  top: 10px !important; left: 10px !important; right: auto !important; background: #1a1a1a !important; color: #fcd221 !important;
+  font: 800 11px/1 var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px !important; border-radius: 4px !important; box-shadow: none !important;
+}
+@media (max-width: 767px) { .pc__title { font-size: 16px !important; } }
+
+/* ── Cabeceras de bloque ── */
+.last-posts-header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.last-posts-title, .related-title { font: 900 30px/1.1 var(--sans) !important; color: var(--ink) !important; letter-spacing: -.015em; }
+.section-meta-label { font: 400 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); opacity: 1; }
+
+/* ── Home: cabecera (foto a la izquierda, texto a la derecha) ── */
+.c-lead { display: grid; grid-template-columns: 1.3fr 1fr; background: var(--bg); color: var(--ink); }
+.c-lead-img { position: relative; display: block; min-height: 540px; background: var(--bg3); }
+.c-lead-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.c-lead-txt { padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 14px; max-width: 640px; }
+.c-etiqueta { color: var(--acc); font: 800 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.c-lead-titulo-link { color: inherit; text-decoration: none; }
+.c-lead-titulo { font: 900 clamp(32px, 3.6vw, 52px)/1.07 var(--sans); letter-spacing: -.015em; margin: 0; color: var(--ink); }
+.c-lead-titulo-link:hover .c-lead-titulo { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--acc); }
+.c-dek { font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--suave); margin: 0; }
+.c-meta { font: 400 13px var(--sans); color: var(--muted); margin: 0; }
+.c-meta a { color: var(--ink); font-weight: 800; text-decoration: none; }
+@media (max-width: 767px) {
+  .c-lead { grid-template-columns: 1fr; }
+  .c-lead-img { min-height: 300px; }
+  .c-lead-txt { padding: 26px 18px 32px; }
+}
+
+/* ── Home: Más leídas (ranking en dos columnas) ── */
+.most-read-grid { column-count: 2 !important; column-gap: 56px !important; }
+.mr-card, body.light-mode .mr-card { display: grid !important; grid-template-columns: 44px 72px 1fr; gap: 16px; align-items: center; padding: 18px 0 !important;
+  border: 0 !important; border-top: 1px solid var(--linea) !important; border-radius: 0 !important; background: none !important; color: var(--ink) !important; break-inside: avoid; }
+.mr-card:hover { padding-left: 0 !important; }
+.mr-num { font: 900 34px var(--sans) !important; font-style: normal !important; color: var(--acc) !important; opacity: 1 !important; }
+.mr-thumb, body.light-mode .mr-thumb { width: 72px !important; height: 72px !important; border-radius: 8px !important; border: 0 !important; object-fit: cover; }
+.mr-chip { color: var(--acc) !important; background: none !important; border: 0 !important; padding: 0 !important; font: 800 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
+.mr-title, body.light-mode .mr-title { font-family: var(--serif) !important; font-weight: 600 !important; font-size: 18px !important; line-height: 1.3; color: var(--ink) !important; margin: 3px 0 !important; }
+.mr-card:hover .mr-title { color: var(--ink) !important; text-decoration: underline; }
+.mr-meta { font: 400 13px var(--sans) !important; font-style: normal !important; color: var(--muted) !important; opacity: 1 !important; }
+@media (max-width: 767px) {
+  .most-read-grid { column-count: 1 !important; }
+  .mr-card { grid-template-columns: 32px 64px 1fr; gap: 12px; }
+  .mr-thumb { width: 64px !important; height: 64px !important; }
+}
+
+/* ── Home: ruta de la semana (banda de tono cálido con filete de acento arriba) ── */
+.home-ruta-section, body.light-mode .home-ruta-section { background: var(--rutas-bg) !important; border-top: 3px solid var(--acc); color: var(--ink); }
+.home-ruta-eyebrow { color: var(--acc) !important; font: 800 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
+.home-ruta-title, .home-ruta-title a { font: 900 30px/1.1 var(--sans) !important; color: var(--ink) !important; text-decoration: none; }
+.home-ruta-meta { color: var(--muted) !important; font: 400 13px var(--sans) !important; }
+.home-ruta-tesis { font-family: var(--serif) !important; font-size: 17px !important; line-height: 1.55; color: var(--suave) !important; font-style: normal !important; }
+.home-ruta-cta a { display: inline-flex; font: 800 13px var(--sans); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  border: 1.5px solid var(--acc); color: var(--acc); border-radius: 999px; padding: 10px 20px; }
+.home-ruta-cta a:hover { background: var(--acc); color: var(--acc-txt); }
+body.light-mode .home-ruta-cta a:hover { background: var(--verde); border-color: var(--verde); color: var(--negro); }
+
+/* ── Banner de suscripción: bloque de color pleno de punta a punta ── */
+.wizband { background: var(--banda) !important; padding: 0 !important; margin: 0 !important; }
+.wizband::before, .wizband::after { display: none !important; }
+.home-wizard-cta { background: var(--banda) !important; border: 0 !important; border-radius: 14px; color: var(--banda-txt) !important; box-shadow: none !important; padding: 30px 32px; }
+.wizband .home-wizard-cta { border-radius: 0; padding: 52px 0; }
+.hwc-inner { display: grid !important; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
+.hwc-eyebrow { font: 400 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; color: inherit !important; opacity: .7; }
+.hwc-title { font: 900 clamp(28px, 3.2vw, 40px)/1.08 var(--sans) !important; color: inherit !important; font-style: normal !important; margin: 6px 0 0 !important; }
+.hwc-grad { background: none !important; -webkit-text-fill-color: currentColor !important; color: inherit !important; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 7px; }
+body.light-mode .hwc-grad { color: var(--amarillo-fijo) !important; -webkit-text-fill-color: var(--amarillo-fijo) !important; text-decoration: none; }
+.hwc-text { font: 400 18px/1.5 var(--sans) !important; color: inherit !important; opacity: 1 !important; margin: 10px 0 0 !important; max-width: 60ch; }
+.hwc-btn { display: inline-flex; font: 800 13px var(--sans) !important; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  background: var(--banda-btn) !important; color: var(--banda-btn-txt) !important; border: 1.5px solid var(--banda-btn) !important; border-radius: 999px !important; padding: 12px 22px !important; box-shadow: none !important; }
+.hwc-btn:hover { filter: brightness(1.15); }
+@media (max-width: 767px) { .hwc-inner { grid-template-columns: 1fr; } .wizband .home-wizard-cta { padding: 36px 0; } }
+
+/* ── Cargar más / Ver todas ── */
+.load-more-btn, .pagination-load-more, #load-more, #load-more-home, #load-more-author, .load-more {
+  font: 800 13px var(--sans) !important; letter-spacing: .06em; text-transform: uppercase; font-style: normal !important;
+  border: 1.5px solid var(--acc) !important; color: var(--acc) !important; background: none !important; border-radius: 999px !important; padding: 10px 20px !important;
+}
+
+/* Ajustes tras la primera revisión de la home */
+.pc__title, .mr-title, .home-featured-title, h3.pc__title { font-style: normal !important; }
+.hwc-inner, .hwc-copy, .hwc-action { background: none !important; box-shadow: none !important; border: 0 !important; }
+.last-posts-header::after, .last-posts-header::before { display: none !important; }
+.last-posts-header { border-bottom: 0 !important; padding-bottom: 0 !important; }
+/* Ranking por filas (1 2 / 3 4 / 5 6), no por columnas. */
+.most-read-grid { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 56px !important; column-count: auto !important; }
+@media (max-width: 767px) { .most-read-grid { grid-template-columns: 1fr; } }
+/* Botón fijo "Suscribite": sólo en celular (en la compu está en la barra). */
+@media (min-width: 768px) { .hero-mobile-suscribite-button { display: none !important; } }
+@media (max-width: 767px) {
+  .hero-mobile-suscribite-button { left: 14px !important; right: 14px !important; width: auto !important; padding: 15px !important; font-size: 15px !important; box-shadow: 0 8px 24px rgba(0,0,0,.35) !important; }
+}
+/* En claro, el banner es negro con el amarillo adentro (light-mode.css lo pintaba de verde). */
+body.light-mode .home-wizard-cta .hwc-grad { color: var(--amarillo-fijo) !important; -webkit-text-fill-color: var(--amarillo-fijo) !important; background: none !important; }
+body.light-mode .home-wizard-cta .hwc-btn { background: var(--amarillo-fijo) !important; border-color: var(--amarillo-fijo) !important; color: var(--negro) !important; }
+body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta .hwc-title, body.light-mode .home-wizard-cta .hwc-text { color: var(--crema) !important; }
