@@ -93,7 +93,9 @@
     if (labels[navLang]) {
       document.querySelectorAll('.intl-nav-link').forEach(function(a) {
         var path = a.getAttribute('data-path');
-        if (path && labels[navLang][path]) a.textContent = labels[navLang][path];
+        // Las claves de las secciones no llevan la barra final y data-path sí: se prueban las dos.
+        var label = path && (labels[navLang][path] || labels[navLang][path.replace(/\/$/, '')]);
+        if (label) a.textContent = label;
       });
     }
 

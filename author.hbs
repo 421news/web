@@ -160,7 +160,7 @@
     btn.textContent = lang === 'es' ? 'Cargando...' : 'Loading...';
 
     fetch(buildURL(lang, page), { headers: { 'Accept-Version': 'v5.0' } })
-      .then(function(r) { return r.json(); })
+      .then(function(r) { return r.json(); }).then(window.esperarRenderCard)
       .then(function(data) {
         var posts = data.posts || [];
         var html = posts.map(window.renderCard).join('');

@@ -111,7 +111,7 @@
     var lang = m ? m[1] : 'es';
     var t = I18N[lang];
     if (t) {
-      nodo.querySelector('.hwc-eyebrow').textContent = '✦ ' + t.eyebrow;
+      nodo.querySelector('.hwc-eyebrow').textContent = t.eyebrow;
       nodo.querySelector('.hwc-title').firstChild.nodeValue = t.title + ' ';
       nodo.querySelector('.hwc-grad').textContent = t.accent;
       nodo.querySelector('.hwc-text').textContent = t.text;

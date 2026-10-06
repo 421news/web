@@ -80,7 +80,7 @@
           var slug = window.location.pathname.split('/').filter(Boolean).pop();
           var filter = 'slug:-' + slug + '+tag:hash-' + lang;
           fetch('/ghost/api/content/posts/?key=420da6f85b5cc903b347de9e33&include=tags,authors&limit=4&filter=' + encodeURIComponent(filter) + '&order=published_at%20desc', { headers: { 'Accept-Version': 'v5.0' } })
-            .then(function(r) { return r.json(); })
+            .then(function(r) { return r.json(); }).then(window.esperarRenderCard)
             .then(function(d) {
               var posts = d.posts || [];
               var container = document.querySelector('#intl-related-posts .w-dyn-items');

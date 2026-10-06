@@ -5,19 +5,13 @@
   {{> "site-nav-intl"}}
   <main>
     {{#tag}}
-    <section class="preview-section home-ruta-section section-hero-block">
-      <div class="global-container">
-        <div class="pv-huge">
-          <div class="home-ruta-header">
-            <div class="home-ruta-header-main">
-              <div class="home-ruta-eyebrow" id="tag-intl-eyebrow">Topic</div>
-              <h1 class="home-ruta-title">{{name}}</h1>
-            </div>
-            {{#if description}}
-              <p class="home-ruta-tesis">{{description}}</p>
-            {{/if}}
-          </div>
+    <section class="c-sec-cab section-hero-block">
+      <div class="global-container c-sec-cab-in">
+        <div>
+          <span class="c-fino" id="tag-intl-eyebrow">Section</span>
+          <h1 id="tag-intl-titulo">{{name}}</h1>
         </div>
+        {{#if description}}<p class="c-dek">{{description}}</p>{{/if}}
       </div>
     </section>
     {{/tag}}
@@ -26,8 +20,8 @@
         <div class="pv-huge">
           {{!-- Posts are fetched client-side because custom routes don't provide collection posts.
                The lang + tag filter is built from the URL path. --}}
-          <div id="tag-intl-posts" class="post-grid w-dyn-list">
-            <div role="list" class="post-cols w-dyn-items">
+          <div id="tag-intl-posts" class="post-grid w-dyn-list c-tag-lista">
+            <div role="list" class="post-cols w-dyn-items last-posts-section">
             </div>
           </div>
         </div>
@@ -47,15 +41,27 @@
   var langTag = 'hash-' + lang;
 
   // i18n eyebrow
-  var eyebrows = { en: 'Topic', pt: 'Tema', fr: 'Sujet', zh: '主题', ja: 'トピック', ko: '주제', tr: 'Konu' };
+  var eyebrows = { en: 'Section', pt: 'Seção', fr: 'Section', zh: '栏目', ja: 'セクション', ko: '섹션', tr: 'Bölüm' };
   var eyeEl = document.getElementById('tag-intl-eyebrow');
   if (eyeEl && eyebrows[lang]) eyeEl.textContent = eyebrows[lang];
+  // Los tags en Ghost se llaman en minúscula e inglés (culture, tech): el título va en el idioma de la página.
+  var titulos = {
+    pt: { culture: 'Cultura', tech: 'Tecnologia', games: 'Jogos', 'real-life': 'Vida real' },
+    fr: { culture: 'Culture', tech: 'Technologie', games: 'Jeux', 'real-life': 'Vie réelle' },
+    zh: { culture: '文化', tech: '科技', games: '游戏', 'real-life': '现实' },
+    ja: { culture: 'カルチャー', tech: 'テック', games: 'ゲーム', 'real-life': 'リアル' },
+    ko: { culture: '문화', tech: '기술', games: '게임', 'real-life': '현실' },
+    tr: { culture: 'Kültür', tech: 'Teknoloji', games: 'Oyunlar', 'real-life': 'Gerçek hayat' }
+  };
+  var tEl = document.getElementById('tag-intl-titulo');
+  if (tEl && titulos[lang] && titulos[lang][tagSlug]) tEl.textContent = titulos[lang][tagSlug];
 
   var filter = 'tag:' + tagSlug + '+tag:' + langTag;
   var url = '/ghost/api/content/posts/?key=' + CONTENT_KEY + '&include=tags,authors&limit=20&filter=' + encodeURIComponent(filter) + '&order=published_at%20desc';
 
   fetch(url, { headers: { 'Accept-Version': 'v5.0' } })
     .then(function(r) { return r.json(); })
+    .then(window.esperarRenderCard)
     .then(function(data) {
       var posts = data.posts || [];
       var container = document.querySelector('#tag-intl-posts .w-dyn-items');

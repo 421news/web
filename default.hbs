@@ -139,6 +139,10 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
     }
     </script>
     <script src="{{asset "js/render-card.js"}}" defer></script>
+    {{!-- render-card.js carga con defer: los scripts en línea que pintan tarjetas con lo que trae la
+         Content API pueden recibir la respuesta antes, con window.renderCard sin definir (el .catch
+         se tragaba el error y el listado quedaba vacío). Se encadena .then(window.esperarRenderCard). --}}
+    <script>(function(){var dcl=false;document.addEventListener('DOMContentLoaded',function(){dcl=true;});window.esperarRenderCard=function(v){return window.renderCard||dcl?v:new Promise(function(ok){document.addEventListener('DOMContentLoaded',function(){ok(v);});});};})();</script>
     {{!-- Focal points: aplica object-position a feature images según foco detectado (no cambia ratios) --}}
     <script>window.__FOCAL_SRC="{{asset "data/feature-focal.json"}}";</script>
     <script src="{{asset "js/focal-points.js"}}" defer></script>

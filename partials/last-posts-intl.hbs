@@ -56,7 +56,7 @@
     btnEl.textContent = 'Loading...';
 
     fetch(buildURL(page), { headers: { 'Accept-Version': 'v5.0' } })
-      .then(function(r) { return r.json(); })
+      .then(function(r) { return r.json(); }).then(window.esperarRenderCard)
       .then(function(data) {
         var posts = data.posts || [];
         var html = posts.map(window.renderCard).join('');

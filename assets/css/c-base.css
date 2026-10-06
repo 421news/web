@@ -538,3 +538,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .pitch-iframe-container { border-radius: 16px !important; border: 1.5px solid var(--linea) !important; }
 /* Explorar: sólo en compu (el explorador flotante no existe debajo de 1024px). */
 @media (max-width: 1023px) { [data-explorar], #nav-explore-btn { display: none !important; } }
+/* Tag internacional: la grilla arranca a la misma distancia que en los tags ES/EN. */
+#tag-intl-posts.c-tag-lista { padding-top: 44px; margin-top: 0 !important; }
+.c-sec-cab + .preview-section .pv-huge { padding-top: 0 !important; }
+.c-sec-cab + .preview-section { padding-top: 0 !important; }
