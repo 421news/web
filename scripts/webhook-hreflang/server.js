@@ -31,6 +31,7 @@ const avisos = require('./avisos');
 const cobros = require('./cobros-rechazados');
 const lecturas = require('./lecturas');
 const traductorEn = require('./traductor-en');
+const notaDescarga = require('./nota-descarga');
 
 // --- Ghost API helpers ---
 
@@ -1184,7 +1185,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.21.2', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.23.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -2227,6 +2228,30 @@ lecturas.registrar(app);
 
 // Lo dispara Ghost (page.published.edited) cuando se guarda la página de la revista.
 // Respondemos 200 al toque y trabajamos después: Ghost reintenta si tarda.
+// --- Descargar una nota en EPUB / Word (rediseño C, botón "Descargar" de la cabecera). Sólo registrados. ---
+app.options('/api/nota/:formato', revistaGate.preflight);
+app.get('/api/nota/:formato', async (req, res) => {
+  res.set('Access-Control-Allow-Origin', 'https://www.421.news');
+  res.set('Vary', 'Origin');
+  const formato = req.params.formato;
+  const slug = String(req.query.slug || '');
+  if (!notaDescarga.FORMATOS[formato] || !/^[a-z0-9-]{1,200}$/.test(slug)) return res.status(400).json({ error: 'pedido inválido' });
+  let claims = null;
+  try { claims = await verifyMemberToken(req); } catch (e) { claims = null; }
+  if (!claims) return res.status(401).json({ error: 'hace falta una cuenta' });
+  try {
+    const out = await notaDescarga.generar(slug, formato);
+    if (!out) return res.status(404).json({ error: 'no existe' });
+    res.set('Content-Type', out.tipo);
+    res.set('Content-Disposition', `attachment; filename="${out.nombre}"`);
+    res.set('Cache-Control', 'private, no-store');
+    res.send(out.buffer);
+  } catch (err) {
+    console.error(`[nota-descarga] ${slug}.${formato}: ${err.message}`);
+    res.status(500).json({ error: 'no se pudo generar' });
+  }
+});
+
 app.options('/api/revista/epub/:numero', revistaGate.preflight);
 app.get('/api/revista/epub/:numero', revistaGate.descargarEpub);
 app.post('/api/revista/epub/registrar', revistaGate.registrarEpub);
