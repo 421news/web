@@ -7,6 +7,9 @@
     <h3 class="sub-popup-title">{{#has tag="#en"}}No 421 article is behind a paywall{{else}}Las notas de 421 no tienen paywall{{/has}}</h3>
     <p class="sub-popup-text">{{#has tag="#en"}}And every contributor is paid for their work. Both things depend on our subscribers.{{else}}Y a cada colaborador se le paga por su trabajo. Las dos cosas dependen de los suscriptores.{{/has}}</p>
     <a href="{{#has tag="#en"}}/en/subscribe/{{else}}/es/suscribite/{{/has}}" class="sub-popup-btn sub-popup-btn-primary" data-popup-action="subscribe">{{#has tag="#en"}}Subscribe{{else}}Suscribite{{/has}}</a>
+    {{!-- Paso más chico para quien no tiene cuenta (el popup sólo se ve sin sesión): registrarse gratis.
+         Abre el registro de Ghost Portal. Evento propio porque event_label no se desglosa en GA4. --}}
+    <a href="#/portal/signup/free" class="sub-popup-btn sub-popup-btn-secondary" data-popup-action="register">{{#has tag="#en"}}Sign up for free{{else}}Registrate gratis{{/has}}</a>
     <button class="sub-popup-later">{{#has tag="#en"}}Maybe later{{else}}Ahora no{{/has}}</button>
   </div>
 </div>
@@ -115,8 +118,9 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener('click', function() {
         var action = this.getAttribute('data-popup-action');
-        if (typeof gtag === 'function') gtag('event', 'popup_cta_click', { event_category: 'engagement', event_label: action });
+        if (typeof gtag === 'function') gtag('event', action === 'register' ? 'popup_register_click' : 'popup_cta_click', { event_category: 'engagement', event_label: action });
         localStorage.setItem(KEY, Date.now().toString());
+        if (action === 'register') popup.style.display = 'none';
       });
     }
 

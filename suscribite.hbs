@@ -58,9 +58,14 @@
                   <li>Acceso a la <a href="https://mtg.421.news">app de Magic The Gathering 421</a></li>
                 </ul>
 
-                <button class="btn-gradient" id="btn-suscribirme" data-tier="wizard">Suscribite</button>
+                {{!-- Pago directo (2026-10-07): sin el paso "Elegí cómo pagar", que perdía 1 de cada 3.
+                     El orden lo pone el JS: en Argentina, MercadoPago primero y el precio en pesos. --}}
+                <div class="sub-pagos" id="sub-pagos">
+                  <button class="btn-gradient" id="btn-pagar-mp" type="button">Pagar con MercadoPago</button>
+                  <button class="btn-outline" id="btn-pagar-stripe" type="button">Tarjeta internacional (USD)</button>
+                </div>
                 <div class="tier-foot">
-                  <p class="tier-fine">Pod&eacute;s pagar en pesos argentinos con <strong>MercadoPago</strong> o con tarjeta internacional en d&oacute;lares con <strong>Stripe</strong>. Despu&eacute;s de elegir el plan, eleg&iacute;s el m&eacute;todo.</p>
+                  <p class="tier-fine">MercadoPago debita en pesos argentinos; con tarjeta internacional se cobra en dólares (Stripe).</p>
                 </div>
               </div>
 
@@ -74,20 +79,10 @@
                   <span class="tier-price-period" id="price-period-mecenas">USD / mes</span>
                 </div>
 
-                <p class="tier-includes">&iquest;Qu&eacute; incluye?</p>
-                <ul class="tier-benefits">
-                  <li><strong>Concilio</strong>: una videollamada por mes con <a href="/author/juan-ruocco/">Juan Ruocco</a>, director de 421, para charlar de lo que estamos leyendo, de lo que pasa en el mundo y de c&oacute;mo va 421</li>
-                  <li><strong>Revista 421</strong> en PDF <strong>un mes antes</strong> de que se libere al p&uacute;blico</li>
-                  <li><strong>Todos los n&uacute;meros en EPUB</strong>, para leerlos en el e-reader o en el tel&eacute;fono. El EPUB no se libera nunca: es s&oacute;lo para suscriptores</li>
-                  <li><strong>Comentar</strong> en cada nota</li>
-                  <li>Acceso a la <a href="https://mtg.421.news">app de Magic The Gathering 421</a></li>
-                  <li class="tier-benefit-featured"><strong>Reuni&oacute;n presencial anual</strong> con <a href="/author/juan-ruocco/">Juan Ruocco</a> en las oficinas de Ergodic</li>
-                </ul>
+                <p class="tier-tagline sub-mecenas-resumen">Todo lo de la suscripción, más una <strong>reunión presencial anual</strong> con Juan Ruocco en las oficinas de Ergodic.</p>
 
                 <button class="btn-outline btn-mecenas" id="btn-mecenas" data-tier="mecenas">Hacete mecenas</button>
-                <div class="tier-foot">
-                  <p class="tier-fine">Pod&eacute;s pagar en pesos argentinos con <strong>MercadoPago</strong> o con tarjeta internacional en d&oacute;lares con <strong>Stripe</strong>. Despu&eacute;s de elegir el plan, eleg&iacute;s el m&eacute;todo.</p>
-                </div>
+                
               </div>
 
               <!-- REGISTRO + LOGIN (secundario a propósito: el foco es la suscripción) -->
@@ -252,6 +247,21 @@
 
         // Pinta el monto en pesos en el selector de metodo de pago
         function updateArsDisplay() {
+          // En Argentina la tarjeta muestra primero el precio en pesos (el que debita MercadoPago).
+          if (esArgentina && arsPrices) {
+            var w = arsPrices['wizard' + (currentCadence === 'yearly' ? '-yearly' : '-monthly')];
+            if (w && w.ars) {
+              document.getElementById('price-amount').textContent = formatARS(w.ars);
+              document.getElementById('price-period').textContent = currentCadence === 'yearly' ? 'ARS / a\u00f1o' : 'ARS / mes';
+              var usd = tiersBy.wizard ? formatPrice(currentCadence === 'yearly' ? tiersBy.wizard.yearly_price : tiersBy.wizard.monthly_price) : '';
+              document.getElementById('price-detail').textContent = (usd ? 'Equivale a ' + usd + ' USD. ' : '') + 'Con el plan anual ahorrás 2 meses.';
+            }
+            var mc = arsPrices['mecenas' + (currentCadence === 'yearly' ? '-yearly' : '-monthly')];
+            if (mc && mc.ars) {
+              document.getElementById('price-amount-mecenas').textContent = formatARS(mc.ars);
+              document.getElementById('price-period-mecenas').textContent = currentCadence === 'yearly' ? 'ARS / a\u00f1o' : 'ARS / mes';
+            }
+          }
           var ars = currentARS();
           var el = document.getElementById('mp-ars-hint');
           if (!el) return;
@@ -286,6 +296,8 @@
             periodEl.textContent = 'USD / mes';
             detailEl.textContent = 'Con el plan anual ahorrás 2 meses';
           }
+          // En Argentina, el precio en pesos va encima del de dólares (si ya llegó de /prices).
+          if (typeof esArgentina !== 'undefined' && esArgentina && arsPrices) updateArsDisplay();
         }
 
         function showSection(section) {
@@ -333,6 +345,35 @@
           gtag('event', name, data);
         }
 
+        // Argentina: zona horaria del navegador (o idioma es-AR). Ordena los botones y muestra el precio en pesos.
+        var esArgentina = (function () {
+          try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (/^America\/(Argentina|Buenos_Aires)/.test(tz)) return true; } catch (e) {}
+          return (navigator.languages || [navigator.language || '']).some(function (l) { return /^es-AR$/i.test(l); });
+        })();
+        var pagos = document.getElementById('sub-pagos');
+        var bMp = document.getElementById('btn-pagar-mp'), bSt = document.getElementById('btn-pagar-stripe');
+        if (!esArgentina) {
+          // Afuera de Argentina: la tarjeta internacional es la opción principal.
+          pagos.insertBefore(bSt, bMp);
+          bSt.className = 'btn-gradient'; bMp.className = 'btn-outline';
+          bSt.textContent = 'Pagar con tarjeta'; bMp.textContent = 'MercadoPago (pesos argentinos)';
+        }
+
+        // Pago directo desde la tarjeta: mismo registro de eventos que antes (begin_checkout + método).
+        function pagarDirecto(metodo) {
+          currentTier = 'wizard';
+          tierData = tiersBy.wizard;
+          if (!tierData) return;
+          track('begin_checkout', 'wizard_' + currentCadence, {
+            value: (currentCadence === 'yearly' ? tierData.yearly_price : tierData.monthly_price) / 100,
+            currency: 'USD',
+            items: [{ item_id: tierData.id, item_name: 'Wizard ' + currentCadence }]
+          });
+          if (metodo === 'mp') irAMercadoPago(); else irAStripe();
+        }
+        bMp.addEventListener('click', function () { pagarDirecto('mp'); });
+        bSt.addEventListener('click', function () { pagarDirecto('stripe'); });
+
         // Suscribite / Hacete mecenas → show payment chooser (intent to subscribe paid)
         function startCheckout(tier) {
           currentTier = tier;
@@ -348,7 +389,6 @@
           updateArsDisplay();
           showSection(sectionChooser);
         }
-        document.getElementById('btn-suscribirme').addEventListener('click', function() { startCheckout('wizard'); });
         document.getElementById('btn-mecenas').addEventListener('click', function() { startCheckout('mecenas'); });
 
         // Free signup → Ghost Portal
@@ -414,7 +454,7 @@
         });
 
         // Stripe → Ghost Portal with tier
-        document.getElementById('btn-stripe').addEventListener('click', function() {
+        function irAStripe() {
           if (!tierData) return;
           track('payment_method_selected', 'stripe_' + currentTier + '_' + currentCadence);
           // Evento con nombre propio: `event_label` no esta registrado como custom
@@ -422,10 +462,11 @@
           // cada metodo dispara un evento distinto.
           track('select_payment_stripe', 'stripe_' + currentTier + '_' + currentCadence);
           window.location.hash = '#/portal/signup/' + tierData.id + '/' + currentCadence;
-        });
+        }
+        document.getElementById('btn-stripe').addEventListener('click', irAStripe);
 
         // MercadoPago → show form
-        document.getElementById('btn-mp').addEventListener('click', function() {
+        function irAMercadoPago() {
           track('payment_method_selected', 'mercadopago_' + currentCadence);
           track('select_payment_mp', 'mercadopago_' + currentCadence);
           var ars = currentARS();
@@ -445,8 +486,20 @@
               + (usdCents ? ' (equivale a ' + formatPrice(usdCents) + ' USD).' : '.');
           }
           document.getElementById('mp-sub-type').value = currentSubType();
+          // Con sesión: nombre y email ya completos (antes había que escribirlos de nuevo).
+          if (miembro) {
+            var n = document.getElementById('mp-name'), em = document.getElementById('mp-email');
+            if (!n.value && miembro.name) n.value = miembro.name;
+            if (!em.value && miembro.email) em.value = miembro.email;
+          }
           showSection(sectionMp);
-        });
+        }
+        document.getElementById('btn-mp').addEventListener('click', irAMercadoPago);
+        var miembro = null;
+        fetch('/members/api/member/', { credentials: 'same-origin' })
+          .then(function (r) { return r.ok && r.status !== 204 ? r.json() : null; })
+          .then(function (m) { miembro = m; })
+          .catch(function () {});
 
         // Back buttons
         document.getElementById('btn-back-plan').addEventListener('click', function() {

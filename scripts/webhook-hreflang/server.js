@@ -32,6 +32,7 @@ const cobros = require('./cobros-rechazados');
 const lecturas = require('./lecturas');
 const traductorEn = require('./traductor-en');
 const notaDescarga = require('./nota-descarga');
+const checkouts = require('./checkouts-abandonados');
 
 // --- Ghost API helpers ---
 
@@ -1185,7 +1186,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.23.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.23.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -1752,6 +1753,8 @@ const GA4_CONVERSION_EVENTS = [
   'home_banner_subscribe_click',
   // CTA embebido en la mitad de la nota (v3.40.0)
   'midpost_subscribe_click', 'midpost_subscribe_view',
+  // Rediseño C (2026-10-07): "Registrate gratis" en el popup y pago directo desde la tarjeta de Suscribite.
+  'popup_register_click',
   // Pieza publicitaria de la home (v3.40.0). El nombre lleva la ubicación
   // adentro a propósito: desglosar por parámetro exige registrar una custom
   // dimension en GA4 Admin, que además no es retroactiva.
@@ -2272,6 +2275,8 @@ avisos.init({ ghostRequest });
 avisos.cron();
 cobros.init({ ghostRequest });
 cobros.cron();
+checkouts.init({ ghostRequest });
+checkouts.cron();
 app.options('/api/pza/e', promo.preflight);
 // express.json() global no toca un body text/plain (sendBeacon manda así para
 // evitar el preflight), por eso el parser de texto va acá.
@@ -3022,6 +3027,18 @@ app.get('/api/cobros/preview', async (req, res) => {
 app.post('/api/cobros/run', async (req, res) => {
   if (!process.env.EMAILS_RUN_KEY || req.get('x-webhook-key') !== process.env.EMAILS_RUN_KEY) return res.status(403).json({ error: 'forbidden' });
   try { res.json(await cobros.correr({})); }
+  catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// Checkouts de MercadoPago abandonados: preview sin mandar (trae mails, pide key) y corrida manual.
+app.get('/api/checkouts/preview', async (req, res) => {
+  if (!process.env.EMAILS_RUN_KEY || req.query.key !== process.env.EMAILS_RUN_KEY) return res.status(403).json({ error: 'forbidden' });
+  try { res.json(await checkouts.correr({ dry: true })); }
+  catch (e) { res.status(500).json({ error: e.message }); }
+});
+app.post('/api/checkouts/run', async (req, res) => {
+  if (!process.env.EMAILS_RUN_KEY || req.get('x-webhook-key') !== process.env.EMAILS_RUN_KEY) return res.status(403).json({ error: 'forbidden' });
+  try { res.json(await checkouts.correr({})); }
   catch (e) { res.status(500).json({ error: e.message }); }
 });
 

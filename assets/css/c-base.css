@@ -759,3 +759,29 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
    Ahora es igual que el link activo: fondo apenas más claro y el texto en blanco. La barra es negra en los dos temas. */
 .nav-link:hover, body.light-mode .nav-link:hover, .nav-dropdown-btn:hover { background: rgba(234, 230, 225, .08) !important; color: #fff !important; }
 .nav-dropdown-menu a:hover, body.light-mode .nav-dropdown-menu a:hover { background: #2b2b2b !important; color: #fff !important; }
+.sub-popup-btn-secondary { display: inline-flex !important; align-items: center; justify-content: center; margin-top: 10px; background: none !important; color: var(--ink) !important; border: 1.5px solid var(--linea) !important; border-radius: 999px !important; font: 700 13px var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; padding: 12px 20px !important; text-decoration: none !important; width: 100%; box-sizing: border-box; }
+.sub-popup-btn-secondary:hover { border-color: var(--acc) !important; }
+
+/* ── Suscribite (2026-10-07): la suscripción manda; Mecenas y Registrate, más chicos a la derecha ── */
+.tier-grid.sub-three { display: grid !important; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important; grid-template-rows: auto 1fr; gap: 20px !important; align-items: start; max-width: 1040px; margin-left: auto !important; margin-right: auto !important; }
+.tier-grid.sub-three > #sub-plan-card { grid-column: 1; grid-row: 1 / span 2; }
+.tier-grid.sub-three > #sub-mecenas-card { grid-column: 2; grid-row: 1; }
+.tier-grid.sub-three > .tier-secondary { grid-column: 2; grid-row: 2; }
+#sub-mecenas-card, .tier-grid.sub-three > .tier-secondary { padding: 22px !important; }
+#sub-mecenas-card .tier-name, .tier-grid.sub-three > .tier-secondary .tier-name { font-size: 19px !important; }
+#sub-mecenas-card .tier-price-amount { font-size: 30px !important; }
+.sub-mecenas-resumen { margin: 10px 0 16px !important; font-size: 15px !important; }
+.sub-mecenas-resumen strong { color: var(--ink); }
+.sub-pagos { display: grid; gap: 10px; margin-top: 8px; }
+.sub-pagos button { width: 100% !important; }
+@media (max-width: 860px) {
+  .tier-grid.sub-three { grid-template-columns: 1fr !important; }
+  .tier-grid.sub-three > #sub-plan-card, .tier-grid.sub-three > #sub-mecenas-card, .tier-grid.sub-three > .tier-secondary { grid-column: 1; grid-row: auto; }
+  .tier-grid.sub-three > .tier-secondary { order: 2 !important; }
+  .tier-grid.sub-three > #sub-mecenas-card { order: 3 !important; }
+}
+.tier-grid.sub-three > #sub-plan-card { align-self: start !important; height: auto !important; min-height: 0 !important; }
+/* Mecenas compacto también en EN e intl: sólo el beneficio propio (la reunión presencial); el resto ya está en la suscripción. */
+#sub-mecenas-card .tier-includes, #sub-mecenas-card .tier-benefits li:not(.tier-benefit-featured) { display: none !important; }
+#sub-mecenas-card .tier-benefits { margin: 10px 0 16px !important; }
+#sub-mecenas-card .tier-foot { display: none; }

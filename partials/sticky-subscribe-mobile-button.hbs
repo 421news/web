@@ -11,6 +11,8 @@
 // mobile), asi que el idioma se saca de la URL como en el resto del theme.
 (function () {
   var el = document.getElementById('hero-mobile-subscribe-button');
+  // En la propia página de suscripción (y en la cuenta) el botón flotante sobra y tapa los planes.
+  if (el && /\/(suscribite|subscribe|mi-suscripcion|my-subscription)\/?$/.test(window.location.pathname)) { el.remove(); return; }
   if (!el) return;
   var m = window.location.pathname.match(/^\/([a-z]{2})\//);
   var lang = m ? m[1] : 'es';
