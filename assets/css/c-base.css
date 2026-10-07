@@ -642,3 +642,15 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .home-ruta-section .section-title-link:hover { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 4px; }
 .home-ruta-section .home-ruta-cta a { color: var(--acc) !important; border: 1.5px solid var(--acc) !important; background: none !important; -webkit-text-fill-color: currentColor; }
 .home-ruta-section .home-ruta-cta a:hover { background: var(--acc) !important; color: var(--acc-txt) !important; }
+
+/* ── Contenedor: margen lateral siempre (entre 768 y 1220 px de pantalla el contenido tocaba los bordes) ── */
+.global-container { box-sizing: border-box !important; width: 100% !important; max-width: 1284px !important; padding-left: 32px !important; padding-right: 32px !important; }
+.global-container .global-container { padding-left: 0 !important; padding-right: 0 !important; max-width: 100% !important; }
+@media (max-width: 767px) { .global-container { padding-left: 16px !important; padding-right: 16px !important; } }
+/* El pie, al mismo ancho que el contenido. */
+.pie-c .pie-envolt, .pie-c .pie-legal div { max-width: 1284px !important; padding-left: 32px !important; padding-right: 32px !important; box-sizing: border-box; }
+@media (max-width: 767px) { .pie-c .pie-envolt, .pie-c .pie-legal div { padding-left: 16px !important; padding-right: 16px !important; } }
+/* Caja Suscribite: el botón pegado al borde derecho del contenido, alineado con los demás. */
+.hwc-action { justify-self: end; display: flex; justify-content: flex-end; }
+.wizband .home-wizard-cta { padding-left: 0 !important; padding-right: 0 !important; }
+.wizband .hwc-inner, .home-wizard-cta .hwc-inner { padding-left: 0 !important; padding-right: 0 !important; }
