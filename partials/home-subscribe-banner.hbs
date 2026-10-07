@@ -1,8 +1,10 @@
 {{!-- Banda de suscripción de la home. La tarjeta de adentro es la MISMA que va
       en la mitad de cada nota (partials/subscribe-card.hbs): un solo componente,
       un solo CSS. Lo propio de la home es la banda a todo el ancho con la tapa
-      de la revista de fondo. --}}
-{{#unless @member}}
+      de la revista de fondo.
+      Se muestra a todos menos a los que pagan (paid = Stripe, comped = Mercado Pago): los registrados
+      gratis son justo a quienes hay que mostrárselo. Antes era unless @member y los ocultaba también. --}}
+{{#match @member.status "!=" "paid"}}{{#match @member.status "!=" "comped"}}
 {{> "subscribe-card-base"}}
 <section class="wizband" aria-label="{{#if en}}Subscribe{{else}}Suscribite{{/if}}">
   <div class="global-container">
@@ -45,4 +47,4 @@
 .wizband > * { position: relative; z-index: 2; }
 @media (max-width: 640px) { .wizband { padding: 2rem 0; } }
 </style>
-{{/unless}}
+{{/match}}{{/match}}
