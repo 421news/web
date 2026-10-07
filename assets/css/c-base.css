@@ -630,7 +630,15 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
   .home-ruta-section .home-ruta-header { gap: 12px !important; }
 }
 .home-ruta-section .home-ruta-header { display: flex !important; align-items: flex-end; flex-wrap: wrap; }
-.home-ruta-section .home-ruta-header .home-ruta-tesis { flex: 1 1 320px; margin: 0 !important; }
+.home-ruta-section .home-ruta-header-main { flex: 1 1 420px; }
+.home-ruta-section .home-ruta-header .home-ruta-tesis { margin: 12px 0 0 !important; max-width: 62ch; font-size: 16px !important; line-height: 1.5 !important; }
 .home-ruta-section .home-ruta-header .home-ruta-cta { margin: 0 0 0 auto !important; flex: none; }
 @media (max-width: 767px) { .home-ruta-section .home-ruta-header .home-ruta-cta { margin: 6px 0 0 !important; } }
 .nav-dropdown.sin-hover:not(.abierto) .nav-dropdown-menu { display: none !important; }
+/* Franja de rutas: sin la barrita, la línea y el subrayado grueso del diseño anterior. */
+.home-ruta-section .home-ruta-header::after, .home-ruta-section .home-ruta-header::before { content: none !important; display: none !important; }
+.home-ruta-section .home-ruta-header { border-bottom: 0 !important; }
+.home-ruta-section .section-title-link { border-bottom: 0 !important; color: inherit; text-decoration: none; }
+.home-ruta-section .section-title-link:hover { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 4px; }
+.home-ruta-section .home-ruta-cta a { color: var(--acc) !important; border: 1.5px solid var(--acc) !important; background: none !important; -webkit-text-fill-color: currentColor; }
+.home-ruta-section .home-ruta-cta a:hover { background: var(--acc) !important; color: var(--acc-txt) !important; }
