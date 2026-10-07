@@ -22,14 +22,15 @@
   {{> "site-nav-en"}}
 
   {{!-- Wizards early-access announcement bar (visible to non-paid members only) --}}
-  {{#unless @member.paid}}
+  {{!-- Se oculta a los que pagan: paid = Stripe, comped = Mercado Pago (unless @member.paid no ve a los comped). --}}
+  {{#match @member.status "!=" "paid"}}{{#match @member.status "!=" "comped"}}
   <div class="revista-wizard-announce">
     <div class="revista-wizard-announce-inner">
-      <span>📕 <strong>Subscribers</strong> read every new issue <strong>a month before</strong> everyone else.</span>
+      <span><strong>Subscribers</strong> read every new issue <strong>a month before</strong> everyone else.</span>
       <a href="/en/subscribe/" onclick="if(typeof gtag==='function')gtag('event','revista_wizard_cta_click',{event_category:'engagement',event_label:'revista_page'});">Subscribe</a>
     </div>
   </div>
-  {{/unless}}
+  {{/match}}{{/match}}
 
   {{!-- Rediseño C: la cabecera es el último número, destacado (la arma revista.js). --}}
   <h1 class="sr-only">421 Magazine</h1>

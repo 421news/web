@@ -58,8 +58,14 @@
         !!(mm && mm.style.display === 'flex');
     }
     var desde = null;
+    // cuenta.js corta la propagación del click (fase de captura): avisa con este evento para que se cierren los demás.
+    document.addEventListener('c:cerrar-otros', function () { cierres.forEach(function (f) { f(); }); });
     window.addEventListener('scroll', function () {
       if (!hayAbierto()) { desde = null; return; }
+      // Escribiendo en un campo de un panel (p. ej. el email del menú de cuenta): en el celular el teclado
+      // mueve la ventana y eso no tiene que cerrarlo.
+      var act = document.activeElement;
+      if (act && /^(INPUT|TEXTAREA)$/.test(act.tagName) && act.closest('.panel-cuenta-c, .r421-panel, .c-menu')) { desde = window.scrollY; return; }
       if (desde === null) { desde = window.scrollY; return; }
       if (Math.abs(window.scrollY - desde) > 30) {
         cierres.forEach(function (f) { f(); });

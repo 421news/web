@@ -68,17 +68,21 @@ document.addEventListener('DOMContentLoaded', function () {
         return fetch('/ghost/api/content/posts/slug/' + encodeURIComponent(slug) + '/?key=' + API_KEY + '&fields=published_at', { headers: { 'Accept-Version': 'v5.0' } })
             .then(function (r) { return r.json(); })
             .then(function (d) { ultimo = d.posts && d.posts[0] && d.posts[0].published_at; })
-            .catch(function () {});
+            .catch(function () {})
+            // Sin fecha de referencia no hay cursor: vuelve a la paginación por número de página.
+            .then(function () { if (!ultimo) cursor = false; });
     })();
 
     function buildURL(page) {
         var f = filter;
         // Formato de NQL ('AAAA-MM-DD HH:mm:ss', UTC). Con el ISO de la API ('…T…+00:00') la
         // comparación en SQLite es de texto y la última nota se volvía a incluir.
-        if (cursor && ultimo) f += "+published_at:<'" + new Date(ultimo).toISOString().replace('T', ' ').slice(0, 19) + "'";
+        // "<=" y no "<": dos notas en el mismo segundo no se pierden (la repetida la saca el dedupe de renderPosts).
+        if (cursor && ultimo) f += "+published_at:<='" + new Date(ultimo).toISOString().replace('T', ' ').slice(0, 19) + "'";
         return '/ghost/api/content/posts/?key=' + API_KEY +
             '&page=' + (cursor ? 1 : page) +
-            '&limit=' + limit +
+            // En modo cursor se pide una de más: con "<=" vuelve la última ya visible y el dedupe la saca.
+            '&limit=' + (cursor ? limit + 1 : limit) +
             '&include=authors,tags' +
             '&order=published_at%20desc' +
             '&filter=' + encodeURIComponent(f);
@@ -100,9 +104,10 @@ document.addEventListener('DOMContentLoaded', function () {
         // Por las dudas, nunca dos veces la misma nota.
         var ya = {};
         feed.querySelectorAll('.pc').forEach(function (c) { ya[(c.getAttribute('href') || '').replace(/^https?:\/\/[^/]+/, '')] = 1; });
-        posts = posts.filter(function (p) { return !ya[(p.url || '').replace(/^https?:\/\/[^/]+/, '')]; });
+        posts = posts.filter(function (p) { return !ya[(p.url || '').replace(/^https?:\/\/[^/]+/, '')]; }).slice(0, limit);
         var html = posts.map(window.renderCard).join('');
         feed.insertAdjacentHTML('beforeend', html);
+        return posts;
     }
 
     function loadMore() {
@@ -111,18 +116,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var prev = btn.textContent;
         btn.disabled = true;
-        btn.textContent = isEnglish ? 'Loading...' : 'Cargando...';
+        var cargando = { en: 'Loading…', pt: 'Carregando…', fr: 'Chargement…', zh: '加载中…', ja: '読み込み中…', ko: '불러오는 중…', tr: 'Yükleniyor…' };
+        var lm = location.pathname.match(/^\/([a-z]{2})\//);
+        btn.textContent = cargando[lm && lm[1]] || 'Cargando…';
 
         (prefetched || fetchPage(nextPage))
             .then(function (data) {
                 prefetched = null;
-                var posts = data.posts || [];
-                if (posts.length) renderPosts(posts);
+                var recibidas = data.posts || [];
+                var posts = recibidas.length ? renderPosts(recibidas) : [];
 
                 var next = data.meta && data.meta.pagination ? data.meta.pagination.next : null;
                 if (cursor) {
                     if (posts.length) ultimo = posts[posts.length - 1].published_at;
-                    next = next ? 1 : null;
+                    // Hay más si vino alguna además de las mostradas (la de más que se pidió) o si Ghost dice que hay.
+                    next = (next || recibidas.length > limit) ? 1 : null;
                 }
                 nextPage = next;
 

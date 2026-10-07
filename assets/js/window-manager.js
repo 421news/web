@@ -147,7 +147,8 @@
   WM.openFileBrowser = function() {
     // Rediseño C: el explorador ya no va al pie de cada página. Vive una sola vez en
     // default.hbs, dentro de un <template> por idioma (no se pinta ni se lee), y se clona de ahí.
-    var lang = window.location.pathname.indexOf('/es/') === 0 ? 'es' : 'en';
+    // Español salvo en /en/ y los idiomas intl (no hay explorador intl): /author/, /oh-yes/, etc. son ES.
+    var lang = /^\/(en|pt|fr|zh|ja|ko|tr)\//.test(window.location.pathname) ? 'en' : 'es';
     var tpl = document.getElementById('fb-fuente-' + lang) || document.getElementById('fb-fuente-es');
     var sourceWindow = tpl && tpl.content ? tpl.content.querySelector('.fb-window') : document.querySelector('.fb-window');
     if (!sourceWindow) return;

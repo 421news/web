@@ -120,13 +120,18 @@
             (next ? '<a class="r421-btn lleno" href="' + esc(next.url) + '" data-r421="next">' + esc(t.next) + '</a>'
                   : '<a class="r421-btn lleno" href="' + ROUTES_URL + '" data-r421="all">' + esc(t.short) + '</a>') + '</div>';
     }
+    var abridor = null;   // el botón que lo abrió: al cerrar con Esc el foco vuelve ahí, sin saltar
     function abrirPanel(btn) {
         var abrir = panel.hidden;
         panel.hidden = !abrir;
         panelBtns.forEach(function (b) { b.setAttribute('aria-expanded', abrir ? 'true' : 'false'); });
         if (!abrir) return;
-        var r = btn.getBoundingClientRect();
-        panel.style.top = Math.min(r.bottom + 8, window.innerHeight - 120) + 'px';
+        abridor = btn;
+        // Abajo del botón si entra; si no (p. ej. "Ver los N textos" al final de la nota), arriba.
+        var r = btn.getBoundingClientRect(), alto = panel.offsetHeight;
+        var top = r.bottom + 8;
+        if (top + alto > window.innerHeight - 12) top = Math.max(12, r.top - 8 - alto);
+        panel.style.top = top + 'px';
         var f = panel.querySelector('a, [aria-current]');
         if (f && f.focus) f.focus({ preventScroll: true });
         track('ruta_panel_open', rutaElegida || '');
@@ -146,7 +151,7 @@
             if (!panel.hidden && !panel.contains(e.target)) abrirPanel(panelBtns[0]);
         });
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && !panel.hidden) { abrirPanel(panelBtns[0]); if (panelBtns[0]) panelBtns[0].focus(); }
+            if (e.key === 'Escape' && !panel.hidden) { var a = abridor; abrirPanel(panelBtns[0]); if (a && a.focus) a.focus({ preventScroll: true }); }
         });
         document.addEventListener('c:cerrar-menus', function () { if (!panel.hidden) abrirPanel(panelBtns[0]); });
     }

@@ -57,7 +57,7 @@
     if (loading) return;
     loading = true;
     btnEl.disabled = true;
-    btnEl.textContent = 'Loading...';
+    btnEl.textContent = { pt: 'Carregando…', fr: 'Chargement…', zh: '加载中…', ja: '読み込み中…', ko: '불러오는 중…', tr: 'Yükleniyor…' }[lang] || 'Loading…';
 
     fetch(buildURL(page), { headers: { 'Accept-Version': 'v5.0' } })
       .then(function(r) { return r.json(); }).then(window.esperarRenderCard)

@@ -61,6 +61,7 @@
       item(I.mail, 'Email', t.mail, 'href="mailto:?subject=' + ti + '&body=' + u + '" data-compartir="email"');
   }
   var conSesion = null;
+  var sesionLista;   // promesa: el menú de Descargar espera a saber si hay sesión (si no, un registrado veía el candado)
   function menuDescargar() {
     var f = [['pdf', 'PDF', t.pdf], ['epub', 'EPUB', t.epub], ['docx', 'Word (.docx)', t.docx]];
     return f.map(function (x) {
@@ -75,7 +76,7 @@
     if (formato === 'pdf') { cerrar(false); setTimeout(function () { window.print(); }, 50); return; }
     var chico = a.querySelector('small'), antes = chico.textContent;
     chico.textContent = t.bajando;
-    var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
+    var slug = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop());
     fetch('/members/api/session', { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
       .then(function (token) {
@@ -105,7 +106,7 @@
       return;
     }
     var desc = e.target.closest && e.target.closest('[data-abrir-descargar]');
-    if (desc) { e.preventDefault(); e.stopPropagation(); abrir(desc, menuDescargar()); return; }
+    if (desc) { e.preventDefault(); e.stopPropagation(); sesionLista.then(function () { abrir(desc, menuDescargar()); }); return; }
     var op = e.target.closest && e.target.closest('[data-compartir]');
     if (op) {
       track('share', op.getAttribute('data-compartir'));
@@ -143,7 +144,7 @@
     b.innerHTML = svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>') + '<span>' + (lang === 'es' ? 'Descargar' : 'Download') + '</span>';
     comp.insertAdjacentElement('afterend', b);
   }
-  fetch('/members/api/member/', { credentials: 'same-origin' })
+  sesionLista = fetch('/members/api/member/', { credentials: 'same-origin' })
     .then(function (r) { return r.ok && r.status !== 204 ? r.json() : null; })
     .then(function (mem) { conSesion = !!mem; })
     .catch(function () { conSesion = false; });

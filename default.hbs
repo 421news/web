@@ -150,6 +150,7 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
   <body class='{{body_class}}'>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     {{{body}}}
+    <script>(function(){var l=(location.pathname.match(/^\/([a-z]{2})\//)||[])[1],t={en:'Skip to content',pt:'Pular para o conteúdo',fr:'Aller au contenu',zh:'跳到内容',ja:'本文へスキップ',ko:'본문으로 건너뛰기',tr:'İçeriğe geç'}[l],s=document.querySelector('.saltar');if(s&&t)s.textContent=t;})();</script>
     <script>(function(){if(document.getElementById('contenido'))return;var m=document.querySelector('main')||document.querySelector('.site-header ~ *:not(script):not(style), .page-wrapper > :not(header):not(style):not(script):not(.site-header)');if(m){m.id='contenido';m.tabIndex=-1;}})();</script>
 
     {{> "sticky-subscribe-mobile-button"}}

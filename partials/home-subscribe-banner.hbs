@@ -1,7 +1,7 @@
 {{!-- Banda de suscripción de la home. La tarjeta de adentro es la MISMA que va
       en la mitad de cada nota (partials/subscribe-card.hbs): un solo componente,
       un solo CSS. Lo propio de la home es la banda a todo el ancho con la tapa
-      de la revista de fondo.
+      de la revista de fondo. `lugar` (home-es, home-en, que-es-421…) separa la medición de cada página.
       Se muestra a todos menos a los que pagan (paid = Stripe, comped = Mercado Pago): los registrados
       gratis son justo a quienes hay que mostrárselo. Antes era unless @member y los ocultaba también. --}}
 {{#match @member.status "!=" "paid"}}{{#match @member.status "!=" "comped"}}
@@ -16,7 +16,7 @@
           text="And every contributor is paid for their work. Both things depend on our subscribers."
           btn="Subscribe"
           href="/en/subscribe/"
-          place="home-en" camp="sub-home-banner" ev="home_banner_subscribe"}}
+          place=lugar camp="sub-home-banner" ev="home_banner_subscribe"}}
     {{else}}
       {{> "subscribe-card"
           eyebrow="Suscribite"
@@ -25,7 +25,7 @@
           text="Y a cada colaborador se le paga por su trabajo. Las dos cosas dependen de los suscriptores."
           btn="Suscribite"
           href="/es/suscribite/"
-          place="home-es" camp="sub-home-banner" ev="home_banner_subscribe"}}
+          place=lugar camp="sub-home-banner" ev="home_banner_subscribe"}}
     {{/if}}
   </div>
 </section>

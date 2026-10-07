@@ -57,6 +57,9 @@
   }
   function abrir(btn) {
     if (panel) { var era = boton === btn; cerrar(false); if (era) return; }
+    // Cerrar los otros menús (Más+, idioma, Compartir, ruta): el click no les llega porque se corta acá.
+    document.dispatchEvent(new CustomEvent('c:cerrar-otros'));
+    document.dispatchEvent(new CustomEvent('c:cerrar-menus'));
     boton = btn;
     panel = document.createElement('div');
     panel.className = 'panel-cuenta-c';
