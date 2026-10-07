@@ -785,3 +785,14 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 #sub-mecenas-card .tier-includes, #sub-mecenas-card .tier-benefits li:not(.tier-benefit-featured) { display: none !important; }
 #sub-mecenas-card .tier-benefits { margin: 10px 0 16px !important; }
 #sub-mecenas-card .tier-foot { display: none; }
+/* Grilla pareja: las dos tarjetas de la derecha, juntas, miden lo mismo que la de Suscribite
+   (cada una se estira y su botón queda al pie). */
+@media (min-width: 861px) {
+  .tier-grid.sub-three { grid-template-rows: 1fr 1fr !important; align-items: stretch !important; }
+  .tier-grid.sub-three > #sub-plan-card { align-self: stretch !important; height: auto !important; }
+  .tier-grid.sub-three > #sub-mecenas-card, .tier-grid.sub-three > .tier-secondary { align-self: stretch !important; display: flex !important; flex-direction: column; }
+  #sub-mecenas-card > .btn-mecenas, .tier-grid.sub-three > .tier-secondary > .tier-actions { margin-top: auto !important; }
+  #sub-plan-card { display: flex !important; flex-direction: column; }
+  #sub-plan-card > .sub-pagos { margin-top: auto !important; }
+}
+#sub-plan-card > .tier-foot { min-height: 0 !important; height: auto !important; padding: 0 !important; margin-top: 12px !important; flex: none; }
