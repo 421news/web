@@ -727,3 +727,12 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .rev-hero { border-bottom: 0; }
 .rev-item b { white-space: normal !important; overflow-wrap: anywhere; }
 .qe421 main .wizband .global-container { max-width: 1384px; }
+
+/* ── Lo más leído: pastillas Semana / Mes / Siempre ── */
+.mr-cab { flex-wrap: wrap; align-items: center !important; }
+.mr-periodos { display: inline-flex; gap: 6px; }
+.mr-periodos[hidden] { display: none; }
+.mr-periodo { font: 700 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--linea); background: none; color: var(--ink); cursor: pointer; }
+.mr-periodo:hover { border-color: var(--acc); }
+.mr-periodo[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--acc-txt); }
+@media (max-width: 767px) { .mr-periodo { min-height: 40px; } }

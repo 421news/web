@@ -2451,6 +2451,31 @@ async function refreshGA4Data() {
 
   ga4Data.team = await getTeamHashes();
 
+  // "Lo más leído" de la home con pestañas Semana / Mes / Siempre (rediseño C, 2026-10-07): las vistas
+  // por nota de los últimos 7 y 30 días. El resto del JSON es mensual y no alcanza para "la semana".
+  // Aparte y en try/catch: si falla, el ranking se queda con "Siempre" y nada más se rompe.
+  try {
+    const recientes = await Promise.all(['7daysAgo', '30daysAgo'].map((desde) => ga4RunReport(accessToken, soloNuestros({
+      dateRanges: [{ startDate: desde, endDate: 'today' }],
+      dimensions: [{ name: 'pagePath' }],
+      metrics: [{ name: 'screenPageViews' }],
+      limit: 5000,
+      orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }]
+    }))));
+    const [mapa7, mapa30] = recientes.map((r) => {
+      const m = {};
+      for (const row of r.rows || []) {
+        const slug = ga4Slug(row.dimensionValues[0].value);
+        if (slug) m[slug] = (m[slug] || 0) + Number(row.metricValues[0].value || 0);
+      }
+      return m;
+    });
+    for (const a of ga4Data.articles || []) { a.s7 = mapa7[a.slug] || 0; a.s30 = mapa30[a.slug] || 0; }
+    ga4Data.recientes = { generado: endDate };
+  } catch (err) {
+    console.error(`[ga4] vistas recientes por nota: ${err.message}`);
+  }
+
   // Alcance total (2026-09-26): los subdominios de 421 que no son la sección de contenido. mtg usa
   // la misma propiedad de GA4 (ya está en los totales; acá se separa por host) y txt no tiene GA4
   // (no rastrea a nadie): sus visitas salen de su propio conteo, /api/alcance.json con clave.
