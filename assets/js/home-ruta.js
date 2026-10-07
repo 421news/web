@@ -96,6 +96,8 @@
                     html += '<div class="home-ruta-meta">' + esc(ruta.nombre) + ' \u00B7 ' + posts.length + ' ' + labelTexts + '</div>';
                     html += '</div>';
                     html += '<p class="home-ruta-tesis">' + sectionSub + '</p>';
+                    // Rediseño C: el botón va en la cabecera, a la derecha (como en el mockup), no en una fila aparte.
+                    html += '<div class="home-ruta-cta"><a href="' + ctaHref + '">' + ctaText + '</a></div>';
                     html += '</div>';
 
                     html += '<div class="post-grid w-dyn-list"><div class="post-cols w-dyn-items">';
@@ -103,8 +105,6 @@
                         html += window.renderCard(post);
                     });
                     html += '</div></div>';
-
-                    html += '<div class="home-ruta-cta"><a href="' + ctaHref + '">' + ctaText + '</a></div>';
 
                     container.innerHTML = html;
                 });

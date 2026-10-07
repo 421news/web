@@ -615,3 +615,21 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-menu-item svg { flex: none; }
 .nota-cab-descargar { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 767px) { .c-menu { left: 0 !important; right: 0; min-width: 0; } }
+
+/* ── Grillas de tarjetas: más aire (antes "Últimas notas" tenía 10 px y las tarjetas se pisaban) ── */
+.last-posts-section, .post-cols, .ruta-cards, .c-grid4 { gap: 44px 28px !important; }
+@media (max-width: 767px) { .last-posts-section, .post-cols, .ruta-cards, .c-grid4 { gap: 32px 18px !important; } }
+
+/* ── Franja de rutas de la home: más compacta (tenía 80 px arriba y abajo y 64 entre título y tarjetas) ── */
+.home-ruta-section .pv-huge { padding-top: 44px !important; padding-bottom: 44px !important; }
+.home-ruta-section .home-ruta-header { margin-bottom: 22px !important; padding-bottom: 0 !important; gap: 32px !important; }
+.home-ruta-section .post-grid { margin-top: 0 !important; }
+.home-ruta-section .home-ruta-cta { margin-top: 22px !important; }
+@media (max-width: 767px) {
+  .home-ruta-section .pv-huge { padding-top: 32px !important; padding-bottom: 32px !important; }
+  .home-ruta-section .home-ruta-header { gap: 12px !important; }
+}
+.home-ruta-section .home-ruta-header { display: flex !important; align-items: flex-end; flex-wrap: wrap; }
+.home-ruta-section .home-ruta-header .home-ruta-tesis { flex: 1 1 320px; margin: 0 !important; }
+.home-ruta-section .home-ruta-header .home-ruta-cta { margin: 0 0 0 auto !important; flex: none; }
+@media (max-width: 767px) { .home-ruta-section .home-ruta-header .home-ruta-cta { margin: 6px 0 0 !important; } }
