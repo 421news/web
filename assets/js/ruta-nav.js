@@ -208,7 +208,7 @@
 
     function nextCard(p, label, boton) {
         var img = window.ghostImg(p.feature_image || '', 1000);
-        var author = (p.primary_author && p.primary_author.name || '').replace(/\s*🧙‍♂️/, '');
+        var author = (window.nombresAutores ? window.nombresAutores(p, lang) : (p.primary_author && p.primary_author.name || '')).replace(/\s*🧙‍♂️/g, '');
         var ex = p.custom_excerpt || p.excerpt || '';
         if (ex.length > 180) ex = ex.slice(0, 177).replace(/\s+\S*$/, '') + '…';
         return '<a class="r421-next" href="' + esc(p.url) + '" data-r421="next">' +

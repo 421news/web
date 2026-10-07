@@ -67,7 +67,7 @@
       var tags = (p.tags || []).filter(function (t) { return t.name.charAt(0) !== '#'; });
       var tag = tags[0] ? tags[0].name : '';
       var href = (EN ? '/en/' : '/es/') + p.slug + '/';
-      var author = p.primary_author ? p.primary_author.name : '';
+      var author = window.nombresAutores ? window.nombresAutores(p, EN ? 'en' : 'es') : (p.primary_author ? p.primary_author.name : '');
       var rt = p.reading_time ? (p.reading_time + ' min') : '';
       var meta = [author, rt].filter(Boolean).join(' · ');
       return '<a class="mr-card" href="' + href + '">' +

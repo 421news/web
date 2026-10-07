@@ -70,6 +70,13 @@
         return '';
     };
 
+    // Todos los autores, unidos con la conjunción del idioma (misma regla que partials/autores.hbs).
+    window.nombresAutores = window.nombresAutores || function (post, lang) {
+        var lista = (post.authors && post.authors.length) ? post.authors : (post.primary_author ? [post.primary_author] : []);
+        var sep = { en: ' and ', pt: ' e ', fr: ' et ', tr: ' ve ', zh: '、', ja: '、', ko: ', ' }[lang] || ' y ';
+        return lista.map(function (a) { return a.name || ''; }).filter(Boolean).join(sep);
+    };
+
     window.renderCard = function (post, opts) {
         opts = opts || {};
         var tag = post.primary_tag || {};
@@ -82,13 +89,15 @@
 
         var ct = window.getContentType(tags, lang);
         var ctHtml = ct ? '<span class="pc__type"> · ' + window.escHtml(ct) + '</span>' : '';
-        var tagUrl = tag.slug ? '/' + lang + '/tag/' + tag.slug + '/' : '';
+        // En los idiomas intl sólo existen las 4 secciones como página de tag: el resto sería un 404.
+        var SECCIONES_INTL = ['culture', 'tech', 'games', 'real-life'];
+        var tagUrl = tag.slug && (lang === 'es' || lang === 'en' || SECCIONES_INTL.indexOf(tag.slug) !== -1) ? '/' + lang + '/tag/' + tag.slug + '/' : '';
         var tagName = window.escHtml(tag.name || 'Uncategorized');
         var rt = post.reading_time ? (' <span class="pc__sep">·</span> ' + post.reading_time + ' min') : '';
-        var meta = window.escHtml(author.name || '') + rt;
+        var meta = window.escHtml(window.nombresAutores(post, lang)) + rt;
         var imgRaw = post.feature_image || '';
         var title = window.escHtml(post.title);
-        var tagSpan = '<span class="pc__tag"' + (tag.slug ? ' data-tag-url="' + window.escHtml(tagUrl) + '"' : '') + '>' + tagName + ctHtml + '</span>';
+        var tagSpan = '<span class="pc__tag"' + (tagUrl ? ' data-tag-url="' + window.escHtml(tagUrl) + '"' : '') + '>' + tagName + ctHtml + '</span>';
         var body = '<div class="pc__body">' + tagSpan +
             '<h3 class="pc__title">' + title + '</h3>' +
             '<div class="pc__meta">' + meta + '</div></div>';
@@ -177,4 +186,26 @@
     }).observe(document.documentElement, { childList: true, subtree: true });
 
     window.equalizeCardRows = equalizeCardRows;
+
+    // Tarjetas intl que pinta el servidor (partials/post-card.hbs): los links ya salen en su idioma,
+    // pero los rótulos ("ensayo", "Ruta") vienen en castellano. Se traducen acá con CT_LABELS, la
+    // misma tabla de las tarjetas por JS, para no tenerla escrita dos veces.
+    function traducirTarjetas() {
+        var inverso = {};
+        Object.keys(CT_LABELS.es).forEach(function (k) { inverso[CT_LABELS.es[k]] = k; });
+        document.querySelectorAll('.w-dyn-item[data-lang]').forEach(function (it) {
+            var lang = it.getAttribute('data-lang');
+            if (!lang || lang === 'es' || lang === 'en' || !CT_LABELS[lang]) return;
+            var tipo = it.querySelector('.pc__type');
+            if (tipo) {
+                var clave = inverso[tipo.textContent.replace(/^[\s·]+/, '').trim()];
+                if (clave) tipo.textContent = ' · ' + window.cardLabel(lang, clave);
+            }
+            var chip = it.querySelector('.pc__tag[data-tag-url]');
+            if (chip && !/\/tag\/(culture|tech|games|real-life)\/$/.test(chip.getAttribute('data-tag-url'))) chip.removeAttribute('data-tag-url');
+            var chapa = it.querySelector('.pc__badge');
+            if (chapa && chapa.textContent.trim() !== 'Canon') chapa.textContent = window.cardLabel(lang, 'ruta');
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', traducirTarjetas); else traducirTarjetas();
 })();

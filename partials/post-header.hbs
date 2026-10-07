@@ -9,7 +9,7 @@
     {{#if custom_excerpt}}<p class="c-dek">{{custom_excerpt}}</p>{{/if}}
     <p class="c-meta nota-cab-por">
       <span data-i18n="by">{{#has tag="#en"}}By{{else}}Por{{/has}}</span>
-      {{#foreach authors}}{{#unless @first}}<span data-i18n="and">{{#has tag="#en"}}and{{else}}y{{/has}}</span> {{/unless}}<a href="{{url}}">{{name}}</a> {{/foreach}}
+      {{> "autores" links=true}}
       · {{#has tag="#en"}}{{date published_at format="MMM D, YYYY"}}{{else}}{{date published_at format="D MMM YYYY"}}{{/has}} · {{reading_time minute="1 min" minutes="% min"}}
     </p>
     <div class="nota-cab-acciones">

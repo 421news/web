@@ -1,7 +1,7 @@
 {{!-- Tarjeta única del rediseño C: foto 3:2 sin borde, sección, título en Lora, autor · minutos.
      Canon y rutas se marcan con una chapa sobre la foto (antes: tarjeta "foil" con título encima
      y textura). Misma estructura que arma assets/js/render-card.js para las tarjetas por JS. --}}
-<div class="w-dyn-item" data-post-id="{{id}}">
+<div class="w-dyn-item" data-post-id="{{id}}" data-lang="{{> "idioma-post"}}">
   <a href="{{url}}" class="pc pc__link">
     <div class="pc__cover">
       <img
@@ -10,14 +10,14 @@
         sizes="(max-width: 768px) 50vw, 300px"
         alt="" class="pc__img" loading="lazy" width="600" height="400"
       />
-      {{#has tag="#canon"}}<span class="pc__badge" data-href="{{#has tag="#en"}}/en{{else}}/es{{/has}}/canon/">Canon</span>{{else}}{{#has tag="#ruta-argentina-como-laboratorio, #ruta-autonomia-en-accion, #ruta-canon-del-entretenimiento, #ruta-cultura-pop-como-teoria, #ruta-filosofia-para-la-vida-real, #ruta-hazlo-tu-mismo, #ruta-inteligencia-artificial, #ruta-internet-no-murio"}}<span class="pc__badge" data-href="{{#has tag="#en"}}/en/routes/{{else}}/es/rutas/{{/has}}">{{#has tag="#en"}}Route{{else}}Ruta{{/has}}</span>{{/has}}{{/has}}
+      {{#has tag="#canon"}}<span class="pc__badge" data-href="/{{> "idioma-post"}}/canon/">Canon</span>{{else}}{{#has tag="#ruta-argentina-como-laboratorio, #ruta-autonomia-en-accion, #ruta-canon-del-entretenimiento, #ruta-cultura-pop-como-teoria, #ruta-filosofia-para-la-vida-real, #ruta-hazlo-tu-mismo, #ruta-inteligencia-artificial, #ruta-internet-no-murio"}}<span class="pc__badge" data-href="{{#has tag="#en"}}/en/routes/{{else}}/{{> "idioma-post"}}/rutas/{{/has}}">{{#has tag="#en"}}Route{{else}}Ruta{{/has}}</span>{{/has}}{{/has}}
     </div>
     <div class="pc__body">
       {{#if primary_tag}}
-      <span class="pc__tag" data-tag-url="{{#has tag="#en"}}/en{{else}}/es{{/has}}/tag/{{primary_tag.slug}}/">{{primary_tag.name}}{{#has tag="#ensayo"}}<span class="pc__type"> · {{#has tag="#en"}}essay{{else}}ensayo{{/has}}</span>{{/has}}{{#has tag="#guia"}}<span class="pc__type"> · {{#has tag="#en"}}guide{{else}}guía{{/has}}</span>{{/has}}{{#has tag="#resena"}}<span class="pc__type"> · {{#has tag="#en"}}review{{else}}reseña{{/has}}</span>{{/has}}{{#has tag="#cronica"}}<span class="pc__type"> · {{#has tag="#en"}}reportage{{else}}crónica{{/has}}</span>{{/has}}{{#has tag="#entrevista"}}<span class="pc__type"> · {{#has tag="#en"}}interview{{else}}entrevista{{/has}}</span>{{/has}}{{#has tag="#novedades"}}<span class="pc__type"> · {{#has tag="#en"}}news{{else}}novedades{{/has}}</span>{{/has}}</span>
+      <span class="pc__tag" data-tag-url="/{{> "idioma-post"}}/tag/{{primary_tag.slug}}/">{{primary_tag.name}}{{#has tag="#ensayo"}}<span class="pc__type"> · {{#has tag="#en"}}essay{{else}}ensayo{{/has}}</span>{{/has}}{{#has tag="#guia"}}<span class="pc__type"> · {{#has tag="#en"}}guide{{else}}guía{{/has}}</span>{{/has}}{{#has tag="#resena"}}<span class="pc__type"> · {{#has tag="#en"}}review{{else}}reseña{{/has}}</span>{{/has}}{{#has tag="#cronica"}}<span class="pc__type"> · {{#has tag="#en"}}reportage{{else}}crónica{{/has}}</span>{{/has}}{{#has tag="#entrevista"}}<span class="pc__type"> · {{#has tag="#en"}}interview{{else}}entrevista{{/has}}</span>{{/has}}{{#has tag="#novedades"}}<span class="pc__type"> · {{#has tag="#en"}}news{{else}}novedades{{/has}}</span>{{/has}}</span>
       {{/if}}
       <h3 class="pc__title">{{title}}</h3>
-      <div class="pc__meta">{{#primary_author}}{{name}}{{/primary_author}}{{#if reading_time}} <span class="pc__sep">·</span> {{reading_time minute="1 min" minutes="% min"}}{{/if}}</div>
+      <div class="pc__meta">{{> "autores"}}{{#if reading_time}} <span class="pc__sep">·</span> {{reading_time minute="1 min" minutes="% min"}}{{/if}}</div>
     </div>
   </a>
 </div>

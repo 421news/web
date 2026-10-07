@@ -39,7 +39,7 @@
           <span class="c-fino">{{#has tag="#en"}}Latest{{else}}Lo último{{/has}}</span>
           <a href="{{url}}" class="c-lead-titulo-link"><h2 class="c-lead-titulo">{{title}}</h2></a>
           {{#if custom_excerpt}}<p class="c-dek">{{custom_excerpt}}</p>{{/if}}
-          <p class="c-meta">{{#foreach authors}}{{#unless @first}} · {{/unless}}<a href="{{url}}" class="c-lead-autor">{{name}}</a>{{/foreach}} · {{reading_time minute="1 min" minutes="% min"}}</p>
+          <p class="c-meta">{{> "autores" links=true}} · {{reading_time minute="1 min" minutes="% min"}}</p>
         </div>
       </section>
     </div>
