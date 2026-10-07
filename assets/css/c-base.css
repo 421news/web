@@ -577,7 +577,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 }
 
 /* ── Accesibilidad: menús por teclado, movimiento reducido ── */
-.nav-dropdown-btn { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: inherit; }
+.nav-dropdown-btn { background: none; border: 0; cursor: pointer; font-family: var(--sans); }
 .nav-dropdown.abierto .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { display: flex; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -593,3 +593,14 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
   .c-etiqueta { display: inline-block; padding: 14px 0; margin: -14px 0; }
   .post-author-share { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }
+
+/* ── Contenido básico en el HTML (rutas y canon antes de que corra rutas.js, o sin JS) ── */
+.basico { color: var(--ink); font-family: var(--sans); }
+.basico-ruta { padding: 36px 0; border-bottom: 1px solid var(--linea); }
+.basico-ruta h2 { font: 900 28px/1.15 var(--sans); margin: 0 0 8px; color: var(--ink); }
+.basico-ruta p { color: var(--suave); margin: 0 0 14px; max-width: 70ch; }
+.basico ol { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.basico li::marker { color: var(--acc); font-weight: 700; }
+.basico a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.basico-canon { padding: 36px 0 !important; gap: 14px !important; }
+.basico-canon span { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }

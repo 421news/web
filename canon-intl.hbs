@@ -19,7 +19,7 @@
 
       <!-- Canon container: JS will populate this -->
       <h2 class="sr-only">Canon</h2>
-      <div id="canon-container" data-json="{{asset "data/rutas.json"}}"></div>
+      <div id="canon-container" data-json="{{asset "data/rutas.json"}}">{{#page}}{{#match slug "canon-pt"}}{{> "basico-canon" idioma="pt"}}{{/match}}{{#match slug "canon-fr"}}{{> "basico-canon" idioma="fr"}}{{/match}}{{#match slug "canon-zh"}}{{> "basico-canon" idioma="zh"}}{{/match}}{{#match slug "canon-ja"}}{{> "basico-canon" idioma="ja"}}{{/match}}{{#match slug "canon-ko"}}{{> "basico-canon" idioma="ko"}}{{/match}}{{#match slug "canon-tr"}}{{> "basico-canon" idioma="tr"}}{{/match}}{{/page}}</div>
 
     </div>
   </div>

@@ -29,6 +29,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # Rutas y canon en el HTML (accesibilidad / sin JS): partials derivados de assets/data/rutas.json.
+      # Si la Content API no responde, se sigue con los partials commiteados.
+      - name: Contenido básico de rutas y canon
+        run: node scripts/contenido-basico.js || echo "::warning::contenido-basico.js falló; se usan los partials commiteados"
+
       - name: Zip theme
         run: |
           zip -r /tmp/421-theme.zip . \
