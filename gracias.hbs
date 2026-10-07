@@ -7,7 +7,9 @@
   (function(){
     if (typeof gtag !== 'function') return;
     var params = new URLSearchParams(window.location.search);
-    var isPaid = params.get('type') === 'paid' || /portal\/checkout/.test(document.referrer || '');
+    // MercadoPago vuelve con ?preapproval_id=… (back_url de mercadopago-ghost) y no con ?type=paid:
+    // sin esto, cada pago por MP se contaba como sign_up y la página decía "gracias por registrarte".
+    var isPaid = params.get('type') === 'paid' || params.has('preapproval_id') || /portal\/checkout|mercadopago|stripe\.com/.test(document.referrer || '');
     gtag('event', isPaid ? 'purchase' : 'sign_up', {
       event_category: 'subscription',
       event_label: isPaid ? 'completed_paid' : 'completed_free',
@@ -38,7 +40,7 @@
       <script>
         (function () {
           var params = new URLSearchParams(window.location.search);
-          if (!(params.get('type') === 'paid' || /portal\/checkout/.test(document.referrer || ''))) return;
+          if (!(params.get('type') === 'paid' || params.has('preapproval_id') || /portal\/checkout|mercadopago|stripe\.com/.test(document.referrer || ''))) return;
           document.getElementById('gracias-titulo').textContent = 'Gracias por suscribirte';
           document.getElementById('gracias-dek').textContent = 'Tu suscripción es lo que nos deja pagarle a cada persona que escribe en 421. Por dónde empezar:';
           document.getElementById('gracias-revista').textContent = 'La revista del mes y todos los números en EPUB ya son tuyos.';
