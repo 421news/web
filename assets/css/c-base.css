@@ -755,3 +755,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
   .rich-text .kg-width-wide { margin-left: 0 !important; margin-right: 0 !important; }
 }
 .rich-text .kg-gallery-card { left: auto !important; transform: none !important; width: auto !important; max-width: none !important; position: static !important; }
+/* Barra: el hover pintaba el link de amarillo (verde en claro) con el texto blanco encima, ilegible.
+   Ahora es igual que el link activo: fondo apenas más claro y el texto en blanco. La barra es negra en los dos temas. */
+.nav-link:hover, body.light-mode .nav-link:hover, .nav-dropdown-btn:hover { background: rgba(234, 230, 225, .08) !important; color: #fff !important; }
+.nav-dropdown-menu a:hover, body.light-mode .nav-dropdown-menu a:hover { background: #2b2b2b !important; color: #fff !important; }
