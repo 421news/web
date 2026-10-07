@@ -101,8 +101,8 @@
       '.search-author-text { flex:1; min-width:0; }' +
       '.search-author-name { font-weight:700; font-size:15px; margin:0 0 2px; }' +
       '.search-author-bio { font-size:13px; color:rgba(234,230,225,0.5); margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }' +
-      '.search-author-label { font-size:11px; color:var(--amarillo,#fcd221); text-transform:uppercase; letter-spacing:0.5px; margin-left:8px; font-weight:600; }' +
-      '.search-section-label { padding:10px 20px 4px; font-size:11px; color:rgba(234,230,225,0.3); text-transform:uppercase; letter-spacing:1px; font-weight:600; }' +
+      '.search-author-label { font-size:11px; color:var(--amarillo,#fcd221); text-transform:uppercase; letter-spacing:0.5px; margin-left:8px; font-weight:700; }' +
+      '.search-section-label { padding:10px 20px 4px; font-size:11px; color:rgba(234,230,225,0.3); text-transform:uppercase; letter-spacing:1px; font-weight:700; }' +
       '@media(max-width:768px) { .search-box { margin:5vh 12px 0; } .search-result-img { width:48px; height:33px; } .search-author-img { width:34px; height:34px; } }';
     document.head.appendChild(style);
   }

@@ -405,7 +405,7 @@
           })
           .then(function(r) {
             if (!r.ok) throw new Error('http ' + r.status);
-            setLoginMsg('✓ Te mandamos un link a ' + email + ' para entrar.', 'ok');
+            setLoginMsg('Te mandamos un link a ' + email + ' para entrar.', 'ok');
           })
           .catch(function() {
             setLoginMsg('No pudimos enviar el link. Revisá el mail e intentá de nuevo.', 'err');

@@ -148,7 +148,7 @@
   border-radius: 4px;
   color: var(--crema);
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: 700;
   font-family: 'Nunito Sans', sans-serif;
   cursor: pointer;
   white-space: nowrap;
@@ -201,7 +201,7 @@
 }
 .wm-post-details h2 {
   font-size: var(--fs-xl);
-  font-weight: 800;
+  font-weight: 700;
   margin: 0 0 8px;
   line-height: 1.3;
   color: var(--negro);
@@ -210,7 +210,7 @@
   font-size: var(--fs-xs);
   color: rgba(26, 26, 26, 0.5);
   margin-bottom: 16px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .wm-post-excerpt {
   font-size: var(--fs-base);
@@ -266,7 +266,7 @@
 }
 .wm-folder-item-name {
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: 700;
   text-align: center;
   word-break: break-word;
   line-height: 1.3;
@@ -281,7 +281,7 @@
   padding: 40px;
   font-size: var(--fs-base);
   color: rgba(26, 26, 26, 0.5);
-  font-weight: 600;
+  font-weight: 700;
 }
 .wm-error {
   display: flex;
@@ -290,7 +290,7 @@
   padding: 40px;
   font-size: var(--fs-base);
   color: #ff5f57;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* ---- Hide inline file browser on desktop ---- */

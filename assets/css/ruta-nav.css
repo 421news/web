@@ -4,7 +4,7 @@
 :root { --r421-linea: #3a3a3a; }
 body.light-mode { --r421-linea: #c9c1b6; }
 
-.r421-k { font: 800 .7rem/1.2 'Nunito Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--suave, #8f887c); white-space: nowrap; }
+.r421-k { font: 700 .7rem/1.2 'Nunito Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--suave, #8f887c); white-space: nowrap; }
 
 /* --- segmentos: uno por texto --- */
 .r421-segs { display: inline-flex; gap: 4px; align-items: center; }
@@ -14,7 +14,7 @@ body.light-mode { --r421-linea: #c9c1b6; }
 .r421-seg[data-avance]::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--avance, 0%); background: var(--acc); }
 
 /* --- botones (pill) --- */
-.r421-btn { display: inline-flex; align-items: center; justify-content: center; font: 800 .74rem/1 'Nunito Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: .62rem 1.15rem; border-radius: 999px; border: 1.5px solid currentColor; background: none; color: inherit; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+.r421-btn { display: inline-flex; align-items: center; justify-content: center; font: 700 .74rem/1 'Nunito Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: .62rem 1.15rem; border-radius: 999px; border: 1.5px solid currentColor; background: none; color: inherit; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
 .r421-btn:hover { background: var(--acc); border-color: var(--acc); color: var(--acc-txt); }
 .r421-btn.lleno { background: var(--acc); border-color: var(--acc); color: var(--acc-txt); }
 .r421-btn.lleno:hover { filter: brightness(1.08); }
@@ -34,11 +34,11 @@ body.light-mode { --r421-linea: #c9c1b6; }
 /* --- barra fija: aparece cuando la cinta sale de pantalla --- */
 .r421-fija { position: fixed; left: 0; right: 0; z-index: 40; background: #161616; border-top: 1px solid #262626; border-bottom: 1px solid #262626; color: #eae6e1; --acc: #fcd221; --acc-txt: #1a1a1a; --r421-linea: #3a3a3a; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility .2s, top .2s; }
 .r421-fija.on { opacity: 1; visibility: visible; transform: none; }
-.r421-fija-in { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 32px; font: 600 .82rem 'Nunito Sans', sans-serif; }
+.r421-fija-in { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 32px; font: 700 .82rem 'Nunito Sans', sans-serif; }
 .r421-fija .r421-k, .r421-fija .r421-pos { color: #8f887c; }
-.r421-fn { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.r421-fn { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .r421-fija .r421-seg { width: 34px; height: 5px; }
-.r421-ver { margin-left: auto; font: 800 .82rem 'Nunito Sans', sans-serif; color: #fcd221; background: none; border: 0; cursor: pointer; white-space: nowrap; padding: 6px 0; }
+.r421-ver { margin-left: auto; font: 700 .82rem 'Nunito Sans', sans-serif; color: #fcd221; background: none; border: 0; cursor: pointer; white-space: nowrap; padding: 6px 0; }
 
 /* --- panel con todos los textos --- */
 .r421-panel { position: fixed; right: max(16px, calc(50% - 624px)); z-index: 60; width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 140px); overflow: auto; background: #1f1f1f; border: 1px solid #333; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); color: #eae6e1; font-family: 'Nunito Sans', sans-serif; --acc: #fcd221; --acc-txt: #1a1a1a; --r421-linea: #3a3a3a; }
@@ -49,7 +49,7 @@ body.light-mode { --r421-linea: #c9c1b6; }
 .r421-panel ol { list-style: none; margin: 0; padding: 6px 8px; }
 .r421-panel li { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 8px; margin: 0; }
 .r421-panel li::before { content: none; }
-.r421-panel .r421-tt { font-family: 'Lora', serif; font-size: .95rem; line-height: 1.3; color: #eae6e1; text-decoration: none; }
+.r421-panel .r421-tt { font-family: var(--serif); font-size: .95rem; line-height: 1.3; color: #eae6e1; text-decoration: none; }
 .r421-panel a.r421-tt:hover { text-decoration: underline; }
 .r421-panel small { color: #8f887c; font-size: .75rem; white-space: nowrap; }
 .r421-marca { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 900; border: 1.5px solid #3a3a3a; color: #8f887c; }
@@ -58,7 +58,7 @@ body.light-mode { --r421-linea: #c9c1b6; }
 .r421-panel li.actual { background: #2a2a2a; }
 .r421-panel li.actual .r421-marca { border-color: #fcd221; color: #fcd221; }
 .r421-panel li.actual .r421-tt { font-weight: 700; }
-.r421-panel li.actual small { color: #fcd221; font-weight: 800; }
+.r421-panel li.actual small { color: #fcd221; font-weight: 700; }
 .r421-ppie { display: flex; justify-content: space-between; gap: 10px; padding: 12px 18px 16px; border-top: 1px solid #333; }
 
 /* --- tarjeta del final, antes del autor --- */
@@ -66,7 +66,7 @@ body.light-mode { --r421-linea: #c9c1b6; }
 .r421-fcab { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .r421-fin h2 { font: 900 1.6rem/1.2 'Nunito Sans', sans-serif; font-style: normal; margin: 6px 0 0; color: inherit; }
 .r421-fin.terminada h2 { margin-bottom: 14px; }
-.r421-ts { font-family: 'Lora', serif; font-size: 1.05rem; margin: 16px 0 18px; }
+.r421-ts { font-family: var(--serif); font-size: 1.05rem; margin: 16px 0 18px; }
 /* El cuerpo de la nota pinta los links: acá se neutraliza. */
 .r421-fin a, .r421-fin button { -webkit-text-fill-color: currentColor; background-clip: border-box; -webkit-background-clip: border-box; font-style: normal; border-bottom: none; }
 .r421-fin a { text-decoration: none; }
@@ -74,12 +74,12 @@ body.light-mode { --r421-linea: #c9c1b6; }
 .r421-next-img { position: relative; align-self: stretch; min-height: 240px; background: #2a2a2a; }
 .r421-next-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; }
 .r421-next-b { display: block; padding: 20px 20px 20px 0; }
-.r421-next-t { display: block; font: 600 1.4rem/1.25 'Lora', serif; margin: 6px 0 8px; }
+.r421-next-t { display: block; font: 700 1.4rem/1.25 var(--serif); margin: 6px 0 8px; }
 .r421-next:hover .r421-next-t { text-decoration: underline; text-decoration-thickness: 1.5px; }
-.r421-next-x { display: block; font: .95rem/1.5 'Lora', serif; color: var(--suave, #a39c90); margin: 0 0 10px; }
+.r421-next-x { display: block; font: .95rem/1.5 var(--serif); color: var(--suave, #a39c90); margin: 0 0 10px; }
 .r421-next-a { display: block; font-size: .8rem; color: var(--suave, #8f887c); margin-bottom: 14px; }
 .r421-fpie { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-.r421-todo { font: 800 .9rem 'Nunito Sans', sans-serif; color: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.r421-todo { font: 700 .9rem 'Nunito Sans', sans-serif; color: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
 
 .r421-cinta :focus-visible, .r421-fija :focus-visible, .r421-panel :focus-visible, .r421-fin :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
 

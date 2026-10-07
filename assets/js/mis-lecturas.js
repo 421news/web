@@ -141,7 +141,7 @@
             if (!e || e.pct < 5 || !cover) continue;
             if (e.pct >= LEIDA) {
                 a.classList.add('ml-leida');
-                cover.insertAdjacentHTML('beforeend', '<span class="ml-flag">✓ ' + esc(t.leida) + '</span>');
+                cover.insertAdjacentHTML('beforeend', '<span class="ml-flag"><span class=\"ico-tilde\" aria-hidden=\"true\"></span> ' + esc(t.leida) + '</span>');
             } else {
                 cover.insertAdjacentHTML('beforeend', '<span class="ml-flag ml-flag--curso">' + e.pct + '% ' + esc(t.leido) +
                     '</span><span class="ml-bar"><i style="width:' + e.pct + '%"></i></span>');
@@ -152,15 +152,16 @@
             var s = steps[j];
             s.setAttribute('data-ml', '');
             var es = entrada(s.getAttribute('href'));
-            if (es && es.pct >= LEIDA && !s.classList.contains('cur')) { s.classList.add('read'); s.textContent = '✓'; }
+            if (es && es.pct >= LEIDA && !s.classList.contains('cur')) { s.classList.add('read'); s.innerHTML = '<span class="ico-tilde" aria-hidden="true"></span>'; }
         }
-        var items = document.querySelectorAll('.r421-list li:not([data-ml])');
+        // Panel de la ruta (rediseño C): las notas que ya leyó, aunque estén después de la actual, quedan tildadas.
+        var items = document.querySelectorAll('.r421-panel li:not([data-ml]), .r421-list li:not([data-ml])');
         for (var k = 0; k < items.length; k++) {
             var li = items[k];
             li.setAttribute('data-ml', '');
             var link = li.querySelector('a.r421-tt');
             var el = link && entrada(link.getAttribute('href'));
-            if (el && el.pct >= LEIDA) { li.classList.add('read'); var c = li.querySelector('.r421-c'); if (c) c.textContent = '✓'; }
+            if (el && el.pct >= LEIDA) { li.classList.add('read', 'leido'); var c = li.querySelector('.r421-c, .r421-marca'); if (c) c.innerHTML = '<span class="ico-tilde" aria-hidden="true"></span>'; }
         }
         var secciones = document.querySelectorAll('.ruta-section');
         for (var n = 0; n < secciones.length; n++) {
@@ -270,7 +271,7 @@
         var img = window.ghostImg(x.img, 300);
         var meta = x.pct < LEIDA
             ? '<span class="ml-mini"><i style="width:' + x.pct + '%"></i></span>' + x.pct + '% · ' + esc(hace(x.ts))
-            : '✓ ' + esc(t.leida) + ' · ' + esc(hace(x.ts));
+            : '<span class="ico-tilde" aria-hidden="true"></span> ' + esc(t.leida) + ' · ' + esc(hace(x.ts));
         return '<a class="ml-item" href="' + esc(href(x)) + '">' +
             (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="ml-noimg"></span>') +
             '<span class="ml-item-b"><span class="ml-item-t">' + esc(x.t) + '</span><span class="ml-item-m">' + meta + '</span></span></a>';
@@ -393,7 +394,7 @@
             }
             var meta = x.pct < LEIDA
                 ? '<span class="ml-mini"><i style="width:' + x.pct + '%"></i></span>' + x.pct + '% · ' + esc(hace(x.ts))
-                : '✓ ' + esc(t.leida) + ' · ' + esc(hace(x.ts)) + (x.rt ? ' · ' + x.rt + ' min' : '');
+                : '<span class="ico-tilde" aria-hidden="true"></span> ' + esc(t.leida) + ' · ' + esc(hace(x.ts)) + (x.rt ? ' · ' + x.rt + ' min' : '');
             return extra + '<div class="ml-prow" data-id="' + esc(x.id) + '">' +
                 '<a href="' + esc(href(x)) + '" class="ml-pimg">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') + '</a>' +
                 '<div class="ml-pb"><a href="' + esc(href(x)) + '" class="ml-pt">' + esc(x.t) + '</a><div class="ml-pm">' + meta + '</div></div>' +

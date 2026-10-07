@@ -67,7 +67,7 @@
   z-index: 10;
   background: var(--gradient-main);
   color: var(--negro);
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   font-size: var(--fs-body);
   letter-spacing: -0.01em;
@@ -433,7 +433,7 @@ body {
 .light-mode .related-header { border-bottom-color: rgba(26, 26, 26, 0.12); }
 .related-title {
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   font-size: 1.75rem;
   line-height: 1.05;
@@ -491,7 +491,7 @@ body {
 .light-mode .last-posts-header { border-bottom-color: rgba(26, 26, 26, 0.12); }
 .last-posts-title {
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   font-size: 1.9rem;
   line-height: 1.05;
@@ -858,7 +858,7 @@ body {
   margin-right: auto;
   font-size: var(--fs-lg);
   line-height: 1.5;
-  font-family: 'Lora', Georgia, serif;
+  font-family: var(--serif);
 }
 
 .rich-text figcaption {
@@ -978,7 +978,7 @@ body {
 .post-author-name {
   display: inline-block;
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   font-size: 1.7rem;
   line-height: 1.05;
@@ -994,7 +994,7 @@ body {
 .light-mode .post-author-name { color: var(--negro); }
 .post-author-name:hover { color: var(--amarillo); }
 .post-author-bio {
-  font-family: 'Lora', Georgia, serif;
+  font-family: var(--serif);
   font-size: 1rem;
   line-height: 1.5;
   color: var(--crema);
@@ -1103,7 +1103,7 @@ body {
 .mr-card:hover .mr-title { color: var(--amarillo); }
 .mr-num {
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   font-size: 1.8rem;
   line-height: 1;
@@ -1134,7 +1134,7 @@ body {
 }
 .mr-chip::before { content: '\25B6'; font-size: 0.7em; transform: translateY(-1px); opacity: 0.9; }
 .mr-title {
-  font-family: 'Lora', Georgia, serif;
+  font-family: var(--serif);
   font-weight: 700;
   font-size: 1.12rem;
   line-height: 1.22;
@@ -1803,7 +1803,7 @@ footer {
 .kg-header-card h2.kg-header-card-header,
 .kg-header-card h2.kg-header-card-heading {
   font-size: 4rem;
-  font-weight: 800;
+  font-weight: 700;
   font-style: normal;
   line-height: 1.1;
   text-align: center !important;
@@ -1996,7 +1996,7 @@ footer {
 
 .home-ruta-title {
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   font-size: 2.6rem;
   line-height: 1;
@@ -2026,7 +2026,7 @@ footer {
 }
 
 .home-ruta-tesis {
-  font-family: 'Lora', Georgia, serif;
+  font-family: var(--serif);
   font-style: normal;
   font-weight: 400;
   font-size: 1.05rem;
@@ -2099,7 +2099,7 @@ footer {
 .rutas-hero-title {
   font-size: var(--fs-4xl);
   font-style: italic;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   margin-bottom: 1rem;
   color: var(--amarillo);
@@ -2143,10 +2143,10 @@ footer {
   font-weight: 700;
   text-align: center;
 }
-.revista-wizard-announce-inner strong { font-weight: 800; }
+.revista-wizard-announce-inner strong { font-weight: 700; }
 .revista-wizard-announce-inner a {
   color: var(--negro);
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 2px;
@@ -2194,7 +2194,7 @@ footer {
 .ruta-nombre {
   font-size: var(--fs-3xl);
   font-style: italic;
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: 0.5rem;
   line-height: 1.2;
 }
@@ -2261,7 +2261,7 @@ footer {
 
 .canon-number-badge {
   font-size: var(--fs-base);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--negro);
   background: var(--amarillo);
   width: 36px;
@@ -2422,7 +2422,7 @@ footer {
   display: inline-block;
   background: var(--gradient-main);
   color: var(--negro);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-base);
   padding: 3px 10px;
   border-radius: 4px;
@@ -2432,7 +2432,7 @@ footer {
 .revista-card-fecha {
   font-size: var(--fs-base);
   opacity: 0.65;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Paratexto, no botón: sin borde ni pill, para que no se confunda con el CTA de al lado.
@@ -2508,7 +2508,7 @@ footer {
   padding: 9px 20px;
   font-family: 'Nunito Sans', sans-serif;
   font-size: var(--fs-md);
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   text-decoration: none;
   white-space: nowrap;
@@ -2738,7 +2738,7 @@ footer {
   gap: 0.5rem;
   background: var(--gradient-main);
   color: var(--negro);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-base);
   padding: 0.4rem 1rem;
   border-radius: 100px;
@@ -2908,7 +2908,7 @@ footer {
 
 .c421-title {
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   font-size: 1.5rem;
   line-height: 1.05;
@@ -2944,7 +2944,7 @@ footer {
 }
 .c421-loading { opacity: 0.3; }
 .c421-empty {
-  font-family: 'Lora', serif;
+  font-family: var(--serif);
   font-style: italic;
   opacity: 0.55;
   margin: 1rem 0 0;
@@ -2959,7 +2959,7 @@ footer {
   text-align: center;
   margin-bottom: 1.5rem;
 }
-.c421-gate p { font-family: 'Lora', serif; opacity: 0.6; margin-bottom: 0.75rem; }
+.c421-gate p { font-family: var(--serif); opacity: 0.6; margin-bottom: 0.75rem; }
 .c421-gate-btn {
   display: inline-block;
   background: var(--gradient-main);
@@ -2989,7 +2989,7 @@ footer {
   border-radius: var(--radius);
   padding: 0.75rem 1rem;
   color: var(--crema);
-  font-family: 'Lora', serif;
+  font-family: var(--serif);
   font-size: var(--fs-base);
   resize: none;
   min-height: 44px;
@@ -3052,7 +3052,7 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-sm);
   color: var(--negro);
 }
@@ -3075,7 +3075,7 @@ footer {
 .c421-author { font-weight: 700; font-size: var(--fs-base); }
 .c421-badge {
   font-size: var(--fs-xs);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.05em;
   background: var(--gradient-main);
   color: var(--negro);
@@ -3085,7 +3085,7 @@ footer {
 .c421-time { font-size: var(--fs-xs); opacity: 0.35; }
 .c421-edited { font-style: italic; }
 .c421-text {
-  font-family: 'Lora', serif;
+  font-family: var(--serif);
   font-size: var(--fs-base);
   line-height: 1.6;
   opacity: 0.85;
@@ -3187,7 +3187,7 @@ footer {
 }
 .featured-post-title {
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   font-size: clamp(2.4rem, 3.6vw, 5.2rem);
   line-height: 1;
@@ -3212,16 +3212,16 @@ footer {
   flex-wrap: wrap;
 }
 .featured-post-author {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--negro);
   text-decoration: none;
   border-bottom: 2px solid var(--amarillo);
   padding-bottom: 1px;
 }
 .featured-post-sep { opacity: 0.4; }
-.featured-post-meta { opacity: 0.75; font-weight: 500; }
+.featured-post-meta { opacity: 0.75; font-weight: 400; }
 .featured-post-excerpt {
-  font-family: 'Lora', serif;
+  font-family: var(--serif);
   font-size: clamp(1rem, 1.1vw, 1.35rem);
   line-height: 1.6;
   color: var(--negro);
@@ -3246,7 +3246,7 @@ footer {
   gap: 0.4rem;
   color: var(--negro);
   text-decoration: none;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -3276,7 +3276,7 @@ footer {
   gap: 0.4rem;
   color: var(--negro);
   text-decoration: none;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -3445,7 +3445,7 @@ footer {
 }
 .home-featured-title {
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   font-size: clamp(1.8rem, 3.6vw, 5rem);
   line-height: 1.02;
@@ -3466,7 +3466,7 @@ footer {
   position: relative;
   z-index: 4;
 }
-.home-featured-by { opacity: 0.7; font-weight: 500; }
+.home-featured-by { opacity: 0.7; font-weight: 400; }
 .home-featured-author {
   font-weight: 700;
   color: var(--crema);
@@ -3474,7 +3474,7 @@ footer {
   border-bottom: 2px solid var(--amarillo);
   padding-bottom: 1px;
 }
-.home-featured-meta { opacity: 0.65; font-weight: 500; }
+.home-featured-meta { opacity: 0.65; font-weight: 400; }
 .home-featured-share {
   display: inline-flex;
   align-items: center;
@@ -3573,7 +3573,7 @@ footer {
 }
 .post-mhero-title {
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-style: italic;
   font-size: clamp(1.6rem, 7vw, 2.4rem);
   line-height: 1.05;
@@ -3588,7 +3588,7 @@ footer {
   gap: 0.35rem;
   font-size: 0.85rem;
 }
-.post-mhero-by { opacity: 0.65; font-weight: 500; }
+.post-mhero-by { opacity: 0.65; font-weight: 400; }
 .post-mhero-author {
   font-weight: 700;
   color: var(--crema);
@@ -3599,7 +3599,7 @@ footer {
 }
 .post-mhero-meta {
   opacity: 0.6;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 0.78rem;
 }
 .post-mhero-actions {
@@ -3697,7 +3697,7 @@ footer {
 .pc__tag::before { content: '\25B6'; font-size: 0.7em; transform: translateY(-1px); opacity: 0.9; }
 .pc__type { color: var(--crema); opacity: 0.55; font-weight: 400; text-transform: lowercase; letter-spacing: 0; }
 .pc__title {
-  font-family: 'Lora', Georgia, serif;
+  font-family: var(--serif);
   font-weight: 700; font-size: 1.2rem; line-height: 1.2;
   margin: 0; color: var(--crema); transition: color 0.2s ease;
 }
@@ -3818,7 +3818,7 @@ body.light-mode .pc--featured .pc__title, body.light-mode .pc--featured .pc__met
   margin: 0 0 28px;
 }
 .qe421-quote {
-  font-family: 'Lora', serif;
+  font-family: var(--serif);
   font-style: italic;
   font-size: clamp(2rem, 5.5vw, 3.4rem);
   line-height: 1.15;
@@ -3859,7 +3859,7 @@ body.light-mode .pc--featured .pc__title, body.light-mode .pc--featured .pc__met
 
 /* REMATE */
 .qe421-remate {
-  font-family: 'Lora', serif;
+  font-family: var(--serif);
   font-style: italic;
   font-size: clamp(2.6rem, 7.5vw, 4.2rem);
   line-height: 1.1;

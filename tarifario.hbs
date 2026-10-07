@@ -16,7 +16,7 @@
     url="https://www.421.news/es/tarifario/"}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --negro:#121212;
@@ -33,10 +33,10 @@
   body{
     background:var(--negro);
     color:var(--crema);
-    font-family:'Inter',system-ui,sans-serif;
+    font-family:'Nunito Sans',system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.02}
+  h1,h2,h3,.display{font-family:'Nunito Sans',sans-serif;letter-spacing:-.02em;line-height:1.02}
   a{color:inherit}
 
   .slide{
@@ -51,17 +51,17 @@
     overflow:hidden;
   }
   .eyebrow{
-    font-family:'Space Grotesk',sans-serif;
+    font-family:'Nunito Sans',sans-serif;
     text-transform:uppercase;
     letter-spacing:.18em;
     font-size:.72rem;
-    font-weight:600;
+    font-weight:700;
     color:var(--amarillo);
     margin-bottom:1.4rem;
   }
   .slide-num{
     position:absolute;top:5vh;right:7vw;
-    font-family:'Space Grotesk',sans-serif;
+    font-family:'Nunito Sans',sans-serif;
     font-size:.78rem;color:var(--dim);letter-spacing:.1em;
   }
   .gradient-text{
@@ -79,7 +79,7 @@
     box-shadow:0 6px 24px rgba(0,0,0,.35);
   }
   .lang-switch button{
-    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.78rem;
+    font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:.78rem;
     letter-spacing:.06em;color:var(--dim);background:none;border:none;cursor:pointer;
     padding:.45rem .9rem;border-radius:999px;transition:all .18s;
   }
@@ -89,7 +89,7 @@
   /* DOWNLOAD PDF BUTTON */
   .dl-btn{
     position:fixed;bottom:1.4rem;left:1.4rem;z-index:999;
-    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.78rem;
+    font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:.78rem;
     letter-spacing:.05em;text-transform:uppercase;cursor:pointer;
     padding:.6rem 1.2rem;border-radius:999px;
     border:1.5px solid var(--amarillo);background:rgba(27,27,27,.82);color:var(--amarillo);
@@ -111,12 +111,12 @@
   .cover-mid h1{font-size:clamp(3rem,8vw,7rem);font-weight:700}
   .cover-mid p{font-size:clamp(1.1rem,2vw,1.5rem);color:var(--dim);max-width:42ch;margin-top:1.6rem;line-height:1.4}
   .cover-bottom{display:flex;justify-content:space-between;align-items:flex-end;color:var(--dim);font-size:.9rem}
-  .vig-pill{display:inline-block;background:rgba(27,27,27,.7);border:1px solid var(--line);border-radius:999px;padding:.45rem 1.1rem;font-family:'Space Grotesk',sans-serif;font-size:.85rem;color:var(--crema);margin-top:1.8rem}
+  .vig-pill{display:inline-block;background:rgba(27,27,27,.7);border:1px solid var(--line);border-radius:999px;padding:.45rem 1.1rem;font-family:'Nunito Sans',sans-serif;font-size:.85rem;color:var(--crema);margin-top:1.8rem}
 
   /* STAT GRID */
   .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin-top:1rem}
   .stat{border-top:2px solid var(--amarillo);padding-top:1.1rem}
-  .stat .num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.4rem,5vw,4rem);line-height:.95}
+  .stat .num{font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:clamp(2.4rem,5vw,4rem);line-height:.95}
   .stat .lbl{color:var(--dim);font-size:.92rem;margin-top:.6rem;line-height:1.35}
   .stat.green{border-color:var(--verde)}
 
@@ -128,25 +128,25 @@
   .rate-grid.one{grid-template-columns:1fr;max-width:760px}
   .rate-cat{break-inside:avoid}
   .rate-cat h3{
-    font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.12em;
-    font-size:.82rem;font-weight:600;color:var(--amarillo);margin-bottom:.2rem;
+    font-family:'Nunito Sans',sans-serif;text-transform:uppercase;letter-spacing:.12em;
+    font-size:.82rem;font-weight:700;color:var(--amarillo);margin-bottom:.2rem;
     display:flex;align-items:baseline;gap:.6rem;
   }
-  .rate-cat h3 .meta{font-family:'Inter',sans-serif;text-transform:none;letter-spacing:0;font-weight:400;font-size:.72rem;color:var(--dim)}
+  .rate-cat h3 .meta{font-family:'Nunito Sans',sans-serif;text-transform:none;letter-spacing:0;font-weight:400;font-size:.72rem;color:var(--dim)}
   .rate{width:100%;border-collapse:collapse}
   .rate tr{border-bottom:1px solid var(--line)}
   .rate td{padding:.7rem 0;vertical-align:top}
-  .rate .it{font-weight:600;font-size:.95rem;padding-right:1rem}
+  .rate .it{font-weight:700;font-size:.95rem;padding-right:1rem}
   .rate .it .d{display:block;color:var(--dim);font-weight:400;font-size:.8rem;margin-top:.2rem;line-height:1.35}
   .rate .pr{text-align:right;white-space:nowrap;padding-left:1.4rem}
-  .rate .pr .usd{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--amarillo);font-size:1.05rem}
-  .rate .pr .unit{display:block;color:var(--dim);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;margin-top:.15rem;font-family:'Space Grotesk',sans-serif}
+  .rate .pr .usd{font-family:'Nunito Sans',sans-serif;font-weight:700;color:var(--amarillo);font-size:1.05rem}
+  .rate .pr .unit{display:block;color:var(--dim);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;margin-top:.15rem;font-family:'Nunito Sans',sans-serif}
   .rate .pr .ars{display:block;color:var(--dim);font-size:.72rem;margin-top:.25rem}
   .rate .pr .pre{color:var(--dim);font-size:.8rem;margin-right:.25rem}
   .rate .pr.quote-cell{vertical-align:middle;text-align:right}
   .rate .pr .quote{
     display:inline-block;border:1.5px solid var(--amarillo);border-radius:999px;
-    padding:.5rem 1.2rem;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.8rem;
+    padding:.5rem 1.2rem;font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:.8rem;
     text-transform:uppercase;letter-spacing:.05em;color:var(--amarillo);text-decoration:none;
     white-space:nowrap;transition:all .18s;
   }
@@ -155,7 +155,7 @@
   /* TEAM BADGE (shown only to verified team members) */
   .team-badge{
     display:none;position:fixed;top:1.2rem;left:1.2rem;z-index:999;
-    font-family:'Space Grotesk',sans-serif;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;
+    font-family:'Nunito Sans',sans-serif;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;
     color:var(--verde);background:rgba(27,27,27,.82);border:1px solid var(--line);border-radius:999px;
     padding:.4rem .9rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
@@ -164,7 +164,7 @@
   .note{color:var(--dim);font-size:.78rem;margin-top:auto;padding-top:2rem;line-height:1.5}
   .conds{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem 3vw;margin-top:1rem;list-style:none}
   .conds li{display:flex;gap:.7rem;font-size:.9rem;color:var(--crema);line-height:1.4;border-top:1px solid var(--line);padding-top:.9rem}
-  .conds li b{color:var(--amarillo);font-family:'Space Grotesk',sans-serif;font-weight:600;flex:none}
+  .conds li b{color:var(--amarillo);font-family:'Nunito Sans',sans-serif;font-weight:700;flex:none}
 
   /* FINAL CTA (centered, highlighted panel) */
   .cta-final{
@@ -176,11 +176,11 @@
   .cta-line .gradient-text{font-weight:700}
   .cta-mail{
     display:inline-block;border:1.5px solid var(--amarillo);background:transparent;color:var(--amarillo);
-    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;
+    font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;
     padding:.85rem 2.1rem;border-radius:999px;text-decoration:none;transition:all .18s;
   }
   .cta-mail:hover{background:var(--amarillo);color:var(--negro)}
-  .contact-row{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;margin-top:1.5rem}
+  .contact-row{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:.95rem;margin-top:1.5rem}
   .contact-row a{text-decoration:none;color:var(--dim);transition:color .18s}
   .contact-row a:hover{color:var(--amarillo)}
 
@@ -217,11 +217,11 @@
     .print-footer{
       display:flex !important;position:fixed;left:72px;right:72px;bottom:30px;
       justify-content:space-between;align-items:center;
-      font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:.04em;
+      font-family:'Nunito Sans',sans-serif;font-size:10px;letter-spacing:.04em;
       border-top:1px solid var(--line);padding-top:9px;
     }
     .print-footer .ft-tax{color:var(--dim)}
-    .print-footer .ft-brand{color:var(--amarillo);font-weight:600}
+    .print-footer .ft-brand{color:var(--amarillo);font-weight:700}
   }
 </style>
 </head>

@@ -235,7 +235,7 @@
     setMsg('[data-msg="nl"]', 'Guardando…', '');
     fetch('/members/api/member/', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ newsletters: ids }) })
       .then(function(r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function() { setMsg('[data-msg="nl"]', '✓ Preferencias guardadas.', 'ok'); })
+      .then(function() { setMsg('[data-msg="nl"]', 'Preferencias guardadas.', 'ok'); })
       .catch(function() { setMsg('[data-msg="nl"]', 'No se pudo guardar. Probá de nuevo.', 'err'); cb.checked = !cb.checked; });
   });
 
@@ -291,7 +291,7 @@
     })
     .then(function(r) { if (!r.ok) throw 0;
       document.querySelector('.acct-field[data-field="email"]').classList.remove('editing');
-      setMsg('[data-msg="email"]', '✓ Te mandamos un mail a ' + val + ' para confirmar el cambio.', 'ok');
+      setMsg('[data-msg="email"]', 'Te mandamos un mail a ' + val + ' para confirmar el cambio.', 'ok');
     })
     .catch(function() { setMsg('[data-msg="email"]', 'No se pudo enviar la confirmación. Probá de nuevo.', 'err'); });
   });
@@ -310,7 +310,7 @@
       return fetch('/members/api/send-magic-link/', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     })
     .then(function(r) { if (!r.ok) throw 0;
-      msg.textContent = '✓ Te mandamos un link a ' + val + ' para entrar.'; msg.className = 'login-msg ok';
+      msg.textContent = 'Te mandamos un link a ' + val + ' para entrar.'; msg.className = 'login-msg ok';
     })
     .catch(function() { msg.textContent = 'No pudimos enviar el link. Probá de nuevo.'; msg.className = 'login-msg err'; });
   });

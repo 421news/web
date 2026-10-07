@@ -260,7 +260,7 @@
           })
           .then(function(r) {
             if (!r.ok) throw new Error('http ' + r.status);
-            setLoginMsg('✓ We sent a login link to ' + email + '.', 'ok');
+            setLoginMsg('We sent a login link to ' + email + '.', 'ok');
           })
           .catch(function() {
             setLoginMsg('Couldn’t send the link. Check the email and try again.', 'err');

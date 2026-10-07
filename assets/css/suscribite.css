@@ -22,12 +22,12 @@
 .sub-hero-title {
   font-size: var(--fs-4xl);
   font-style: italic;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--amarillo);
   margin-bottom: 1rem;
 }
 .sub-hero-subtitle {
-  font-family: 'Lora', serif;
+  font-family: var(--serif);
   font-style: italic;
   font-size: var(--fs-lg);
   color: var(--crema);
@@ -38,7 +38,7 @@
 }
 .sub-hero-callout {
   margin-top: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   font-size: var(--fs-body);
   text-align: center;
 }
@@ -65,7 +65,7 @@
 .sub-card-label {
   color: var(--amarillo);
   font-size: var(--fs-body);
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 2rem;
 }
 
@@ -86,7 +86,7 @@
   color: var(--crema);
   font-family: inherit;
   font-size: var(--fs-md);
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
@@ -102,7 +102,7 @@
   background: var(--amarillo);
   color: var(--negro);
   font-size: var(--fs-2xs);
-  font-weight: 800;
+  font-weight: 700;
   padding: 2px 6px;
   border-radius: 10px;
 }
@@ -116,7 +116,7 @@
 }
 .plan-price-big {
   font-size: var(--fs-4xl);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--amarillo);
 }
 .plan-price-period {
@@ -141,7 +141,7 @@
   border-radius: 20px;
   font-size: var(--fs-base);
   color: var(--verde);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* ===== BENEFITS ===== */
@@ -172,7 +172,7 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .plan-benefits li a:hover {
   text-decoration-thickness: 2px;
@@ -203,7 +203,7 @@
   border-radius: 6px;
   background: var(--amarillo);
   color: var(--negro);
-  font-weight: 600;
+  font-weight: 700;
   font-size: var(--fs-body);
   cursor: pointer;
   font-family: inherit;
@@ -227,7 +227,7 @@
   color: var(--crema);
   font-family: inherit;
   font-size: var(--fs-base);
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -238,7 +238,7 @@
 
 /* ===== REGISTRO + LOGIN INLINE (v3.34.61) ===== */
 .tier-free-label {
-  font-family: 'Lora', serif;
+  font-family: var(--serif);
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--crema);
@@ -364,7 +364,7 @@
   min-width: 60px;
 }
 .acct-field-value {
-  font-weight: 600;
+  font-weight: 700;
   flex: 1;
   word-break: break-word;
 }
@@ -407,7 +407,7 @@
   background: var(--amarillo);
   color: var(--negro);
   font-family: inherit;
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-sm);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -474,7 +474,7 @@
 .concilio-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.3rem; }
 .concilio-badge {
   font-size: var(--fs-2xs, 0.62rem);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   background: var(--gradient-main);
@@ -508,9 +508,9 @@
   opacity: 0.92;
 }
 .concilio-meta { padding: 0.8rem 1rem; background: rgba(252, 210, 33, 0.05); }
-.concilio-title { font-weight: 800; margin: 0 0 0.15rem; }
+.concilio-title { font-weight: 700; margin: 0 0 0.15rem; }
 .concilio-date { font-size: var(--fs-sm); opacity: 0.65; margin: 0; }
-.concilio-live { color: var(--verde); font-weight: 800; }
+.concilio-live { color: var(--verde); font-weight: 700; }
 .light-mode .concilio-meta { background: rgba(23, 165, 131, 0.06); }
 
 .account-logout {
@@ -533,7 +533,7 @@
   cursor: pointer;
   font-size: var(--fs-body);
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 600;
+  font-weight: 700;
   transition: all 0.2s ease;
 }
 .btn-back:hover {
@@ -607,7 +607,7 @@
 .form-group label {
   display: block;
   margin-bottom: 8px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .form-group input {
   width: 100%;
@@ -811,7 +811,7 @@
 .account-edit-link {
   color: var(--amarillo);
   font-size: var(--fs-sm);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   opacity: 0.7;
   transition: opacity 0.2s;
@@ -972,13 +972,13 @@
   padding: 0.3rem 0.85rem;
   border-radius: 999px;
   font-size: var(--fs-sm);
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 .tier-name {
   font-family: 'Nunito Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--fs-xl);
   color: var(--crema);
   margin: 0 0 0.4rem;
@@ -998,7 +998,7 @@
   margin-bottom: 1.5rem;
 }
 .tier-price-amount {
-  font-family: 'Lora', serif;
+  font-family: var(--serif);
   font-size: 2.5rem;
   font-weight: 700;
   color: var(--amarillo);
@@ -1030,7 +1030,7 @@
   left: 0;
   top: 0.55rem;
   color: var(--verde);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.1rem;
   line-height: 1.55;
 }
@@ -1062,7 +1062,7 @@
   max-width: 720px;
 }
 .sub-faq h2 {
-  font-family: 'Lora', serif;
+  font-family: var(--serif);
   font-style: italic;
   text-align: center;
   font-size: var(--fs-h2, 1.85rem);
@@ -1111,7 +1111,7 @@
 .tier.tier-secondary { padding: 1.5rem; opacity: 0.92; }
 .tier.tier-secondary .tier-name { font-size: var(--fs-lg); }
 .tier.tier-secondary .tier-tagline { margin-bottom: 1rem; }
-.tier-includes { font-weight: 800; color: var(--crema); margin: 0 0 0.5rem; }
+.tier-includes { font-weight: 700; color: var(--crema); margin: 0 0 0.5rem; }
 .light-mode .tier-includes { color: var(--negro); }
 @media (max-width: 768px) {
   .tier-grid.sub-first { grid-template-columns: 1fr; }

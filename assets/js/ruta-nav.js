@@ -110,7 +110,7 @@
             '<b>' + esc(ruta.nombre) + '</b>' + segs(posts.length, cur) + '</div>' +
             '<ol>' + posts.map(function (p, i) {
                 var cls = i < cur ? 'leido' : i === cur ? 'actual' : '';
-                return '<li class="' + cls + '"><span class="r421-marca" aria-hidden="true">' + (i < cur ? '✓' : i === cur ? '●' : i + 1) + '</span>' +
+                return '<li class="' + cls + '"><span class="r421-marca" aria-hidden="true">' + (i < cur ? '<span class="ico-tilde" aria-hidden="true"></span>' : i === cur ? '●' : i + 1) + '</span>' +
                     (i === cur ? '<span class="r421-tt" aria-current="page">' + esc(p.title) + '</span><small>' + esc(t.here) + '</small>'
                                : '<a class="r421-tt" href="' + esc(p.url) + '" data-r421="step">' + esc(p.title) + '</a><small>' + (p.reading_time ? p.reading_time + ' min' : '') + '</small>') +
                     '</li>';
@@ -170,7 +170,7 @@
         bar.innerHTML = '<div class="r421-fija-in"><span class="r421-k">' + esc(t.route) + ' ' + num + '</span>' +
             '<span class="r421-fn">' + esc(ruta.nombre) + '</span>' + segs(posts.length, cur, true) +
             '<span class="r421-pos">' + (cur + 1) + '/' + posts.length + '</span>' +
-            botonPanel('r421-ver', t.see + ' ▾') + '</div>';
+            botonPanel('r421-ver', t.see) + '</div>';
         bar.inert = true;
         document.body.appendChild(bar);
         armarPanel(ruta, num, posts, cur);

@@ -20,7 +20,7 @@
 <link rel="icon" href="/assets/images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&display=swap">
 <style>
 /* Identidad de deck de 421: fondo negro, crema, y la rampa amarillo→verde de 7
    pasos como firma. Compromiso deliberado con un solo mundo visual —el mismo del
@@ -41,7 +41,7 @@ body {
 .wrap { max-width:960px; margin:0 auto; padding:clamp(24px,5vw,56px) clamp(18px,5vw,40px) 96px; }
 
 .eyebrow {
-  font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700;
+  font-family:'Nunito Sans',sans-serif; font-size:11px; font-weight:700;
   letter-spacing:.24em; text-transform:uppercase; color:var(--amarillo); margin:0;
 }
 .regla { height:4px; background:var(--rampa); border-radius:2px; }
@@ -49,7 +49,7 @@ body {
 /* ---- portada ---- */
 .cover { padding:clamp(32px,7vw,72px) 0 clamp(28px,5vw,48px); display:flex; flex-direction:column; gap:20px; }
 .cover h1 {
-  font-family:'Space Grotesk',sans-serif; font-weight:700;
+  font-family:'Nunito Sans',sans-serif; font-weight:700;
   font-size:clamp(38px,8.5vw,86px); line-height:.98; letter-spacing:-.035em;
   margin:0; text-wrap:balance;
 }
@@ -74,12 +74,12 @@ body {
 section { margin-top:clamp(48px,7vw,78px); }
 .sec-head { display:flex; align-items:flex-start; gap:16px; margin-bottom:6px; }
 .n {
-  font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13px;
+  font-family:'Nunito Sans',sans-serif; font-weight:700; font-size:13px;
   letter-spacing:.1em; color:var(--negro); background:var(--amarillo);
   padding:3px 9px; border-radius:2px; margin-top:9px; flex:0 0 auto;
 }
 .sec-head h2 {
-  font-family:'Space Grotesk',sans-serif; font-weight:700;
+  font-family:'Nunito Sans',sans-serif; font-weight:700;
   font-size:clamp(26px,4.6vw,42px); line-height:1.05; letter-spacing:-.025em; margin:0;
 }
 .sec-sub { color:var(--medio); max-width:60ch; margin:10px 0 0; }
@@ -103,14 +103,14 @@ section { margin-top:clamp(48px,7vw,78px); }
 @media (min-width:600px) { .ficha { grid-template-columns:repeat(3,1fr); } }
 @media (min-width:920px) { .ficha { grid-template-columns:repeat(6,1fr); } }
 .ficha div { background:var(--negro); padding:14px 15px; }
-.ficha dt { font-family:'Space Grotesk',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--tenue); margin:0 0 5px; line-height:1.35; }
+.ficha dt { font-family:'Nunito Sans',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--tenue); margin:0 0 5px; line-height:1.35; }
 .ficha dd { margin:0; font-size:14.5px; font-weight:700; line-height:1.35; }
 
 /* ---- números grandes, como el media kit ---- */
 .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--linea); border:1px solid var(--linea); margin-top:28px; }
 .stat { background:var(--negro); padding:20px 18px; }
 .stat .num {
-  font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(30px,5vw,44px);
+  font-family:'Nunito Sans',sans-serif; font-weight:700; font-size:clamp(30px,5vw,44px);
   line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; display:block;
 }
 .stat .lbl { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--tenue); margin-top:8px; display:block; }
@@ -119,20 +119,20 @@ section { margin-top:clamp(48px,7vw,78px); }
 
 /* ---- alerta / punto abierto ---- */
 .abierto { margin-top:28px; border:1px solid var(--linea); background:var(--panel); padding:20px clamp(16px,3vw,26px); }
-.abierto h3 { font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); margin:0 0 9px; }
+.abierto h3 { font-family:'Nunito Sans',sans-serif; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); margin:0 0 9px; }
 .abierto p { margin:0; color:var(--medio); max-width:62ch; }
 
 /* ---- calendario ---- */
 .meses { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:26px; }
 .mes { border:1px solid var(--linea); padding:18px; }
-.mes h4 { font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700; margin:0 0 12px; letter-spacing:-.01em; }
+.mes h4 { font-family:'Nunito Sans',sans-serif; font-size:19px; font-weight:700; margin:0 0 12px; letter-spacing:-.01em; }
 .mes ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px; }
 .mes li { font-size:14px; color:var(--medio); display:flex; align-items:baseline; gap:8px; }
 .mes li::before { content:''; width:7px; height:7px; flex:0 0 auto; border-radius:50%; background:var(--verde); }
 .mes li.pod::before { background:var(--amarillo); }
 
 .tabla { width:100%; border-collapse:collapse; margin-top:26px; font-variant-numeric:tabular-nums; }
-.tabla th { font-family:'Space Grotesk',sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--tenue); text-align:right; padding:0 10px 10px; border-bottom:1px solid var(--linea); }
+.tabla th { font-family:'Nunito Sans',sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--tenue); text-align:right; padding:0 10px 10px; border-bottom:1px solid var(--linea); }
 .tabla th:first-child { text-align:left; }
 .tabla td { padding:11px 10px; text-align:right; border-bottom:1px solid var(--linea); }
 .tabla td:first-child { text-align:left; color:var(--medio); }
@@ -149,7 +149,7 @@ section { margin-top:clamp(48px,7vw,78px); }
 }
 .cierre .eyebrow { flex:0 0 auto; }
 .cierre .num-big {
-  font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,4.6vw,44px);
+  font-family:'Nunito Sans',sans-serif; font-weight:700; font-size:clamp(28px,4.6vw,44px);
   line-height:1; letter-spacing:-.03em; margin:0; flex:0 0 auto;
 }
 .cierre p.nota { margin:0; color:var(--medio); font-size:14px; max-width:34ch; flex:1 1 260px; }
@@ -162,11 +162,11 @@ section { margin-top:clamp(48px,7vw,78px); }
   display:flex; align-items:center; justify-content:space-between; gap:20px 28px; flex-wrap:wrap;
 }
 .anexo-txt { flex:1 1 320px; }
-.anexo-txt h3 { font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); margin:0 0 7px; }
+.anexo-txt h3 { font-family:'Nunito Sans',sans-serif; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); margin:0 0 7px; }
 .anexo-txt p { margin:0; color:var(--medio); font-size:15px; max-width:52ch; }
 .pill {
   flex:0 0 auto; display:inline-block; text-decoration:none;
-  font-family:'Space Grotesk',sans-serif; font-size:12.5px; font-weight:700;
+  font-family:'Nunito Sans',sans-serif; font-size:12.5px; font-weight:700;
   letter-spacing:.14em; text-transform:uppercase;
   color:var(--amarillo); border:1.5px solid var(--amarillo); border-radius:999px;
   padding:.62rem 1.35rem; transition:background .16s ease, color .16s ease;
@@ -175,7 +175,7 @@ section { margin-top:clamp(48px,7vw,78px); }
 .pie { margin-top:44px; font-size:13px; color:var(--tenue); }
 .pie a { color:var(--amarillo); }
 /* ---- entregables ---- */
-.mini { font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); margin:34px 0 0; }
+.mini { font-family:'Nunito Sans',sans-serif; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amarillo); margin:34px 0 0; }
 .entregables { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:8px 24px; max-width:760px; }
 .entregables li { font-size:15px; color:var(--medio); display:flex; align-items:baseline; gap:10px; }
 .entregables li::before { content:''; width:6px; height:6px; flex:0 0 auto; background:var(--amarillo); }
