@@ -1,4 +1,7 @@
-{{!-- conDestacada=true: la primera ya salió arriba como destacada (tag-hero-section), se saltea. --}}
+{{!-- Grilla siempre en múltiplos de 4: 16 tarjetas al cargar y "Cargar más" de a 16.
+      conDestacada=true: la primera ya salió arriba como destacada (tag-hero-section): se piden 17
+      y se muestra desde la 2. "Cargar más" va por cursor (data-cursor: las publicadas antes de la
+      última que se ve), así la destacada salteada no corre la paginación. --}}
 <div class="preview-section">
     <div class="global-container">
         <div class="pv-huge">
@@ -6,27 +9,18 @@
                 <h2 class="last-posts-title">Últimas notas</h2>
             </div>
             <div class="last-posts-section">
-                {{#get "posts"
-                    include="tags,authors"
-                    filter="primary_tag:{{tag}}+tag:-'hash-en'"
-                    limit="15"
-                    page="1"
-                    order="published_at desc"
-                    as |articles|
-                }}
-                    {{#if articles}}
-                        {{#if ../conDestacada}}
-                            {{#foreach articles from="2"}}{{> "post-card"}}{{/foreach}}
-                        {{else}}
-                            {{#foreach articles}}{{> "post-card"}}{{/foreach}}
-                        {{/if}}
-                    {{else}}
-                        No hay posts.
-                    {{/if}}
-                {{/get}}
+                {{#if conDestacada}}
+                    {{#get "posts" include="tags,authors" filter="primary_tag:{{tag}}+tag:-'hash-en'" limit="17" order="published_at desc" as |articles|}}
+                        {{#foreach articles from="2"}}{{> "post-card"}}{{/foreach}}
+                    {{/get}}
+                {{else}}
+                    {{#get "posts" include="tags,authors" filter="primary_tag:{{tag}}+tag:-'hash-en'" limit="16" order="published_at desc" as |articles|}}
+                        {{#if articles}}{{#foreach articles}}{{> "post-card"}}{{/foreach}}{{else}}No hay posts.{{/if}}
+                    {{/get}}
+                {{/if}}
             </div>
-            <button class="btn-load-more" id="load-more" data-next="{{next}}"
-                    data-filter="primary_tag:{{tag}}+tag:-'hash-en'" data-limit="15">
+            <button class="btn-load-more" id="load-more" data-cursor
+                    data-filter="primary_tag:{{tag}}+tag:-'hash-en'" data-limit="16">
                 Cargar más
             </button>
         </div>

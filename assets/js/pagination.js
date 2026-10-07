@@ -54,16 +54,38 @@ document.addEventListener('DOMContentLoaded', function () {
     var loading = false;
     var prefetched = null;
 
+    // Modo cursor (data-cursor en el botón): en vez de "página N" pide las siguientes `limit`
+    // publicadas ANTES de la última que se ve. Lo usan los listados que saltean la destacada
+    // (la primera página no mide lo mismo que las demás): con páginas numeradas se repetía o se
+    // salteaba una nota, y la grilla dejaba de ser múltiplo de 4.
+    var cursor = btn.hasAttribute('data-cursor');
+    var ultimo = null;
+    var cursorListo = !cursor ? Promise.resolve() : (function () {
+        var cards = feed.querySelectorAll('.pc');
+        var last = cards[cards.length - 1];
+        var slug = last && (last.getAttribute('href') || '').replace(/\/+$/, '').split('/').pop();
+        if (!slug) return Promise.resolve();
+        return fetch('/ghost/api/content/posts/slug/' + encodeURIComponent(slug) + '/?key=' + API_KEY + '&fields=published_at', { headers: { 'Accept-Version': 'v5.0' } })
+            .then(function (r) { return r.json(); })
+            .then(function (d) { ultimo = d.posts && d.posts[0] && d.posts[0].published_at; })
+            .catch(function () {});
+    })();
+
     function buildURL(page) {
+        var f = filter;
+        // Formato de NQL ('AAAA-MM-DD HH:mm:ss', UTC). Con el ISO de la API ('…T…+00:00') la
+        // comparación en SQLite es de texto y la última nota se volvía a incluir.
+        if (cursor && ultimo) f += "+published_at:<'" + new Date(ultimo).toISOString().replace('T', ' ').slice(0, 19) + "'";
         return '/ghost/api/content/posts/?key=' + API_KEY +
-            '&page=' + page +
+            '&page=' + (cursor ? 1 : page) +
             '&limit=' + limit +
             '&include=authors,tags' +
-            '&filter=' + encodeURIComponent(filter);
+            '&order=published_at%20desc' +
+            '&filter=' + encodeURIComponent(f);
     }
 
     function fetchPage(page) {
-        return fetch(buildURL(page), { headers: { 'Accept-Version': 'v5.0' } })
+        return cursorListo.then(function () { return fetch(buildURL(page), { headers: { 'Accept-Version': 'v5.0' } }); })
             .then(function (res) {
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 return res.json();
@@ -75,6 +97,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function renderPosts(posts) {
+        // Por las dudas, nunca dos veces la misma nota.
+        var ya = {};
+        feed.querySelectorAll('.pc').forEach(function (c) { ya[(c.getAttribute('href') || '').replace(/^https?:\/\/[^/]+/, '')] = 1; });
+        posts = posts.filter(function (p) { return !ya[(p.url || '').replace(/^https?:\/\/[^/]+/, '')]; });
         var html = posts.map(window.renderCard).join('');
         feed.insertAdjacentHTML('beforeend', html);
     }
@@ -94,6 +120,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (posts.length) renderPosts(posts);
 
                 var next = data.meta && data.meta.pagination ? data.meta.pagination.next : null;
+                if (cursor) {
+                    if (posts.length) ultimo = posts[posts.length - 1].published_at;
+                    next = next ? 1 : null;
+                }
                 nextPage = next;
 
                 if (!nextPage || posts.length === 0) {
