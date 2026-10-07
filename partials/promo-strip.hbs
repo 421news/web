@@ -1,5 +1,5 @@
 {{!-- ===========================================================================
-  Pieza publicitaria fija al pie de la home.
+  Pieza publicitaria fija al pie de la home y de las notas en español (se incluye desde promo-actual.hbs).
 
   Se incluye parametrizada, así el próximo anunciante es un cambio de params y
   no de código:
@@ -129,7 +129,9 @@
 (function () {
   var ID      = '{{id}}';
   var HASTA   = '{{hasta}}';
-  var UBIC    = 'home-es';
+  var UBIC    = '{{#if lugar}}{{lugar}}{{else}}home-es{{/if}}';
+  // Eventos de GA4: promo_home_* en la home (como siempre) y promo_nota_* en las notas.
+  var GA_PRE  = UBIC.indexOf('nota') === 0 ? 'promo_nota' : 'promo_home';
   var ENDPOINT = 'https://webhook-hreflang.onrender.com/api/pza/e';
   var CIERRE_H = 24;   // horas que queda cerrada si el lector la cierra
 
@@ -183,7 +185,7 @@
       if (contada || document.visibilityState !== 'visible') return;
       contada = true;
       avisar('i');
-      ga('promo_home_view');
+      ga(GA_PRE + '_view');
     }
     if (document.visibilityState === 'visible') setTimeout(contar, 1000);
     else document.addEventListener('visibilitychange', function once() {
@@ -196,14 +198,14 @@
 
   el.querySelector('.pz421-link').addEventListener('click', function () {
     avisar('c');
-    ga('promo_home_click');
+    ga(GA_PRE + '_click');
   });
 
   el.querySelector('.pz421-x').addEventListener('click', function () {
     try { localStorage.setItem('pz421-' + ID, String(Date.now())); } catch (e) {}
     el.remove();
     document.body.classList.remove('pz421-on');
-    ga('promo_home_close');
+    ga(GA_PRE + '_close');
   });
 
   // Después del load: ver la nota 3 del encabezado (LCP).

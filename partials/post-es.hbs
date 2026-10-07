@@ -107,6 +107,7 @@
         </div>
     </main>
         {{!-- Explorador: sólo como ventana flotante (Más+ → Explorar). --}}
+    {{#has tag="#pt, #fr, #zh, #ja, #ko, #tr"}}{{else}}{{> "promo-actual" lugar="nota-es"}}{{/has}}
     {{> "site-footer"}}
     {{> "subscribe-popup"}}
     <script src="{{asset "js/comments.js"}}" defer></script>
