@@ -21,7 +21,7 @@ body.light-mode { --r421-linea: #c9c1b6; }
 
 /* --- cinta entre la cabecera y el texto --- */
 .r421-cinta { background: var(--rutas-bg); border-bottom: 1px solid var(--r421-linea); color: var(--ink); font-family: 'Nunito Sans', sans-serif; }
-.r421-cinta-in { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 28px; min-height: 68px; flex-wrap: wrap; padding: 12px 32px; }
+.r421-cinta-in { max-width: 1384px; box-sizing: border-box; margin: 0 auto; display: flex; align-items: center; gap: 28px; min-height: 68px; flex-wrap: wrap; padding: 12px 32px; }
 .r421-nombre { display: flex; flex-direction: column; gap: 2px; }
 .r421-nombre a { font-weight: 900; font-size: 1.1rem; color: inherit; text-decoration: none; }
 .r421-nombre a:hover { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
@@ -34,7 +34,7 @@ body.light-mode { --r421-linea: #c9c1b6; }
 /* --- barra fija: aparece cuando la cinta sale de pantalla --- */
 .r421-fija { position: fixed; left: 0; right: 0; z-index: 40; background: #161616; border-top: 1px solid #262626; border-bottom: 1px solid #262626; color: #eae6e1; --acc: #fcd221; --acc-txt: #1a1a1a; --r421-linea: #3a3a3a; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility .2s, top .2s; }
 .r421-fija.on { opacity: 1; visibility: visible; transform: none; }
-.r421-fija-in { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 32px; font: 700 .82rem 'Nunito Sans', sans-serif; }
+.r421-fija-in { max-width: 1384px; box-sizing: border-box; margin: 0 auto; display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 32px; font: 700 .82rem 'Nunito Sans', sans-serif; }
 .r421-fija .r421-k, .r421-fija .r421-pos { color: #8f887c; }
 .r421-fn { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .r421-fija .r421-seg { width: 34px; height: 5px; }

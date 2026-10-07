@@ -325,7 +325,7 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .post-author-libros { color: var(--ink) !important; font-weight: 700; text-decoration-color: var(--acc) !important; }
 
 /* ── Comentarios ── */
-.post-comments { max-width: 1280px; margin: 0 auto; }
+.post-comments { max-width: 1320px; margin: 0 auto; }
 .c421-title { font: 900 30px var(--sans) !important; color: var(--ink) !important; }
 .c421-gate { background: var(--bg2) !important; border: 0 !important; border-radius: 14px !important; padding: 32px !important; text-align: center; }
 .c421-gate p { font: 400 17px var(--serif) !important; color: var(--suave) !important; }
@@ -644,13 +644,13 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .home-ruta-section .home-ruta-cta a:hover { background: var(--acc) !important; color: var(--acc-txt) !important; }
 
 /* ── Contenedor: margen lateral siempre (entre 768 y 1220 px de pantalla el contenido tocaba los bordes) ── */
-.global-container { box-sizing: border-box !important; width: 100% !important; max-width: 1284px; padding-left: 32px !important; padding-right: 32px !important; }
+.global-container { box-sizing: border-box !important; width: 100% !important; max-width: 1384px; padding-left: 32px !important; padding-right: 32px !important; }
 /* Sin !important en el ancho máximo: cada página puede fijar el suyo (Qué es 421, Libros). */
 .qe421 main .qe421-hero .global-container, .qe421 main .qe421-body .global-container { max-width: 764px; }
 .global-container .global-container { padding-left: 0 !important; padding-right: 0 !important; max-width: 100% !important; }
 @media (max-width: 767px) { .global-container { padding-left: 16px !important; padding-right: 16px !important; } }
 /* El pie, al mismo ancho que el contenido. */
-.pie-c .pie-envolt, .pie-c .pie-legal div { max-width: 1284px !important; padding-left: 32px !important; padding-right: 32px !important; box-sizing: border-box; }
+.pie-c .pie-envolt, .pie-c .pie-legal div { max-width: 1384px !important; padding-left: 32px !important; padding-right: 32px !important; box-sizing: border-box; }
 @media (max-width: 767px) { .pie-c .pie-envolt, .pie-c .pie-legal div { padding-left: 16px !important; padding-right: 16px !important; } }
 /* Caja Suscribite: el botón pegado al borde derecho del contenido, alineado con los demás. */
 .hwc-action { justify-self: end; display: flex; justify-content: flex-end; }
@@ -726,4 +726,4 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .rev-item figcaption, .rev-item { text-align: left !important; }
 .rev-hero { border-bottom: 0; }
 .rev-item b { white-space: normal !important; overflow-wrap: anywhere; }
-.qe421 main .wizband .global-container { max-width: 1284px; }
+.qe421 main .wizband .global-container { max-width: 1384px; }
