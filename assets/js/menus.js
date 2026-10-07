@@ -5,12 +5,13 @@
 (function () {
   function listo(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   listo(function () {
+    var cierres = [];
     document.querySelectorAll('.nav-dropdown').forEach(function (dd, i) {
       var t = dd.querySelector('.nav-link'), m = dd.querySelector('.nav-dropdown-menu');
       if (!t || !m) return;
       if (!m.id) m.id = 'menu-mas-' + i;
       t.setAttribute('aria-haspopup', 'true'); t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-controls', m.id);
-      function abrir(v) { dd.classList.toggle('abierto', v); t.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+      function abrir(v) { dd.classList.toggle('abierto', v); if (v) dd.classList.remove('sin-hover'); t.setAttribute('aria-expanded', v ? 'true' : 'false'); }
       t.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); abrir(!dd.classList.contains('abierto')); });
       t.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowDown') return;
@@ -19,6 +20,14 @@
       dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) abrir(false); });
       dd.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.classList.contains('abierto')) { abrir(false); t.focus(); } });
       document.addEventListener('click', function (e) { if (!dd.contains(e.target)) abrir(false); });
+      cierres.push(function () {
+        abrir(false);
+        // También se abre con :hover: queda bloqueado hasta que el mouse salga del menú.
+        dd.classList.add('sin-hover');
+        dd.addEventListener('mouseleave', function fuera() { dd.classList.remove('sin-hover'); dd.removeEventListener('mouseleave', fuera); });
+        // :focus-within también lo mantiene abierto: se saca el foco si quedó adentro.
+        if (dd.contains(document.activeElement)) document.activeElement.blur();
+      });
     });
 
     function espejo(btn, abierto, nodo, attrs) {
@@ -39,6 +48,25 @@
         if (e.key === 'Escape' && mm.style.display === 'flex') { mm.style.display = 'none'; mt.classList.remove('is-open'); mt.focus(); }
       });
     }
+
+    // Al scrollear con un menú abierto, se cierran todos (antes quedaban flotando o se desarmaban
+    // mientras la barra se escondía). Compartir/Descargar y el panel de la ruta escuchan c:cerrar-menus.
+    document.querySelectorAll('.lang-selector').forEach(function (s) { cierres.push(function () { s.classList.remove('is-open'); }); });
+    if (mt && mm) cierres.push(function () { if (mm.style.display === 'flex') { mm.style.display = 'none'; mt.classList.remove('is-open'); } });
+    function hayAbierto() {
+      return !!document.querySelector('.nav-dropdown.abierto, .nav-dropdown:focus-within, .nav-dropdown:not(.sin-hover):hover, .lang-selector.is-open, .c-menu, .r421-panel:not([hidden])') ||
+        !!(mm && mm.style.display === 'flex');
+    }
+    var desde = null;
+    window.addEventListener('scroll', function () {
+      if (!hayAbierto()) { desde = null; return; }
+      if (desde === null) { desde = window.scrollY; return; }
+      if (Math.abs(window.scrollY - desde) > 30) {
+        cierres.forEach(function (f) { f(); });
+        document.dispatchEvent(new CustomEvent('c:cerrar-menus'));
+        desde = null;
+      }
+    }, { passive: true });
 
     var pop = document.getElementById('sub-popup');
     if (pop) {

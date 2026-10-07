@@ -633,3 +633,4 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .home-ruta-section .home-ruta-header .home-ruta-tesis { flex: 1 1 320px; margin: 0 !important; }
 .home-ruta-section .home-ruta-header .home-ruta-cta { margin: 0 0 0 auto !important; flex: none; }
 @media (max-width: 767px) { .home-ruta-section .home-ruta-header .home-ruta-cta { margin: 6px 0 0 !important; } }
+.nav-dropdown.sin-hover:not(.abierto) .nav-dropdown-menu { display: none !important; }

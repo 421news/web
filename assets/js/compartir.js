@@ -121,6 +121,7 @@
     if (e.target.closest && e.target.closest('[data-descargar-bloq]')) { cerrar(false); return; }
     if (abierto && !abierto.menu.contains(e.target)) cerrar(false);
   });
+  document.addEventListener('c:cerrar-menus', function () { cerrar(false); });
   document.addEventListener('keydown', function (e) {
     if (!abierto) return;
     if (e.key === 'Escape') { cerrar(true); return; }

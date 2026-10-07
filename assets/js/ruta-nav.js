@@ -148,6 +148,7 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && !panel.hidden) { abrirPanel(panelBtns[0]); if (panelBtns[0]) panelBtns[0].focus(); }
         });
+        document.addEventListener('c:cerrar-menus', function () { if (!panel.hidden) abrirPanel(panelBtns[0]); });
     }
     function botonPanel(cls, txt) {
         return '<button type="button" class="' + cls + '" data-r421-panel aria-controls="r421-panel" aria-expanded="false">' + esc(txt) + '</button>';
