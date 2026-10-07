@@ -27,14 +27,22 @@
       suscribite: 'Suscribite para leerlo ya', registrate: 'Registrate para descargar',
       verTapa: 'Ver tapa', preparando: 'Preparando...', falloDescarga: 'No se pudo, reintentá',
       epub: 'Bajar EPUB', epubLocked: 'EPUB para suscriptores',
-      nombre: 'Revista 421', subscribeUrl: '/es/suscribite/'
+      nombre: 'Revista 421', subscribeUrl: '/es/suscribite/',
+      etiqueta: 'Revista 421 · sale una vez por mes', anteriores: 'Números anteriores', numeros: 'números',
+      nuevo: 'Número nuevo · para suscriptores',
+      dek: 'Una revista digital que condensa parte de lo que sale en 421, con diseñadores, fotógrafos e ilustradores invitados. Cada mes, un número nuevo para los suscriptores; los anteriores quedan liberados para los registrados.',
+      epubTodos: 'Con la suscripción también descargás todos los números en EPUB, para leer en e-readers.'
     },
     en: {
       badgeAdelanto: 'Subscriber early access', descargar: 'Download PDF',
       suscribite: 'Subscribe to read it now', registrate: 'Sign up to download',
       verTapa: 'View cover', preparando: 'Preparing...', falloDescarga: 'Failed, try again',
       epub: 'Download EPUB', epubLocked: 'EPUB for subscribers',
-      nombre: '421 Magazine', subscribeUrl: '/en/subscribe/'
+      nombre: '421 Magazine', subscribeUrl: '/en/subscribe/',
+      etiqueta: '421 Magazine · monthly', anteriores: 'Past issues', numeros: 'issues',
+      nuevo: 'New issue · for subscribers',
+      dek: 'A digital magazine that collects some of the best of 421, with guest designers, photographers and illustrators. A new issue every month for subscribers; past issues are free for registered readers. The magazine is in Spanish.',
+      epubTodos: 'Subscribers can also download every issue in EPUB, for e-readers.'
     }
   }[LANG];
 
@@ -191,78 +199,67 @@
     return issues;
   }
 
-  function renderCard(issue) {
-    var creditsHtml = issue.creditos.map(function (c) {
-      var nameHtml = c.url
-        ? '<a href="' + c.url + '" target="_blank" rel="noopener">' + c.nombre + '</a>'
-        : c.nombre;
-      return '<span><span class="revista-credit-rol">' + traducirRol(c.rol) + ':</span> ' + nameHtml + '</span>';
-    }).join('');
-
+  // Qué botones corresponden a cada número según la sesión (gateado, PDF liberado, EPUB).
+  // La misma lógica alimenta la cabecera del último número y la grilla de los anteriores.
+  function botones(issue, corto) {
+    // corto: en la grilla de anteriores los botones dicen sólo PDF / EPUB (el texto completo va en title).
+    var L = function (largo, breve) { return corto ? breve : largo; };
     // El número gateado no trae PDF en el HTML a propósito: su URL vive solo en el server.
     var esGateado = !issue.pdf && issue.numero === gatedNum;
     var downloadBtn = '';
-    var badge = '';
-
     if (esGateado) {
-      badge = '<span class="revista-card-badge">' + svgLock + ' ' + T.badgeAdelanto + '</span>';
-      if (isPaid) {
-        downloadBtn = '<a href="#" class="revista-btn-download revista-btn-gated" data-gated="' + issue.numero + '">' +
-          svgDownload + ' ' + T.descargar +
-          '</a>';
-      } else {
-        downloadBtn = '<a href="' + T.subscribeUrl + '" class="revista-btn-download revista-btn-locked" data-locked="' + issue.numero + '">' +
-          svgLock + ' ' + T.suscribite +
-          '</a>';
-      }
+      downloadBtn = isPaid
+        ? '<a href="#" class="revista-btn-download revista-btn-gated" data-gated="' + issue.numero + '" title="' + T.descargar + '">' + svgDownload + ' ' + L(T.descargar, 'PDF') + '</a>'
+        : '<a href="' + T.subscribeUrl + '" class="revista-btn-download revista-btn-locked" data-locked="' + issue.numero + '" title="' + T.suscribite + '">' + svgLock + ' ' + L(T.suscribite, 'PDF') + '</a>';
     } else if (issue.pdf) {
-      if (isMember) {
-        downloadBtn = '<a href="' + issue.pdf + '" class="revista-btn-download" data-issue="' + issue.numero + '" download>' +
-          svgDownload + ' ' + T.descargar + (issue.size ? ' (' + issue.size + ')' : '') +
-          '</a>';
-      } else {
-        downloadBtn = '<a href="#" class="revista-btn-download revista-btn-locked" data-signup="1">' +
-          svgLock + ' ' + T.registrate +
-          '</a>';
-      }
+      downloadBtn = isMember
+        ? '<a href="' + issue.pdf + '" class="revista-btn-download" data-issue="' + issue.numero + '" download title="' + T.descargar + '">' + svgDownload + ' ' + L(T.descargar + (issue.size ? ' (' + issue.size + ')' : ''), 'PDF') + '</a>'
+        : '<a href="#" class="revista-btn-download revista-btn-locked" data-signup="1" title="' + T.registrate + '">' + svgLock + ' ' + L(T.registrate, 'PDF') + '</a>';
     }
-
     // El EPUB es siempre para los que pagan, esté o no liberado el PDF de ese número.
     var epubBtn = '';
     if (epubNums.indexOf(issue.numero) !== -1) {
       epubBtn = isPaid
-        ? '<a href="#" class="revista-btn-epub" data-epub="' + issue.numero + '">' + svgDownload + ' ' + T.epub + '</a>'
-        : '<a href="' + T.subscribeUrl + '" class="revista-btn-epub revista-btn-epub-locked" data-locked="' + issue.numero + '">' +
-          svgLock + ' ' + T.epubLocked + '</a>';
+        ? '<a href="#" class="revista-btn-epub" data-epub="' + issue.numero + '" title="' + T.epub + '">' + svgDownload + ' ' + L(T.epub, 'EPUB') + '</a>'
+        : '<a href="' + T.subscribeUrl + '" class="revista-btn-epub revista-btn-epub-locked" data-locked="' + issue.numero + '" title="' + T.epubLocked + '">' + svgLock + ' ' + L(T.epubLocked, 'EPUB') + '</a>';
     }
-
-    return '<div class="revista-card' + (esGateado ? ' revista-card-gated' : '') + '">' +
-      '<div class="revista-card-cover">' +
-        '<a href="' + issue.cover + '" target="_blank">' +
-          '<img src="' + issue.cover + '" alt="' + T.nombre + ' #' + issue.numero + '" loading="lazy">' +
-        '</a>' +
-      '</div>' +
-      '<div class="revista-card-info">' +
-        '<div class="revista-card-header">' +
-          '<span class="revista-card-number">#' + issue.numero + '</span>' +
-          '<span class="revista-card-fecha">' + traducirFecha(issue.fecha) + '</span>' +
-          badge +
-        '</div>' +
-        '<div class="revista-card-title">' + traducirTitulo(issue.numero, issue.titulo) + '</div>' +
-        '<div class="revista-card-credits">' + creditsHtml + '</div>' +
-        '<div class="revista-card-actions">' +
-          downloadBtn +
-          epubBtn +
-          '<a href="' + issue.cover + '" target="_blank" class="revista-btn-cover">' +
-            svgExpand + ' ' + T.verTapa +
-          '</a>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
+    return { esGateado: esGateado, pdf: downloadBtn, epub: epubBtn };
+  }
+  function creditos(issue) {
+    return issue.creditos.map(function (c) {
+      var nameHtml = c.url ? '<a href="' + c.url + '" target="_blank" rel="noopener">' + c.nombre + '</a>' : c.nombre;
+      return '<span><span class="revista-credit-rol">' + traducirRol(c.rol) + ':</span> ' + nameHtml + '</span>';
+    }).join(' · ');
   }
 
-  // Ni el PDF gateado ni el EPUB son un href: se piden con el JWT del member y se
-  // bajan como blob, así la URL del archivo nunca aparece en el HTML.
+  // Rediseño C: el último número, bien destacado (tapa grande, título, créditos, bajada y botones).
+  function renderHero(issue, total) {
+    var b = botones(issue);
+    return '<section class="rev-hero' + (b.esGateado ? ' rev-hero-gated' : '') + '">' +
+      '<figure class="rev-tapa"><a href="' + issue.cover + '" target="_blank" rel="noopener"><img src="' + issue.cover + '" alt="' + T.nombre + ' #' + issue.numero + '"></a></figure>' +
+      '<div class="rev-txt">' +
+        '<span class="c-fino">' + T.etiqueta + '</span>' +
+        '<h2 class="rev-titulo">#' + issue.numero + ' · ' + traducirTitulo(issue.numero, issue.titulo) + '</h2>' +
+        '<p class="rev-meta">' + traducirFecha(issue.fecha) + (issue.creditos.length ? ' · ' + creditos(issue) : '') + '</p>' +
+        '<p class="c-dek rev-dek">' + T.dek + '</p>' +
+        (b.esGateado && !isPaid ? '<span class="rev-candado">' + svgLock + ' ' + T.nuevo + '</span>' : '') +
+        '<div class="rev-acciones">' + b.pdf + b.epub + '</div>' +
+        (epubNums.length ? '<p class="rev-nota">' + T.epubTodos + '</p>' : '') +
+      '</div>' +
+    '</section>';
+  }
+  // Los números anteriores: grilla de tapas con sus descargas.
+  function renderTapa(issue) {
+    var b = botones(issue, true);
+    return '<figure class="rev-item">' +
+      '<a href="' + issue.cover + '" target="_blank" rel="noopener" class="rev-item-img"><img src="' + issue.cover + '" alt="' + T.nombre + ' #' + issue.numero + '" loading="lazy"></a>' +
+      '<figcaption><b>#' + issue.numero + ' · ' + traducirTitulo(issue.numero, issue.titulo) + '</b>' +
+        '<span class="rev-item-fecha">' + traducirFecha(issue.fecha) + '</span>' +
+        '<span class="rev-dls">' + b.pdf + b.epub + '</span>' +
+      '</figcaption>' +
+    '</figure>';
+  }
+
   function descargarProtegido(ruta, numero, btn, ext, evento) {
     var original = btn.innerHTML;
     btn.innerHTML = svgDownload + ' ' + T.preparando;
@@ -368,11 +365,12 @@
         if (!newest.pdf) gatedNum = newest.numero;
       }
 
-      var html = '<div class="revista-grid">';
-      issues.forEach(function (issue) {
-        html += renderCard(issue);
-      });
-      html += '</div>';
+      var orden = issues.slice().sort(function (a, b) { return b.numero - a.numero; });
+      var html = renderHero(orden[0], orden.length);
+      if (orden.length > 1) {
+        html += '<section class="rev-anteriores"><div class="c-sec-head"><h2>' + T.anteriores + '</h2><span class="c-fino">' + (orden.length - 1) + ' ' + T.numeros + '</span></div>' +
+          '<div class="rev-grilla">' + orden.slice(1).map(renderTapa).join('') + '</div></section>';
+      }
       container.innerHTML = html;
     });
 })();

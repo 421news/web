@@ -676,3 +676,51 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .panel-cuenta-c .pc-link { display: block; width: 100%; text-align: left; padding: 10px 8px; border-radius: 8px; color: #eae6e1; font: 700 14px var(--sans); text-decoration: none; background: none; border: 0; cursor: pointer; }
 .panel-cuenta-c .pc-link:hover, .panel-cuenta-c .pc-link:focus-visible { background: #2b2b2b; outline: none; }
 .panel-cuenta-c .pc-salir { color: #a39c90; }
+
+/* ── Revista: el último número destacado + grilla de anteriores (rediseño C) ── */
+.revista-page { padding-top: var(--nav-h); }
+.rev-hero { display: grid; grid-template-columns: minmax(240px, 400px) 1fr; gap: 56px; align-items: center; padding: 56px 0;
+  background: var(--bg2); box-shadow: 0 0 0 100vmax var(--bg2); clip-path: inset(0 -100vmax); border-bottom: 3px solid var(--acc); color: var(--ink); }
+.rev-tapa { margin: 0; }
+.rev-tapa img { width: 100%; display: block; border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+.rev-titulo { font: 900 clamp(38px, 5vw, 64px)/1.03 var(--sans); letter-spacing: -.02em; margin: 8px 0 12px; color: var(--ink); }
+.rev-meta { font: 400 14px/1.5 var(--sans); color: var(--muted); margin: 0; }
+.rev-meta a, .rev-item a:not(.revista-btn-download):not(.revista-btn-epub) { color: var(--ink); }
+.revista-credit-rol { color: var(--muted); }
+.rev-dek { margin: 16px 0 18px !important; max-width: 60ch; font-size: 17px !important; }
+.rev-candado { display: inline-flex; align-items: center; gap: 6px; font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--acc); margin-bottom: 12px; }
+.rev-candado svg, .rev-acciones svg, .rev-dls svg { width: 14px; height: 14px; }
+.rev-acciones { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 12px; }
+.rev-acciones a { display: inline-flex; align-items: center; gap: 8px; font: 700 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 12px 20px; border-radius: 999px; border: 1.5px solid var(--acc); color: var(--acc) !important; text-decoration: none; background: none; }
+.rev-acciones a:first-child { background: var(--acc); color: var(--acc-txt) !important; }
+.rev-acciones a:hover { filter: brightness(1.08); }
+.rev-nota { font: 400 13px var(--sans); color: var(--muted); margin: 0; }
+.rev-anteriores { padding: 56px 0 72px; }
+.rev-grilla { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 36px 20px; }
+.rev-item { margin: 0; }
+.rev-item-img img { width: 100%; aspect-ratio: 210 / 297; object-fit: cover; border-radius: 6px; display: block; transition: transform .2s; }
+.rev-item-img:hover img { transform: translateY(-3px); }
+.rev-item figcaption { margin-top: 10px; display: grid; gap: 3px; color: var(--ink); }
+.rev-item b { font: 900 15px/1.25 var(--sans); }
+.rev-item-fecha { font: 400 13px var(--sans); color: var(--muted); }
+.rev-dls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.rev-dls a { display: inline-flex; align-items: center; gap: 4px; font: 700 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 5px 9px; border: 1.5px solid var(--acc); color: var(--acc) !important; border-radius: 999px; }
+.rev-dls a:hover { background: var(--acc); color: var(--acc-txt) !important; }
+.rev-dls a.revista-btn-locked, .rev-dls a.revista-btn-epub-locked { border-color: var(--linea); color: var(--muted) !important; }
+@media (max-width: 1023px) { .rev-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .rev-hero { grid-template-columns: 1fr; gap: 24px; padding: 32px 0; }
+  .rev-tapa { max-width: 260px; }
+  .rev-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .rev-anteriores { padding: 40px 0 56px; }
+}
+/* Revista: pisar los estilos de los botones viejos (.revista-btn-*) dentro de la cabecera y la grilla. */
+.rev-hero .rev-acciones a, .rev-dls a { width: auto !important; margin: 0 !important; box-shadow: none !important; -webkit-text-fill-color: currentColor; white-space: nowrap; }
+.rev-hero .rev-acciones a { background: none !important; color: var(--acc) !important; border: 1.5px solid var(--acc) !important; font: 700 13px var(--sans) !important; padding: 12px 20px !important; border-radius: 999px !important; }
+.rev-hero .rev-acciones a:first-child { background: var(--acc) !important; color: var(--acc-txt) !important; }
+.rev-dls a { font: 700 11px var(--sans) !important; padding: 5px 10px !important; border-radius: 999px !important; background: none !important; border: 1.5px solid var(--acc) !important; color: var(--acc) !important; }
+.rev-dls a:hover { background: var(--acc) !important; color: var(--acc-txt) !important; }
+.rev-dls a.revista-btn-locked, .rev-dls a.revista-btn-epub-locked { border-color: var(--linea) !important; color: var(--muted) !important; }
+.rev-item figcaption, .rev-item { text-align: left !important; }
+.rev-hero { border-bottom: 0; }
+.rev-item b { white-space: normal !important; overflow-wrap: anywhere; }
