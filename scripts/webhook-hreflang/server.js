@@ -2462,16 +2462,25 @@ async function refreshGA4Data() {
       limit: 5000,
       orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }]
     }))));
-    const [mapa7, mapa30] = recientes.map((r) => {
+    // Listas propias (no sólo los `articles`, que se filtran por vistas históricas: una nota nueva
+    // que pega fuerte en la semana tiene que poder aparecer). Clave idioma+slug, sin páginas editoriales.
+    const [lista7, lista30] = recientes.map((r) => {
       const m = {};
       for (const row of r.rows || []) {
-        const slug = ga4Slug(row.dimensionValues[0].value);
-        if (slug) m[slug] = (m[slug] || 0) + Number(row.metricValues[0].value || 0);
+        const x = row.dimensionValues[0].value.match(/^\/(es|en)\/([^\/]+)\/$/);
+        if (!x || GA4_EDITORIAL_SLUGS.has(x[2])) continue;
+        const k = x[1] + '/' + x[2];
+        m[k] = (m[k] || 0) + Number(row.metricValues[0].value || 0);
       }
-      return m;
+      const todas = Object.entries(m).map(([k, pv]) => ({ slug: k.slice(3), en: k.startsWith('en/'), pv }))
+        .sort((x, y) => y.pv - x.pv);
+      // Las 30 primeras de cada idioma alcanzan para el ranking de 6 (con margen para slugs que no existan).
+      return todas.filter((x) => !x.en).slice(0, 30).concat(todas.filter((x) => x.en).slice(0, 30));
     });
-    for (const a of ga4Data.articles || []) { a.s7 = mapa7[a.slug] || 0; a.s30 = mapa30[a.slug] || 0; }
-    ga4Data.recientes = { generado: endDate };
+    const idx = (l) => Object.fromEntries(l.map((x) => [(x.en ? 'en/' : 'es/') + x.slug, x.pv]));
+    const i7 = idx(lista7), i30 = idx(lista30);
+    for (const a of ga4Data.articles || []) { const k = (a.en ? 'en/' : 'es/') + a.slug; a.s7 = i7[k] || 0; a.s30 = i30[k] || 0; }
+    ga4Data.recientes = { generado: endDate, s7: lista7, s30: lista30 };
   } catch (err) {
     console.error(`[ga4] vistas recientes por nota: ${err.message}`);
   }

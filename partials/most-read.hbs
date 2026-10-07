@@ -1,7 +1,7 @@
 {{!-- "Lo más leído" de la home (ES y EN, con idioma="es" | "en"), con pastillas Semana / Mes / Siempre.
      Datos: ga4-data.json del webhook (copia en el theme como respaldo). Siempre = suma de todos los meses;
-     Semana y Mes = vistas de los últimos 7 y 30 días por nota (s7 / s30, webhook v2.23.0+). Si el JSON
-     todavía no trae s7, la pastilla Semana no se muestra y Mes se aproxima con los datos mensuales. --}}
+     Semana y Mes = recientes.s7 / recientes.s30 (webhook v2.23.0+: listas propias, incluyen notas nuevas).
+     Si el JSON todavía no las trae, Semana no se muestra y Mes se aproxima con los datos mensuales. --}}
 <div class="preview-section" id="most-read-section">
   <div class="global-container">
     <div class="pv-huge">
@@ -83,13 +83,19 @@
     grid.setAttribute('aria-busy', 'false');
   }
 
+  var recientes = null;   // { s7: [{slug, en, pv}], s30: [...] } del webhook (incluye notas nuevas)
+  var pedido = 0, primera = true;
   function mostrar(periodo) {
+    var este = ++pedido;
     grupo.querySelectorAll('.mr-periodo').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-periodo') === periodo ? 'true' : 'false'); });
-    var orden = arts.slice().sort(function (a, b) { return puntaje(b, periodo) - puntaje(a, periodo); })
-      .filter(function (a) { return puntaje(a, periodo) > 0; });
+    var lista = recientes && recientes[periodo === 'semana' ? 's7' : periodo === 'mes' ? 's30' : ''];
+    var orden = lista
+      ? lista.filter(function (x) { return EN ? x.en : !x.en; })
+      : arts.slice().sort(function (a, b) { return puntaje(b, periodo) - puntaje(a, periodo); })
+          .filter(function (a) { return puntaje(a, periodo) > 0; });
     // pido extra por si algún slug no existe como post publicado
     var pool = orden.slice(0, N + 5);
-    if (!pool.length) return;
+    if (!pool.length) { if (primera) hide(); return; }
     var faltan = pool.map(function (a) { return a.slug; }).filter(function (s) { return !cache[s]; });
     var listo = faltan.length
       ? fetch('/ghost/api/content/posts/?key=' + KEY + '&limit=20&include=tags,authors&filter=' + encodeURIComponent('slug:[' + faltan.join(',') + ']'), { headers: { 'Accept-Version': 'v5.0' } })
@@ -98,9 +104,11 @@
       : Promise.resolve();
     grid.setAttribute('aria-busy', 'true');
     return listo.then(function () {
+      if (este !== pedido) return;   // llegó tarde: ya se pidió otro período
       // re-ordenar según el ranking de analytics y quedarme con N
       var ordered = pool.map(function (a) { return cache[a.slug]; }).filter(Boolean).slice(0, N);
-      if (ordered.length) pintar(ordered);
+      if (ordered.length) pintar(ordered); else if (primera) hide();
+      primera = false;
     });
   }
 
@@ -112,7 +120,8 @@
       a._tot = tot;
     });
     if (!arts.length) return hide();
-    var haySemana = arts.some(function (a) { return a.s7 > 0; });
+    recientes = d.recientes && d.recientes.s7 ? d.recientes : null;
+    var haySemana = !!recientes || arts.some(function (a) { return a.s7 > 0; });
     if (!haySemana) grupo.querySelector('[data-periodo="semana"]').remove();
     grupo.hidden = false;
     grupo.addEventListener('click', function (e) {

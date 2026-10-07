@@ -8,13 +8,16 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.127.0",
-    "dom-serializer": "^3.1.1",
+    "dom-serializer": "^2.0.0",
     "express": "^4.21.0",
     "google-auth-library": "^9.14.0",
     "html-to-docx": "^1.8.0",
-    "htmlparser2": "^12.0.0",
+    "htmlparser2": "^9.1.0",
     "jsonwebtoken": "^9.0.2",
     "jszip": "^3.10.2",
     "pg": "^8.23.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
