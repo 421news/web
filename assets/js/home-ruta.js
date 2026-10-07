@@ -98,7 +98,7 @@
                     html += '<p class="home-ruta-tesis">' + sectionSub + '</p>';
                     html += '</div>';
 
-                    html += '<div class="post-grid w-dyn-list"><div role="list" class="post-cols w-dyn-items">';
+                    html += '<div class="post-grid w-dyn-list"><div class="post-cols w-dyn-items">';
                     posts.slice(0, 4).forEach(function (post) {
                         html += window.renderCard(post);
                     });

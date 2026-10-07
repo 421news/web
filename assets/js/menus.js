@@ -1,0 +1,74 @@
+// Accesibilidad de menús y capas (rediseño C). Teclado y lectores de pantalla:
+//   - Más+/More+: botón real; abre con click, Enter o Espacio; cierra con Esc, click afuera o al salir con Tab.
+//   - Idioma y menú del celular: aria-expanded al día (los abre/cierra su propio script).
+//   - Popup de suscripción: diálogo modal; el foco entra, queda atrapado y vuelve al cerrar; Esc cierra.
+(function () {
+  function listo(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  listo(function () {
+    document.querySelectorAll('.nav-dropdown').forEach(function (dd, i) {
+      var t = dd.querySelector('.nav-link'), m = dd.querySelector('.nav-dropdown-menu');
+      if (!t || !m) return;
+      if (!m.id) m.id = 'menu-mas-' + i;
+      t.setAttribute('aria-haspopup', 'true'); t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-controls', m.id);
+      function abrir(v) { dd.classList.toggle('abierto', v); t.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+      t.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); abrir(!dd.classList.contains('abierto')); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowDown') return;
+        e.preventDefault(); abrir(true); var a = m.querySelector('a'); if (a) a.focus();
+      });
+      dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) abrir(false); });
+      dd.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.classList.contains('abierto')) { abrir(false); t.focus(); } });
+      document.addEventListener('click', function (e) { if (!dd.contains(e.target)) abrir(false); });
+    });
+
+    function espejo(btn, abierto, nodo, attrs) {
+      if (!btn || !nodo) return;
+      var sync = function () { btn.setAttribute('aria-expanded', abierto() ? 'true' : 'false'); };
+      sync(); new MutationObserver(sync).observe(nodo, { attributes: true, attributeFilter: attrs });
+    }
+    document.querySelectorAll('.lang-selector').forEach(function (s) {
+      var t = s.querySelector('.lang-selector-toggle');
+      if (t) t.setAttribute('aria-haspopup', 'true');
+      espejo(t, function () { return s.classList.contains('is-open'); }, s, ['class']);
+    });
+    var mt = document.getElementById('nav-mobile-trigger'), mm = document.getElementById('nav-mobile');
+    if (mt && mm) {
+      mt.setAttribute('aria-controls', 'nav-mobile');
+      espejo(mt, function () { return mm.style.display === 'flex'; }, mm, ['style']);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mm.style.display === 'flex') { mm.style.display = 'none'; mt.classList.remove('is-open'); mt.focus(); }
+      });
+    }
+
+    var pop = document.getElementById('sub-popup');
+    if (pop) {
+      var card = pop.querySelector('.sub-popup-card'), titulo = pop.querySelector('.sub-popup-title'), antes = null;
+      if (titulo && !titulo.id) titulo.id = 'sub-popup-titulo';
+      if (card) { card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); if (titulo) card.setAttribute('aria-labelledby', titulo.id); }
+      var visible = function () { return pop.style.display && pop.style.display !== 'none'; };
+      var estaba = visible();
+      new MutationObserver(function () {
+        var v = visible();
+        if (v && !estaba) { antes = document.activeElement; var f = pop.querySelector('.sub-popup-btn, button, a'); if (f) setTimeout(function () { f.focus(); }, 30); }
+        if (!v && estaba && antes && antes.focus) antes.focus();
+        estaba = v;
+      }).observe(pop, { attributes: true, attributeFilter: ['style'] });
+      document.addEventListener('keydown', function (e) {
+        if (!visible()) return;
+        if (e.key === 'Escape') { var c = pop.querySelector('.sub-popup-close'); if (c) c.click(); return; }
+        if (e.key !== 'Tab') return;
+        var focos = [].slice.call(pop.querySelectorAll('a[href], button')).filter(function (x) { return x.offsetParent !== null; });
+        if (!focos.length) return;
+        var primero = focos[0], ultimo = focos[focos.length - 1];
+        if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+      });
+    }
+
+    // Videos y embebidos sin título: el lector de pantalla anuncia "frame" sin más.
+    document.querySelectorAll('iframe:not([title])').forEach(function (f) {
+      var src = f.getAttribute('src') || '';
+      f.setAttribute('title', /youtu/.test(src) ? 'Video de YouTube' : /spotify/.test(src) ? 'Audio de Spotify' : /vimeo/.test(src) ? 'Video de Vimeo' : 'Contenido embebido');
+    });
+  });
+})();

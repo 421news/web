@@ -569,3 +569,27 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .sub-hero-proof::before { content: none !important; }
 .r421-ver::after { content: ""; display: inline-block; width: .42em; height: .42em; margin-left: .45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.2em) rotate(45deg); }
 .r421-ver[aria-expanded="true"]::after { transform: translateY(.05em) rotate(-135deg); }
+
+/* ── Accesibilidad: contraste (auditoría 2026-10-06) ──
+   Textos chicos que heredaban opacidades viejas y quedaban por debajo de 4,5:1. --muted da ~6:1 en los dos temas. */
+.home-ruta-eyebrow, .home-ruta-meta, .c421-gate p, #price-period, #price-detail, .tier-price-period, .plan-price-detail, .tier-fine, .tier-fine strong, .tier-actions-divider {
+  color: var(--muted) !important; opacity: 1 !important; -webkit-text-fill-color: currentColor;
+}
+
+/* ── Accesibilidad: menús por teclado, movimiento reducido ── */
+.nav-dropdown-btn { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: inherit; }
+.nav-dropdown.abierto .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { display: flex; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .pc:hover .pc__img, .r421-next:hover { transform: none !important; }
+}
+/* Tamaño táctil en celular: 44 px de alto para todo lo que se toca (checklist de accesibilidad). */
+@media (max-width: 767px) {
+  .c-btn, .r421-btn, .btn-load-more, #load-more, #load-more-home, .btn-translate, .c421-gate-btn, .related-more, .last-posts-more,
+  .nota-cab .btn, .nota-cab a[class*="btn"], .nota-cab button, .sub-popup-btn, .sub-popup-later, .hwc-btn, .plan-toggle-btn, .btn-outline, .btn-gradient, .btn-solid {
+    min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .r421-todo, .post-author-libros, .pie-logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .c-etiqueta { display: inline-block; padding: 14px 0; margin: -14px 0; }
+  .post-author-share { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}

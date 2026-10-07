@@ -101,7 +101,7 @@
                 ? '<span class="pc__badge" data-href="/' + lang + '/canon/">Canon</span>'
                 : '<span class="pc__badge" data-href="' + window.rutasUrl(lang) + '">' + window.cardLabel(lang, 'ruta') + '</span>';
         }
-        return '<div role="listitem" class="w-dyn-item">' +
+        return '<div class="w-dyn-item">' +
             '<a href="' + post.url + '" class="pc pc__link">' +
             '<div class="pc__cover">' +
             '<img src="' + window.escHtml(window.ghostImg(imgRaw, 600)) + '" alt="' + title + '" class="pc__img" loading="lazy" width="600" height="400" />' +

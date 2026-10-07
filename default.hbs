@@ -150,7 +150,7 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
   <body class='{{body_class}}'>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     {{{body}}}
-    <script>(function(){var m=document.querySelector('main');if(m&&!m.id){m.id='contenido';m.tabIndex=-1;}})();</script>
+    <script>(function(){if(document.getElementById('contenido'))return;var m=document.querySelector('main')||document.querySelector('.site-header ~ *:not(script):not(style), .page-wrapper > :not(header):not(style):not(script):not(.site-header)');if(m){m.id='contenido';m.tabIndex=-1;}})();</script>
 
     {{> "sticky-subscribe-mobile-button"}}
     <script>
@@ -343,6 +343,7 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
     <script src="{{asset "js/search.js"}}" defer></script>
     <script src="{{asset "js/light-mode.js"}}" defer></script>
     <script src="{{asset "js/lang-selector.js"}}" defer></script>
+    <script src="{{asset "js/menus.js"}}" defer></script>
     <script src="{{asset "js/hide-show-nav.js"}}" defer></script>
     <script src="{{asset "js/file-browser.js"}}" defer></script>
     {{#if @member}}

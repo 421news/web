@@ -1,9 +1,9 @@
  {{#get "posts" include="tags,authors" limit="1" filter="tag:-'wiki'+(tag:{{slug}})+tag:{{languageFilter}}" as |items|}}
   <div class="w-dyn-list">
     {{#if items}}
-      <div role="list" class="w-dyn-items">
+      <div class="w-dyn-items">
         {{#foreach items}}
-        <div role="listitem" class="w-dyn-item">
+        <div class="w-dyn-item">
           <div class="hl-post">
             <div class="pt-xhuge">
               <div class="global-container">

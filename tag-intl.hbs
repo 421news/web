@@ -20,8 +20,9 @@
         <div class="pv-huge">
           {{!-- Posts are fetched client-side because custom routes don't provide collection posts.
                The lang + tag filter is built from the URL path. --}}
+          <h2 class="sr-only" id="tag-intl-notas">Posts</h2>
           <div id="tag-intl-posts" class="post-grid w-dyn-list c-tag-lista">
-            <div role="list" class="post-cols w-dyn-items last-posts-section">
+            <div class="post-cols w-dyn-items last-posts-section">
             </div>
           </div>
         </div>
@@ -53,6 +54,9 @@
     ko: { culture: '문화', tech: '기술', games: '게임', 'real-life': '현실' },
     tr: { culture: 'Kültür', tech: 'Teknoloji', games: 'Oyunlar', 'real-life': 'Gerçek hayat' }
   };
+  var notas = { pt: 'Textos', fr: 'Articles', zh: '文章', ja: '記事', ko: '글', tr: 'Yazılar' };
+  var nEl = document.getElementById('tag-intl-notas');
+  if (nEl && notas[lang]) nEl.textContent = notas[lang];
   var tEl = document.getElementById('tag-intl-titulo');
   if (tEl && titulos[lang] && titulos[lang][tagSlug]) tEl.textContent = titulos[lang][tagSlug];
 
