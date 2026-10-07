@@ -739,3 +739,19 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 /* Lo más leído: se lee por columna (1-2-3 a la izquierda, 4-5-6 a la derecha), no en zigzag. */
 .most-read-grid { grid-auto-flow: column !important; grid-template-rows: repeat(3, auto); }
 @media (max-width: 767px) { .most-read-grid { grid-auto-flow: row !important; grid-template-rows: none; } }
+
+/* ── Cuerpo de la nota: todo centrado en la columna de 700 px ──
+   index.css fijaba los párrafos en 780 px (se salían del cuerpo) y las figuras tenían -60 px sólo
+   a la izquierda: el contenido audiovisual quedaba corrido. */
+.rich-text p, .rich-text ul, .rich-text ol, .rich-text h2, .rich-text h3, .rich-text h4, .rich-text blockquote { width: auto !important; max-width: 100% !important; }
+.rich-text figure, .rich-text .kg-embed-card, .rich-text .kg-video-card { width: auto !important; max-width: none !important; margin-left: -60px !important; margin-right: -60px !important; }
+.rich-text figure img, .rich-text figure video, .rich-text .kg-embed-card iframe, .rich-text .kg-video-card video { display: block; margin-left: auto; margin-right: auto; max-width: 100%; }
+.rich-text .kg-embed-card { display: flex; flex-direction: column; align-items: center; }
+.rich-text .kg-width-wide { margin-left: calc(50% - min(600px, 50vw - 32px)) !important; margin-right: calc(50% - min(600px, 50vw - 32px)) !important; }
+.rich-text .kg-width-full { margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important; }
+.rich-text .kg-width-full img { border-radius: 0; }
+@media (max-width: 860px) {
+  .rich-text figure, .rich-text .kg-embed-card, .rich-text .kg-video-card { margin-left: 0 !important; margin-right: 0 !important; }
+  .rich-text .kg-width-wide { margin-left: 0 !important; margin-right: 0 !important; }
+}
+.rich-text .kg-gallery-card { left: auto !important; transform: none !important; width: auto !important; max-width: none !important; position: static !important; }
