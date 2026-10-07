@@ -8,7 +8,11 @@
                   que el JS de abajo, que sólo se ocupa de "Cargar más" desde la página 2). `idioma` lo pasa
                   cada home (pt.hbs, fr.hbs…). --}}
             <div class="last-posts-section">
-                {{#if idioma}}{{#get "posts" include="tags,authors" limit="20" order="published_at desc" filter="tag:hash-{{idioma}}+tag:-hash-satelite" as |ultimas|}}{{#foreach ultimas}}{{> "post-card"}}{{/foreach}}{{/get}}{{/if}}
+                {{!-- La destacada de arriba (index-featured-post, mismo filtro) no se repite en la grilla; el JS de "Cargar más" la excluye igual (data-post-id de .c-lead). --}}
+                {{#if idioma}}{{#get "posts" filter="featured:true+tag:-'Wiki'+tag:hash-{{idioma}}+tag:-hash-satelite" limit="1" fields="id" as |dest|}}
+                {{#if dest}}{{#foreach dest}}{{> "last-posts-intl-grilla" excluir=id idioma=../../idioma}}{{/foreach}}
+                {{else}}{{#get "posts" include="tags,authors" limit="20" order="published_at desc" filter="tag:hash-{{idioma}}+tag:-hash-satelite" as |ultimas|}}{{#foreach ultimas}}{{> "post-card"}}{{/foreach}}{{/get}}{{/if}}
+                {{/get}}{{/if}}
             </div>
             <button
                 class="btn-load-more"
@@ -43,6 +47,8 @@
 
   var feed = document.querySelector('.last-posts-section');
   var filter = 'tag:hash-' + lang + '+tag:-hash-satelite';
+  var dest = document.querySelector('.c-lead[data-post-id]');
+  if (dest && dest.getAttribute('data-post-id')) filter = 'id:-' + dest.getAttribute('data-post-id') + '+' + filter;
 
   function buildURL(page) {
     return '/ghost/api/content/posts/?key=' + API_KEY +

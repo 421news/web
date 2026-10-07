@@ -59,6 +59,19 @@
         return (CT_LABELS[lang] || CT_LABELS.es)[clave] || '';
     };
 
+    // Las 4 secciones intl se llaman en inglés en Ghost (culture, tech…): en las tarjetas va el nombre del idioma.
+    var SECCIONES = {
+        pt: { culture: 'Cultura', tech: 'Tecnologia', games: 'Jogos', 'real-life': 'Vida real' },
+        fr: { culture: 'Culture', tech: 'Technologie', games: 'Jeux', 'real-life': 'Vie réelle' },
+        zh: { culture: '文化', tech: '科技', games: '游戏', 'real-life': '现实' },
+        ja: { culture: 'カルチャー', tech: 'テック', games: 'ゲーム', 'real-life': 'リアル' },
+        ko: { culture: '문화', tech: '기술', games: '게임', 'real-life': '현실' },
+        tr: { culture: 'Kültür', tech: 'Teknoloji', games: 'Oyunlar', 'real-life': 'Gerçek hayat' }
+    };
+    window.nombreSeccion = function (lang, slug) {
+        return (SECCIONES[lang] || {})[slug] || '';
+    };
+
     window.getContentType = function (tags, lang) {
         if (!tags) return '';
         var claves = ['ensayo', 'guia', 'resena', 'cronica', 'entrevista', 'novedades'];
@@ -92,7 +105,7 @@
         // En los idiomas intl sólo existen las 4 secciones como página de tag: el resto sería un 404.
         var SECCIONES_INTL = ['culture', 'tech', 'games', 'real-life'];
         var tagUrl = tag.slug && (lang === 'es' || lang === 'en' || SECCIONES_INTL.indexOf(tag.slug) !== -1) ? '/' + lang + '/tag/' + tag.slug + '/' : '';
-        var tagName = window.escHtml(tag.name || 'Uncategorized');
+        var tagName = window.escHtml(window.nombreSeccion(lang, tag.slug) || tag.name || 'Uncategorized');
         var rt = post.reading_time ? (' <span class="pc__sep">·</span> ' + post.reading_time + ' min') : '';
         var meta = window.escHtml(window.nombresAutores(post, lang)) + rt;
         var imgRaw = post.feature_image || '';
@@ -201,6 +214,9 @@
                 var clave = inverso[tipo.textContent.replace(/^[\s·]+/, '').trim()];
                 if (clave) tipo.textContent = ' · ' + window.cardLabel(lang, clave);
             }
+            var tagEl = it.querySelector('.pc__tag');
+            var seccion = tagEl && (tagEl.getAttribute('data-tag-url') || '').match(/\/tag\/(culture|tech|games|real-life)\/$/);
+            if (seccion && tagEl.firstChild && tagEl.firstChild.nodeType === 3) tagEl.firstChild.nodeValue = window.nombreSeccion(lang, seccion[1]) || tagEl.firstChild.nodeValue;
             var chip = it.querySelector('.pc__tag[data-tag-url]');
             if (chip && !/\/tag\/(culture|tech|games|real-life)\/$/.test(chip.getAttribute('data-tag-url'))) chip.removeAttribute('data-tag-url');
             var chapa = it.querySelector('.pc__badge');

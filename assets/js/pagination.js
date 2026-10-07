@@ -81,8 +81,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if (cursor && ultimo) f += "+published_at:<='" + new Date(ultimo).toISOString().replace('T', ' ').slice(0, 19) + "'";
         return '/ghost/api/content/posts/?key=' + API_KEY +
             '&page=' + (cursor ? 1 : page) +
-            // En modo cursor se pide una de más: con "<=" vuelve la última ya visible y el dedupe la saca.
-            '&limit=' + (cursor ? limit + 1 : limit) +
+            // En modo cursor se piden dos de más: con "<=" vuelve la última ya visible y, si la destacada
+            // es vieja, puede caer en el lote; el dedupe saca las dos y quedan `limit`.
+            '&limit=' + (cursor ? limit + 2 : limit) +
             '&include=authors,tags' +
             '&order=published_at%20desc' +
             '&filter=' + encodeURIComponent(f);
@@ -103,7 +104,9 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderPosts(posts) {
         // Por las dudas, nunca dos veces la misma nota.
         var ya = {};
+        // También la destacada de la cabecera (.c-lead), que la grilla saltea.
         feed.querySelectorAll('.pc').forEach(function (c) { ya[(c.getAttribute('href') || '').replace(/^https?:\/\/[^/]+/, '')] = 1; });
+        document.querySelectorAll('.c-lead a[href]').forEach(function (a) { ya[a.getAttribute('href').replace(/^https?:\/\/[^/]+/, '')] = 1; });
         posts = posts.filter(function (p) { return !ya[(p.url || '').replace(/^https?:\/\/[^/]+/, '')]; }).slice(0, limit);
         var html = posts.map(window.renderCard).join('');
         feed.insertAdjacentHTML('beforeend', html);
@@ -130,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (cursor) {
                     if (posts.length) ultimo = posts[posts.length - 1].published_at;
                     // Hay más si vino alguna además de las mostradas (la de más que se pidió) o si Ghost dice que hay.
-                    next = (next || recibidas.length > limit) ? 1 : null;
+                    next = (next || recibidas.length > posts.length + 1) ? 1 : null;
                 }
                 nextPage = next;
 

@@ -26,8 +26,21 @@ document.addEventListener("DOMContentLoaded", function() {
     // se muestra ~4s y se esconde para siempre (no reaparece — es molesto).
     var STICKY_SHOW_AT = 200;
     var stickyState = "idle"; // idle -> shown -> done
+    // Si en pantalla ya hay otro botón de suscripción (banner, revista, recuadro en la nota), el pill
+    // sobra y lo tapa: se espera a que no haya ninguno a la vista.
+    function hayOtroSuscribite() {
+        var links = document.querySelectorAll('a[href*="/suscribite/"], a[href*="/subscribe/"]');
+        for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            if (a === mobileSubButton || a.closest(".site-header, .site-nav, nav, footer")) continue;
+            var r = a.getBoundingClientRect();
+            if (r.height && r.bottom > 0 && r.top < window.innerHeight) return true;
+        }
+        return false;
+    }
     function showStickyOnce() {
         if (!mobileSubButton || stickyState !== "idle") return;
+        if (hayOtroSuscribite()) return;
         stickyState = "shown";
         mobileSubButton.classList.remove("nav-hidden");
         setTimeout(function() {

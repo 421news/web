@@ -10,9 +10,34 @@
           <h1>Error 404</h1>
           <p>Estamos haciendo algunos cambios en nuestro sitio web. Quizás experimenten algunas turbulencias (links rotos).</p>
           <p class="last-p">No pasa nada, magos en control 🧙‍♂️</p>
+          <div class="acciones-404">
+            <a class="c-btn lleno" href="/es/" id="e404-home">Ir a la home</a>
+            <button type="button" class="c-btn" data-ghost-search id="e404-buscar">Buscar</button>
+          </div>
         </div>
       </main>
 
       {{> "site-footer"}}
+      <script>
+      // La 404 es una sola plantilla para todos los idiomas: el texto y la home salen de la URL.
+      (function () {
+        var m = location.pathname.match(/^\/(en|pt|fr|zh|ja|ko|tr)\//);
+        if (!m) return;
+        var T = {
+          en: ['We are making some changes to our website. You may run into some turbulence (broken links).', 'Don’t worry, wizards in control 🧙‍♂️', 'Go to the home page', 'Search'],
+          pt: ['Estamos fazendo algumas mudanças no site. Você pode encontrar alguma turbulência (links quebrados).', 'Tudo bem, magos no controle 🧙‍♂️', 'Ir para a home', 'Buscar'],
+          fr: ['Nous faisons quelques changements sur le site. Vous pourriez rencontrer quelques turbulences (liens cassés).', 'Pas de panique, les mages gèrent 🧙‍♂️', 'Aller à l’accueil', 'Rechercher'],
+          zh: ['我们正在对网站做一些调整，你可能会遇到一些问题（失效链接）。', '别担心，巫师们在掌控之中 🧙‍♂️', '返回首页', '搜索'],
+          ja: ['サイトを一部変更しています。リンク切れなどが起きることがあります。', '大丈夫、魔法使いたちが対応中です 🧙‍♂️', 'ホームへ', '検索'],
+          ko: ['사이트를 일부 바꾸고 있습니다. 깨진 링크 같은 문제가 생길 수 있어요.', '걱정 마세요, 마법사들이 처리하고 있어요 🧙‍♂️', '홈으로', '검색'],
+          tr: ['Sitede bazı değişiklikler yapıyoruz. Bazı aksaklıklarla (kırık bağlantılar) karşılaşabilirsiniz.', 'Endişelenmeyin, büyücüler kontrolde 🧙‍♂️', 'Ana sayfaya git', 'Ara']
+        }[m[1]];
+        var ps = document.querySelectorAll('.main-404 .text p');
+        if (ps[0]) ps[0].textContent = T[0];
+        if (ps[1]) ps[1].textContent = T[1];
+        var h = document.getElementById('e404-home'); h.textContent = T[2]; h.href = '/' + m[1] + '/';
+        document.getElementById('e404-buscar').textContent = T[3];
+      })();
+      </script>
 
     </div>
