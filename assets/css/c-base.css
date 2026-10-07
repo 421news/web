@@ -654,3 +654,25 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .hwc-action { justify-self: end; display: flex; justify-content: flex-end; }
 .wizband .home-wizard-cta { padding-left: 0 !important; padding-right: 0 !important; }
 .wizband .hwc-inner, .home-wizard-cta .hwc-inner { padding-left: 0 !important; padding-right: 0 !important; }
+
+/* ── Menú de cuenta (ícono de la barra) ── */
+.panel-cuenta-c { position: fixed; z-index: 1001; width: 300px; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 18px; background: #1f1f1f; border: 1px solid #333; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); color: #eae6e1; font-family: var(--sans); --acc: #fcd221; --acc-txt: #1a1a1a; }
+.panel-cuenta-c .pc-tit { display: block; font: 900 17px var(--sans); }
+.panel-cuenta-c p { margin: 6px 0 12px; font-size: 14px; line-height: 1.45; color: #bdb6aa; }
+.panel-cuenta-c input { width: 100%; box-sizing: border-box; font: 700 15px var(--sans); background: #111; color: #eae6e1; border: 1.5px solid #3a3a3a; border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; }
+.panel-cuenta-c input:focus { outline: none; border-color: #fcd221; }
+.panel-cuenta-c .c-btn { width: 100%; justify-content: center; color: #1a1a1a !important; }
+.panel-cuenta-c .pc-msg { margin: 10px 0 0; font-size: 13px; }
+.panel-cuenta-c .pc-msg:empty { display: none; }
+.panel-cuenta-c .pc-msg.ok { color: #fcd221; }
+.panel-cuenta-c .pc-chico { margin: 14px 0 0; font-size: 13px; }
+.panel-cuenta-c .pc-chico a { color: #fcd221; font-weight: 700; }
+.panel-cuenta-c .pc-quien { display: flex; gap: 12px; align-items: center; padding: 0 0 14px; border-bottom: 1px solid #333; margin-bottom: 10px; }
+.panel-cuenta-c .pc-inicial { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fcd221; color: #1a1a1a; font: 900 17px var(--sans); }
+.panel-cuenta-c .pc-quien b { display: block; font-size: 15px; }
+.panel-cuenta-c .pc-quien small { display: block; font-size: 13px; color: #a39c90; word-break: break-all; }
+.panel-cuenta-c .pc-quien em { display: block; font-style: normal; font: 700 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #fcd221; margin-top: 4px; }
+.panel-cuenta-c .pc-sub { margin: 4px 0 8px; }
+.panel-cuenta-c .pc-link { display: block; width: 100%; text-align: left; padding: 10px 8px; border-radius: 8px; color: #eae6e1; font: 700 14px var(--sans); text-decoration: none; background: none; border: 0; cursor: pointer; }
+.panel-cuenta-c .pc-link:hover, .panel-cuenta-c .pc-link:focus-visible { background: #2b2b2b; outline: none; }
+.panel-cuenta-c .pc-salir { color: #a39c90; }

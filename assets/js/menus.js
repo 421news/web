@@ -54,7 +54,7 @@
     document.querySelectorAll('.lang-selector').forEach(function (s) { cierres.push(function () { s.classList.remove('is-open'); }); });
     if (mt && mm) cierres.push(function () { if (mm.style.display === 'flex') { mm.style.display = 'none'; mt.classList.remove('is-open'); } });
     function hayAbierto() {
-      return !!document.querySelector('.nav-dropdown.abierto, .nav-dropdown:focus-within, .nav-dropdown:not(.sin-hover):hover, .lang-selector.is-open, .c-menu, .r421-panel:not([hidden])') ||
+      return !!document.querySelector('.nav-dropdown.abierto, .nav-dropdown:focus-within, .nav-dropdown:not(.sin-hover):hover, .lang-selector.is-open, .c-menu, .panel-cuenta-c, .r421-panel:not([hidden])') ||
         !!(mm && mm.style.display === 'flex');
     }
     var desde = null;
