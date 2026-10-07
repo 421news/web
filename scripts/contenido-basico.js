@@ -7,6 +7,7 @@
  * dos partials con ese contenido ya escrito, un bloque por idioma:
  *   partials/basico-rutas.hbs   (lo incluyen rutas.hbs, routes.hbs y rutas-intl.hbs)
  *   partials/basico-canon.hbs   (lo incluyen canon.hbs, canon-en.hbs y canon-intl.hbs)
+ *   partials/basico-home-rutas.hbs  (la franja de rutas de las 8 homes: los nombres, con link a cada una)
  * rutas.js reemplaza ese HTML por la versión rica al cargar.
  *
  * rutas.json sigue siendo la única fuente: los partials son un derivado y se regeneran en cada
@@ -70,7 +71,7 @@ const T = {
   const data = JSON.parse(fs.readFileSync(path.join(RAIZ, 'assets/data/rutas.json'), 'utf8'));
   const esRutas = data.rutas, esCanon = data.canon;
   const esSlugs = [...new Set([...esRutas.flatMap((r) => r.slugs), ...esCanon.map((c) => c.slug)])];
-  const bloquesRutas = [], bloquesCanon = [];
+  const bloquesRutas = [], bloquesCanon = [], bloquesHome = [];
   let faltan = 0;
 
   for (const lang of LANGS) {
@@ -92,6 +93,10 @@ const T = {
         (rl.tesis ? `    <p>${hbsSeguro(rl.tesis)}</p>\n` : '') +
         `    <ol>\n${items.map((p) => `      <li><a href="${esc(new URL(p.url).pathname)}">${hbsSeguro(p.title)}</a></li>`).join('\n')}\n    </ol>\n  </section>\n`;
     });
+    const urlRutas = lang === 'en' ? '/en/routes/' : '/' + lang + '/rutas/';
+    bloquesHome.push(`{{#match idioma "${lang}"}}\n<ul class="basico basico-home-rutas">\n` +
+      esRutas.map((r, i) => `  <li><a href="${urlRutas}#ruta-${esc(r.id)}">${hbsSeguro((rutasL[i] || r).nombre)}</a></li>`).join('\n') +
+      `\n</ul>\n{{/match}}`);
     bloquesRutas.push(`{{#match idioma "${lang}"}}\n<div class="basico basico-rutas">\n${html}</div>\n{{/match}}`);
 
     const items = esCanon.map((c, k) => ({ p: buscar(c.slug, (canonL[k] || {}).slug), razon: (canonL[k] || c).razon })).filter((x) => x.p);
@@ -105,5 +110,6 @@ const T = {
   const cab = (que) => `{{!-- GENERADO por scripts/contenido-basico.js a partir de assets/data/rutas.json. No editar a mano:\n     se regenera en cada deploy. ${que} en el HTML para quien no corre JS; rutas.js lo reemplaza. --}}\n`;
   fs.writeFileSync(path.join(RAIZ, 'partials/basico-rutas.hbs'), cab('Las rutas') + bloquesRutas.join('\n') + '\n');
   fs.writeFileSync(path.join(RAIZ, 'partials/basico-canon.hbs'), cab('El canon') + bloquesCanon.join('\n') + '\n');
+  fs.writeFileSync(path.join(RAIZ, 'partials/basico-home-rutas.hbs'), cab('Las rutas de la home') + bloquesHome.join('\n') + '\n');
   console.log(`Listo. Textos sin versión en su idioma (se omiten): ${faltan}`);
 })().catch((e) => { console.error('✗', e.message); process.exit(1); });

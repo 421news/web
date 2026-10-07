@@ -4,7 +4,11 @@
             <div class="last-posts-header">
                 <h2 class="last-posts-title" id="last-posts-title">Last posts</h2>
             </div>
+            {{!-- Contenido básico en el HTML: las primeras 20 ya vienen del servidor (mismo filtro y tamaño
+                  que el JS de abajo, que sólo se ocupa de "Cargar más" desde la página 2). `idioma` lo pasa
+                  cada home (pt.hbs, fr.hbs…). --}}
             <div class="last-posts-section">
+                {{#if idioma}}{{#get "posts" include="tags,authors" limit="20" order="published_at desc" filter="tag:hash-{{idioma}}+tag:-hash-satelite" as |ultimas|}}{{#foreach ultimas}}{{> "post-card"}}{{/foreach}}{{/get}}{{/if}}
             </div>
             <button
                 class="btn-load-more"
@@ -85,6 +89,13 @@
     if (nextPage) loadPosts(nextPage, true);
   });
 
-  loadPosts(1, false);
+  // Si el servidor ya pintó la primera página, se arranca en la 2.
+  if (feed.querySelector('.pc')) {
+    nextPage = feed.querySelectorAll('.pc').length >= 20 ? 2 : null;
+    if (!nextPage) btnEl.style.display = 'none';
+    else btnEl.textContent = (labels[lang] || {}).btn || 'Load more';
+  } else {
+    loadPosts(1, false);
+  }
 })();
 </script>

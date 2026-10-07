@@ -147,75 +147,123 @@ routes:
 
   # === International tag pages (4 primary tags x 6 langs) ===
   /zh/tag/culture/:
+    controller: channel
+    filter: 'tag:culture+tag:hash-zh'
     template: tag-intl
     data: tag.culture
   /zh/tag/tech/:
+    controller: channel
+    filter: 'tag:tech+tag:hash-zh'
     template: tag-intl
     data: tag.tech
   /zh/tag/games/:
+    controller: channel
+    filter: 'tag:games+tag:hash-zh'
     template: tag-intl
     data: tag.games
   /zh/tag/real-life/:
+    controller: channel
+    filter: 'tag:real-life+tag:hash-zh'
     template: tag-intl
     data: tag.real-life
   /ja/tag/culture/:
+    controller: channel
+    filter: 'tag:culture+tag:hash-ja'
     template: tag-intl
     data: tag.culture
   /ja/tag/tech/:
+    controller: channel
+    filter: 'tag:tech+tag:hash-ja'
     template: tag-intl
     data: tag.tech
   /ja/tag/games/:
+    controller: channel
+    filter: 'tag:games+tag:hash-ja'
     template: tag-intl
     data: tag.games
   /ja/tag/real-life/:
+    controller: channel
+    filter: 'tag:real-life+tag:hash-ja'
     template: tag-intl
     data: tag.real-life
   /ko/tag/culture/:
+    controller: channel
+    filter: 'tag:culture+tag:hash-ko'
     template: tag-intl
     data: tag.culture
   /ko/tag/tech/:
+    controller: channel
+    filter: 'tag:tech+tag:hash-ko'
     template: tag-intl
     data: tag.tech
   /ko/tag/games/:
+    controller: channel
+    filter: 'tag:games+tag:hash-ko'
     template: tag-intl
     data: tag.games
   /ko/tag/real-life/:
+    controller: channel
+    filter: 'tag:real-life+tag:hash-ko'
     template: tag-intl
     data: tag.real-life
   /tr/tag/culture/:
+    controller: channel
+    filter: 'tag:culture+tag:hash-tr'
     template: tag-intl
     data: tag.culture
   /tr/tag/tech/:
+    controller: channel
+    filter: 'tag:tech+tag:hash-tr'
     template: tag-intl
     data: tag.tech
   /tr/tag/games/:
+    controller: channel
+    filter: 'tag:games+tag:hash-tr'
     template: tag-intl
     data: tag.games
   /tr/tag/real-life/:
+    controller: channel
+    filter: 'tag:real-life+tag:hash-tr'
     template: tag-intl
     data: tag.real-life
   /pt/tag/culture/:
+    controller: channel
+    filter: 'tag:culture+tag:hash-pt'
     template: tag-intl
     data: tag.culture
   /pt/tag/tech/:
+    controller: channel
+    filter: 'tag:tech+tag:hash-pt'
     template: tag-intl
     data: tag.tech
   /pt/tag/games/:
+    controller: channel
+    filter: 'tag:games+tag:hash-pt'
     template: tag-intl
     data: tag.games
   /pt/tag/real-life/:
+    controller: channel
+    filter: 'tag:real-life+tag:hash-pt'
     template: tag-intl
     data: tag.real-life
   /fr/tag/culture/:
+    controller: channel
+    filter: 'tag:culture+tag:hash-fr'
     template: tag-intl
     data: tag.culture
   /fr/tag/tech/:
+    controller: channel
+    filter: 'tag:tech+tag:hash-fr'
     template: tag-intl
     data: tag.tech
   /fr/tag/games/:
+    controller: channel
+    filter: 'tag:games+tag:hash-fr'
     template: tag-intl
     data: tag.games
   /fr/tag/real-life/:
+    controller: channel
+    filter: 'tag:real-life+tag:hash-fr'
     template: tag-intl
     data: tag.real-life
 

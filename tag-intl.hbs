@@ -18,13 +18,16 @@
     <div class="preview-section">
       <div class="global-container">
         <div class="pv-huge">
-          {{!-- Posts are fetched client-side because custom routes don't provide collection posts.
-               The lang + tag filter is built from the URL path. --}}
+          {{!-- Desde el rediseño C estas rutas son canales (routes.yaml: controller channel, filtro tag + idioma),
+               así que Ghost trae las notas en el HTML. El fetch de abajo queda de respaldo si la página
+               llega sin notas (p. ej. theme nuevo con el routes.yaml viejo todavía subido). --}}
           <h2 class="sr-only" id="tag-intl-notas">Posts</h2>
           <div id="tag-intl-posts" class="post-grid w-dyn-list c-tag-lista">
             <div class="post-cols w-dyn-items last-posts-section">
+              {{#foreach posts}}{{> "post-card"}}{{/foreach}}
             </div>
           </div>
+          {{#if pagination.next}}<button class="btn-load-more" id="load-more">Load more</button>{{/if}}
         </div>
       </div>
     </div>
@@ -63,6 +66,16 @@
   var filter = 'tag:' + tagSlug + '+tag:' + langTag;
   var url = '/ghost/api/content/posts/?key=' + CONTENT_KEY + '&include=tags,authors&limit=20&filter=' + encodeURIComponent(filter) + '&order=published_at%20desc';
 
+  var yaVino = document.querySelector('#tag-intl-posts .pc');
+  if (yaVino) {
+    // "Cargar más" con pagination.js, con el mismo filtro y el mismo tamaño de página que el canal
+    // (se cuenta lo que pintó el servidor: Ghost no siempre usa posts_per_page en los canales).
+    var btn = document.getElementById('load-more');
+    var mas = { pt: 'Carregar mais', fr: 'Charger plus', zh: '加载更多', ja: 'もっと読む', ko: '더 보기', tr: 'Daha fazla' };
+    var tam = document.querySelectorAll('#tag-intl-posts .pc').length;
+    if (btn) { btn.setAttribute('data-filter', filter); btn.setAttribute('data-limit', String(tam)); if (mas[lang]) btn.textContent = mas[lang]; }
+    return;
+  }
   fetch(url, { headers: { 'Accept-Version': 'v5.0' } })
     .then(function(r) { return r.json(); })
     .then(window.esperarRenderCard)
