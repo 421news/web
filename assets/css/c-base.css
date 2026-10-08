@@ -217,6 +217,13 @@ body.light-mode .hwc-grad { color: var(--amarillo-fijo) !important; -webkit-text
   background: var(--banda-btn) !important; color: var(--banda-btn-txt) !important; border: 1.5px solid var(--banda-btn) !important; border-radius: 999px !important; padding: 12px 22px !important; box-shadow: none !important; }
 .hwc-btn:hover { filter: brightness(1.15); }
 @media (max-width: 767px) { .hwc-inner { grid-template-columns: 1fr; } .wizband .home-wizard-cta { padding: 36px 0; } }
+/* En la banda de la home, más compacta (la tarjeta de adentro de las notas queda igual). */
+.wizband .home-wizard-cta { padding: 28px 0 !important; }
+.wizband .hwc-inner { padding-top: 0 !important; padding-bottom: 0 !important; }
+.wizband .hwc-title { font-size: clamp(24px, 2.3vw, 30px) !important; margin-top: 4px !important; }
+.wizband .hwc-grad { text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.wizband .hwc-text { font-size: 16px !important; margin-top: 6px !important; max-width: none; }
+@media (max-width: 767px) { .wizband .home-wizard-cta { padding: 24px 0 !important; } .wizband .hwc-inner { gap: 16px; } }
 
 /* ── Cargar más / Ver todas ── */
 .load-more-btn, .pagination-load-more, #load-more, #load-more-home, #load-more-author, .load-more {
