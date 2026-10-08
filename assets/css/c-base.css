@@ -173,6 +173,24 @@ body.light-mode .nav-icon-btn img { filter: none !important; }
   .c-lead-img { min-height: 300px; }
   .c-lead-txt { padding: 26px 18px 32px; }
 }
+/* Home: destacada + banda de suscripción llenan justo la primera pantalla, así lo que sigue (rutas)
+   no se asoma. --banda-h la mide hide-show-nav.js (0 si no hay banda, p. ej. para los que pagan);
+   los valores de acá son el alto típico, para que no salte antes de medir. Con poco alto de
+   pantalla manda el piso y la página simplemente sigue más abajo.
+   La barra de publicidad fija (promo-strip.hbs) tapa el pie de la pantalla: mientras está (el script
+   la saca del DOM si venció o la cerraron) también se descuenta su alto, reservado desde el principio
+   para que nada salte cuando aparece. */
+:root { --banda-h: 146px; --pz-reserva: 0px; }
+body:has(#pz421) { --pz-reserva: var(--pz421-h, 109px); }
+.c-lead-home { min-height: max(380px, calc(100vh - var(--nav-h, 96px) - var(--banda-h) - var(--pz-reserva))); min-height: max(380px, calc(100svh - var(--nav-h, 96px) - var(--banda-h) - var(--pz-reserva))); }
+.c-lead-home .c-lead-img { min-height: 0; }
+@media (max-width: 767px) {
+  :root { --banda-h: 242px; }
+  /* En el celular la destacada no entra con banda y barra a la vez: descontar la barra sólo achicaba la foto. */
+  body:has(#pz421) { --pz-reserva: 0px; }
+  .c-lead-home { display: flex; flex-direction: column; }
+  .c-lead-home .c-lead-img { flex: 1 1 auto; min-height: 180px; }
+}
 
 /* ── Home: Más leídas (ranking en dos columnas) ── */
 .most-read-grid { column-count: 2 !important; column-gap: 56px !important; }

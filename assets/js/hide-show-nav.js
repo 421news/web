@@ -9,9 +9,17 @@ document.addEventListener("DOMContentLoaded", function() {
         const h = header.getBoundingClientRect().height;
         if (h) document.documentElement.style.setProperty("--nav-h", Math.round(h) + "px");
     }
-    setNavH();
-    window.addEventListener("resize", setNavH, { passive: true });
-    window.addEventListener("load", setNavH);
+    // Alto de la banda de suscripción de la home, para que destacada + banda ocupen la primera pantalla.
+    function setBandaH() {
+        if (!document.querySelector(".c-lead-home")) return;
+        const banda = document.querySelector(".wizband");
+        const h = banda ? banda.getBoundingClientRect().height : 0;
+        document.documentElement.style.setProperty("--banda-h", Math.round(h) + "px");
+    }
+    function medir() { setNavH(); setBandaH(); }
+    medir();
+    window.addEventListener("resize", medir, { passive: true });
+    window.addEventListener("load", medir);
 
     let lastScrollY = window.scrollY;
     let scrollThreshold = 50;
