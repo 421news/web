@@ -245,8 +245,9 @@
             html = '<div class="r421-fin"><div class="r421-fcab"><div><span class="r421-k">' + esc(t.follow) + ' · ' + esc(of(cur + 2, posts.length)) + '</span>' +
                 '<h2>' + esc(ruta.nombre) + '</h2></div>' + segs(posts.length, cur + 1) + '</div>' +
                 nextCard(next, tag, t.keep) +
-                '<div class="r421-fpie">' + botonPanel('r421-btn', t.allN.replace('{t}', posts.length)) +
-                '<a class="r421-btn" href="' + ROUTES_URL + '" data-r421="all">' + esc(t.all) + '</a></div></div>';
+                // Un solo botón (el de la tarjeta): la lista completa va como link discreto y "todas las
+                // rutas" ya está en el nombre de la franja de arriba.
+                '<div class="r421-fpie">' + botonPanel('r421-todo', t.allN.replace('{t}', posts.length)) + '</div></div>';
         } else {
             html = '<div class="r421-fin terminada"><span class="r421-k">' + esc(rotulo(num)) + ' · ' + esc(t.complete) + '</span>' +
                 '<h2>' + esc(t.done) + ': ' + esc(ruta.nombre) + '</h2>' + segs(posts.length, posts.length) +
