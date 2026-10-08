@@ -223,7 +223,8 @@
         place();
     }
 
-    function nextCard(p, label, boton) {
+    // Tarjeta de la nota que sigue: toda la tarjeta es el link (sin botón adentro).
+    function nextCard(p, label) {
         var img = window.ghostImg(p.feature_image || '', 1000);
         var author = (window.nombresAutores ? window.nombresAutores(p, lang) : (p.primary_author && p.primary_author.name || '')).replace(/\s*🧙‍♂️/g, '');
         var ex = p.custom_excerpt || p.excerpt || '';
@@ -233,8 +234,25 @@
             '<span class="r421-next-b"><span class="r421-k">' + esc(label) + '</span>' +
             '<span class="r421-next-t">' + esc(p.title) + '</span>' +
             (ex ? '<span class="r421-next-x">' + esc(ex) + '</span>' : '') +
-            '<span class="r421-next-a">' + esc(author) + (p.reading_time ? ' · ' + p.reading_time + ' min' : '') + '</span>' +
-            '<span class="r421-btn lleno">' + esc(boton) + '</span></span></a>';
+            '<span class="r421-next-a">' + esc(author) + (p.reading_time ? ' · ' + p.reading_time + ' min' : '') + '</span></span></a>';
+    }
+
+    // Navegación del pie: flecha atrás, un casillero por texto (cada uno lleva a su nota) y flecha
+    // adelante. Reemplaza a los botones "Seguir leyendo" / "Ver los N textos" / "Ver todas las rutas".
+    function navFin(ruta, posts, cur, sig) {
+        function flecha(p, dir, etiqueta) {
+            if (!p) return '<span class="r421-flecha vacia" aria-hidden="true"></span>';
+            return '<a class="r421-flecha r421-flecha-' + dir + '" href="' + esc(p.url) + '" data-r421="' + dir + '" title="' + esc(p.title) + '" aria-label="' + esc(etiqueta + ': ' + p.title) + '"></a>';
+        }
+        var pasos = posts.map(function (p, i) {
+            var cls = 'r421-paso' + (i < cur ? ' leido' : i === cur ? ' actual' : '');
+            var lab = esSerie ? p.title : of(i + 1, posts.length) + ': ' + p.title;   // en la serie el título ya dice el episodio
+            return i === cur
+                ? '<span class="' + cls + '" aria-current="page" title="' + esc(t.here) + '"><span class="sr-only">' + esc(lab) + '</span></span>'
+                : '<a class="' + cls + '" href="' + esc(p.url) + '" data-r421="step" title="' + esc(p.title) + '" aria-label="' + esc(lab) + '"></a>';
+        }).join('');
+        return '<nav class="r421-nav" aria-label="' + esc(ruta.nombre) + '">' + flecha(posts[cur - 1], 'prev', t.prev) +
+            '<div class="r421-pasos">' + pasos + '</div>' + flecha(sig, 'next', t.next) + '</nav>';
     }
 
     function renderEnd(ruta, num, posts, cur, nextRuta) {
@@ -243,17 +261,14 @@
         if (next) {
             var tag = (next.primary_tag && next.primary_tag.visibility === 'public' && next.primary_tag.name) || (t.text + ' ' + (cur + 2));
             html = '<div class="r421-fin"><div class="r421-fcab"><div><span class="r421-k">' + esc(t.follow) + ' · ' + esc(of(cur + 2, posts.length)) + '</span>' +
-                '<h2>' + esc(ruta.nombre) + '</h2></div>' + segs(posts.length, cur + 1) + '</div>' +
-                nextCard(next, tag, t.keep) +
-                // Un solo botón (el de la tarjeta): la lista completa va como link discreto y "todas las
-                // rutas" ya está en el nombre de la franja de arriba.
-                '<div class="r421-fpie">' + botonPanel('r421-todo', t.allN.replace('{t}', posts.length)) + '</div></div>';
+                '<h2>' + esc(ruta.nombre) + '</h2></div></div>' +
+                nextCard(next, tag) + navFin(ruta, posts, cur, next) + '</div>';
         } else {
             html = '<div class="r421-fin terminada"><span class="r421-k">' + esc(rotulo(num)) + ' · ' + esc(t.complete) + '</span>' +
-                '<h2>' + esc(t.done) + ': ' + esc(ruta.nombre) + '</h2>' + segs(posts.length, posts.length) +
-                '<p class="r421-ts">' + esc(t.suggest) + '</p>' +
-                (nextRuta && nextRuta.posts[0] ? nextCard(nextRuta.posts[0], (T[lang] || T.es).route + ' ' + nextRuta.num + ' · ' + nextRuta.ruta.nombre, (T[lang] || T.es).start) : '') +
-                '<div class="r421-fpie"><span></span><a class="r421-btn" href="' + ROUTES_URL + '" data-r421="all">' + esc(t.all) + '</a></div></div>';
+                '<h2>' + esc(t.done) + ': ' + esc(ruta.nombre) + '</h2>' +
+                (nextRuta && nextRuta.posts[0] ? '<p class="r421-ts">' + esc(t.suggest) + '</p>' +
+                    nextCard(nextRuta.posts[0], (T[lang] || T.es).route + ' ' + nextRuta.num + ' · ' + nextRuta.ruta.nombre) : '') +
+                navFin(ruta, posts, cur, nextRuta && nextRuta.posts[0]) + '</div>';
         }
         endSlot.innerHTML = html;
         panelBtns = [].slice.call(document.querySelectorAll('[data-r421-panel]'));
