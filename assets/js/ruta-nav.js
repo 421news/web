@@ -8,6 +8,9 @@
 // Membresía por tag (#ruta-{id}) y orden por rutas.json: la misma fuente que
 // la landing (rutas.js). Si una nota está en dos rutas, gana la que el lector
 // eligió en la landing (sessionStorage), y si no, la primera de rutas.json.
+// Series (#serie-{id}, rutas.json → series): la misma navegación con rótulos de serie
+// ("Episodio 2 de 6"), sin número ni landing propia. Una nota de una serie que además
+// está en una ruta muestra la serie, salvo que el lector venga eligiendo esa ruta.
 (function () {
     var slot = document.getElementById('r421-band');
     var endSlot = document.getElementById('r421-end');
@@ -39,6 +42,12 @@
         tr: { route: 'Rota', of: '{t} yazıdan {n}.', next: 'Sonraki', prev: 'Önceki', all: 'Tüm rotaları gör', short: 'Rotalar', follow: 'Rotaya devam et', text: 'yazı', here: 'Buradasınız', done: 'Rotayı bitirdiniz', suggest: 'Sıradaki öneri:', see: 'Rotayı gör', texts: '{t} yazı', last: 'Rotanın son yazısı', keep: 'Okumaya devam et', allN: '{t} yazının hepsi', complete: 'tamamlandı', start: 'Rotaya başla' }
     };
     var t = T[lang] || T.es;
+    var TS = {
+        es: { route: 'Serie', of: 'Episodio {n} de {t}', follow: 'Seguí la serie', text: 'episodio', done: 'Terminaste la serie', see: 'Ver la serie', texts: '{t} episodios', last: 'Último episodio de la serie', allN: 'Ver los {t} episodios', suggest: 'Para seguir, una ruta de lectura:' },
+        en: { route: 'Series', of: 'Episode {n} of {t}', follow: 'Keep going', text: 'episode', done: 'You finished the series', see: 'See the series', texts: '{t} episodes', last: 'Last episode of the series', allN: 'See all {t} episodes', suggest: 'Up next, a reading path:' }
+    };
+    var esSerie = false;
+    function rotulo(num) { return esSerie ? t.route : t.route + ' ' + num; }
     function of(n, total) { return t.of.replace('{n}', n).replace('{t}', total); }
     function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -52,18 +61,20 @@
     var tags = (slot.getAttribute('data-tags') || '').split(/\s+/);
     var rutaIds = tags.filter(function (s) { return s.indexOf('hash-ruta-') === 0; })
                       .map(function (s) { return s.slice('hash-ruta-'.length); });
-    if (!rutaIds.length) return;
+    var serieIds = tags.filter(function (s) { return s.indexOf('hash-serie-') === 0; })
+                       .map(function (s) { return s.slice('hash-serie-'.length); });
+    if (!rutaIds.length && !serieIds.length) return;
     var currentSlug = (window.location.pathname.replace(/\/+$/, '').split('/').pop() || '').toLowerCase();
 
     function appendLangFilter(tagFilter) {
         if (lang === 'es') return tagFilter + '+' + LANG_HASH_TAGS.map(function (x) { return 'tag:-' + x; }).join('+');
         return tagFilter + '+tag:hash-' + lang;
     }
-    function fetchRutaPosts(id) {
+    function fetchRutaPosts(id, prefijo) {
         // Sin `fields`: pisaría el include de tags y hace falta codeinjection_head
         // para ordenar las notas EN (ver canonicalSlug).
         var url = API_BASE + '/posts/?key=' + CONTENT_KEY + '&include=authors,tags&limit=100&filter=' +
-            encodeURIComponent(appendLangFilter('tag:hash-ruta-' + id));
+            encodeURIComponent(appendLangFilter('tag:hash-' + (prefijo || 'ruta') + '-' + id));
         return fetch(url).then(function (r) { return r.json(); }).then(function (d) { return d.posts || []; });
     }
     // Misma lógica que rutas.js: el orden vive en los slugs ES de rutas.json.
@@ -106,7 +117,7 @@
     var panel = null, panelBtns = [];
     function panelHtml(ruta, num, posts, cur) {
         var prev = posts[cur - 1], next = posts[cur + 1];
-        return '<div class="r421-pcab"><span class="r421-k">' + esc(t.route) + ' ' + num + ' · ' + esc(t.texts.replace('{t}', posts.length)) + '</span>' +
+        return '<div class="r421-pcab"><span class="r421-k">' + esc(rotulo(num)) + ' · ' + esc(t.texts.replace('{t}', posts.length)) + '</span>' +
             '<b>' + esc(ruta.nombre) + '</b>' + segs(posts.length, cur) + '</div>' +
             '<ol>' + posts.map(function (p, i) {
                 var cls = i < cur ? 'leido' : i === cur ? 'actual' : '';
@@ -142,7 +153,7 @@
         panel.id = 'r421-panel';
         panel.hidden = true;
         panel.setAttribute('role', 'dialog');
-        panel.setAttribute('aria-label', t.route + ' ' + num + ': ' + ruta.nombre);
+        panel.setAttribute('aria-label', rotulo(num) + ': ' + ruta.nombre);
         panel.innerHTML = panelHtml(ruta, num, posts, cur);
         document.body.appendChild(panel);
         document.addEventListener('click', function (e) {
@@ -162,19 +173,20 @@
     function renderBand(ruta, num, posts, cur) {
         var next = posts[cur + 1];
         slot.innerHTML = '<div class="r421-cinta"><div class="r421-cinta-in">' +
-            '<div class="r421-nombre"><span class="r421-k">' + esc(t.route) + ' ' + num + '</span>' +
-            '<a href="' + ROUTES_URL + '" data-r421="all">' + esc(ruta.nombre) + '</a></div>' +
+            '<div class="r421-nombre"><span class="r421-k">' + esc(rotulo(num)) + '</span>' +
+            // La serie no tiene landing: el nombre lleva al primer episodio.
+            '<a href="' + esc(esSerie ? posts[0].url : ROUTES_URL) + '" data-r421="all">' + esc(ruta.corto || ruta.nombre) + '</a></div>' +
             '<div class="r421-avance">' + segs(posts.length, cur) + '<span class="r421-pos">' + esc(of(cur + 1, posts.length)) + '</span></div>' +
             '<div class="r421-acciones">' +
-            (next ? '<a class="r421-sig" href="' + esc(next.url) + '" data-r421="next">' + esc(t.next) + ': <b>' + esc(next.title) + '</b> ›</a>'
+            (next ? '<a class="r421-sig" href="' + esc(next.url) + '" title="' + esc(next.title) + '" data-r421="next">' + esc(t.next) + ': <b>' + esc(next.title) + '</b> ›</a>'
                   : '<span class="r421-pos">' + esc(t.last) + '</span>') +
             botonPanel('r421-btn', t.see) + '</div></div></div>';
         slot.hidden = false;
 
         var bar = document.createElement('div');
         bar.className = 'r421-fija';
-        bar.innerHTML = '<div class="r421-fija-in"><span class="r421-k">' + esc(t.route) + ' ' + num + '</span>' +
-            '<span class="r421-fn">' + esc(ruta.nombre) + '</span>' + segs(posts.length, cur, true) +
+        bar.innerHTML = '<div class="r421-fija-in"><span class="r421-k">' + esc(rotulo(num)) + '</span>' +
+            '<span class="r421-fn">' + esc(ruta.corto || ruta.nombre) + '</span>' + segs(posts.length, cur, true) +
             '<span class="r421-pos">' + (cur + 1) + '/' + posts.length + '</span>' +
             botonPanel('r421-ver', t.see) + '</div>';
         bar.inert = true;
@@ -231,15 +243,15 @@
         if (next) {
             var tag = (next.primary_tag && next.primary_tag.visibility === 'public' && next.primary_tag.name) || (t.text + ' ' + (cur + 2));
             html = '<div class="r421-fin"><div class="r421-fcab"><div><span class="r421-k">' + esc(t.follow) + ' · ' + esc(of(cur + 2, posts.length)) + '</span>' +
-                '<h2>' + esc(ruta.nombre) + '</h2></div>' + segs(posts.length, cur) + '</div>' +
+                '<h2>' + esc(ruta.nombre) + '</h2></div>' + segs(posts.length, cur + 1) + '</div>' +
                 nextCard(next, tag, t.keep) +
-                '<div class="r421-fpie">' + botonPanel('r421-todo', t.allN.replace('{t}', posts.length)) +
+                '<div class="r421-fpie">' + botonPanel('r421-btn', t.allN.replace('{t}', posts.length)) +
                 '<a class="r421-btn" href="' + ROUTES_URL + '" data-r421="all">' + esc(t.all) + '</a></div></div>';
         } else {
-            html = '<div class="r421-fin terminada"><span class="r421-k">' + esc(t.route) + ' ' + num + ' · ' + esc(t.complete) + '</span>' +
+            html = '<div class="r421-fin terminada"><span class="r421-k">' + esc(rotulo(num)) + ' · ' + esc(t.complete) + '</span>' +
                 '<h2>' + esc(t.done) + ': ' + esc(ruta.nombre) + '</h2>' + segs(posts.length, posts.length) +
                 '<p class="r421-ts">' + esc(t.suggest) + '</p>' +
-                (nextRuta && nextRuta.posts[0] ? nextCard(nextRuta.posts[0], t.route + ' ' + nextRuta.num + ' · ' + nextRuta.ruta.nombre, t.start) : '') +
+                (nextRuta && nextRuta.posts[0] ? nextCard(nextRuta.posts[0], (T[lang] || T.es).route + ' ' + nextRuta.num + ' · ' + nextRuta.ruta.nombre, (T[lang] || T.es).start) : '') +
                 '<div class="r421-fpie"><span></span><a class="r421-btn" href="' + ROUTES_URL + '" data-r421="all">' + esc(t.all) + '</a></div></div>';
         }
         endSlot.innerHTML = html;
@@ -281,30 +293,56 @@
         var rutasLang = (lang !== 'es' && data['rutas_' + lang]) || rutasEs;
         var candidatas = rutasEs.map(function (r, i) { return i; })
             .filter(function (i) { return rutaIds.indexOf(rutasEs[i].id) !== -1; });
-        if (!candidatas.length) return;
+        var seriesEs = data.series || [];
+        var seriesLang = (lang !== 'es' && data['series_' + lang]) || seriesEs;
+        var si = -1;
+        seriesEs.forEach(function (x, i) { if (si === -1 && serieIds.indexOf(x.id) !== -1) si = i; });
+        if (!candidatas.length && si === -1) return;
         var pref = null;
         try { pref = sessionStorage.getItem('r421-ruta'); } catch (err) {}
-        var idx = candidatas[0];
-        candidatas.forEach(function (i) { if (rutasEs[i].id === pref) idx = i; });
-        var rutaEs = rutasEs[idx];
-        var ruta = { id: rutaEs.id, nombre: (rutasLang[idx] || rutaEs).nombre, tesis: (rutasLang[idx] || rutaEs).tesis };
-        rutaElegida = ruta.id;
+        var idx = candidatas.length ? candidatas[0] : -1;
+        var elegida = false;
+        candidatas.forEach(function (i) { if (rutasEs[i].id === pref) { idx = i; elegida = true; } });
 
-        return fetchRutaPosts(ruta.id).then(function (posts) {
+        var rutaEs, ruta, num, prefijo;
+        if (si !== -1 && !elegida) {
+            esSerie = true;
+            var tl = TS[lang] || TS.en;
+            var mezcla = {};
+            Object.keys(t).forEach(function (k) { mezcla[k] = t[k]; });
+            Object.keys(tl).forEach(function (k) { mezcla[k] = tl[k]; });
+            t = mezcla;
+            rutaEs = seriesEs[si];
+            // `corto` va en la franja y la barra fija, donde el nombre completo no entra en una línea.
+            ruta = { id: rutaEs.id, nombre: (seriesLang[si] || rutaEs).nombre, corto: (seriesLang[si] || rutaEs).corto };
+            num = 0; prefijo = 'serie';
+            rutaElegida = 'serie-' + ruta.id;
+        } else {
+            rutaEs = rutasEs[idx];
+            ruta = { id: rutaEs.id, nombre: (rutasLang[idx] || rutaEs).nombre, tesis: (rutasLang[idx] || rutaEs).tesis };
+            num = idx + 1; prefijo = 'ruta';
+            rutaElegida = ruta.id;
+        }
+
+        return fetchRutaPosts(ruta.id, prefijo).then(function (posts) {
             posts = sortPosts(posts, rutaEs.slugs || []);
+            // En la serie todos los títulos repiten el nombre: en la navegación va sólo "Episodio N: …".
+            if (esSerie) posts.forEach(function (p) { p.title = String(p.title).replace(/^.*?[-–—]\s*(?=(Episodio|Episode)\b)/i, ''); });
+            if (posts.length < 2) return;   // p. ej. la serie en un idioma con un solo episodio traducido
             var cur = -1;
             posts.forEach(function (p, i) { if (p.slug.toLowerCase() === currentSlug) cur = i; });
             if (cur === -1) return;
             var nextRutaP = Promise.resolve(null);
-            if (cur === posts.length - 1 && rutasEs.length > 1) {
-                var ni = (idx + 1) % rutasEs.length;
+            // Al terminar: la ruta siguiente o, en una serie, la ruta que indica su `sigue`.
+            var ni = esSerie ? rutasEs.map(function (r) { return r.id; }).indexOf(rutaEs.sigue) : (idx + 1) % rutasEs.length;
+            if (cur === posts.length - 1 && ni !== -1 && (esSerie || rutasEs.length > 1)) {
                 nextRutaP = fetchRutaPosts(rutasEs[ni].id).then(function (np) {
                     return { num: ni + 1, ruta: rutasLang[ni] || rutasEs[ni], posts: sortPosts(np, rutasEs[ni].slugs || []) };
                 }).catch(function () { return null; });
             }
             return Promise.all([nextRutaP, cssReady]).then(function (res) {
-                renderBand(ruta, idx + 1, posts, cur);
-                renderEnd(ruta, idx + 1, posts, cur, res[0]);
+                renderBand(ruta, num, posts, cur);
+                renderEnd(ruta, num, posts, cur, res[0]);
             });
         });
     }).catch(function () {});

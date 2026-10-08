@@ -28,7 +28,9 @@ body.light-mode { --r421-linea: #c9c1b6; }
 .r421-avance { display: flex; align-items: center; gap: 12px; }
 .r421-pos { font-size: .82rem; color: var(--suave, #8f887c); white-space: nowrap; }
 .r421-acciones { margin-left: auto; display: flex; align-items: center; gap: 16px; }
-.r421-sig { font-size: .88rem; color: inherit; text-decoration: none; max-width: 40ch; }
+.r421-sig { font-size: .88rem; color: inherit; text-decoration: none; max-width: 52ch; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* `b` como inline-block no dejaría cortar con puntos suspensivos */
+.r421-sig b { display: inline; }
 .r421-sig b { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
 
 /* --- barra fija: aparece cuando la cinta sale de pantalla --- */
@@ -70,6 +72,10 @@ body.light-mode { --r421-linea: #c9c1b6; }
 /* El cuerpo de la nota pinta los links: acá se neutraliza. */
 .r421-fin a, .r421-fin button { -webkit-text-fill-color: currentColor; background-clip: border-box; -webkit-background-clip: border-box; font-style: normal; border-bottom: none; }
 .r421-fin a { text-decoration: none; }
+/* …pero sin sacarle el borde a los pills (el de "Ver todas las rutas" quedaba sin la línea de abajo). */
+.r421-fin .r421-btn { border: 1.5px solid currentColor; }
+.r421-fin .r421-btn.lleno, .r421-fin .r421-btn:hover { border-color: var(--acc); }
+.r421-fcab .r421-segs { margin-bottom: 8px; }
 .r421-next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; align-items: center; background: var(--bg); border-radius: 12px; overflow: hidden; color: inherit; }
 .r421-next-img { position: relative; align-self: stretch; min-height: 240px; background: #2a2a2a; }
 .r421-next-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; }
@@ -86,6 +92,7 @@ body.light-mode { --r421-linea: #c9c1b6; }
 @media (max-width: 900px) {
   .r421-cinta-in { gap: 10px 14px; padding: 12px 20px; }
   .r421-acciones { margin-left: 0; flex-wrap: wrap; }
+  .r421-sig { white-space: normal; max-width: none; }
   .r421-seg { width: 18px; }
   .r421-fija-in { padding: 0 16px; gap: 10px; }
   .r421-fija .r421-k, .r421-fn { display: none; }

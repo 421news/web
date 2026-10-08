@@ -1798,5 +1798,28 @@
       "slug": "arte-cibernetica-fernando-montes-vera",
       "razon": "Benliğin çözülüşü, makinenin içindeki sanat ve yaratıcı endüstriye katılmayı reddetmenin onuru."
     }
+  ],
+  "series": [
+    {
+      "id": "escribir",
+      "nombre": "Entrevistas a escritores para gente que quiere empezar a escribir",
+      "sigue": "hazlo-tu-mismo",
+      "slugs": [
+        "entrevista-luciano-lamberti-cuentos",
+        "entrevista-malena-pichot-guion",
+        "entrevista-tamara-tenenbaum-ensayo",
+        "entrevista-victoria-de-masi-cronica",
+        "entrevistas-videoensayo-juan-felipe-salguero",
+        "demian-rugna-cuando-acecha-la-maldad"
+      ],
+      "corto": "Entrevistas para empezar a escribir"
+    }
+  ],
+  "series_en": [
+    {
+      "id": "escribir",
+      "nombre": "Interviews with Writers for People Who Want to Start Writing",
+      "corto": "Interviews for new writers"
+    }
   ]
 }
