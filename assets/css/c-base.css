@@ -751,6 +751,44 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .rev-item figcaption, .rev-item { text-align: left !important; }
 .rev-hero { border-bottom: 0; }
 .rev-item b { white-space: normal !important; overflow-wrap: anywhere; }
+
+/* ── Revista Velociraptors (velociraptors.hbs, 2026-10-09) ─────────────────────
+   Archivo de 7 números: reusa la tarjeta de tapa de la revista 421 (.rev-item) en una grilla
+   de 4 (4 + 3 en escritorio), más los bloques de texto, equipo y prensa. */
+.vr-numeros { padding-top: 52px; padding-bottom: 24px; }
+.vr-grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
+.vr-cuerpo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; padding-top: 32px; padding-bottom: 80px; }
+.vr-bloque { padding: 32px 0; border-top: 1px solid var(--linea); color: var(--ink); }
+.vr-bloque h2 { font: 900 22px var(--sans) !important; color: var(--ink); margin: 0 0 16px; font-style: normal; }
+.vr-texto p { font: 400 17px/1.65 var(--lectura); color: var(--suave); margin: 0 0 14px; max-width: 64ch; }
+.vr-texto em { font-style: italic; }
+.vr-bloque { min-width: 0; }
+.vr-intro { font-size: 17px !important; margin: 0 0 20px !important; }
+.vr-spotify { display: block; width: 100%; border: 0; border-radius: 12px; margin-top: 8px; background: var(--bg2); }
+.vr-equipo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+.vr-equipo li { display: grid; gap: 2px; }
+.vr-equipo a { font: 700 16px var(--sans); color: var(--ink); text-decoration: none; }
+.vr-equipo a:hover { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.vr-equipo span { font: 400 13px var(--sans); color: var(--muted); }
+.vr-medios { list-style: none; margin: 0; padding: 0; }
+.vr-medios li + li { border-top: 1px solid var(--linea); }
+.vr-medios a { display: grid; gap: 4px; padding: 14px 0; color: var(--ink); text-decoration: none; }
+.vr-medios b { font: 700 16px/1.35 var(--sans); }
+.vr-medios a:hover b { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+/* Visor del PDF (sólo escritorio; ver assets/js/velociraptors.js). */
+.vr-visor { width: min(1100px, 94vw); height: 92vh; padding: 0; border: 1px solid var(--linea); border-radius: 12px; background: var(--bg); color: var(--ink); overflow: hidden; }
+.vr-visor[open] { display: flex; flex-direction: column; }
+.vr-visor::backdrop { background: rgba(0, 0, 0, .75); }
+.vr-visor-barra { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--linea); }
+.vr-visor-barra span { flex: 1; font: 900 16px var(--sans); }
+.vr-visor iframe { flex: 1; width: 100%; border: 0; background: var(--bg2); }
+@media (max-width: 1023px) { .vr-cuerpo { grid-template-columns: 1fr; } .vr-grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .vr-numeros { padding-top: 36px; }
+  .vr-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .vr-cuerpo { padding-bottom: 56px; }
+  .vr-equipo { grid-template-columns: 1fr; }
+}
 .qe421 main .wizband .global-container { max-width: 1384px; }
 
 /* ── Lo más leído: pastillas Semana / Mes / Siempre ── */
