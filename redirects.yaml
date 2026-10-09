@@ -79,6 +79,9 @@
   #   essay       1 nota, y el tag publico duplica al interno `hash-essay`. Sin
   #               pagina en ninguna lengua: va a la home, criterio de `wiki`.
   "^/en/tag/technology/?$": /en/tag/tech/
+  # Revista Velociraptors (2026-10-09): la página del tag ES la landing de la revista, que lista
+  # las notas con el tag. Incluye /page/N/ y la variante sin /es/.
+  "^/(es/)?tag/revista-velociraptors(/.*)?$": /es/revista-velociraptors-editorial-neptuno/
   "^/en/tag/crypto/?$": /en/tag/tech/
   "^/en/tag/essay/?$": /en/
 

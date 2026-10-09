@@ -66,6 +66,25 @@
       </div>
     </section>
 
+    {{!-- Las notas digitalizadas de la revista: llevan el tag revista-velociraptors. Esta landing
+         es la página del tag (redirects.yaml manda /es/tag/revista-velociraptors/ acá). Sin notas
+         con el tag, la sección no se muestra. --}}
+    {{#get "posts" include="tags,authors" filter="tag:revista-velociraptors+tag:-'hash-en'" limit="16" order="published_at desc" as |notas pag|}}
+      {{#if notas}}
+        <section class="preview-section vr-notas" aria-labelledby="vr-notas-titulo">
+          <div class="global-container">
+            <div class="c-sec-head"><h2 id="vr-notas-titulo">Notas de la revista</h2><span class="c-fino">{{pag.total}} {{#match pag.total 1}}nota{{else}}notas{{/match}}</span></div>
+            <div class="last-posts-section c-grid4">
+              {{#foreach notas}}{{> "post-card"}}{{/foreach}}
+            </div>
+            {{#if pag.next}}
+              <button class="btn-load-more" id="load-more" data-filter="tag:revista-velociraptors+tag:-'hash-en'" data-limit="16">Cargar más</button>
+            {{/if}}
+          </div>
+        </section>
+      {{/if}}
+    {{/get}}
+
     <div class="global-container vr-cuerpo">
       <section class="vr-bloque vr-texto" aria-labelledby="vr-sobre">
         <h2 id="vr-sobre">Sobre la revista</h2>
@@ -120,3 +139,4 @@
 </div>
 
 <script src="{{asset "js/velociraptors.js"}}" defer></script>
+<script src="{{asset "js/pagination.js"}}" defer></script>

@@ -756,6 +756,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
    Archivo de 7 números: reusa la tarjeta de tapa de la revista 421 (.rev-item) en una grilla
    de 4 (4 + 3 en escritorio), más los bloques de texto, equipo y prensa. */
 .vr-numeros { padding-top: 52px; padding-bottom: 24px; }
+.vr-notas { padding-top: 40px; padding-bottom: 8px; }
 .vr-grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
 .vr-cuerpo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; padding-top: 32px; padding-bottom: 80px; }
 .vr-bloque { padding: 32px 0; border-top: 1px solid var(--linea); color: var(--ink); }
