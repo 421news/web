@@ -756,9 +756,13 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
    Archivo de 7 números: reusa la tarjeta de tapa de la revista 421 (.rev-item) en una grilla
    de 4 (4 + 3 en escritorio), más los bloques de texto, equipo y prensa. */
 .vr-numeros { padding-top: 52px; padding-bottom: 24px; }
-.vr-notas { padding-top: 40px; padding-bottom: 8px; }
+.vr-notas { padding-top: 8px; padding-bottom: 80px; }
+.vr-notas-cab { border-top: 1px solid var(--linea); padding-top: 32px; }
+.vr-vol { padding: 20px 0 28px; scroll-margin-top: calc(var(--nav-h, 96px) + 16px); }
+.vr-vol h3 { font: 900 18px var(--sans); color: var(--ink); margin: 0; font-style: normal; }
+.vr-cuenta { font: 700 13px var(--sans); color: var(--acc) !important; text-decoration: underline; text-underline-offset: 3px; }
 .vr-grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
-.vr-cuerpo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; padding-top: 32px; padding-bottom: 80px; }
+.vr-cuerpo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; padding-top: 32px; padding-bottom: 48px; }
 .vr-bloque { padding: 32px 0; border-top: 1px solid var(--linea); color: var(--ink); }
 .vr-bloque h2 { font: 900 22px var(--sans) !important; color: var(--ink); margin: 0 0 16px; font-style: normal; }
 .vr-texto p { font: 400 17px/1.65 var(--lectura); color: var(--suave); margin: 0 0 14px; max-width: 64ch; }

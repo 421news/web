@@ -1,0 +1,3 @@
+{{!-- Revista Velociraptors: en la tapa de cada número, cuántas notas digitalizadas tiene y un
+     link a su grupo más abajo (#vol-N). Sin notas, no sale nada. Parámetro: vrNum. --}}
+{{#get "posts" filter="tag:hash-velociraptors-{{vrNum}}+tag:-'hash-en'" limit="1" fields="id" as |x pag|}}{{#if x}}<a class="vr-cuenta" href="#vol-{{../vrNum}}">{{pag.total}} {{#match pag.total 1}}nota digitalizada{{else}}notas digitalizadas{{/match}}</a>{{/if}}{{/get}}
