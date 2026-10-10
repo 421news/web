@@ -306,7 +306,8 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .rich-text h3 { font: 700 22px/1.3 var(--sans) !important; font-style: normal !important; text-transform: none !important; margin: 1.4em 0 .4em !important; }
 .rich-text a, body.light-mode .rich-text a { color: var(--ink) !important; background: none !important; text-decoration: underline !important; text-decoration-color: var(--acc) !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
 .rich-text blockquote { margin: 1.8em 0 !important; padding: 0 0 0 24px !important; border-left: 3px solid var(--acc) !important; background: none !important;
-  font: 400 26px/1.4 var(--serif) !important; font-style: normal !important; color: var(--ink) !important; }
+  font: 400 1em/1.72 var(--serif) !important; font-style: normal !important; color: var(--ink) !important; }
+/* La cita va al tamaño del texto: la diferencia la marca la barra de color, no el cuerpo de letra. */
 .rich-text ul, .rich-text ol { padding-left: 1.2em; margin: 0 0 1.2em; }
 .rich-text li { margin-bottom: .45em; }
 .rich-text li::marker { color: var(--acc); font-weight: 700; }
@@ -332,7 +333,6 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 @media (max-width: 767px) {
   .rich-text { font-size: 18px !important; }
   .rich-text figure, .rich-text .kg-embed-card, .rich-text .kg-gallery-card { margin: 1.6em 0 !important; }
-  .rich-text blockquote { font-size: 21px !important; }
   .rich-text .kg-bookmark-container { grid-template-columns: 1fr; }
   .rich-text .kg-bookmark-thumbnail { order: -1; min-height: 160px; }
 }
