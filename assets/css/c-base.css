@@ -313,6 +313,8 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .rich-text li::marker { color: var(--acc); font-weight: 700; }
 .rich-text figure { margin: 2em -60px !important; }
 .rich-text figure img { width: 100%; border-radius: 8px; }
+/* Imagen vertical suelta (escaneos de revista, fotos de calendario): que entre entera en la pantalla, centrada. */
+.rich-text .kg-image-card img { width: auto; max-width: 100%; max-height: 85vh; margin: 0 auto; display: block; }
 .rich-text figcaption { font: 400 14px var(--sans) !important; font-style: normal !important; color: var(--muted) !important; text-align: center; margin-top: 10px; }
 /* Tarjetas de Ghost: link a otra nota (bookmark), video/embeds, galería. */
 .rich-text .kg-bookmark-card { margin: 2em 0 !important; }
