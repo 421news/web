@@ -256,11 +256,13 @@
     if (modal) modal.classList.remove('open');
   }
 
-  // Intercept Ghost search buttons
+  // Lupas del theme. Usan data-buscar-421 y no data-ghost-search: desde Sodo Search 1.9 (oct 2026)
+  // el buscador de Ghost escucha esos clics en la misma fase que este y abría su modal encima del
+  // nuestro. Sin ningún [data-ghost-search] en la página, Sodo tampoco toma el Cmd/Ctrl+K.
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-ghost-search]');
+    var btn = e.target.closest('[data-buscar-421]');
     if (btn) openSearch(e);
-  }, true); // capture phase to beat Ghost's listener
+  }, true);
 
   // ESC to close
   document.addEventListener('keydown', function (e) {

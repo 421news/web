@@ -188,7 +188,7 @@
         '<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>';
     var botones = [];
     function insertarBotones() {
-        var lupas = document.querySelectorAll('.site-header [data-ghost-search]');
+        var lupas = document.querySelectorAll('.site-header [data-buscar-421]');
         for (var i = 0; i < lupas.length; i++) {
             var lupa = lupas[i];
             if (lupa.previousElementSibling && lupa.previousElementSibling.classList.contains('ml-btn')) continue;
