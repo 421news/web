@@ -1,6 +1,8 @@
 # Ghost local para probar el theme
 
-Un Ghost 6.67 en `~/ghost-421-local` (fuera de Dropbox), con SQLite y el contenido actual de 421.
+Un Ghost 6.69 en `~/ghost-421-local` (fuera de Dropbox), con SQLite y el contenido actual de 421.
+
+**Pegarlo a producción**: Ghost Pro va un paso adelante de npm (2026-10-11: Pro 6.70, npm 6.69). Para actualizar: frenar Ghost, copiar `content/data/ghost-local.db` como backup y correr `ghost update <versión> --no-restart --no-prompt` (las migraciones corren solas al arrancar). Portal y el buscador (Sodo Search) salen del CDN con la versión que fija Ghost; `config.development.json` los fija a mano con la de producción (`portal.version`, `sodoSearch.version`): mirarla en el HTML de www.421.news (`cdn.jsdelivr.net/ghost/...@~X.Y`) y copiarla.
 Sirve para probar el rediseño (rama `rediseno-c`) sin tocar el sitio. Armado el 2026-10-06.
 
 ## Levantarlo
