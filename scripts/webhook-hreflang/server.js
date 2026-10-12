@@ -1186,7 +1186,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.23.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.23.1', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -1234,15 +1234,7 @@ app.post('/webhook/hreflang', async (req, res) => {
   }
 });
 
-// Synchronous test endpoint (returns full result for debugging)
-app.post('/test', async (req, res) => {
-  try {
-    const result = await handleWebhook(req.body);
-    res.json(result);
-  } catch (err) {
-    res.status(500).json({ error: err.message, stack: err.stack });
-  }
-});
+// (POST /test, abierto y con el stack del error en la respuesta, se borró en la auditoría del 2026-10-11.)
 
 // --- Bot de X: preview (no publica nunca) ---
 
@@ -2607,7 +2599,6 @@ app.get('/api/ga4-status', (req, res) => {
     res.json({
       hasCredentials: GA4_ENABLED,
       credentialType: credType,
-      envLengths: { clientId: GA4_CLIENT_ID.length, clientSecret: GA4_CLIENT_SECRET.length, refreshToken: GA4_REFRESH_TOKEN.length },
       lastUpdate: ga4LastUpdate,
       lastError: ga4LastError,
       dataLoaded: !!ga4Data,
@@ -2621,7 +2612,16 @@ app.get('/api/ga4-status', (req, res) => {
   }
 });
 
+// Refrescos manuales: disparan llamadas a APIs pagas/con cuota y devuelven datos internos, así que
+// piden la misma clave que /api/emails/run (auditoría de seguridad, 2026-10-11).
+function claveDeOperacion(req, res) {
+  if (process.env.EMAILS_RUN_KEY && req.headers['x-webhook-key'] === process.env.EMAILS_RUN_KEY) return true;
+  res.status(401).json({ error: 'unauthorized' });
+  return false;
+}
+
 app.post('/api/ga4-refresh', async (req, res) => {
+  if (!claveDeOperacion(req, res)) return;
   try {
     await refreshGA4Data();
     ga4LastError = null;
@@ -2966,6 +2966,7 @@ app.get('/api/revenue-data.json', requireTeam, (req, res) => {
 });
 
 app.post('/api/revenue-refresh', async (req, res) => {
+  if (!claveDeOperacion(req, res)) return;
   try {
     await refreshRevenueData();
     res.json({ ok: true, pagos: revenueData.current.pagos, total: revenueData.current.total, weeks: revenueData.history.length, blue: revenueData.blue_ref });
