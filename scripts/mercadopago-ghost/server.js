@@ -351,7 +351,7 @@ function buildCancelledLabels(existingLabels) {
 // --- Routes ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.10.0' });
+  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.10.1' });
 });
 
 // GET /prices — what we will ACTUALLY debit, in ARS.
@@ -769,17 +769,8 @@ async function deactivateMember(email, planType, pagadoHasta) {
   console.log(`[ghost] Deactivated ${email} → ${newStatus}${newStatus !== 'free' ? ' ⚠️ (still not free)' : ''}`);
 }
 
-// --- Debug/test endpoint ---
-app.post('/test/activate', async (req, res) => {
-  const { email, name, planType } = req.body;
-  if (!email) return res.status(400).json({ error: 'email required' });
-  try {
-    await activateMember(email, name || '', planType || 'wizard-monthly');
-    res.json({ success: true });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
+// (Acá había un POST /test/activate sin autenticación que daba de alta a cualquier email como
+// Wizard: lo borró la auditoría de seguridad del 2026-10-11. Para probar altas, usar el sandbox de MP.)
 
 app.get('/test/rate', async (req, res) => {
   try {
