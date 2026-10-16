@@ -1746,7 +1746,9 @@ const GA4_CONVERSION_EVENTS = [
   // Pieza publicitaria de la home (v3.40.0). El nombre lleva la ubicación
   // adentro a propósito: desglosar por parámetro exige registrar una custom
   // dimension en GA4 Admin, que además no es retroactiva.
-  'promo_home_click', 'promo_home_view'
+  'promo_home_click', 'promo_home_view',
+  // La misma pieza dentro de las notas en español (v3.50.15)
+  'promo_nota_click', 'promo_nota_view'
 ];
 
 const GA4_MONTH_LABELS = {

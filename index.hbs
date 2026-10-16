@@ -45,31 +45,9 @@
 
   {{!-- Pieza publicitaria fija al pie. Sólo en la home ES: el router ya nos da el
        gate de idioma, así que no hace falta chequear nada en el partial.
-       Para cambiar de anunciante se tocan estos params y nada más; para bajarla,
+       Las campañas viven en partials/promo-actual.hbs; para bajarlas,
        se comenta esta llamada. --}}
-  {{> "promo-strip"
-      id="rebord-2026-10"
-      href="https://www.movistararena.com.ar/"
-      alt="Rebord vuelve — 19/10, 21 hs, Movistar Arena"
-      imgD="https://www.421.news/content/images/2026/09/rebord-oct-b-d.jpg"
-      imgD2="https://www.421.news/content/images/2026/09/rebord-oct-b-d2x.jpg"
-      imgM="https://www.421.news/content/images/2026/09/rebord-oct-b-m.jpg"
-      imgM2="https://www.421.news/content/images/2026/09/rebord-oct-b-m2x.jpg"
-      hasta="2026-10-19"}}
-
-  {{!-- Arranca cuando termina la de arriba. La pieza la aprobó el cliente en 2160x728
-       (no es 728x90): por eso van ratio y anchos. Se apaga sola el 28/11. --}}
-  {{> "promo-strip"
-      id="primavera-2026-11"
-      href="https://www.enigmatickets.com/event/7755c471-83a1-41a7-ab6a-a42538df09af"
-      alt="Primavera Sound Buenos Aires 2026 — 28 y 29 de noviembre, Club Ciudad"
-      imgD="https://storage.ghost.io/c/2b/7f/2b7f69fc-a243-4d2f-ae8e-db8312c6653a/content/images/2026/10/ps26-ba-d.jpg"
-      imgD2="https://storage.ghost.io/c/2b/7f/2b7f69fc-a243-4d2f-ae8e-db8312c6653a/content/images/2026/10/ps26-ba-d2x.jpg"
-      imgM="https://storage.ghost.io/c/2b/7f/2b7f69fc-a243-4d2f-ae8e-db8312c6653a/content/images/2026/10/ps26-ba-m.jpg"
-      imgM2="https://storage.ghost.io/c/2b/7f/2b7f69fc-a243-4d2f-ae8e-db8312c6653a/content/images/2026/10/ps26-ba-m2x.jpg"
-      ratio="2160 / 728" anchoD="480" anchoM="360"
-      desde="2026-10-20"
-      hasta="2026-11-27"}}
+  {{> "promo-actual" lugar="home-es"}}
 
   {{> "site-footer"}}
 

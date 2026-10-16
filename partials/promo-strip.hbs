@@ -1,5 +1,6 @@
 {{!-- ===========================================================================
-  Pieza publicitaria fija al pie de la home.
+  Pieza publicitaria fija al pie de la home y de las notas en español. Se incluye
+  desde promo-actual.hbs, que es donde viven las campañas vigentes.
 
   Se incluye parametrizada, así el próximo anunciante es un cambio de params y
   no de código:
@@ -18,6 +19,10 @@
   campañas incluidas una detrás de la otra), y para piezas que no son
   728x90 / 320x100: `ratio="2160 / 728"` (ancho / alto de la pieza),
   `anchoD="480"` y `anchoM="360"` (ancho en px en desktop y tope en mobile).
+  `lugar` = ubicación para la medición (`home-es` por defecto, `nota-es`).
+
+  Si hay más de una campaña vigente en la página, se muestra UNA por vista y se
+  turnan de a una por lector (contador en localStorage; sin storage, al azar).
 
   Decisiones que NO son cosméticas — cambiarlas rompe algo:
 
@@ -138,7 +143,9 @@
   var ID      = '{{id}}';
   var HASTA   = '{{hasta}}';
   var DESDE   = '{{desde}}';
-  var UBIC    = 'home-es';
+  var UBIC    = '{{#if lugar}}{{lugar}}{{else}}home-es{{/if}}';
+  // Eventos de GA4: promo_home_* en la home (como siempre) y promo_nota_* en las notas.
+  var GA_PRE  = UBIC.indexOf('nota') === 0 ? 'promo_nota' : 'promo_home';
   var ENDPOINT = 'https://webhook-hreflang.onrender.com/api/pza/e';
   var CIERRE_H = 24;   // horas que queda cerrada si el lector la cierra
 
@@ -195,7 +202,7 @@
       if (contada || document.visibilityState !== 'visible') return;
       contada = true;
       avisar('i');
-      ga('promo_home_view');
+      ga(GA_PRE + '_view');
     }
     if (document.visibilityState === 'visible') setTimeout(contar, 1000);
     else document.addEventListener('visibilitychange', function once() {
@@ -208,19 +215,35 @@
 
   el.querySelector('.pz421-link').addEventListener('click', function () {
     avisar('c');
-    ga('promo_home_click');
+    ga(GA_PRE + '_click');
   });
 
   el.querySelector('.pz421-x').addEventListener('click', function () {
     try { localStorage.setItem('pz421-' + ID, String(Date.now())); } catch (e) {}
     el.remove();
     document.body.classList.remove('pz421-on');
-    ga('promo_home_close');
+    ga(GA_PRE + '_close');
   });
 
-  // Después del load: ver la nota 3 del encabezado (LCP).
-  if (document.readyState === 'complete') setTimeout(mostrar, 1200);
-  else window.addEventListener('load', function () { setTimeout(mostrar, 1200); });
+  // Turno: cada campaña vigente se anota en la cola y una sola decide, después
+  // del load (ver la nota 3 del encabezado: LCP). Todas las campañas están en
+  // el HTML antes del load, así que para entonces la cola está completa.
+  var cola = window.pz421Cola = window.pz421Cola || [];
+  cola.push({ el: el, mostrar: mostrar });
+  if (cola.length === 1) {
+    var elegir = function () {
+      var n;
+      try {
+        n = parseInt(localStorage.getItem('pz421-turno') || '0', 10) || 0;
+        localStorage.setItem('pz421-turno', String(n + 1));
+      } catch (e) { n = Math.floor(Math.random() * cola.length); }
+      var elegida = cola[n % cola.length];
+      cola.forEach(function (x) { if (x !== elegida) x.el.remove(); });
+      elegida.mostrar();
+    };
+    if (document.readyState === 'complete') setTimeout(elegir, 1200);
+    else window.addEventListener('load', function () { setTimeout(elegir, 1200); });
+  }
 })();
 </script>
 {{/match}}{{/match}}
