@@ -14,6 +14,11 @@
         imgM2="https://www.421.news/content/images/2026/09/rebord-oct-m2x.jpg"
         hasta="2026-10-20"}}
 
+  Opcionales: `desde="AAAA-MM-DD"` (antes no se muestra: permite dejar dos
+  campañas incluidas una detrás de la otra), y para piezas que no son
+  728x90 / 320x100: `ratio="2160 / 728"` (ancho / alto de la pieza),
+  `anchoD="480"` y `anchoM="360"` (ancho en px en desktop y tope en mobile).
+
   Decisiones que NO son cosméticas — cambiarlas rompe algo:
 
   1. Los nombres de clase, el id y el path del endpoint son neutros a propósito
@@ -44,14 +49,16 @@
 =========================================================================== --}}
 
 {{#match @member.status "!=" "paid"}}{{#match @member.status "!=" "comped"}}
-<aside class="pz421" id="pz421" role="complementary" aria-label="Publicidad" hidden>
+<aside class="pz421" id="pz421-{{id}}" role="complementary" aria-label="Publicidad" hidden>
   <span class="pz421-tag">Publicidad</span>
   <a class="pz421-link" href="{{href}}" target="_blank" rel="sponsored noopener noreferrer">
     <picture>
-      <source media="(min-width: 768px)"
-              srcset="{{imgD}} 728w, {{imgD2}} 1456w" sizes="728px">
-      <img class="pz421-img" src="{{imgM}}" srcset="{{imgM}} 320w, {{imgM2}} 640w" sizes="320px"
-           width="320" height="100" alt="{{alt}}" loading="lazy" decoding="async" fetchpriority="low">
+      {{!-- descriptores x y no w: la pieza tiene ancho fijo en cada breakpoint, y
+           así el mismo markup sirve para cualquier medida que mande el anunciante --}}
+      <source media="(min-width: 768px)" srcset="{{imgD}} 1x, {{imgD2}} 2x">
+      <img class="pz421-img" src="{{imgM}}" srcset="{{imgM}} 1x, {{imgM2}} 2x"
+           width="{{#if anchoM}}{{anchoM}}{{else}}320{{/if}}" height="100" alt="{{alt}}" loading="lazy" decoding="async" fetchpriority="low"
+           {{#if ratio}}style="--pz-r: {{ratio}}; --pz-wd: {{anchoD}}px; --pz-wm: {{anchoM}}px"{{/if}}>
     </picture>
   </a>
   <button class="pz421-x" type="button" aria-label="Cerrar publicidad">&times;</button>
@@ -83,12 +90,13 @@
   @media (prefers-reduced-motion: reduce) { .pz421 { animation: none; } }
 
   .pz421-link { display: block; line-height: 0; text-decoration: none; }
+  /* Las variables las pone el include cuando la pieza no es 728x90 / 320x100 */
   .pz421-img {
-    display: block; width: 320px; max-width: 100%; height: auto;
-    aspect-ratio: 320 / 100;           /* reserva de espacio: cero CLS */
+    display: block; width: var(--pz-wm, 320px); max-width: 100%; height: auto;
+    aspect-ratio: var(--pz-r, 320 / 100);   /* reserva de espacio: cero CLS */
   }
   @media (min-width: 768px) {
-    .pz421-img { width: 728px; aspect-ratio: 728 / 90; }
+    .pz421-img { width: var(--pz-wd, 728px); aspect-ratio: var(--pz-r, 728 / 90); }
   }
 
   /* Rótulo: sale del borde superior para no sumarle alto a la barra */
@@ -129,12 +137,16 @@
 (function () {
   var ID      = '{{id}}';
   var HASTA   = '{{hasta}}';
+  var DESDE   = '{{desde}}';
   var UBIC    = 'home-es';
   var ENDPOINT = 'https://webhook-hreflang.onrender.com/api/pza/e';
   var CIERRE_H = 24;   // horas que queda cerrada si el lector la cierra
 
-  var el = document.getElementById('pz421');
+  var el = document.getElementById('pz421-' + ID);
   if (!el) return;
+
+  // 0) Todavía no empezó: deja pasar a la campaña anterior, incluida al lado.
+  if (DESDE && new Date(DESDE + 'T00:00:00-03:00') > new Date()) { el.remove(); return; }
 
   // 1) Vencimiento: una pieza de un show que ya pasó es peor que ninguna.
   if (HASTA && new Date(HASTA + 'T23:59:59-03:00') < new Date()) { el.remove(); return; }
