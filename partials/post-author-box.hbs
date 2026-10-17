@@ -3,7 +3,7 @@
      porque {{#has tag}} no funciona dentro de {{#foreach authors}}
      (el contexto pasa a ser el autor, que no tiene tags) --}}
 {{#foreach authors}}
-<div class="post-author-card">
+<div class="post-author-card{{#unless profile_image}} sin-foto{{/unless}}">
   {{#if profile_image}}
     <img
       src="{{img_url profile_image size="m" format="webp"}}"

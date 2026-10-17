@@ -963,3 +963,6 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
   .site-nav-mobile .nav-icon-btn { width: 40px; height: 40px; }
   .site-nav-mobile .site-logo--mobile img { width: 92px !important; height: auto !important; }
 }
+/* Autor sin foto (pasa en las notas con dos autores): sin la columna de 84px de la foto, el texto quedaba
+   apretado en esa columna, una palabra por renglón (2026-10-17). */
+.post-author-card.sin-foto { grid-template-columns: 1fr !important; }
