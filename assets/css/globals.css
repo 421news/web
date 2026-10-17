@@ -6,7 +6,7 @@
   --verde: #17a583;
   --radius: 8px;
   --border-width: 2px;
-  --nav-h: 96px; /* fallback; el JS lo mide exacto (hide-show-nav.js) */
+  --nav-h: 95px; /* = alto real de la barra; el JS lo vuelve a medir (hide-show-nav.js). Si no coincide, la página salta al cargar. */
   /* Manual specifies -45° (verde→amarillo, top-left to bottom-right); CSS equivalent: 135deg */
   --gradient-main: linear-gradient(135deg, var(--verde), var(--amarillo));
 
@@ -24,8 +24,11 @@
   --fs-4xl: 3rem;      /* 48px */
 }
 
-@media (max-width: 767px) {
-  :root { --nav-h: 60px; } /* fallback mobile; el JS lo mide exacto */
+@media (max-width: 991px) {
+  :root { --nav-h: 81px; } /* tablet: alto real medido (2026-10-17) */
+}
+@media (max-width: 768px) {
+  :root { --nav-h: 65px; } /* celular: alto real medido; antes 60px y la página saltaba 5px al cargar */
 }
 
 * {

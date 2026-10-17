@@ -19,10 +19,10 @@
   --amarillo-fijo: #fcd221;
   --banda: var(--amarillo-fijo); --banda-txt: var(--negro); --banda-btn: var(--negro); --banda-btn-txt: var(--amarillo-fijo);
   --rutas-bg: var(--verde);   /* el verde del logo */
-  --sans: 'Nunito Sans', system-ui, sans-serif;
+  --sans: 'Nunito Sans', 'Nunito Sans Respaldo', system-ui, sans-serif;
   /* Tipografías (2026-10-06): Lora SÓLO para el texto de lectura (.rich-text: cuerpo de notas y páginas).
      Fuera de ahí --serif vale lo mismo que --sans, así cualquier regla vieja que pida la serif queda en Nunito. */
-  --lectura: 'Lora', Georgia, serif;
+  --lectura: 'Lora', 'Lora Respaldo', Georgia, serif;
   --serif: var(--sans);
   /* Sin degradés: el degradé verde→amarillo pasa a color pleno en todo el theme de una vez. */
   --gradient-main: linear-gradient(var(--amarillo-fijo), var(--amarillo-fijo));
@@ -957,12 +957,29 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .rev-grilla .rev-item { display: flex; flex-direction: column; }
 .rev-grilla .rev-item figcaption { flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .rev-grilla .rev-item .rev-dls { margin-top: auto; padding-top: 6px; }
-/* Celulares angostos (320–359px: Androids chicos o con "Tamaño de pantalla" agrandado): el logo pisaba los
-   íconos de cuenta y de idioma (2026-10-16). Botones de 40px y logo de 92px: entran con aire a 320px. */
+/* Barra del celular en grilla (2026-10-17): antes el logo iba centrado con position:absolute, sin ocupar
+   lugar, y en algunos Android (pantalla angosta, tamaño de pantalla agrandado, ícono de cuenta con la
+   inicial) los íconos se le metían abajo. Ahora son tres columnas: íconos | logo | íconos. El logo tiene
+   su propio espacio y se achica si no entra, así que no se puede pisar con nada. */
+@media screen and (max-width: 768px) {
+  .site-nav-mobile { display: grid !important; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); column-gap: 8px; padding: 6px 0 !important; } /* 52px de logo + 12px = 64 (+1 de borde): el mismo alto de antes, --nav-h 65px */
+  .site-nav-mobile .nav-mobile-left { justify-self: start; }
+  .site-nav-mobile .nav-mobile-right { justify-self: end; }
+  .site-nav-mobile .site-logo--mobile { position: static !important; transform: none !important; left: auto !important; justify-self: center;
+    width: auto !important; max-width: 110px; min-width: 0; height: 52px; display: flex; align-items: center; }
+  .site-nav-mobile .site-logo--mobile img { width: 100% !important; max-width: 110px; height: auto !important; max-height: 52px; object-fit: contain; }
+}
 @media (max-width: 359px) {
   .site-nav-mobile .nav-icon-btn { width: 40px; height: 40px; }
-  .site-nav-mobile .site-logo--mobile img { width: 92px !important; height: auto !important; }
+  .site-nav-mobile .nav-mobile-left, .site-nav-mobile .nav-mobile-right { gap: 4px; }
+}
 }
 /* Autor sin foto (pasa en las notas con dos autores): sin la columna de 84px de la foto, el texto quedaba
    apretado en esa columna, una palabra por renglón (2026-10-17). */
 .post-author-card.sin-foto { grid-template-columns: 1fr !important; }
+/* Celular: Descargar sólo con el ícono (como Compartir), así Suscribite + idioma + Compartir + Descargar entran
+   en un renglón y la fila no salta cuando aparece el link de idioma (2026-10-17). */
+@media (max-width: 767px) {
+  .nota-cab-descargar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nota-cab-acciones { gap: 8px; }
+}

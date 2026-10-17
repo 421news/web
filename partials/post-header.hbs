@@ -16,6 +16,8 @@
       <a class="btn lleno nota-cab-suscribite" data-i18n="subscribe" onclick="if(typeof gtag==='function')gtag('event','post_subscribe_click',{event_category:'engagement',event_label:location.pathname});" href="{{#has tag="#en"}}/en/subscribe/{{else}}{{#has tag="#es"}}/es/suscribite/{{else}}/{{#has tag="#en"}}en{{else}}{{#has tag="#pt"}}pt{{else}}{{#has tag="#fr"}}fr{{else}}{{#has tag="#zh"}}zh{{else}}{{#has tag="#ja"}}ja{{else}}{{#has tag="#ko"}}ko{{else}}{{#has tag="#tr"}}tr{{else}}es{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}/subscribe/{{/has}}{{/has}}">{{#has tag="#es"}}Suscribite{{else}}Subscribe{{/has}}</a>
       <span id="translation-link" class="nota-cab-traduccion"></span>
       <a href="#/share" class="btn neutro nota-cab-compartir" aria-label="{{#has tag="#es"}}Compartir{{else}}Share{{/has}}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span data-i18n="share">{{#has tag="#es"}}Compartir{{else}}Share{{/has}}</span></a>
+      {{!-- Descargar viene en el HTML (antes lo agregaba compartir.js al cargar y la fila saltaba de renglón en el celular). --}}
+      <button type="button" class="btn neutro nota-cab-descargar" data-abrir-descargar aria-haspopup="true" aria-expanded="false" aria-label="{{#has tag="#es"}}Descargar{{else}}Download{{/has}}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>{{#has tag="#es"}}Descargar{{else}}Download{{/has}}</span></button>
     </div>
   </div>
   {{#if feature_image}}
@@ -25,7 +27,7 @@
       srcset="{{img_url feature_image size='m' format="webp"}} 600w,
               {{img_url feature_image size='l' format="webp"}} 1000w,
               {{img_url feature_image size='xl' format="webp"}} 2000w"
-      sizes="(max-width: 767px) 100vw, 50vw"
+      sizes="(max-width: 767px) 70vw, 50vw"
       alt="{{feature_image_alt}}"
       loading="eager"
       fetchpriority="high"

@@ -36,10 +36,12 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
     {{#unless post}}{{#unless page}}{{#unless tag}}{{#unless author}}{{#unless error}}{{#is "home"}}{{else}}
     <meta name="description" content="{{#block "metaDescription"}}421: ensayos, crónicas, guías y entrevistas sobre cultura, tecnología, juegos y vida real desde una mirada argentina. Suscribite gratis al newsletter.{{/block}}" />
     {{/is}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}
-    <link href='https://fonts.googleapis.com' rel='preconnect' />
-    <link href='https://fonts.gstatic.com' rel='preconnect' crossorigin='anonymous' />
-    <link rel='preload' as='style' href='https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap' onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link href='https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap' rel='stylesheet' /></noscript>
+    {{!-- Tipografías propias (2026-10-17): antes salían de Google Fonts sin precarga y en conexiones lentas el texto
+         saltaba al cambiar de letra. Las dos de latín básico se precargan; el resto (itálica, latín extendido) baja
+         sólo si la página la usa. La ruta del preload tiene que ser idéntica a la que resuelve fuentes.css. --}}
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/nunito-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/lora-latin.woff2" crossorigin />
+    <link href='{{asset "css/fuentes.css"}}' rel='stylesheet' />
 {{#unless @site.icon}}<link
         href='{{asset "images/favicon.svg"}}'
         rel='shortcut icon'
@@ -129,6 +131,8 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
         var bl = (navigator.language || navigator.userLanguage || '').toLowerCase();
         var bc = bl.split('-')[0];
         var langMap = { en:'/en/', zh:'/zh/', ja:'/ja/', ko:'/ko/', tr:'/tr/', pt:'/pt/', fr:'/fr/' };
+        // Si eligió un idioma en el selector, manda ese (lang-selector.js lo guarda en localStorage).
+        try { var guardado = localStorage.getItem('idioma421'); if (guardado === 'es' || langMap[guardado]) bc = guardado; } catch (e) {}
         // Arrastrar search + hash es obligatorio: Ghost manda varios flujos de members a la
         // RAÍZ con parámetros (?action=unsubscribe&uuid=... desde el link de baja de los
         // mails, ?action=signin&success=true desde el magic link). Sin esto, el redirect

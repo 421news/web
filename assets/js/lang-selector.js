@@ -87,6 +87,9 @@
       // Set URLs and visibility
       options.forEach(function(opt) {
         var lang = opt.getAttribute('data-lang');
+        // Recordar la elección (2026-10-17): la raíz 421.news/ redirige al idioma guardado antes que al del
+        // navegador (default.hbs), así quien cambió de idioma no tiene que volver a elegirlo cada vez.
+        opt.addEventListener('click', function() { try { localStorage.setItem('idioma421', lang); } catch (e) {} });
 
         if (lang === currentLang) {
           opt.classList.add('is-current');
