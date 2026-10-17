@@ -109,6 +109,8 @@
         {{!-- Explorador: sólo como ventana flotante (Más+ → Explorar). --}}
     {{#has tag="#pt, #fr, #zh, #ja, #ko, #tr"}}{{else}}{{> "promo-actual" lugar="nota-es"}}{{/has}}
     {{> "site-footer"}}
+    {{!-- Publicidad sólo en las notas en español: este template también sirve a las intl --}}
+    {{#has tag="#pt, #fr, #zh, #ja, #ko, #tr"}}{{else}}{{> "promo-actual" lugar="nota-es"}}{{/has}}
     {{> "subscribe-popup"}}
     <script src="{{asset "js/comments.js"}}" defer></script>
     <script src="{{asset "js/related-posts.js"}}" defer></script>
