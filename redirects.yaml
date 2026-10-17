@@ -202,6 +202,8 @@
   "^/suscribite/?$": /es/suscribite/
   "^/revista-421/?$": /es/revista-421/
   "^/pitcheale-a-421/?$": /es/pitcheale-a-421/
+  # La nota vieja de la convocatoria (oct 2025) pasó a borrador: su contenido vive en la página /es/pitcheale-a-421/ (2026-10-16).
+  "^/es/email-pitcheale-a-421/?$": /es/pitcheale-a-421/
   "^/ultimos-posts/?$": /es/ultimos-posts/
 
   # === Tags sin contenido → homepage ES (antes del catch-all) ===
