@@ -957,3 +957,9 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .rev-grilla .rev-item { display: flex; flex-direction: column; }
 .rev-grilla .rev-item figcaption { flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .rev-grilla .rev-item .rev-dls { margin-top: auto; padding-top: 6px; }
+/* Celulares angostos (320–359px: Androids chicos o con "Tamaño de pantalla" agrandado): el logo pisaba los
+   íconos de cuenta y de idioma (2026-10-16). Botones de 40px y logo de 92px: entran con aire a 320px. */
+@media (max-width: 359px) {
+  .site-nav-mobile .nav-icon-btn { width: 40px; height: 40px; }
+  .site-nav-mobile .site-logo--mobile img { width: 92px !important; height: auto !important; }
+}

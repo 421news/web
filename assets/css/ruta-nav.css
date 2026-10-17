@@ -124,3 +124,30 @@ a.r421-paso:not(.leido):hover::before { background: color-mix(in srgb, var(--acc
 @media (prefers-reduced-motion: reduce) {
   .r421-fija { transition: none; }
 }
+
+/* Tarjeta de la nota que sigue, compacta (2026-10-16, pedido del usuario): una fila como "Lo más leído" /
+   la tarjeta de celular, en vez de la foto grande. Escritorio: miniatura a la izquierda. Celular: texto a
+   la izquierda y miniatura cuadrada a la derecha, igual que las tarjetas de la home. */
+.r421-next { grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px; }
+.r421-next-img { min-height: 0; align-self: center; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; }
+.r421-next-b { padding: 0; }
+.r421-next-t { font-size: 1.15rem; line-height: 1.3; margin: 4px 0 6px; }
+.r421-next-x { display: none; }
+.r421-next-a { margin: 0; }
+@media (max-width: 767px) {
+  .r421-next { grid-template-columns: minmax(0, 1fr) 88px; gap: 14px; padding: 12px; }
+  .r421-next-img { order: 2; min-height: 0; aspect-ratio: 1 / 1; }
+  .r421-next-b { padding: 0; }
+  .r421-next-t { font-size: 1.05rem; }
+}
+/* Adentro de la tarjeta la banda verde redefine los colores de texto: van fijos por modo.
+   Oscuro: fondo #1a1a1a, título crema, etiqueta amarilla, autor gris. Claro: fondo crema, título negro,
+   etiqueta verde oscuro (nada amarillo sobre claro), autor gris oscuro. */
+.r421-next { background: #1a1a1a !important; }
+.r421-next .r421-next-t { color: #eae6e1 !important; -webkit-text-fill-color: #eae6e1; }
+.r421-next .r421-k { color: #fcd221 !important; -webkit-text-fill-color: #fcd221; }
+.r421-next .r421-next-a { color: #a39c90 !important; -webkit-text-fill-color: #a39c90; }
+body.light-mode .r421-next { background: #f3efe9 !important; }
+body.light-mode .r421-next .r421-next-t { color: #121212 !important; -webkit-text-fill-color: #121212; }
+body.light-mode .r421-next .r421-k { color: #0b6450 !important; -webkit-text-fill-color: #0b6450; }
+body.light-mode .r421-next .r421-next-a { color: #5e584f !important; -webkit-text-fill-color: #5e584f; }
