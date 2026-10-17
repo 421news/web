@@ -16,6 +16,9 @@ document.addEventListener('DOMContentLoaded', function () {
     // {{#get}} de la plantilla, asi que la pagina 2 no puede discrepar de la 1
     // (las paginas de tag filtran por primary_tag y esto filtraba por tag).
     var declarado = btn.getAttribute('data-filter');
+    // Las notas #oculta no salen en ningún listado (2026-10-16): se excluyen acá para todos los botones,
+    // así ningún data-filter de plantilla se olvida. La página de autor no usa data-filter (allá sí salen).
+    if (declarado && declarado.indexOf('hash-oculta') === -1) declarado += '+tag:-hash-oculta';
     if (declarado) {
         arrancar(declarado, parseInt(btn.getAttribute('data-limit'), 10) || 15);
         return;

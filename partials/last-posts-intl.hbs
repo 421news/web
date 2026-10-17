@@ -46,7 +46,7 @@
   }
 
   var feed = document.querySelector('.last-posts-section');
-  var filter = 'tag:hash-' + lang + '+tag:-hash-satelite';
+  var filter = 'tag:hash-' + lang + '+tag:-hash-satelite+tag:-hash-oculta';
   var dest = document.querySelector('.c-lead[data-post-id]');
   if (dest && dest.getAttribute('data-post-id')) filter = 'id:-' + dest.getAttribute('data-post-id') + '+' + filter;
 

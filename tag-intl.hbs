@@ -95,7 +95,7 @@
   var dEl = document.getElementById('tag-intl-dek');
   if (dEl && descripciones[tagSlug] && descripciones[tagSlug][lang]) dEl.textContent = descripciones[tagSlug][lang];
 
-  var filter = 'tag:' + tagSlug + '+tag:' + langTag;
+  var filter = 'tag:' + tagSlug + '+tag:' + langTag + '+tag:-hash-oculta';
   var url = '/ghost/api/content/posts/?key=' + CONTENT_KEY + '&include=tags,authors&limit=20&filter=' + encodeURIComponent(filter) + '&order=published_at%20desc';
 
   var yaVino = document.querySelector('#tag-intl-posts .pc');
