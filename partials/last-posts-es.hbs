@@ -7,13 +7,13 @@
             </div>
             <div class="last-posts-section">
                 {{!-- La destacada de arriba (index-featured-post, mismo filtro) no se repite en la grilla. --}}
-                {{#get "posts" filter="featured:true+tag:-'Wiki'+tag:-'hash-en'+tag:-'hash-zh'+tag:-'hash-ja'+tag:-'hash-ko'+tag:-'hash-tr'+tag:-'hash-pt'+tag:-'hash-fr'+tag:-'hash-satelite'" limit="1" fields="id" as |dest|}}
+                {{#get "posts" filter="featured:true+tag:-'Wiki'+tag:-'hash-en'+tag:-'hash-zh'+tag:-'hash-ja'+tag:-'hash-ko'+tag:-'hash-tr'+tag:-'hash-pt'+tag:-'hash-fr'+tag:-'hash-satelite'+tag:-hash-oculta" limit="1" fields="id" as |dest|}}
                 {{#if dest}}{{#foreach dest}}
-                    {{#get "posts" include="tags,authors" filter="id:-{{id}}+tag:-'hash-en'+tag:-'hash-zh'+tag:-'hash-ja'+tag:-'hash-ko'+tag:-'hash-tr'+tag:-'hash-pt'+tag:-'hash-fr'+tag:-'hash-satelite'" limit="20" order="published_at desc" as |articles|}}
+                    {{#get "posts" include="tags,authors" filter="id:-{{id}}+tag:-'hash-en'+tag:-'hash-zh'+tag:-'hash-ja'+tag:-'hash-ko'+tag:-'hash-tr'+tag:-'hash-pt'+tag:-'hash-fr'+tag:-'hash-satelite'+tag:-hash-oculta" limit="20" order="published_at desc" as |articles|}}
                         {{#foreach articles}}{{> "post-card"}}{{/foreach}}
                     {{/get}}
                 {{/foreach}}{{else}}
-                    {{#get "posts" include="tags,authors" filter="tag:-'hash-en'+tag:-'hash-zh'+tag:-'hash-ja'+tag:-'hash-ko'+tag:-'hash-tr'+tag:-'hash-pt'+tag:-'hash-fr'+tag:-'hash-satelite'" limit="20" order="published_at desc" as |articles|}}
+                    {{#get "posts" include="tags,authors" filter="tag:-'hash-en'+tag:-'hash-zh'+tag:-'hash-ja'+tag:-'hash-ko'+tag:-'hash-tr'+tag:-'hash-pt'+tag:-'hash-fr'+tag:-'hash-satelite'+tag:-hash-oculta" limit="20" order="published_at desc" as |articles|}}
                         {{#foreach articles}}{{> "post-card"}}{{/foreach}}
                     {{/get}}
                 {{/if}}{{/get}}

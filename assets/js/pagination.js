@@ -33,18 +33,18 @@ document.addEventListener('DOMContentLoaded', function () {
         var esExclude = 'tag:-hash-en+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr+tag:-hash-pt+tag:-hash-fr';
         // `authors:`, NO `primary_author:`: este último es solo el PRIMERO de la lista, así
         // que en una nota firmada por dos, el segundo autor no la veía en su página.
-        filter = esExclude + '+tag:-hash-satelite+authors:' + authorMatch[1];
+        filter = esExclude + '+tag:-hash-satelite+tag:-hash-oculta+authors:' + authorMatch[1];
     } else if (langMatch) {
         // Intl home pages use their own pagination in last-posts-intl.hbs
         return;
     } else if (tagMatch) {
         limit = 15;
         var langTag = tagMatch[1] === 'en' ? 'tag:hash-en' : 'tag:-hash-en+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr+tag:-hash-pt+tag:-hash-fr';
-        filter = 'tag:' + tagMatch[2] + '+' + langTag + '+tag:-hash-satelite';
+        filter = 'tag:' + tagMatch[2] + '+' + langTag + '+tag:-hash-satelite+tag:-hash-oculta';
     } else {
         limit = 20;
         var esExcludeAll = 'tag:-hash-en+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr+tag:-hash-pt+tag:-hash-fr';
-        filter = isEnglish ? 'tag:hash-en+tag:-hash-satelite' : esExcludeAll + '+tag:-hash-satelite';
+        filter = isEnglish ? 'tag:hash-en+tag:-hash-satelite+tag:-hash-oculta' : esExcludeAll + '+tag:-hash-satelite+tag:-hash-oculta';
     }
 
     arrancar(filter, limit);

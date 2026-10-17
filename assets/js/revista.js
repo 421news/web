@@ -27,6 +27,8 @@
       suscribite: 'Suscribite para leerlo ya', registrate: 'Registrate para descargar',
       verTapa: 'Ver tapa', preparando: 'Preparando...', falloDescarga: 'No se pudo, reintentá',
       epub: 'Bajar EPUB', epubLocked: 'EPUB para suscriptores',
+      menu: 'Descargar', pdfDesc: 'Para leer en la compu o imprimir', epubDesc: 'Para e-readers y el celular',
+      soloSuscriptores: 'Para suscriptores', soloRegistrados: 'Registrate gratis para bajarla',
       nombre: 'Revista 421', subscribeUrl: '/es/suscribite/',
       etiqueta: 'Revista 421 · sale una vez por mes', anteriores: 'Números anteriores', numeros: 'números',
       nuevo: 'Número nuevo · para suscriptores',
@@ -38,6 +40,8 @@
       suscribite: 'Subscribe to read it now', registrate: 'Sign up to download',
       verTapa: 'View cover', preparando: 'Preparing...', falloDescarga: 'Failed, try again',
       epub: 'Download EPUB', epubLocked: 'EPUB for subscribers',
+      menu: 'Download', pdfDesc: 'To read on a computer or print', epubDesc: 'For e-readers and phones',
+      soloSuscriptores: 'For subscribers', soloRegistrados: 'Sign up for free to download it',
       nombre: '421 Magazine', subscribeUrl: '/en/subscribe/',
       etiqueta: '421 Magazine · monthly', anteriores: 'Past issues', numeros: 'issues',
       nuevo: 'New issue · for subscribers',
@@ -271,14 +275,45 @@
       '</div>' +
     '</section>';
   }
-  // Los números anteriores: grilla de tapas con sus descargas.
+  // Menú "Descargar ▾" de la grilla de anteriores (2026-10-16, pedido del usuario): un solo botón que
+  // despliega PDF y EPUB con el estilo del menú de la nota (.c-menu de compartir.js). Sin "Leer": la tapa
+  // ya abre la revista. Las reglas de acceso son las mismas de botones(); los ítems llevan los mismos
+  // data-* que leen los manejadores de clic de abajo.
+  function menuItem(nombre, desc, attrs, bloq) {
+    return '<a role="menuitem" class="c-menu-item' + (bloq ? ' bloq' : '') + '" ' + attrs + '><b>' + (bloq ? svgLock : '') + nombre + '</b><small>' + desc + '</small></a>';
+  }
+  function menuDescargas(issue) {
+    var esGateado = !issue.pdf && issue.numero === gatedNum;
+    var items = '';
+    if (esGateado) {
+      items += isPaid
+        ? menuItem('PDF', T.pdfDesc, 'href="#" data-gated="' + issue.numero + '"')
+        : menuItem('PDF', T.soloSuscriptores, 'href="' + T.subscribeUrl + '" data-locked="' + issue.numero + '"', true);
+    } else if (issue.pdf) {
+      items += isMember
+        ? menuItem('PDF', T.pdfDesc + (issue.size ? ' · ' + issue.size : ''), 'href="' + issue.pdf + '" download data-issue="' + issue.numero + '"')
+        : menuItem('PDF', T.soloRegistrados, 'href="#" data-signup="1"', true);
+    }
+    if (epubNums.indexOf(issue.numero) !== -1) {
+      items += isPaid
+        ? menuItem('EPUB', T.epubDesc, 'href="#" data-epub="' + issue.numero + '"')
+        : menuItem('EPUB', T.soloSuscriptores, 'href="' + T.subscribeUrl + '" data-locked="' + issue.numero + '"', true);
+    }
+    if (!items) return '';
+    return '<span class="rev-dls">' +
+      '<button type="button" class="rev-dl-btn" data-rev-menu aria-haspopup="true" aria-expanded="false">' + svgDownload + ' ' + T.menu +
+        ' <svg class="rev-dl-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+      '<span class="c-menu rev-menu" role="menu" hidden>' + items + '</span>' +
+    '</span>';
+  }
+  // Los números anteriores: grilla de tapas con su menú de descargas.
   function renderTapa(issue) {
     var b = botones(issue, true);
     return '<figure class="rev-item">' +
       '<a class="rev-item-img ' + b.tapaCls + '" ' + b.tapa + '><img src="' + issue.cover + '" alt="' + T.nombre + ' #' + issue.numero + '" loading="lazy"></a>' +
       '<figcaption><b>#' + issue.numero + ' · ' + traducirTitulo(issue.numero, issue.titulo) + '</b>' +
         '<span class="rev-item-fecha">' + traducirFecha(issue.fecha) + '</span>' +
-        '<span class="rev-dls">' + b.leer + b.pdf + b.epub + '</span>' +
+        menuDescargas(issue) +
       '</figcaption>' +
     '</figure>';
   }
@@ -298,6 +333,11 @@
       });
   }
 
+  // Desde el menú, el "Preparando..." se muestra en el botón Descargar (el menú se cierra al elegir).
+  function avisoEn(el) {
+    var caja = el.closest('.rev-menu') && el.closest('.rev-dls');
+    return (caja && caja.querySelector('[data-rev-menu]')) || el;
+  }
   function descargarProtegido(ruta, numero, btn, ext, evento) {
     var original = btn.innerHTML;
     btn.innerHTML = svgDownload + ' ' + T.preparando;
@@ -345,7 +385,40 @@
       });
   }
 
+  // Menú "Descargar ▾": abre uno a la vez; se cierra al elegir, con un clic afuera o con Escape.
+  var menuAbierto = null;
+  function cerrarMenu(devolverFoco) {
+    if (!menuAbierto) return;
+    menuAbierto.menu.hidden = true;
+    menuAbierto.btn.setAttribute('aria-expanded', 'false');
+    if (devolverFoco) menuAbierto.btn.focus();
+    menuAbierto = null;
+  }
+  document.addEventListener('click', function (e) {
+    if (menuAbierto && !menuAbierto.btn.parentNode.contains(e.target)) cerrarMenu(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarMenu(true); });
+
   container.addEventListener('click', function (e) {
+    var abrirMenu = e.target.closest('[data-rev-menu]');
+    if (abrirMenu) {
+      e.preventDefault();
+      var yaAbierto = menuAbierto && menuAbierto.btn === abrirMenu;
+      cerrarMenu(false);
+      if (yaAbierto) return;
+      var menu = abrirMenu.nextElementSibling;
+      menu.hidden = false;
+      // Si no entra a la derecha (columna derecha en el celular), se abre hacia la izquierda.
+      menu.style.left = ''; menu.style.right = '';
+      if (menu.getBoundingClientRect().right > document.documentElement.clientWidth - 8) { menu.style.left = 'auto'; menu.style.right = '0'; }
+      abrirMenu.setAttribute('aria-expanded', 'true');
+      menuAbierto = { btn: abrirMenu, menu: menu };
+      var primero = menu.querySelector('[role="menuitem"]'); if (primero) primero.focus();
+      return;
+    }
+    // Elegir una opción del menú cierra el menú (la descarga sigue su curso abajo).
+    if (menuAbierto && menuAbierto.menu.contains(e.target)) setTimeout(function () { cerrarMenu(false); }, 0);
+
     var leerGated = e.target.closest('[data-leer-gated]');
     if (leerGated) {
       e.preventDefault();
@@ -360,21 +433,21 @@
       return;
     }
 
-    var gated = e.target.closest('.revista-btn-gated');
+    var gated = e.target.closest('.revista-btn-gated, .rev-menu [data-gated]');
     if (gated) {
       e.preventDefault();
-      descargarProtegido('/api/revista/descarga/', parseInt(gated.getAttribute('data-gated'), 10), gated, 'pdf', 'revista_download');
+      descargarProtegido('/api/revista/descarga/', parseInt(gated.getAttribute('data-gated'), 10), avisoEn(gated), 'pdf', 'revista_download');
       return;
     }
 
-    var epub = e.target.closest('.revista-btn-epub');
+    var epub = e.target.closest('.revista-btn-epub, .rev-menu [data-epub]');
     if (epub && !epub.classList.contains('revista-btn-epub-locked')) {
       e.preventDefault();
-      descargarProtegido('/api/revista/epub/', parseInt(epub.getAttribute('data-epub'), 10), epub, 'epub', 'revista_epub_download');
+      descargarProtegido('/api/revista/epub/', parseInt(epub.getAttribute('data-epub'), 10), avisoEn(epub), 'epub', 'revista_epub_download');
       return;
     }
 
-    var locked = e.target.closest('.revista-btn-locked');
+    var locked = e.target.closest('.revista-btn-locked, .rev-menu [data-locked], .rev-menu [data-signup]');
     if (locked) {
       if (locked.hasAttribute('data-signup')) {
         e.preventDefault();
@@ -387,7 +460,7 @@
       return;
     }
 
-    var dl = e.target.closest('.revista-btn-download[data-issue]');
+    var dl = e.target.closest('.revista-btn-download[data-issue], .rev-menu [data-issue]');
     if (dl) track('revista_download', parseInt(dl.getAttribute('data-issue'), 10));
   });
 

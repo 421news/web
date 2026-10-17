@@ -110,7 +110,7 @@
          Cada nota lleva el tag revista-velociraptors (público: es el chip, y su URL redirige a
          esta landing) y el interno #velociraptors-N de su número. Las que tienen el tag pero
          todavía no su número van en "Otras notas". Sin notas, la sección no se muestra. --}}
-    {{#get "posts" filter="tag:revista-velociraptors+tag:-'hash-en'" limit="1" fields="id" as |hay pagTotal|}}
+    {{#get "posts" filter="tag:revista-velociraptors+tag:-'hash-en'+tag:-hash-oculta" limit="1" fields="id" as |hay pagTotal|}}
       {{#if hay}}
         <section class="preview-section vr-notas" aria-labelledby="vr-notas-titulo">
           <div class="global-container">
@@ -122,7 +122,7 @@
           {{> "vr-volumen" vrNum="5" vrTitulo="Vol. 5 · Energía nuclear"}}
           {{> "vr-volumen" vrNum="6" vrTitulo="Vol. 6 · Futuro"}}
           {{> "vr-volumen" vrNum="7" vrTitulo="Vol. 7 · El final"}}
-            {{#get "posts" include="tags,authors" filter="tag:revista-velociraptors+tag:-'hash-en'+tag:-hash-velociraptors-1+tag:-hash-velociraptors-2+tag:-hash-velociraptors-3+tag:-hash-velociraptors-4+tag:-hash-velociraptors-5+tag:-hash-velociraptors-6+tag:-hash-velociraptors-7" limit="50" order="published_at desc" as |otras|}}
+            {{#get "posts" include="tags,authors" filter="tag:revista-velociraptors+tag:-'hash-en'+tag:-hash-velociraptors-1+tag:-hash-velociraptors-2+tag:-hash-velociraptors-3+tag:-hash-velociraptors-4+tag:-hash-velociraptors-5+tag:-hash-velociraptors-6+tag:-hash-velociraptors-7+tag:-hash-oculta" limit="50" order="published_at desc" as |otras|}}
               {{#if otras}}
                 <section class="vr-vol" aria-labelledby="vr-vol-otras">
                   <div class="c-sec-head"><h3 id="vr-vol-otras">Otras notas</h3></div>

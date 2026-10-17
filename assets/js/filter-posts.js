@@ -13,8 +13,8 @@
 
     var isEN = window.location.pathname.indexOf('/en/') === 0;
     var langFilter = isEN
-        ? 'tag:hash-en+tag:-hash-satelite'
-        : 'tag:-hash-en+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr+tag:-hash-pt+tag:-hash-fr+tag:-hash-satelite';
+        ? 'tag:hash-en+tag:-hash-satelite+tag:-hash-oculta'
+        : 'tag:-hash-en+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr+tag:-hash-pt+tag:-hash-fr+tag:-hash-satelite+tag:-hash-oculta';
     var nextPage = 2;
     var hasMore = true;
     var loading = false;

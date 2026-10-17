@@ -293,7 +293,7 @@
       }
 
       var url = API_URL + '/posts/?key=' + API_KEY +
-        '&filter=tag:' + encodeURIComponent(slug) +
+        '&filter=tag:' + encodeURIComponent(slug) + '+tag:-hash-oculta' +
         '&limit=all&include=tags,authors' +
         '&fields=title,slug,feature_image,published_at';
 

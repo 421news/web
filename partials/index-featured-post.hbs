@@ -3,7 +3,7 @@
 {{#get
   'posts'
   include='tags,authors'
-  filter="tag:-'Wiki'+featured:true+tag:{{languageFilter}}+tag:-'hash-satelite'"
+  filter="tag:-'Wiki'+featured:true+tag:{{languageFilter}}+tag:-'hash-satelite'+tag:-hash-oculta"
   limit='1'
   as |featured|
 }}

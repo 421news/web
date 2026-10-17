@@ -42,7 +42,8 @@
         })
         .then(function (posts) {
             if (!posts) return;
-            posts = posts.filter(Boolean);
+            // Las notas con el tag interno #oculta tienen URL pero no salen en ningún listado (2026-10-16).
+            posts = posts.filter(function (p) { return p && !(p.tags || []).some(function (t) { return t.slug === 'hash-oculta'; }); });
             if (!posts.length) return;
 
             container.innerHTML = posts.map(window.renderCard).join('');

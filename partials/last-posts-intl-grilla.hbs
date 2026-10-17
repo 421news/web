@@ -1,3 +1,3 @@
 {{!-- Grilla de una home intl sin la destacada. Va en un partial aparte porque el filtro de un get
      sólo resuelve variables del contexto actual: adentro del loop de la destacada no se ve el idioma. --}}
-{{#get "posts" include="tags,authors" limit="20" order="published_at desc" filter="id:-{{excluir}}+tag:hash-{{idioma}}+tag:-hash-satelite" as |ultimas|}}{{#foreach ultimas}}{{> "post-card"}}{{/foreach}}{{/get}}
+{{#get "posts" include="tags,authors" limit="20" order="published_at desc" filter="id:-{{excluir}}+tag:hash-{{idioma}}+tag:-hash-satelite+tag:-hash-oculta" as |ultimas|}}{{#foreach ultimas}}{{> "post-card"}}{{/foreach}}{{/get}}

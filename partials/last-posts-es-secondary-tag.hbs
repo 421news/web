@@ -9,7 +9,7 @@
       <h1>{{#if title}}{{title}}{{else}}{{#get "tags" filter="slug:{{tag}}" limit="1" as |tn|}}{{#foreach tn}}{{name}}{{/foreach}}{{/get}}{{/if}}</h1>
       {{#get "tags" filter="slug:{{tag}}" limit="1" as |td|}}{{#foreach td}}{{#if description}}<p class="c-dek">{{description}}</p>{{/if}}{{/foreach}}{{/get}}
     </div>
-    <span class="c-fino">{{#get "posts" filter="tag:{{tag}}+tag:-'hash-en'" limit="1" fields="id" as |x pg|}}{{pg.total}} {{#match pg.total 1}}nota{{else}}notas{{/match}}{{/get}}</span>
+    <span class="c-fino">{{#get "posts" filter="tag:{{tag}}+tag:-'hash-en'+tag:-hash-oculta" limit="1" fields="id" as |x pg|}}{{pg.total}} {{#match pg.total 1}}nota{{else}}notas{{/match}}{{/get}}</span>
   </div>
 </section>
 
@@ -19,7 +19,7 @@
         <div class="last-posts-section c-grid4">
             {{#get "posts"
                 include="tags,authors"
-                filter="tag:{{tag}}+tag:-'hash-en'"
+                filter="tag:{{tag}}+tag:-'hash-en'+tag:-hash-oculta"
                 limit="16"
                 page="1"
                 order="published_at desc"

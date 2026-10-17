@@ -1,7 +1,7 @@
 {{!-- Revista Velociraptors: las notas digitalizadas de UN número (tag interno #velociraptors-N,
      slug hash-velociraptors-N). Si el número todavía no tiene notas, no sale nada.
      Parámetros: vrNum (1 a 7) y vrTitulo ("Vol. 2 · Delfines de guerra soviéticos"). --}}
-{{#get "posts" include="tags,authors" filter="tag:hash-velociraptors-{{vrNum}}+tag:-'hash-en'" limit="50" order="published_at asc" as |notas pag|}}
+{{#get "posts" include="tags,authors" filter="tag:hash-velociraptors-{{vrNum}}+tag:-'hash-en'+tag:-hash-oculta" limit="50" order="published_at asc" as |notas pag|}}
   {{#if notas}}
     <section class="vr-vol" id="vol-{{../vrNum}}" aria-labelledby="vr-vol-{{../vrNum}}">
       <div class="c-sec-head"><h3 id="vr-vol-{{../vrNum}}">{{../vrTitulo}}</h3><span class="c-fino">{{pag.total}} {{#match pag.total 1}}nota{{else}}notas{{/match}}</span></div>

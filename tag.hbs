@@ -22,7 +22,7 @@
      un "author" entre llaves aca dispara el error de helper deprecado aunque no
      sea codigo. --}}
 {{#tag}}
-{{#get "posts" limit="2" filter="tag:{{slug}}+tag:-'hash-en'" as |tagPosts tagPagination|}}
+{{#get "posts" limit="2" filter="tag:{{slug}}+tag:-'hash-en'+tag:-hash-oculta" as |tagPosts tagPagination|}}
   {{#unless tagPagination.next}}
 <meta name="robots" content="noindex, follow">
   {{/unless}}

@@ -75,7 +75,7 @@
                     {{#get "posts"
                         include="tags,authors"
                         limit="4"
-                        filter="id:-{{id}}+tag:{{primary_tag.slug}}+tag:hash-es+tag:-Wiki"
+                        filter="id:-{{id}}+tag:{{primary_tag.slug}}+tag:hash-es+tag:-Wiki+tag:-hash-oculta"
                         order="published_at desc"
                     }}
                         <div class="post-grid w-dyn-list">
@@ -90,7 +90,7 @@
                         {{#get "posts"
                             include="tags,authors"
                             limit="4"
-                            filter="id:-{{id}}+tag:hash-es+tag:-Wiki"
+                            filter="id:-{{id}}+tag:hash-es+tag:-Wiki+tag:-hash-oculta"
                             order="published_at desc"
                         }}
                             <div class="post-grid w-dyn-list">

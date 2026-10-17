@@ -97,7 +97,7 @@
 
   <section class="landing-page__featured">
     <h2>Lo más reciente en español</h2>
-    {{#get "posts" limit="5" include="authors" filter="tag:-'hash-en'+tag:-'hash-zh'+tag:-'hash-ja'+tag:-'hash-ko'+tag:-'hash-tr'+tag:-'hash-pt'+tag:-'hash-fr'+tag:-'hash-satelite'+tag:-'Wiki'" order="published_at desc"}}
+    {{#get "posts" limit="5" include="authors" filter="tag:-'hash-en'+tag:-'hash-zh'+tag:-'hash-ja'+tag:-'hash-ko'+tag:-'hash-tr'+tag:-'hash-pt'+tag:-'hash-fr'+tag:-'hash-satelite'+tag:-'Wiki'+tag:-hash-oculta" order="published_at desc"}}
       {{#if posts}}
         <ul>
           {{#foreach posts}}

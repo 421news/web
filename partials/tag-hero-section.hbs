@@ -22,7 +22,7 @@
 
 {{#unless sinDestacados}}
 {{#get "posts" include="tags,authors" limit="1" order="published_at desc"
-    filter="primary_tag:{{tagSlug}}+tag:{{languageFilter}}" as |ultima|}}
+    filter="primary_tag:{{tagSlug}}+tag:{{languageFilter}}+tag:-hash-oculta" as |ultima|}}
   {{#foreach ultima}}
     <div class="global-container c-sec-destacada">
       <section class="c-lead">

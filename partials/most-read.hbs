@@ -98,7 +98,7 @@
     if (!pool.length) { if (primera) hide(); return; }
     var faltan = pool.map(function (a) { return a.slug; }).filter(function (s) { return !cache[s]; });
     var listo = faltan.length
-      ? fetch('/ghost/api/content/posts/?key=' + KEY + '&limit=20&include=tags,authors&filter=' + encodeURIComponent('slug:[' + faltan.join(',') + ']'), { headers: { 'Accept-Version': 'v5.0' } })
+      ? fetch('/ghost/api/content/posts/?key=' + KEY + '&limit=20&include=tags,authors&filter=' + encodeURIComponent('slug:[' + faltan.join(',') + ']+tag:-hash-oculta'), { headers: { 'Accept-Version': 'v5.0' } })
           .then(function (r) { return r.json(); })
           .then(function (pd) { (pd.posts || []).forEach(function (p) { cache[p.slug] = p; }); })
       : Promise.resolve();

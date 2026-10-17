@@ -3,7 +3,7 @@
 {{#author}}
 {{!-- SEO: noindex thin authors (<3 posts). Uses {{#author}} which is valid inside author.hbs.
      Meta tag in body is processed by Google (confirmed by John Mueller). --}}
-{{#get "posts" limit="2" filter="authors:{{slug}}" as |authorPosts authorPagination|}}
+{{#get "posts" limit="2" filter="authors:{{slug}}+tag:-hash-oculta" as |authorPosts authorPagination|}}
   {{#unless authorPagination.next}}
 <meta name="robots" content="noindex, follow">
   {{/unless}}
