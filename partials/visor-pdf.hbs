@@ -1,0 +1,11 @@
+{{!-- Visor de PDF sobre la página (escritorio). Lo usan Velociraptors y la Revista 421;
+     lo maneja assets/js/visor-pdf.js. Parámetros opcionales para la versión en inglés:
+     textoAbrir, textoCerrar. --}}
+<dialog class="vr-visor" id="vr-visor" aria-labelledby="vr-visor-titulo">
+  <div class="vr-visor-barra">
+    <span id="vr-visor-titulo"></span>
+    <a id="vr-visor-abrir" href="#" target="_blank" rel="noopener" class="c-btn">{{#if textoAbrir}}{{textoAbrir}}{{else}}Abrir en otra pestaña{{/if}}</a>
+    <button type="button" class="c-btn" id="vr-visor-cerrar">{{#if textoCerrar}}{{textoCerrar}}{{else}}Cerrar{{/if}}</button>
+  </div>
+  <iframe id="vr-visor-pdf" title="PDF"></iframe>
+</dialog>

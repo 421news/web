@@ -19,9 +19,6 @@ routes:
   /es/rutas/:
     template: rutas
     data: page.rutas
-  /es/canon/:
-    template: canon
-    data: page.canon
   /es/resenas/:
     template: resenas
     data: page.resenas
@@ -44,9 +41,6 @@ routes:
   /en/routes/:
     template: routes
     data: page.routes
-  /en/canon/:
-    template: canon-en
-    data: page.canon-en
   /en/reviews/:
     template: reviews
     data: page.reviews
@@ -107,43 +101,25 @@ routes:
   /es/quilmes-rock-anexo/:
     template: quilmes-rock-anexo
 
-  # === International rutas & canon ===
+  # === International rutas ===
   /zh/rutas/:
     template: rutas-intl
     data: page.rutas-zh
-  /zh/canon/:
-    template: canon-intl
-    data: page.canon-zh
   /ja/rutas/:
     template: rutas-intl
     data: page.rutas-ja
-  /ja/canon/:
-    template: canon-intl
-    data: page.canon-ja
   /ko/rutas/:
     template: rutas-intl
     data: page.rutas-ko
-  /ko/canon/:
-    template: canon-intl
-    data: page.canon-ko
   /tr/rutas/:
     template: rutas-intl
     data: page.rutas-tr
-  /tr/canon/:
-    template: canon-intl
-    data: page.canon-tr
   /pt/rutas/:
     template: rutas-intl
     data: page.rutas-pt
-  /pt/canon/:
-    template: canon-intl
-    data: page.canon-pt
   /fr/rutas/:
     template: rutas-intl
     data: page.rutas-fr
-  /fr/canon/:
-    template: canon-intl
-    data: page.canon-fr
 
   # === International tag pages (4 primary tags x 6 langs) ===
   /zh/tag/culture/:

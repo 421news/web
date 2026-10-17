@@ -476,7 +476,7 @@
 
         document.getElementById('btn-free').addEventListener('click', function() {
           if (typeof gtag === 'function') gtag('event','sign_up_intent',{event_category:'subscription',event_label:'free_register_intl_'+lang});
-          window.location.hash = '#/portal/signup/free';
+          if (window.acceso421) window.acceso421.ir('signup'); else window.location.hash = '#/portal/signup/free';
         });
 
         // ===== Inline login (magic link, signin) =====

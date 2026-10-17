@@ -9,13 +9,16 @@
 :root {
   --bg: var(--negro); --bg2: #232323; --bg3: #2b2b2b;
   --ink: var(--crema); --suave: #cfc9be; --muted: #a39c90; --linea: #2e2e2e;
-  --acc: var(--amarillo-fijo); --acc-txt: var(--negro);
-  --verde-texto: #0b6450;   /* verde para TEXTO sobre crema: #17a583 da 2,5:1, éste 5,7:1 */
+  /* --acc: fondos y rellenos (botones, resaltados, selección). --acc-texto: letra en color de acento.
+     En oscuro los dos son amarillo; en claro el fondo es el verde del logo (#17a583, con texto negro) y la
+     letra chica sobre crema un verde más oscuro, porque el del logo da 2,6:1 (decisión del usuario, 2026-10-15). */
+  --acc: var(--amarillo-fijo); --acc-txt: var(--negro); --acc-texto: var(--amarillo-fijo);
+  --verde-texto: #0b6450;   /* sólo para TEXTO sobre crema: #17a583 da 2,6:1, éste 5,7:1 */
   /* light-mode.css redefine --amarillo como verde en claro (regla: nada amarillo sobre claro). En C el amarillo
      sigue siendo amarillo donde va sobre negro (barra, pie, banner, chapas): para eso, este valor fijo. */
   --amarillo-fijo: #fcd221;
   --banda: var(--amarillo-fijo); --banda-txt: var(--negro); --banda-btn: var(--negro); --banda-btn-txt: var(--amarillo-fijo);
-  --rutas-bg: #221f18;
+  --rutas-bg: var(--verde);   /* el verde del logo */
   --sans: 'Nunito Sans', system-ui, sans-serif;
   /* Tipografías (2026-10-06): Lora SÓLO para el texto de lectura (.rich-text: cuerpo de notas y páginas).
      Fuera de ahí --serif vale lo mismo que --sans, así cualquier regla vieja que pida la serif queda en Nunito. */
@@ -27,11 +30,22 @@
 body.light-mode {
   --bg: var(--crema); --bg2: #dfd9d0; --bg3: #d5cfc5;
   --ink: var(--negro); --suave: #33302b; --muted: #5d574e; --linea: #cfc8bc;
-  --acc: var(--verde-texto); --acc-txt: var(--crema);
+  --acc: var(--verde); --acc-txt: var(--negro); --acc-texto: var(--verde-texto);
   --banda: var(--negro); --banda-txt: var(--crema); --banda-btn: var(--amarillo-fijo); --banda-btn-txt: var(--negro);
-  --rutas-bg: #e1dbd0;
   --gradient-main: linear-gradient(var(--verde), var(--verde));
 }
+
+/* ── Selección de texto ───────────────────────────────────────────────────
+   Oscuro: amarillo con texto negro. Claro: verde del logo con texto negro (nada amarillo sobre claro).
+   Lo que ya va subrayado o resaltado con el acento (links del texto, autor, temas, cajas, títulos de rutas
+   y secciones) se selecciona con el otro color, para que se vea: verde en oscuro, negro en claro. */
+:root { --sel-bg: var(--amarillo-fijo); --sel-txt: var(--negro); --sel2-bg: var(--verde); --sel2-txt: var(--negro); }
+body.light-mode { --sel-bg: var(--verde); --sel-txt: var(--negro); --sel2-bg: var(--negro); --sel2-txt: var(--crema); }
+::selection { background: var(--sel-bg); color: var(--sel-txt); -webkit-text-fill-color: var(--sel-txt); }
+.rich-text a::selection, .rich-text a *::selection, .nota-cab-por a::selection, .post-author-libros::selection,
+.c-temas a::selection, .c-nota a::selection, .c-login a::selection, .acc-chico a::selection, .basico a::selection,
+.r421-sig b::selection,
+.ruta-marca::selection, .basico-ruta h2::selection { background: var(--sel2-bg); color: var(--sel2-txt); -webkit-text-fill-color: var(--sel2-txt); }
 
 /* ── Saltar al contenido (accesibilidad) ─────────────────────────────────── */
 .saltar { position: absolute; left: 12px; top: -60px; z-index: 1000; background: var(--amarillo-fijo); color: var(--negro);
@@ -58,7 +72,7 @@ body.light-mode {
 .hero-mobile-suscribite-button, .hero-mobile-read-button, .revista-btn-download {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   font: 700 13px var(--sans) !important; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
-  border: 1.5px solid var(--acc) !important; color: var(--acc) !important; background: none !important;
+  border: 1.5px solid var(--acc) !important; color: var(--acc-texto) !important; background: none !important;
   border-radius: 999px !important; padding: 10px 20px; cursor: pointer; white-space: nowrap; box-shadow: none !important;
   transition: background .15s, color .15s;
 }
@@ -76,7 +90,7 @@ body.light-mode .btn-pill-sm:hover, body.light-mode .revista-btn-download:hover 
 /* ── Barra: negra en los dos temas ───────────────────────────────────────── */
 .site-header, body.light-mode .site-header { background: #111 !important; color: #eae6e1; border-bottom: 1px solid #222; }
 .nav-link, body.light-mode .nav-link { font: 700 15px var(--sans); font-style: normal; text-transform: none; color: #d9d3c7 !important; }
-.nav-link:hover, .nav-link.is-active, body.light-mode .nav-link:hover, body.light-mode .nav-link.is-active { color: #fff !important; }
+.nav-link.is-active, body.light-mode .nav-link.is-active { color: #fff !important; }
 .nav-link.is-active::after { background: var(--amarillo-fijo) !important; }
 .nav-dropdown-menu, body.light-mode .nav-dropdown-menu { background: #1f1f1f !important; border: 1px solid #333; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
 .nav-dropdown-menu a, body.light-mode .nav-dropdown-menu a { color: #eae6e1 !important; font-weight: 700; border-radius: 8px; }
@@ -133,15 +147,23 @@ body.light-mode .nav-icon-btn img { filter: none !important; }
 .pc, .pc__link, body.light-mode .pc__link {
   border: 0 !important; background: none !important; border-radius: 0; overflow: visible; color: var(--ink) !important; transform: none !important;
 }
-.pc__cover { aspect-ratio: 3 / 2 !important; border-radius: 10px; overflow: hidden; border-bottom: 0 !important; background: var(--bg3); }
-.pc__img { transition: transform .3s; }
-.pc:hover .pc__img { transform: scale(1.03); }
+.pc__cover { aspect-ratio: 16 / 9 !important; border-radius: 10px; overflow: hidden; border-bottom: 0 !important; background: var(--bg3); }
+/* Hover de 421 (el del sitio actual): la foto se invierte con un degradé verde→amarillo en modo diferencia.
+   Antes lo armaba JS (mouseover en todo el documento) más una textura que se bajaba aparte; acá es sólo CSS:
+   un pseudo-elemento que aparece por opacidad (lo anima la placa de video, sin repintar la página) y sólo
+   en dispositivos con mouse. La foto ya no hace zoom: el efecto alcanza y el título no compite con ella. */
+@media (hover: hover) {
+  .pc__cover::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+    background: linear-gradient(180deg, var(--verde), var(--amarillo-fijo)); mix-blend-mode: difference; transition: opacity .2s ease; }
+  .pc:hover .pc__cover::after, .pc:focus-visible .pc__cover::after { opacity: 1; }
+}
+.pc__badge { z-index: 2; }
 .pc__overlay, .pc__mask { display: none !important; }
 .pc__body { padding: 14px 0 0 !important; gap: 6px !important; }
-.pc__tag { color: var(--acc) !important; font: 700 12px var(--sans); letter-spacing: .1em; }
+.pc__tag { color: var(--acc-texto) !important; font: 700 12px var(--sans); letter-spacing: .1em; }
 .pc__tag::before { content: none !important; }
 .pc__type { color: var(--muted) !important; opacity: 1; }
-.pc__title, body.light-mode .pc__title { font-family: var(--serif) !important; font-weight: 700 !important; font-size: 19px !important; line-height: 1.3 !important; color: var(--ink) !important; }
+.pc__title, body.light-mode .pc__title { font-family: var(--serif) !important; font-weight: 700 !important; font-size: 21px !important; line-height: 1.25 !important; color: var(--ink) !important; }
 .pc:hover .pc__title { color: var(--ink) !important; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .pc__meta { margin-top: 0 !important; font: 400 13px var(--sans) !important; font-style: normal !important; opacity: 1 !important; color: var(--muted); }
 /* Chapa de canon / ruta: rectangular, negra con amarillo, igual en los dos temas (va sobre la foto). */
@@ -149,7 +171,15 @@ body.light-mode .nav-icon-btn img { filter: none !important; }
   top: 10px !important; left: 10px !important; right: auto !important; background: #1a1a1a !important; color: #fcd221 !important;
   font: 700 11px/1 var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px !important; border-radius: 4px !important; box-shadow: none !important;
 }
-@media (max-width: 767px) { .pc__title { font-size: 16px !important; } }
+/* Celular: el texto manda, la imagen es decorativa (criterio del sitio, 2026-10-15). La tarjeta pasa a una fila:
+   texto a la izquierda y una miniatura cuadrada a la derecha, como en Más leídas. */
+@media (max-width: 767px) {
+  .pc, .pc__link, body.light-mode .pc__link { display: grid !important; grid-template-columns: minmax(0, 1fr) 96px; gap: 14px; align-items: start; }
+  .pc__cover { grid-column: 2; grid-row: 1; aspect-ratio: 1 / 1 !important; border-radius: 8px; }
+  .pc__body { grid-column: 1; grid-row: 1; padding: 0 !important; }
+  .pc__title, body.light-mode .pc__title { font-size: 18px !important; }
+  .pc__badge, body.light-mode .pc__badge { top: 5px !important; left: 5px !important; font-size: 9px !important; padding: 3px 5px !important; }
+}
 
 /* ── Cabeceras de bloque ── */
 .last-posts-header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
@@ -161,16 +191,19 @@ body.light-mode .nav-icon-btn img { filter: none !important; }
 .c-lead-img { position: relative; display: block; min-height: 540px; background: var(--bg3); }
 .c-lead-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .c-lead-txt { padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 14px; max-width: 640px; }
-.c-etiqueta { color: var(--acc); font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.c-etiqueta { color: var(--acc-texto); font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
 .c-lead-titulo-link { color: inherit; text-decoration: none; }
 .c-lead-titulo { font: 900 clamp(32px, 3.6vw, 52px)/1.07 var(--sans); letter-spacing: -.015em; margin: 0; color: var(--ink); }
-.c-lead-titulo-link:hover .c-lead-titulo { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--acc); }
+.c-lead-titulo-link:hover .c-lead-titulo { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--acc-texto); }
 .c-dek { font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--suave); margin: 0; }
 .c-meta { font: 400 13px var(--sans); color: var(--muted); margin: 0; }
 .c-meta a { color: var(--ink); font-weight: 700; text-decoration: none; }
+/* Autor de la destacada de la home: subrayado fijo como en el sitio actual (amarillo en oscuro, verde en claro). */
+.c-lead-home .c-meta a { border-bottom: 2px solid var(--acc); padding-bottom: 1px; }
 @media (max-width: 767px) {
   .c-lead { grid-template-columns: 1fr; }
-  .c-lead-img { min-height: 300px; }
+  /* Franja decorativa: el título de la destacada tiene que entrar en la primera pantalla. */
+  .c-lead-img { min-height: 170px; }
   .c-lead-txt { padding: 26px 18px 32px; }
 }
 /* Home: destacada + banda de suscripción llenan justo la primera pantalla, así lo que sigue (rutas)
@@ -186,10 +219,13 @@ body:has(#pz421) { --pz-reserva: var(--pz421-h, 109px); }
 .c-lead-home .c-lead-img { min-height: 0; }
 @media (max-width: 767px) {
   :root { --banda-h: 242px; }
-  /* En el celular la destacada no entra con banda y barra a la vez: descontar la barra sólo achicaba la foto. */
-  body:has(#pz421) { --pz-reserva: 0px; }
-  .c-lead-home { display: flex; flex-direction: column; }
-  .c-lead-home .c-lead-img { flex: 1 1 auto; min-height: 180px; }
+  /* Celular (2026-10-16, decisión del usuario): la primera pantalla es sólo la destacada y la banda;
+     rutas aparece con el primer scroll. La destacada ocupa como mínimo el alto que sobra (pantalla − nav −
+     banda − barra de publicidad, si está) y la foto, con piso de 120px, crece para llenarlo. Si el texto no
+     entra, la caja mide lo que mide su contenido. Ojo: nada de height fijo + min-height: min-content, que
+     Safari ignora y corta el título debajo de la banda (visto en WebKit, 2026-10-16). */
+  .c-lead-home { display: flex; flex-direction: column; min-height: calc(100svh - var(--nav-h, 66px) - var(--banda-h) - var(--pz-reserva)) !important; }
+  .c-lead-home .c-lead-img { flex: 1 0 120px; height: auto; min-height: 120px; }
 }
 
 /* ── Home: Más leídas (ranking en dos columnas) ── */
@@ -197,9 +233,9 @@ body:has(#pz421) { --pz-reserva: var(--pz421-h, 109px); }
 .mr-card, body.light-mode .mr-card { display: grid !important; grid-template-columns: 44px 72px 1fr; gap: 16px; align-items: center; padding: 18px 0 !important;
   border: 0 !important; border-top: 1px solid var(--linea) !important; border-radius: 0 !important; background: none !important; color: var(--ink) !important; break-inside: avoid; }
 .mr-card:hover { padding-left: 0 !important; }
-.mr-num { font: 900 34px var(--sans) !important; font-style: normal !important; color: var(--acc) !important; opacity: 1 !important; }
+.mr-num { font: 900 34px var(--sans) !important; font-style: normal !important; color: var(--acc-texto) !important; opacity: 1 !important; }
 .mr-thumb, body.light-mode .mr-thumb { width: 72px !important; height: 72px !important; border-radius: 8px !important; border: 0 !important; object-fit: cover; }
-.mr-chip { color: var(--acc) !important; background: none !important; border: 0 !important; padding: 0 !important; font: 700 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
+.mr-chip { color: var(--acc-texto) !important; background: none !important; border: 0 !important; padding: 0 !important; font: 700 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
 .mr-title, body.light-mode .mr-title { font-family: var(--serif) !important; font-weight: 700 !important; font-size: 18px !important; line-height: 1.3; color: var(--ink) !important; margin: 3px 0 !important; }
 .mr-card:hover .mr-title { color: var(--ink) !important; text-decoration: underline; }
 .mr-meta { font: 400 13px var(--sans) !important; font-style: normal !important; color: var(--muted) !important; opacity: 1 !important; }
@@ -210,15 +246,24 @@ body:has(#pz421) { --pz-reserva: var(--pz421-h, 109px); }
 }
 
 /* ── Home: ruta de la semana (banda de tono cálido con filete de acento arriba) ── */
+/* Rutas (sección de la home, cinta y cierre de ruta en las notas): banda con el verde del logo en los dos temas.
+   Sin amarillo sobre verde (decisión del usuario, 2026-10-15): títulos, etiquetas, botones y acentos en blanco;
+   la letra chica (tesis, autor, minutos) en negro, porque el blanco sobre este verde da 3,1:1. Los tokens se
+   redefinen acá para que tarjetas, metas y botones hereden la combinación sin reglas aparte. */
+.home-ruta-section, .r421-cinta, .r421-fin {
+  --ink: #fff; --suave: var(--negro); --muted: var(--negro); --linea: rgba(26, 26, 26, .22);
+  --acc: #fff; --acc-txt: var(--negro); --acc-texto: #fff; --bg3: #128a6d; --r421-linea: rgba(26, 26, 26, .25);
+  --sel-bg: var(--negro); --sel-txt: #fff; --sel2-bg: var(--negro); --sel2-txt: #fff;
+}
 .home-ruta-section, body.light-mode .home-ruta-section { background: var(--rutas-bg) !important; border-top: 3px solid var(--acc); color: var(--ink); }
-.home-ruta-eyebrow { color: var(--acc) !important; font: 700 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
+.home-ruta-eyebrow { color: var(--acc-texto) !important; font: 700 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
 .home-ruta-title, .home-ruta-title a { font: 900 30px/1.1 var(--sans) !important; color: var(--ink) !important; text-decoration: none; }
 .home-ruta-meta { color: var(--muted) !important; font: 400 13px var(--sans) !important; }
 .home-ruta-tesis { font-family: var(--serif) !important; font-size: 17px !important; line-height: 1.55; color: var(--suave) !important; font-style: normal !important; }
 .home-ruta-cta a { display: inline-flex; font: 700 13px var(--sans); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
-  border: 1.5px solid var(--acc); color: var(--acc); border-radius: 999px; padding: 10px 20px; }
+  border: 1.5px solid var(--acc); color: var(--acc-texto); border-radius: 999px; padding: 10px 20px; }
 .home-ruta-cta a:hover { background: var(--acc); color: var(--acc-txt); }
-body.light-mode .home-ruta-cta a:hover { background: var(--verde); border-color: var(--verde); color: var(--negro); }
+body.light-mode .home-ruta-cta a:hover { background: var(--acc); border-color: var(--acc); color: var(--acc-txt); }
 
 /* ── Banner de suscripción: bloque de color pleno de punta a punta ── */
 .wizband { background: var(--banda) !important; padding: 0 !important; margin: 0 !important; }
@@ -246,7 +291,7 @@ body.light-mode .hwc-grad { color: var(--amarillo-fijo) !important; -webkit-text
 /* ── Cargar más / Ver todas ── */
 .load-more-btn, .pagination-load-more, #load-more, #load-more-home, #load-more-author, .load-more {
   font: 700 13px var(--sans) !important; letter-spacing: .06em; text-transform: uppercase; font-style: normal !important;
-  border: 1.5px solid var(--acc) !important; color: var(--acc) !important; background: none !important; border-radius: 999px !important; padding: 10px 20px !important;
+  border: 1.5px solid var(--acc) !important; color: var(--acc-texto) !important; background: none !important; border-radius: 999px !important; padding: 10px 20px !important;
 }
 
 /* Ajustes tras la primera revisión de la home */
@@ -275,7 +320,7 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .nota-cab { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg2); color: var(--ink); }
 .nota-cab-txt { padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .nota-cab-titulo { font: 900 clamp(32px, 3.6vw, 50px)/1.08 var(--sans); letter-spacing: -.015em; margin: 0; color: var(--ink); }
-.nota-cab-por a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.nota-cab-por a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 3px; }
 .nota-cab-acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
 .btn.neutro { border-color: var(--linea) !important; color: var(--ink) !important; }
 .btn.neutro:hover { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
@@ -292,7 +337,7 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .nota-cab-img:hover::after { opacity: 0; }
 @media (max-width: 767px) {
   .nota-cab { grid-template-columns: 1fr; }
-  .nota-cab-img { min-height: 300px; order: -1; }
+  .nota-cab-img { min-height: 170px; order: -1; }
   .nota-cab-txt { padding: 26px 18px 32px; }
 }
 
@@ -304,13 +349,13 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .rich-text p { margin: 0 0 1.1em !important; }
 .rich-text h2 { font: 900 28px/1.2 var(--sans) !important; font-style: normal !important; text-transform: none !important; margin: 1.6em 0 .5em !important; color: var(--ink) !important; }
 .rich-text h3 { font: 700 22px/1.3 var(--sans) !important; font-style: normal !important; text-transform: none !important; margin: 1.4em 0 .4em !important; }
-.rich-text a, body.light-mode .rich-text a { color: var(--ink) !important; background: none !important; text-decoration: underline !important; text-decoration-color: var(--acc) !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
+.rich-text a, body.light-mode .rich-text a { color: var(--ink) !important; background: none !important; text-decoration: underline !important; text-decoration-color: var(--acc-texto) !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
 .rich-text blockquote { margin: 1.8em 0 !important; padding: 0 0 0 24px !important; border-left: 3px solid var(--acc) !important; background: none !important;
   font: 400 1em/1.72 var(--serif) !important; font-style: normal !important; color: var(--ink) !important; }
 /* La cita va al tamaño del texto: la diferencia la marca la barra de color, no el cuerpo de letra. */
 .rich-text ul, .rich-text ol { padding-left: 1.2em; margin: 0 0 1.2em; }
 .rich-text li { margin-bottom: .45em; }
-.rich-text li::marker { color: var(--acc); font-weight: 700; }
+.rich-text li::marker { color: var(--acc-texto); font-weight: 700; }
 .rich-text figure { margin: 2em -60px !important; }
 .rich-text figure img { width: 100%; border-radius: 8px; }
 /* Imagen vertical suelta (escaneos de revista, fotos de calendario): que entre entera en la pantalla, centrada. */
@@ -324,7 +369,7 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .rich-text .kg-bookmark-content { padding: 18px 20px !important; font-family: var(--sans); }
 .rich-text .kg-bookmark-title { font: 700 19px/1.3 var(--serif) !important; color: var(--ink) !important; }
 .rich-text .kg-bookmark-description { font: 400 14px/1.45 var(--sans) !important; color: var(--muted) !important; margin-top: 6px !important; }
-.rich-text .kg-bookmark-metadata { font: 700 11px var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--acc) !important; margin-top: 10px !important; }
+.rich-text .kg-bookmark-metadata { font: 700 11px var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--acc-texto) !important; margin-top: 10px !important; }
 .rich-text .kg-bookmark-thumbnail { position: relative; min-height: 130px; }
 .rich-text .kg-bookmark-thumbnail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; }
 .rich-text .kg-embed-card { margin: 2em -60px !important; }
@@ -346,10 +391,10 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .post-author-card { display: grid !important; grid-template-columns: 84px 1fr; gap: 22px; padding: 32px 0 !important; max-width: 700px; margin: 0 auto;
   border: 0 !important; border-top: 1px solid var(--linea) !important; border-bottom: 1px solid var(--linea) !important; border-radius: 0 !important; background: none !important; }
 .post-author-photo { width: 84px !important; height: 84px !important; border-radius: 50% !important; border: 0 !important; object-fit: cover; }
-.post-author-label { color: var(--acc) !important; font: 700 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
+.post-author-label { color: var(--acc-texto) !important; font: 700 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
 .post-author-name, .post-author-name a { font: 900 24px var(--sans) !important; color: var(--ink) !important; text-decoration: none; }
 .post-author-bio { font: 400 16px/1.55 var(--serif) !important; color: var(--suave) !important; font-style: normal !important; }
-.post-author-libros { color: var(--ink) !important; font-weight: 700; text-decoration-color: var(--acc) !important; }
+.post-author-libros { color: var(--ink) !important; font-weight: 700; text-decoration-color: var(--acc-texto) !important; }
 
 /* ── Comentarios ── */
 .post-comments { max-width: 1320px; margin: 0 auto; }
@@ -382,7 +427,7 @@ body.light-mode .c421-badge { background: var(--verde) !important; color: var(--
 /* Popup de suscripción: sin emojis, sin degradé, sin flecha. */
 .sub-popup-card { background: var(--bg2) !important; color: var(--ink) !important; border: 0 !important; border-radius: 18px !important; box-shadow: 0 24px 60px rgba(0,0,0,.5) !important; padding: 36px 32px 24px !important; }
 .sub-popup-emoji { display: none !important; }
-.sub-popup-badge { background: none !important; color: var(--acc) !important; font: 700 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; padding: 0 !important; border: 0 !important; }
+.sub-popup-badge { background: none !important; color: var(--acc-texto) !important; font: 700 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; padding: 0 !important; border: 0 !important; }
 .sub-popup-title { font: 900 28px/1.12 var(--sans) !important; font-style: normal !important; color: var(--ink) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
 .sub-popup-text { font: 400 17px/1.5 var(--serif) !important; font-style: normal !important; color: var(--suave) !important; }
 .sub-popup-btn-primary { background: var(--acc) !important; background-image: none !important; color: var(--acc-txt) !important; border: 1.5px solid var(--acc) !important; border-radius: 999px !important;
@@ -421,7 +466,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-tag-cab .c-dek { max-width: 56ch; }
 .c-miga { font: 400 13px var(--sans); color: var(--muted); }
 .c-miga a { color: var(--ink); font-weight: 700; text-decoration: none; }
-.c-miga a:hover { text-decoration: underline; text-decoration-color: var(--acc); }
+.c-miga a:hover { text-decoration: underline; text-decoration-color: var(--acc-texto); }
 .c-tag-lista { padding-top: 44px; }
 .c-otros-temas { padding: 64px 0 24px; }
 .c-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
@@ -429,18 +474,19 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-btn { display: inline-flex; align-items: center; font: 700 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--linea); color: var(--ink) !important; text-decoration: none; background: none; cursor: pointer; }
 .c-btn:hover { border-color: var(--acc); background: var(--acc); color: var(--acc-txt) !important; }
 .c-temas { display: flex; flex-wrap: wrap; gap: 10px 22px; }
-.c-temas a { font: 700 14px var(--sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
-.c-temas a:hover { color: var(--acc); }
+.c-temas a { font: 700 14px var(--sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 3px; }
+.c-temas a:hover { color: var(--acc-texto); }
 .c-tag-lista #load-more, .preview-section #load-more { display: block; margin: 44px auto 0; }
 @media (max-width: 767px) {
   .c-sec-cab-in { grid-template-columns: 1fr; gap: 14px; padding-top: 32px !important; padding-bottom: 28px !important; }
   .c-sec-destacada { padding-top: 28px !important; }
   .c-sec-destacada .c-lead { grid-template-columns: 1fr; gap: 18px; }
+  .c-sec-destacada .c-lead-img { aspect-ratio: auto; height: 150px; }
   .c-tag-cab-in { padding-top: 28px !important; padding-bottom: 20px !important; }
   .c-tag-lista { padding-top: 24px; }
 }
 /* Rutas y canon: etiquetas con el acento del tema (amarillo en oscuro, verde de texto en claro). */
-.ruta-number, .canon-tag { color: var(--acc) !important; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.ruta-number, .canon-tag { color: var(--acc-texto) !important; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
 
 /* ── Etapa 4: Suscribite ── */
 .sub-hero-eyebrow { background: none !important; border: 0 !important; padding: 0 !important; font: 700 12px var(--sans) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) !important; }
@@ -463,10 +509,10 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .tier-price-period, .plan-price-detail, .tier-fine { color: var(--muted) !important; font-style: normal !important; }
 .tier-includes { color: var(--ink) !important; }
 .tier-benefits li, .tier-benefits li strong { color: var(--ink) !important; }
-.tier-benefits li::before { color: var(--acc) !important; }
+.tier-benefits li::before { color: var(--acc-texto) !important; }
 .tier-benefit-featured { background: none !important; border: 0 !important; margin: 0 !important; padding: 0.55rem 0 0.55rem 1.75rem !important; }
 .tier-benefit-featured::before { left: 0 !important; }
-.tier-benefits a { color: var(--ink) !important; text-decoration: underline; text-decoration-color: var(--acc); -webkit-text-fill-color: currentColor; }
+.tier-benefits a { color: var(--ink) !important; text-decoration: underline; text-decoration-color: var(--acc-texto); -webkit-text-fill-color: currentColor; }
 .btn-gradient, .btn-solid { background: var(--acc) !important; color: var(--acc-txt) !important; border: 1.5px solid var(--acc) !important; border-radius: 999px !important; font: 700 13px var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; box-shadow: none !important; }
 .btn-gradient:hover, .btn-solid:hover { filter: brightness(1.08); }
 .btn-outline { background: none !important; color: var(--ink) !important; border: 1.5px solid var(--linea) !important; border-radius: 999px !important; font: 700 13px var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; }
@@ -487,7 +533,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-cuenta-cargando { text-align: center; padding: calc(var(--nav-h) + 4rem) 0 4rem; color: var(--muted); font: 700 16px var(--sans); }
 .c-cuenta-cab { padding-top: 56px !important; padding-bottom: 28px !important; }
 .c-cuenta-cab h1 { font: 900 clamp(40px, 5vw, 64px)/1.05 var(--sans); letter-spacing: -.02em; margin: 8px 0 10px; color: var(--ink); font-style: normal; }
-.c-cuenta-estado { display: inline-block; margin-top: 14px; color: var(--acc); font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.c-cuenta-estado { display: inline-block; margin-top: 14px; color: var(--acc-texto); font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; }
 .c-cuenta-grid { display: grid !important; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 36px !important; padding-bottom: 64px !important; }
 .c-col, #block-paid, #block-free { display: grid; gap: 24px; }
 #block-paid[style*="none"], #block-free[style*="none"] { display: none !important; }
@@ -496,25 +542,25 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-caja h2 { font: 900 26px/1.15 var(--sans); margin: 6px 0 12px; color: var(--ink); font-style: normal; }
 .c-acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 20px; }
 .c-nota { font-family: var(--serif); color: var(--suave); font-size: 15px; line-height: 1.55; margin: 14px 0 0; }
-.c-nota a, .c-login a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--acc); }
+.c-nota a, .c-login a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--acc-texto); }
 .c-beneficios { list-style: none; padding: 0; margin: 16px 0 6px; display: grid; gap: 8px; font-size: 16px; }
-.c-beneficios li::before { content: "✓"; font-weight: 900; margin-right: 10px; color: var(--acc); }
+.c-beneficios li::before { content: "✓"; font-weight: 900; margin-right: 10px; color: var(--acc-texto); }
 .c-caja .concilio-next { display: block; text-decoration: none; color: var(--ink); margin-top: 10px; }
 .c-caja .concilio-date { margin: 0; font: 700 15px/1.5 var(--sans); color: var(--suave); }
 .c-caja .concilio-live { display: block; font: 900 26px/1.2 var(--sans); color: var(--ink) !important; opacity: 1 !important; margin-bottom: 4px; }
 .c-caja .concilio-date, .c-caja .concilio-next { opacity: 1 !important; }
-.c-caja .concilio-next:hover .concilio-live { text-decoration: underline; text-decoration-color: var(--acc); }
+.c-caja .concilio-next:hover .concilio-live { text-decoration: underline; text-decoration-color: var(--acc-texto); }
 .c-caja .acct-field { padding: 14px 0; border-top: 1px solid var(--linea); margin: 0; }
 .c-caja .acct-field:first-of-type { border-top: 0; padding-top: 6px; }
 .acct-field-static { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
 .acct-field-label { color: var(--muted) !important; font: 700 11px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
 .acct-field-value { font: 700 16px var(--sans) !important; color: var(--ink) !important; grid-column: 1; }
-.acct-field-edit { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 700 13px var(--sans) !important; color: var(--acc) !important; background: none !important; border: 0 !important; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.acct-field-edit { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 700 13px var(--sans) !important; color: var(--acc-texto) !important; background: none !important; border: 0 !important; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .acct-field-form input, .c-login input { width: 100%; font: 700 16px var(--sans); background: var(--bg); color: var(--ink); border: 1.5px solid var(--linea); border-radius: 12px; padding: 12px 14px; margin: 8px 0 10px; box-sizing: border-box; }
 .acct-field-form input:focus, .c-login input:focus { outline: none; border-color: var(--acc); }
 .acct-field-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .acct-field-hint { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
-.acct-field-msg.ok, .login-msg.ok { color: var(--acc); }
+.acct-field-msg.ok, .login-msg.ok { color: var(--acc-texto); }
 .c-switch { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--linea); cursor: pointer; font: 700 15px var(--sans); }
 .c-switch:first-child { border-top: 0; }
 #newsletter-list { margin-top: 8px; }
@@ -528,7 +574,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-caja .c-fino + .c-acceso { border-top: 0; padding-top: 10px; }
 .c-acceso b { display: block; font-weight: 900; font-size: 15px; }
 .c-acceso small { color: var(--muted); font-size: 13px; }
-.c-acceso:hover b { text-decoration: underline; text-decoration-color: var(--acc); }
+.c-acceso:hover b { text-decoration: underline; text-decoration-color: var(--acc-texto); }
 .c-acceso[hidden] { display: none; }
 .c-salir { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .c-login { max-width: 480px; margin: 0 auto; padding: calc(var(--nav-h) + 72px) 18px 80px; text-align: center; color: var(--ink); }
@@ -536,6 +582,28 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-login input { background: var(--bg2); margin: 22px 0 12px; }
 .c-login .c-btn { width: 100%; justify-content: center; padding: 14px 18px; }
 .login-msg { margin-top: 12px; font: 700 14px var(--sans); }
+
+/* ── Acceso: login y registro propios (acceso.js), en Mi cuenta y en el modal ── */
+.acc-form, .acc-codigo { text-align: left; }
+.acc-form[hidden], .acc-codigo[hidden], .acc-chico[hidden] { display: none; }
+.acc label { display: block; margin: 16px 0 0; font: 700 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.acc input:not(.acc-hp) { width: 100%; box-sizing: border-box; margin: 6px 0 0; padding: 12px 14px; font: 700 16px var(--sans); background: var(--bg2); color: var(--ink); border: 1.5px solid var(--linea); border-radius: 12px; }
+.acc input:not(.acc-hp):focus { outline: none; border-color: var(--acc); }
+.acc .c-btn { width: 100%; justify-content: center; padding: 14px 18px; margin-top: 16px; }
+.acc .c-btn:disabled { opacity: .6; cursor: default; }
+.acc-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.acc-intro { margin: 0; font-size: 16px; line-height: 1.5; color: var(--suave); }
+.acc-intro.ok { color: var(--ink); font-weight: 700; }
+.acc-codigo p:first-child { margin: 18px 0 0; font-size: 14px; line-height: 1.45; color: var(--suave); }
+.acc-msg { margin: 12px 0 0; font: 700 14px var(--sans); color: var(--ink); }
+.acc-msg:empty { display: none; }
+.acc-msg.ok { color: var(--acc-texto); }
+.acc-chico { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.acc-chico a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--acc-texto); }
+.acc-modal { margin: auto; width: min(440px, calc(100vw - 32px)); box-sizing: border-box; padding: 34px 28px 26px; border: 1px solid var(--linea); border-radius: 12px; background: var(--bg); color: var(--ink); }
+.acc-modal::backdrop { background: rgba(0, 0, 0, .75); }
+.acc-modal h2 { margin: 0 0 10px; font: 900 28px/1.1 var(--sans); color: var(--ink); }
+.acc-cerrar { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; background: none; border: 0; color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer; }
 @media (max-width: 900px) { .c-cuenta-grid { grid-template-columns: 1fr; } }
 @media (max-width: 767px) { .c-caja { padding: 22px 18px; } .c-cuenta-cab { padding-top: 32px !important; } }
 /* Restos de suscribite.css en Mi cuenta */
@@ -561,7 +629,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-paso3 p { margin: 0; font: 15px/1.5 var(--serif); color: var(--suave); }
 @media (max-width: 767px) { .c-gracias { padding-top: calc(var(--nav-h) + 32px); } .c-pasos3 { grid-template-columns: 1fr; } }
 /* Links dentro de la tesis de una cabecera (Colaborá tenía uno azul de navegador). */
-.c-sec-cab .c-dek a { color: var(--ink) !important; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; -webkit-text-fill-color: currentColor; }
+.c-sec-cab .c-dek a { color: var(--ink) !important; text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 3px; -webkit-text-fill-color: currentColor; }
 /* Colaborá: categorías y badge con el acento del tema */
 .pitch-category-card { border-radius: 16px !important; background: var(--bg2) !important; border: 1.5px solid var(--linea) !important; }
 .pitch-category-card.is-active { border-color: var(--acc) !important; box-shadow: inset 0 -3px 0 var(--acc) !important; background: var(--bg2) !important; }
@@ -577,15 +645,15 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-sec-cab + .preview-section { padding-top: 0 !important; }
 /* Qué es 421 / What is 421: antetítulo como en el resto del sitio */
 .qe421-kicker { font: 700 12px var(--sans) !important; font-style: normal !important; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) !important; -webkit-text-fill-color: currentColor; background: none !important; }
-.qe421-grad { color: var(--acc) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
-.qe421-attribution, .qe421-attribution * { color: var(--acc) !important; -webkit-text-fill-color: currentColor !important; }
+.qe421-grad { color: var(--acc-texto) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+.qe421-attribution, .qe421-attribution * { color: var(--acc-texto) !important; -webkit-text-fill-color: currentColor !important; }
 
 /* ── Tipografías: símbolos sin fuente del sistema ──
    Nunito no tiene ✓ ▶ ▾: el navegador los dibujaba con otra fuente (DejaVu/emoji) y se notaba.
    El tilde es un SVG enmascarado que toma el color del texto; el ▶ de las etiquetas se saca. */
 :root { --ico-tilde: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .plan-benefits li::before, .tier-benefits li::before, .c-beneficios li::before {
-  content: "" !important; display: inline-block; width: .95em; height: .95em; background: var(--acc) !important; color: var(--acc);
+  content: "" !important; display: inline-block; width: .95em; height: .95em; background: var(--acc) !important; color: var(--acc-texto);
   -webkit-mask: var(--ico-tilde) center / contain no-repeat; mask: var(--ico-tilde) center / contain no-repeat;
 }
 .tier-benefits li::before { top: .8rem !important; }
@@ -627,8 +695,8 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .basico-ruta h2 { font: 900 28px/1.15 var(--sans); margin: 0 0 8px; color: var(--ink); }
 .basico-ruta p { color: var(--suave); margin: 0 0 14px; max-width: 70ch; }
 .basico ol { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
-.basico li::marker { color: var(--acc); font-weight: 700; }
-.basico a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.basico li::marker { color: var(--acc-texto); font-weight: 700; }
+.basico a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 3px; }
 .basico-canon { padding: 36px 0 !important; gap: 14px !important; }
 .basico-canon span { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }
 
@@ -666,8 +734,8 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .home-ruta-section .home-ruta-header::after, .home-ruta-section .home-ruta-header::before { content: none !important; display: none !important; }
 .home-ruta-section .home-ruta-header { border-bottom: 0 !important; }
 .home-ruta-section .section-title-link { border-bottom: 0 !important; color: inherit; text-decoration: none; }
-.home-ruta-section .section-title-link:hover { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 4px; }
-.home-ruta-section .home-ruta-cta a { color: var(--acc) !important; border: 1.5px solid var(--acc) !important; background: none !important; -webkit-text-fill-color: currentColor; }
+.home-ruta-section .section-title-link:hover { text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 4px; }
+.home-ruta-section .home-ruta-cta a { color: var(--acc-texto) !important; border: 1.5px solid var(--acc) !important; background: none !important; -webkit-text-fill-color: currentColor; }
 .home-ruta-section .home-ruta-cta a:hover { background: var(--acc) !important; color: var(--acc-txt) !important; }
 
 /* ── Contenedor: margen lateral siempre (entre 768 y 1220 px de pantalla el contenido tocaba los bordes) ── */
@@ -686,16 +754,8 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 
 /* ── Menú de cuenta (ícono de la barra) ── */
 .panel-cuenta-c { position: fixed; z-index: 1001; width: 300px; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 18px; background: #1f1f1f; border: 1px solid #333; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); color: #eae6e1; font-family: var(--sans); --acc: #fcd221; --acc-txt: #1a1a1a; }
-.panel-cuenta-c .pc-tit { display: block; font: 900 17px var(--sans); }
 .panel-cuenta-c p { margin: 6px 0 12px; font-size: 14px; line-height: 1.45; color: #bdb6aa; }
-.panel-cuenta-c input { width: 100%; box-sizing: border-box; font: 700 15px var(--sans); background: #111; color: #eae6e1; border: 1.5px solid #3a3a3a; border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; }
-.panel-cuenta-c input:focus { outline: none; border-color: #fcd221; }
 .panel-cuenta-c .c-btn { width: 100%; justify-content: center; color: #1a1a1a !important; }
-.panel-cuenta-c .pc-msg { margin: 10px 0 0; font-size: 13px; }
-.panel-cuenta-c .pc-msg:empty { display: none; }
-.panel-cuenta-c .pc-msg.ok { color: #fcd221; }
-.panel-cuenta-c .pc-chico { margin: 14px 0 0; font-size: 13px; }
-.panel-cuenta-c .pc-chico a { color: #fcd221; font-weight: 700; }
 .panel-cuenta-c .pc-quien { display: flex; gap: 12px; align-items: center; padding: 0 0 14px; border-bottom: 1px solid #333; margin-bottom: 10px; }
 .panel-cuenta-c .pc-inicial { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fcd221; color: #1a1a1a; font: 900 17px var(--sans); }
 .panel-cuenta-c .pc-quien b { display: block; font-size: 15px; }
@@ -717,10 +777,10 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .rev-meta a, .rev-item a:not(.revista-btn-download):not(.revista-btn-epub) { color: var(--ink); }
 .revista-credit-rol { color: var(--muted); }
 .rev-dek { margin: 16px 0 18px !important; max-width: 60ch; font-size: 17px !important; }
-.rev-candado { display: inline-flex; align-items: center; gap: 6px; font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--acc); margin-bottom: 12px; }
+.rev-candado { display: inline-flex; align-items: center; gap: 6px; font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--acc-texto); margin-bottom: 12px; }
 .rev-candado svg, .rev-acciones svg, .rev-dls svg { width: 14px; height: 14px; }
 .rev-acciones { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 12px; }
-.rev-acciones a { display: inline-flex; align-items: center; gap: 8px; font: 700 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 12px 20px; border-radius: 999px; border: 1.5px solid var(--acc); color: var(--acc) !important; text-decoration: none; background: none; }
+.rev-acciones a { display: inline-flex; align-items: center; gap: 8px; font: 700 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 12px 20px; border-radius: 999px; border: 1.5px solid var(--acc); color: var(--acc-texto) !important; text-decoration: none; background: none; }
 .rev-acciones a:first-child { background: var(--acc); color: var(--acc-txt) !important; }
 .rev-acciones a:hover { filter: brightness(1.08); }
 .rev-nota { font: 400 13px var(--sans); color: var(--muted); margin: 0; }
@@ -733,7 +793,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .rev-item b { font: 900 15px/1.25 var(--sans); }
 .rev-item-fecha { font: 400 13px var(--sans); color: var(--muted); }
 .rev-dls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-.rev-dls a { display: inline-flex; align-items: center; gap: 4px; font: 700 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 5px 9px; border: 1.5px solid var(--acc); color: var(--acc) !important; border-radius: 999px; }
+.rev-dls a { display: inline-flex; align-items: center; gap: 4px; font: 700 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 5px 9px; border: 1.5px solid var(--acc); color: var(--acc-texto) !important; border-radius: 999px; }
 .rev-dls a:hover { background: var(--acc); color: var(--acc-txt) !important; }
 .rev-dls a.revista-btn-locked, .rev-dls a.revista-btn-epub-locked { border-color: var(--linea); color: var(--muted) !important; }
 @media (max-width: 1023px) { .rev-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -745,9 +805,9 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 }
 /* Revista: pisar los estilos de los botones viejos (.revista-btn-*) dentro de la cabecera y la grilla. */
 .rev-hero .rev-acciones a, .rev-dls a { width: auto !important; margin: 0 !important; box-shadow: none !important; -webkit-text-fill-color: currentColor; white-space: nowrap; }
-.rev-hero .rev-acciones a { background: none !important; color: var(--acc) !important; border: 1.5px solid var(--acc) !important; font: 700 13px var(--sans) !important; padding: 12px 20px !important; border-radius: 999px !important; }
+.rev-hero .rev-acciones a { background: none !important; color: var(--acc-texto) !important; border: 1.5px solid var(--acc) !important; font: 700 13px var(--sans) !important; padding: 12px 20px !important; border-radius: 999px !important; }
 .rev-hero .rev-acciones a:first-child { background: var(--acc) !important; color: var(--acc-txt) !important; }
-.rev-dls a { font: 700 11px var(--sans) !important; padding: 5px 10px !important; border-radius: 999px !important; background: none !important; border: 1.5px solid var(--acc) !important; color: var(--acc) !important; }
+.rev-dls a { font: 700 11px var(--sans) !important; padding: 5px 10px !important; border-radius: 999px !important; background: none !important; border: 1.5px solid var(--acc) !important; color: var(--acc-texto) !important; }
 .rev-dls a:hover { background: var(--acc) !important; color: var(--acc-txt) !important; }
 .rev-dls a.revista-btn-locked, .rev-dls a.revista-btn-epub-locked { border-color: var(--linea) !important; color: var(--muted) !important; }
 .rev-item figcaption, .rev-item { text-align: left !important; }
@@ -761,8 +821,19 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .vr-notas { padding-top: 8px; padding-bottom: 80px; }
 .vr-notas-cab { border-top: 1px solid var(--linea); padding-top: 32px; }
 .vr-vol { padding: 20px 0 28px; scroll-margin-top: calc(var(--nav-h, 96px) + 16px); }
+/* Rutas: al entrar con #ruta-ID (franja de las homes, redirects del Canon) la barra fija no tapa el título. */
+.ruta-section, .basico-ruta { scroll-margin-top: calc(var(--nav-h, 96px) + 16px); }
+.ruta-posts-count:empty { display: none; }
+/* Títulos de las rutas resaltados como con marcador (los de las secciones, .c-sec-cab .marca, van sin resaltar desde el 2026-10-16):
+   amarillo con texto negro en oscuro, verde con crema en claro (--acc / --acc-txt). En línea +
+   box-decoration-break para que el fondo acompañe cada renglón. */
+.ruta-nombre .ruta-marca { display: inline; padding: .04em .28em; background: var(--acc) !important; color: var(--acc-txt) !important;
+  -webkit-text-fill-color: var(--acc-txt); -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 3px; }
+.ruta-nombre a.ruta-marca { background-size: auto !important; text-decoration: none; }
+.ruta-nombre a.ruta-marca:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.basico-ruta h2 { width: fit-content; padding: .04em .28em; background: var(--acc); color: var(--acc-txt); border-radius: 3px; }
 .vr-vol h3 { font: 900 18px var(--sans); color: var(--ink); margin: 0; font-style: normal; }
-.vr-cuenta { font: 700 13px var(--sans); color: var(--acc) !important; text-decoration: underline; text-underline-offset: 3px; }
+.vr-cuenta { font: 700 13px var(--sans); color: var(--acc-texto) !important; text-decoration: underline; text-underline-offset: 3px; }
 .vr-grilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
 .vr-cuerpo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; padding-top: 32px; padding-bottom: 48px; }
 .vr-bloque { padding: 32px 0; border-top: 1px solid var(--linea); color: var(--ink); }
@@ -775,15 +846,15 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .vr-equipo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
 .vr-equipo li { display: grid; gap: 2px; }
 .vr-equipo a { font: 700 16px var(--sans); color: var(--ink); text-decoration: none; }
-.vr-equipo a:hover { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.vr-equipo a:hover { text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 3px; }
 .vr-equipo span { font: 400 13px var(--sans); color: var(--muted); }
 .vr-medios { list-style: none; margin: 0; padding: 0; }
 .vr-medios li + li { border-top: 1px solid var(--linea); }
 .vr-medios a { display: grid; gap: 4px; padding: 14px 0; color: var(--ink); text-decoration: none; }
 .vr-medios b { font: 700 16px/1.35 var(--sans); }
-.vr-medios a:hover b { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.vr-medios a:hover b { text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 3px; }
 /* Visor del PDF (sólo escritorio; ver assets/js/velociraptors.js). */
-.vr-visor { width: min(1100px, 94vw); height: 92vh; padding: 0; border: 1px solid var(--linea); border-radius: 12px; background: var(--bg); color: var(--ink); overflow: hidden; }
+.vr-visor { margin: auto; width: min(1100px, 94vw); height: 92vh; padding: 0; border: 1px solid var(--linea); border-radius: 12px; background: var(--bg); color: var(--ink); overflow: hidden; }
 .vr-visor[open] { display: flex; flex-direction: column; }
 .vr-visor::backdrop { background: rgba(0, 0, 0, .75); }
 .vr-visor-barra { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--linea); }
@@ -825,9 +896,10 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
   .rich-text .kg-width-wide { margin-left: 0 !important; margin-right: 0 !important; }
 }
 .rich-text .kg-gallery-card { left: auto !important; transform: none !important; width: auto !important; max-width: none !important; position: static !important; }
-/* Barra: el hover pintaba el link de amarillo (verde en claro) con el texto blanco encima, ilegible.
-   Ahora es igual que el link activo: fondo apenas más claro y el texto en blanco. La barra es negra en los dos temas. */
-.nav-link:hover, body.light-mode .nav-link:hover, .nav-dropdown-btn:hover { background: rgba(234, 230, 225, .08) !important; color: #fff !important; }
+/* Barra: hover como en el sitio actual (decisión del usuario, 2026-10-15): fondo amarillo y texto negro.
+   Amarillo también en claro porque la barra es negra en los dos temas. (Antes del arreglo el texto quedaba
+   blanco sobre el amarillo, ilegible; por eso se había pasado a un fondo apenas más claro.) */
+.nav-link:hover, body.light-mode .nav-link:hover, .nav-dropdown-btn:hover { background: var(--amarillo-fijo) !important; color: var(--negro) !important; -webkit-text-fill-color: var(--negro); }
 .nav-dropdown-menu a:hover, body.light-mode .nav-dropdown-menu a:hover { background: #2b2b2b !important; color: #fff !important; }
 .sub-popup-btn-secondary { display: inline-flex !important; align-items: center; justify-content: center; margin-top: 10px; background: none !important; color: var(--ink) !important; border: 1.5px solid var(--linea) !important; border-radius: 999px !important; font: 700 13px var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; padding: 12px 20px !important; text-decoration: none !important; width: 100%; box-sizing: border-box; }
 .sub-popup-btn-secondary:hover { border-color: var(--acc) !important; }

@@ -46,8 +46,16 @@ document.addEventListener("DOMContentLoaded", function() {
         }
         return false;
     }
+    // Llamados en secuencia (2026-10-16): el pill espera a que se cierren la barra de publicidad
+    // (promo-strip.hbs) y el cartel de suscripción (subscribe-popup.hbs), y recién sale cuando el
+    // lector vuelve a bajar desde donde estaba al cerrarlos.
+    var stickyBase = 0;
+    function bloqueado() { return window.pz421Pendiente || window.subPopupPendiente || window.subPopupActivo; }
+    document.addEventListener("pz421-cerrada", function () { stickyBase = window.scrollY; });
+    document.addEventListener("sub-popup-cerrado", function () { stickyBase = window.scrollY; });
     function showStickyOnce() {
         if (!mobileSubButton || stickyState !== "idle") return;
+        if (bloqueado() || window.scrollY < stickyBase + STICKY_SHOW_AT) return;
         if (hayOtroSuscribite()) return;
         stickyState = "shown";
         mobileSubButton.classList.remove("nav-hidden");
@@ -80,7 +88,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         // --- sticky pill: aparece una sola vez al pasar el umbral ---
-        if (currentScrollY > STICKY_SHOW_AT) showStickyOnce();
+        if (scrollingDown && currentScrollY > STICKY_SHOW_AT) showStickyOnce();
 
         lastScrollY = currentScrollY;
     }

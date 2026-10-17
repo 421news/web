@@ -1,16 +1,16 @@
 {{!-- Tarjeta única del rediseño C: foto 3:2 sin borde, sección, título en Lora, autor · minutos.
-     Canon y rutas se marcan con una chapa sobre la foto (antes: tarjeta "foil" con título encima
+     Las rutas se marcan con una chapa sobre la foto (antes: tarjeta "foil" con título encima
      y textura). Misma estructura que arma assets/js/render-card.js para las tarjetas por JS. --}}
 <div class="w-dyn-item" data-post-id="{{id}}" data-lang="{{> "idioma-post"}}">
   <a href="{{url}}" class="pc pc__link">
     <div class="pc__cover">
       <img
         src="{{img_url feature_image size="m" format="webp"}}"
-        srcset="{{img_url feature_image size="s" format="webp"}} 300w, {{img_url feature_image size="m" format="webp"}} 600w"
-        sizes="(max-width: 768px) 50vw, 300px"
+        srcset="{{img_url feature_image size="s" format="webp"}} 300w, {{img_url feature_image size="m" format="webp"}} 600w, {{img_url feature_image size="l" format="webp"}} 1000w"
+        sizes="(max-width: 767px) 96px, 400px"
         alt="" class="pc__img" loading="lazy" width="600" height="400"
       />
-      {{#has tag="#canon"}}<span class="pc__badge" data-href="/{{> "idioma-post"}}/canon/">Canon</span>{{else}}{{#has tag="#ruta-argentina-como-laboratorio, #ruta-autonomia-en-accion, #ruta-canon-del-entretenimiento, #ruta-cultura-pop-como-teoria, #ruta-filosofia-para-la-vida-real, #ruta-hazlo-tu-mismo, #ruta-inteligencia-artificial, #ruta-internet-no-murio"}}<span class="pc__badge" data-href="{{#has tag="#en"}}/en/routes/{{else}}/{{> "idioma-post"}}/rutas/{{/has}}">{{#has tag="#en"}}Route{{else}}Ruta{{/has}}</span>{{/has}}{{/has}}
+      {{#has tag="#ruta-argentina-como-laboratorio, #ruta-autonomia-en-accion, #ruta-canon-del-entretenimiento, #ruta-cultura-pop-como-teoria, #ruta-filosofia-para-la-vida-real, #ruta-hazlo-tu-mismo, #ruta-inteligencia-artificial, #ruta-internet-no-murio"}}<span class="pc__badge" data-href="{{#has tag="#en"}}/en/routes/{{else}}/{{> "idioma-post"}}/rutas/{{/has}}">{{#has tag="#en"}}Route{{else}}Ruta{{/has}}</span>{{/has}}
     </div>
     <div class="pc__body">
       {{#if primary_tag}}

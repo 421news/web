@@ -1,22 +1,20 @@
-{{!-- params: tagSlug, languageFilter, eyebrow, postsLabel
+{{!-- params: tagSlug, languageFilter
      opcional: sinDestacados=true -> solo la cabecera, sin la destacada.
-     opcional: postsLabelSingular -> etiqueta cuando el tag tiene una sola nota.
      opcional: titulo -> pisa el nombre del tag en el h1 (el nombre del tag es el que
      se ve en el chip de cada tarjeta, y ahi conviene el singular: "Reseña").
 
-     Rediseño C: cabecera de sección (nombre, cantidad de notas y descripción del tag)
+     Rediseño C: cabecera de sección (nombre resaltado con .marca y descripción del tag; sin "Sección" ni
+     cantidad de notas desde el 2026-10-15, decisión del usuario)
      y una sola destacada, la más nueva, con el mismo filtro que el listado de abajo.
      El listado la saltea con conDestacada=true, así no aparece dos veces. --}}
 <section class="c-sec-cab">
   <div class="global-container c-sec-cab-in">
     <div>
-      <span class="c-fino">{{eyebrow}}</span>
       {{#if titulo}}
-        <h1>{{titulo}}</h1>
+        <h1><span class="marca">{{titulo}}</span></h1>
       {{else}}
-        {{#get "tags" filter="slug:{{tagSlug}}" limit="1" as |tagInfo|}}{{#foreach tagInfo}}<h1>{{name}}</h1>{{/foreach}}{{/get}}
+        {{#get "tags" filter="slug:{{tagSlug}}" limit="1" as |tagInfo|}}{{#foreach tagInfo}}<h1><span class="marca">{{name}}</span></h1>{{/foreach}}{{/get}}
       {{/if}}
-      <span class="c-meta">{{#get "tags" filter="slug:{{tagSlug}}" include="count.posts" limit="1" as |tc|}}{{#foreach tc}}{{count.posts}} {{#match count.posts 1}}{{#if ../../postsLabelSingular}}{{../../postsLabelSingular}}{{else}}{{../../postsLabel}}{{/if}}{{else}}{{../../postsLabel}}{{/match}}{{/foreach}}{{/get}}</span>
     </div>
     {{#get "tags" filter="slug:{{tagSlug}}" limit="1" as |tagDesc|}}{{#foreach tagDesc}}{{#if description}}<p class="c-dek">{{description}}</p>{{/if}}{{/foreach}}{{/get}}
   </div>

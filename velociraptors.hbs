@@ -135,17 +135,10 @@
       {{/if}}
     {{/get}}
 
-    <dialog class="vr-visor" id="vr-visor" aria-labelledby="vr-visor-titulo">
-      <div class="vr-visor-barra">
-        <span id="vr-visor-titulo"></span>
-        <a id="vr-visor-abrir" href="#" target="_blank" rel="noopener" class="c-btn">Abrir en otra pestaña</a>
-        <button type="button" class="c-btn" id="vr-visor-cerrar">Cerrar</button>
-      </div>
-      <iframe id="vr-visor-pdf" title="Revista Velociraptors en PDF"></iframe>
-    </dialog>
+    {{> "visor-pdf"}}
   </main>
 
   {{> "site-footer"}}
 </div>
 
-<script src="{{asset "js/velociraptors.js"}}" defer></script>
+<script src="{{asset "js/visor-pdf.js"}}" defer></script>

@@ -15,6 +15,8 @@
   {{!-- Rediseño C: la cabecera es el último número, destacado (la arma revista.js). --}}
   <h1 class="sr-only">Revista 421</h1>
 
+  {{> "visor-pdf"}}
+
   <div class="revista-page">
     <div class="global-container">
 
@@ -28,4 +30,5 @@
   {{> "site-footer"}}
 </div>
 
+<script src="{{asset "js/visor-pdf.js"}}" defer></script>
 <script src="{{asset "js/revista.js"}}" defer></script>

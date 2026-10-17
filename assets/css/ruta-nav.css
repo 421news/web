@@ -1,6 +1,7 @@
 /* Navegación de rutas dentro de una nota (rediseño C). La carga ruta-nav.js, sólo en notas
-   que pertenecen a una ruta. Cinta y tarjeta usan --rutas-bg y --acc (amarillo en oscuro,
-   verde de texto en claro); la barra fija y el panel son siempre oscuros, con amarillo fijo. */
+   que pertenecen a una ruta. Cinta y tarjeta usan --rutas-bg (verde oscuro de la marca en los dos temas;
+   c-base.css redefine ahí los tokens: texto crema, acento amarillo); la barra fija y el panel son siempre
+   oscuros, con amarillo fijo. */
 :root { --r421-linea: #3a3a3a; }
 body.light-mode { --r421-linea: #c9c1b6; }
 
@@ -24,14 +25,14 @@ body.light-mode { --r421-linea: #c9c1b6; }
 .r421-cinta-in { max-width: 1384px; box-sizing: border-box; margin: 0 auto; display: flex; align-items: center; gap: 28px; min-height: 68px; flex-wrap: wrap; padding: 12px 32px; }
 .r421-nombre { display: flex; flex-direction: column; gap: 2px; }
 .r421-nombre a { font-weight: 900; font-size: 1.1rem; color: inherit; text-decoration: none; }
-.r421-nombre a:hover { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.r421-nombre a:hover { text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 3px; }
 .r421-avance { display: flex; align-items: center; gap: 12px; }
 .r421-pos { font-size: .82rem; color: var(--suave, #8f887c); white-space: nowrap; }
 .r421-acciones { margin-left: auto; display: flex; align-items: center; gap: 16px; }
 .r421-sig { font-size: .88rem; color: inherit; text-decoration: none; max-width: 52ch; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* `b` como inline-block no dejaría cortar con puntos suspensivos */
 .r421-sig b { display: inline; }
-.r421-sig b { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.r421-sig b { text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 3px; }
 
 /* --- barra fija: aparece cuando la cinta sale de pantalla --- */
 .r421-fija { position: fixed; left: 0; right: 0; z-index: 40; background: #161616; border-top: 1px solid #262626; border-bottom: 1px solid #262626; color: #eae6e1; --acc: #fcd221; --acc-txt: #1a1a1a; --r421-linea: #3a3a3a; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility .2s, top .2s; }
@@ -103,7 +104,7 @@ a.r421-paso:not(.leido):hover::before { background: color-mix(in srgb, var(--acc
 .r421-next-x { display: block; font: .95rem/1.5 var(--serif); color: var(--suave, #a39c90); margin: 0 0 10px; }
 .r421-next-a { display: block; font-size: .8rem; color: var(--suave, #8f887c); margin-bottom: 14px; }
 .r421-fpie { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-.r421-todo { font: 700 .9rem 'Nunito Sans', sans-serif; color: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.r421-todo { font: 700 .9rem 'Nunito Sans', sans-serif; color: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 3px; }
 
 .r421-cinta :focus-visible, .r421-fija :focus-visible, .r421-panel :focus-visible, .r421-fin :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
 

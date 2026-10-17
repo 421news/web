@@ -8,8 +8,7 @@
     <section class="c-sec-cab section-hero-block">
       <div class="global-container c-sec-cab-in">
         <div>
-          <span class="c-fino" id="tag-intl-eyebrow">Section</span>
-          <h1 id="tag-intl-titulo">{{name}}</h1>
+          <h1><span class="marca" id="tag-intl-titulo">{{name}}</span></h1>
         </div>
         {{#if description}}<p class="c-dek" id="tag-intl-dek">{{description}}</p>{{/if}}
       </div>
@@ -44,10 +43,6 @@
   var tagSlug = m[2];
   var langTag = 'hash-' + lang;
 
-  // i18n eyebrow
-  var eyebrows = { en: 'Section', pt: 'Seção', fr: 'Section', zh: '栏目', ja: 'セクション', ko: '섹션', tr: 'Bölüm' };
-  var eyeEl = document.getElementById('tag-intl-eyebrow');
-  if (eyeEl && eyebrows[lang]) eyeEl.textContent = eyebrows[lang];
   // Los tags en Ghost se llaman en minúscula e inglés (culture, tech): el título va en el idioma de la página.
   var titulos = {
     pt: { culture: 'Cultura', tech: 'Tecnologia', games: 'Jogos', 'real-life': 'Vida real' },

@@ -23,7 +23,7 @@
   var LANG = window.location.pathname.indexOf('/en/') === 0 ? 'en' : 'es';
   var T = {
     es: {
-      badgeAdelanto: 'Adelanto suscriptores', descargar: 'Descargar PDF',
+      badgeAdelanto: 'Adelanto suscriptores', descargar: 'Descargar PDF', leer: 'Leer',
       suscribite: 'Suscribite para leerlo ya', registrate: 'Registrate para descargar',
       verTapa: 'Ver tapa', preparando: 'Preparando...', falloDescarga: 'No se pudo, reintentá',
       epub: 'Bajar EPUB', epubLocked: 'EPUB para suscriptores',
@@ -34,7 +34,7 @@
       epubTodos: 'Con la suscripción también descargás todos los números en EPUB, para leer en e-readers.'
     },
     en: {
-      badgeAdelanto: 'Subscriber early access', descargar: 'Download PDF',
+      badgeAdelanto: 'Subscriber early access', descargar: 'Download PDF', leer: 'Read',
       suscribite: 'Subscribe to read it now', registrate: 'Sign up to download',
       verTapa: 'View cover', preparando: 'Preparing...', falloDescarga: 'Failed, try again',
       epub: 'Download EPUB', epubLocked: 'EPUB for subscribers',
@@ -223,7 +223,30 @@
         ? '<a href="#" class="revista-btn-epub" data-epub="' + issue.numero + '" title="' + T.epub + '">' + svgDownload + ' ' + L(T.epub, 'EPUB') + '</a>'
         : '<a href="' + T.subscribeUrl + '" class="revista-btn-epub revista-btn-epub-locked" data-locked="' + issue.numero + '" title="' + T.epubLocked + '">' + svgLock + ' ' + L(T.epubLocked, 'EPUB') + '</a>';
     }
-    return { esGateado: esGateado, pdf: downloadBtn, epub: epubBtn };
+    // Leer: abre el PDF en el visor (partials/visor-pdf.hbs) con las mismas reglas que la
+    // descarga. La tapa hace lo mismo que Leer; si no se puede leer, lleva a registrarse
+    // o a suscribirse, igual que el botón bloqueado.
+    var nombre = T.nombre + ' #' + issue.numero;
+    var leerBtn = '';
+    var tapa = '';     // atributos del link de la tapa
+    var tapaCls = '';  // su clase, aparte: la grilla le suma rev-item-img
+    if (esGateado && isPaid) {
+      leerBtn = '<a href="#" class="revista-btn-leer" data-leer-gated="' + issue.numero + '" data-titulo="' + nombre + '">' + T.leer + '</a>';
+      tapa = 'href="#" data-leer-gated="' + issue.numero + '" data-titulo="' + nombre + '"';
+    } else if (esGateado) {
+      tapa = 'href="' + T.subscribeUrl + '" data-locked="' + issue.numero + '"';
+      tapaCls = 'revista-btn-locked';
+    } else if (issue.pdf && isMember) {
+      leerBtn = '<a href="' + issue.pdf + '" target="_blank" rel="noopener" class="revista-btn-leer vr-leer" data-leer="' + issue.numero + '" data-titulo="' + nombre + '">' + T.leer + '</a>';
+      tapaCls = 'vr-leer';
+      tapa = 'href="' + issue.pdf + '" target="_blank" rel="noopener" data-leer="' + issue.numero + '" data-titulo="' + nombre + '"';
+    } else if (issue.pdf) {
+      tapa = 'href="#" data-signup="1"';
+      tapaCls = 'revista-btn-locked';
+    } else {
+      tapa = 'href="' + issue.cover + '" target="_blank" rel="noopener"';
+    }
+    return { esGateado: esGateado, leer: leerBtn, tapa: tapa, tapaCls: tapaCls, pdf: downloadBtn, epub: epubBtn };
   }
   function creditos(issue) {
     return issue.creditos.map(function (c) {
@@ -236,14 +259,14 @@
   function renderHero(issue, total) {
     var b = botones(issue);
     return '<section class="rev-hero' + (b.esGateado ? ' rev-hero-gated' : '') + '">' +
-      '<figure class="rev-tapa"><a href="' + issue.cover + '" target="_blank" rel="noopener"><img src="' + issue.cover + '" alt="' + T.nombre + ' #' + issue.numero + '"></a></figure>' +
+      '<figure class="rev-tapa"><a class="' + b.tapaCls + '" ' + b.tapa + '><img src="' + issue.cover + '" alt="' + T.nombre + ' #' + issue.numero + '"></a></figure>' +
       '<div class="rev-txt">' +
         '<span class="c-fino">' + T.etiqueta + '</span>' +
         '<h2 class="rev-titulo">#' + issue.numero + ' · ' + traducirTitulo(issue.numero, issue.titulo) + '</h2>' +
         '<p class="rev-meta">' + traducirFecha(issue.fecha) + (issue.creditos.length ? ' · ' + creditos(issue) : '') + '</p>' +
         '<p class="c-dek rev-dek">' + T.dek + '</p>' +
         (b.esGateado && !isPaid ? '<span class="rev-candado">' + svgLock + ' ' + T.nuevo + '</span>' : '') +
-        '<div class="rev-acciones">' + b.pdf + b.epub + '</div>' +
+        '<div class="rev-acciones">' + b.leer + b.pdf + b.epub + '</div>' +
         (epubNums.length ? '<p class="rev-nota">' + T.epubTodos + '</p>' : '') +
       '</div>' +
     '</section>';
@@ -252,18 +275,17 @@
   function renderTapa(issue) {
     var b = botones(issue, true);
     return '<figure class="rev-item">' +
-      '<a href="' + issue.cover + '" target="_blank" rel="noopener" class="rev-item-img"><img src="' + issue.cover + '" alt="' + T.nombre + ' #' + issue.numero + '" loading="lazy"></a>' +
+      '<a class="rev-item-img ' + b.tapaCls + '" ' + b.tapa + '><img src="' + issue.cover + '" alt="' + T.nombre + ' #' + issue.numero + '" loading="lazy"></a>' +
       '<figcaption><b>#' + issue.numero + ' · ' + traducirTitulo(issue.numero, issue.titulo) + '</b>' +
         '<span class="rev-item-fecha">' + traducirFecha(issue.fecha) + '</span>' +
-        '<span class="rev-dls">' + b.pdf + b.epub + '</span>' +
+        '<span class="rev-dls">' + b.leer + b.pdf + b.epub + '</span>' +
       '</figcaption>' +
     '</figure>';
   }
 
-  function descargarProtegido(ruta, numero, btn, ext, evento) {
-    var original = btn.innerHTML;
-    btn.innerHTML = svgDownload + ' ' + T.preparando;
-    fetch('/members/api/session', { credentials: 'same-origin' })
+  // Archivo protegido (PDF gateado o EPUB): lo sirve el server con el JWT del member.
+  function pedirProtegido(ruta, numero) {
+    return fetch('/members/api/session', { credentials: 'same-origin' })
       .then(function (r) { return r.text(); })
       .then(function (token) {
         return fetch(PROXY + ruta + numero, {
@@ -273,7 +295,13 @@
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.blob();
-      })
+      });
+  }
+
+  function descargarProtegido(ruta, numero, btn, ext, evento) {
+    var original = btn.innerHTML;
+    btn.innerHTML = svgDownload + ' ' + T.preparando;
+    pedirProtegido(ruta, numero)
       .then(function (blob) {
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
@@ -292,7 +320,46 @@
       });
   }
 
+  // Leer el número gateado (sólo los que pagan): llega como blob y se abre en el visor.
+  // Sin visor (celular) se descarga, como el botón de PDF.
+  function leerProtegido(numero, btn) {
+    if (!window.visorPdf || !window.visorPdf.disponible()) {
+      // Si vino de la tapa, el "Preparando..." no puede pisar la imagen.
+      var destino = btn.classList.contains('revista-btn-leer') ? btn : document.createElement('span');
+      descargarProtegido('/api/revista/descarga/', numero, destino, 'pdf', 'revista_download');
+      return;
+    }
+    var original = btn.innerHTML;
+    if (btn.classList.contains('revista-btn-leer')) btn.innerHTML = T.preparando;
+    pedirProtegido('/api/revista/descarga/', numero)
+      .then(function (blob) {
+        var url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+        window.visorPdf.abrir(url, btn.getAttribute('data-titulo'));
+        track('revista_leer', numero, 'wizard');
+        btn.innerHTML = original;
+      })
+      .catch(function () {
+        if (!btn.classList.contains('revista-btn-leer')) return;
+        btn.innerHTML = T.falloDescarga;
+        setTimeout(function () { btn.innerHTML = original; }, 3000);
+      });
+  }
+
   container.addEventListener('click', function (e) {
+    var leerGated = e.target.closest('[data-leer-gated]');
+    if (leerGated) {
+      e.preventDefault();
+      leerProtegido(parseInt(leerGated.getAttribute('data-leer-gated'), 10), leerGated);
+      return;
+    }
+
+    // Los PDF liberados los abre visor-pdf.js (a.vr-leer); acá sólo se registra.
+    var leer = e.target.closest('[data-leer]');
+    if (leer) {
+      track('revista_leer', parseInt(leer.getAttribute('data-leer'), 10));
+      return;
+    }
+
     var gated = e.target.closest('.revista-btn-gated');
     if (gated) {
       e.preventDefault();
@@ -311,7 +378,8 @@
     if (locked) {
       if (locked.hasAttribute('data-signup')) {
         e.preventDefault();
-        window.location.hash = '#/portal/signup/free';
+        // Modal y no la landing: la persona quiere esta revista, que no pierda la página (acceso.js).
+        if (window.acceso421) window.acceso421.abrir('signup'); else window.location.hash = '#/portal/signup/free';
         return;
       }
       // El del mes: deja pasar el click a la pagina de suscripcion, solo lo registra.

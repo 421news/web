@@ -394,7 +394,7 @@
         // Free signup → Ghost Portal
         document.getElementById('btn-free').addEventListener('click', function() {
           track('sign_up_intent', 'free_register');
-          window.location.hash = '#/portal/signup/free';
+          if (window.acceso421) window.acceso421.ir('signup'); else window.location.hash = '#/portal/signup/free';
         });
 
         // ===== Inline login (magic link, signin) =====

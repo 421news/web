@@ -102,33 +102,33 @@
   "^/en/fragment-en/?$": /en/magic-the-gathering-fragmented-narrative/
 
   # Paginas por idioma de las rutas intl (2026-08-31). Cada ruta /{lang}/rutas/,
-  # /canon/, /subscribe/ y /what-is-421/ pasa a tener su propia pagina de Ghost,
+  # /canon/ (hasta 2026-10-15), /subscribe/ y /what-is-421/ pasa a tener su propia pagina de Ghost,
   # para que el <title> y la meta description salgan en el idioma correcto: los
   # metadatos de una pagina los emite Ghost desde la pagina, el theme no los pisa.
   # Efecto colateral: Ghost le da a cada pagina nueva su URL en la raiz. Se tapan
   # aca, mismo criterio que /revista-421/ o /suscribite/.
   "^/rutas-zh/?$": /zh/rutas/
-  "^/canon-zh/?$": /zh/canon/
+  "^/canon-zh/?$": "/zh/rutas/#ruta-canon-del-entretenimiento"
   "^/subscribe-zh/?$": /zh/subscribe/
   "^/what-is-421-zh/?$": /zh/what-is-421/
   "^/rutas-ja/?$": /ja/rutas/
-  "^/canon-ja/?$": /ja/canon/
+  "^/canon-ja/?$": "/ja/rutas/#ruta-canon-del-entretenimiento"
   "^/subscribe-ja/?$": /ja/subscribe/
   "^/what-is-421-ja/?$": /ja/what-is-421/
   "^/rutas-ko/?$": /ko/rutas/
-  "^/canon-ko/?$": /ko/canon/
+  "^/canon-ko/?$": "/ko/rutas/#ruta-canon-del-entretenimiento"
   "^/subscribe-ko/?$": /ko/subscribe/
   "^/what-is-421-ko/?$": /ko/what-is-421/
   "^/rutas-tr/?$": /tr/rutas/
-  "^/canon-tr/?$": /tr/canon/
+  "^/canon-tr/?$": "/tr/rutas/#ruta-canon-del-entretenimiento"
   "^/subscribe-tr/?$": /tr/subscribe/
   "^/what-is-421-tr/?$": /tr/what-is-421/
   "^/rutas-pt/?$": /pt/rutas/
-  "^/canon-pt/?$": /pt/canon/
+  "^/canon-pt/?$": "/pt/rutas/#ruta-canon-del-entretenimiento"
   "^/subscribe-pt/?$": /pt/subscribe/
   "^/what-is-421-pt/?$": /pt/what-is-421/
   "^/rutas-fr/?$": /fr/rutas/
-  "^/canon-fr/?$": /fr/canon/
+  "^/canon-fr/?$": "/fr/rutas/#ruta-canon-del-entretenimiento"
   "^/subscribe-fr/?$": /fr/subscribe/
   "^/what-is-421-fr/?$": /fr/what-is-421/
 
@@ -172,7 +172,7 @@
   "^/en/tag/vida-real/?$": /en/tag/real-life/
   "^/en/tag/tecnologia/?$": /en/tag/tech/
   "^/en/tag/cultura/?$": /en/tag/culture/
-  "^/en/tag/el-canon/?$": /en/canon/
+  "^/en/tag/el-canon/?$": "/en/routes/#ruta-canon-del-entretenimiento"
   "^/en/tag/wiki/?$": /en/
   "^/en/tag/books/?$": /en/
   "^/en/tag/philosophy/?$": /en/
@@ -188,7 +188,17 @@
 
   # === Migración /es/: custom routes ===
   "^/rutas/?$": /es/rutas/
-  "^/canon/?$": /es/canon/
+  "^/canon/?$": "/es/rutas/#ruta-canon-del-entretenimiento"
+  # La landing del Canon (/{lang}/canon/) se sacó el 2026-10-15 (rediseño C). Sus URLs van a la
+  # ruta "El canon del entretenimiento" en el mismo idioma, con ancla (rutas.js la respeta).
+  "^/es/canon/?$": "/es/rutas/#ruta-canon-del-entretenimiento"
+  "^/en/canon/?$": "/en/routes/#ruta-canon-del-entretenimiento"
+  "^/pt/canon/?$": "/pt/rutas/#ruta-canon-del-entretenimiento"
+  "^/fr/canon/?$": "/fr/rutas/#ruta-canon-del-entretenimiento"
+  "^/zh/canon/?$": "/zh/rutas/#ruta-canon-del-entretenimiento"
+  "^/ja/canon/?$": "/ja/rutas/#ruta-canon-del-entretenimiento"
+  "^/ko/canon/?$": "/ko/rutas/#ruta-canon-del-entretenimiento"
+  "^/tr/canon/?$": "/tr/rutas/#ruta-canon-del-entretenimiento"
   "^/suscribite/?$": /es/suscribite/
   "^/revista-421/?$": /es/revista-421/
   "^/pitcheale-a-421/?$": /es/pitcheale-a-421/
@@ -1054,7 +1064,7 @@
   # que les pegaba /es/ y las mandaba a un 404: GSC las reportaba como "Not found (404)" sobre
   # URLs que nosotros mismos le enviamos en el sitemap. Son páginas EN, así que van a /en/.
   # DEBEN ir antes del catch-all: Ghost aplica las 301 en orden.
-  "^/canon-en/?$": /en/canon/
+  "^/canon-en/?$": "/en/routes/#ruta-canon-del-entretenimiento"
   "^/last-posts/?$": /en/last-posts/
   "^/my-subscription/?$": /en/my-subscription/
   "^/routes/?$": /en/routes/

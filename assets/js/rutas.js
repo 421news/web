@@ -192,13 +192,18 @@
         Promise.all(rutaPromises).then(function (results) {
             var html = '';
             results.forEach(function (r) {
-                html += renderOneRuta(r.rutaLang, r.idx, r.posts);
+                html += renderOneRuta(r.rutaLang, r.idx, r.posts, r.ruta.id);
             });
             rutasContainer.innerHTML = html;
+            // El HTML básico traía las anclas (#ruta-ID) y este render las pisaba: los links de la
+            // franja de rutas de las homes y los redirects del Canon (#ruta-canon-del-entretenimiento)
+            // caían arriba de todo. Las secciones las repiten; acá se vuelve a saltar a la del hash.
+            var destino = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (destino) destino.scrollIntoView();
         });
     }
 
-    function renderOneRuta(ruta, index, posts) {
+    function renderOneRuta(ruta, index, posts, idEs) {
         var routeLabels = {
             es: { route: 'Ruta', texts: 'textos' },
             en: { route: 'Path', texts: 'texts' },
@@ -206,21 +211,24 @@
             fr: { route: 'Parcours', texts: 'textes' },
             zh: { route: '路线', texts: '篇' },
             ja: { route: 'ルート', texts: '記事' },
-            ko: { route: '‘루트', texts: '글' },
+            ko: { route: '루트', texts: '글' },
             tr: { route: 'Rota', texts: 'yazı' }
         };
         var rl = routeLabels[pageLang] || routeLabels.en;
         var num = String(index + 1).length < 2 ? '0' + (index + 1) : String(index + 1);
-        var html = '<div class="ruta-section" data-ruta="' + esc(ruta.id) + '">';
+        var html = '<div class="ruta-section" id="ruta-' + esc(idEs) + '" data-ruta="' + esc(ruta.id) + '">';
         html += '<div class="ruta-header">';
         html += '<div class="ruta-number">' + rl.route + ' ' + num + '</div>';
         if (ruta.link) {
-            html += '<h2 class="ruta-nombre"><a href="' + esc(ruta.link) + '" class="gradient-link">' + esc(ruta.nombre) + '</a></h2>';
+            html += '<h2 class="ruta-nombre"><a href="' + esc(ruta.link) + '" class="gradient-link ruta-marca">' + esc(ruta.nombre) + '</a></h2>';
         } else {
-            html += '<h2 class="ruta-nombre">' + esc(ruta.nombre) + '</h2>';
+            // .ruta-marca: resaltado tipo marcador (c-base.css), en línea para que acompañe cada renglón.
+            html += '<h2 class="ruta-nombre"><span class="ruta-marca">' + esc(ruta.nombre) + '</span></h2>';
         }
         html += '<p class="ruta-tesis">' + esc(ruta.tesis) + '</p>';
-        html += '<div class="ruta-posts-count">' + posts.length + ' ' + rl.texts + '</div>';
+        // Sin la cantidad de notas (decisión del usuario, 2026-10-15). El div queda vacío (oculto por CSS)
+        // para que Mis lecturas escriba ahí el progreso de quien tiene sesión.
+        html += '<div class="ruta-posts-count"></div>';
         html += '</div>';
         html += '<div class="ruta-cards post-cols">';
         posts.forEach(function (post) {

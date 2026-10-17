@@ -211,7 +211,7 @@
             event_category: 'subscription',
             event_label: 'free_register_en'
           });
-          window.location.hash = '#/portal/signup/free';
+          if (window.acceso421) window.acceso421.ir('signup'); else window.location.hash = '#/portal/signup/free';
         });
 
         // ===== Inline login (magic link, signin) =====

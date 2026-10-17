@@ -18,7 +18,6 @@
   var SECCIONES = [
     seccion('',              '',                ''),
     seccion('rutas',         'routes',          'rutas'),
-    seccion('canon',         'canon',           'canon'),
     seccion('suscribite',    'subscribe',       'subscribe'),
     seccion('que-es-421',    'what-is-421',     'what-is-421'),
     seccion('ultimos-posts', 'last-posts',      null),

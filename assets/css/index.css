@@ -2891,10 +2891,9 @@ footer {
     width: 100%;
     min-width: 0;
     font-size: var(--fs-body);
-    padding: 0.75rem 1rem;
-    appearance: auto;
-    -webkit-appearance: menulist;
-    background-image: none;
+    /* Sin appearance nativo: Safari (iOS) dibuja su propio select blanco y deja el texto crema
+       ilegible encima (visto en WebKit, 2026-10-16). Se mantiene el estilo y la flecha del sitio. */
+    padding: 0.75rem 2.25rem 0.75rem 1rem;
   }
 }
 

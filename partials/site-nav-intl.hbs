@@ -14,7 +14,6 @@
         <a href="/" class="nav-link intl-nav-link" data-path="/tag/games/">Games</a>
         <a href="/" class="nav-link intl-nav-link" data-path="/tag/real-life/">Real life</a>
         <a href="/es/rutas/" class="nav-link intl-nav-link" data-path="/rutas/">Routes</a>
-        <a href="/es/canon/" class="nav-link intl-nav-link" data-path="/canon/">Canon</a>
       </div>
 
       <div class="nav-actions">
@@ -59,7 +58,6 @@
     <a href="/" class="intl-nav-link" data-path="/tag/games/">Games</a>
     <a href="/" class="intl-nav-link" data-path="/tag/real-life/">Real life</a>
     <a href="/es/rutas/" class="intl-nav-link" data-path="/rutas/">Routes</a>
-    <a href="/es/canon/" class="intl-nav-link" data-path="/canon/">Canon</a>
     <a href="#" class="nav-mobile-tema" data-tema-toggle>Light / dark mode</a>
     <a href="/" class="nav-mobile-subscribe intl-nav-link" data-path="/subscribe/" onclick="if(typeof gtag==='function')gtag('event','nav_subscribe_click',{event_category:'engagement',event_label:location.pathname});">Subscribe</a>
   </nav>
@@ -83,12 +81,12 @@
 
     // Translate nav labels
     var labels = {
-      pt: { '/what-is-421/':'O que \u00e9 421', '/tag/culture':'Cultura', '/tag/tech':'Tecnologia', '/tag/games':'Jogos', '/tag/real-life':'Vida real', '/rutas/':'Rotas', '/canon/':'C\u00e2none', '/subscribe/':'Assinar' },
-      fr: { '/what-is-421/':'Qu\u2019est-ce que 421', '/tag/culture':'Culture', '/tag/tech':'Technologie', '/tag/games':'Jeux', '/tag/real-life':'Vie r\u00e9elle', '/rutas/':'Parcours', '/canon/':'Canon', '/subscribe/':'S\u2019abonner' },
-      tr: { '/what-is-421/':'421 nedir', '/tag/culture':'K\u00fclt\u00fcr', '/tag/tech':'Teknoloji', '/tag/games':'Oyunlar', '/tag/real-life':'Ger\u00e7ek', '/rutas/':'Rotalar', '/canon/':'Kanon', '/subscribe/':'Abone ol' },
-      zh: { '/what-is-421/':'421\u662f\u4ec0\u4e48', '/tag/culture':'\u6587\u5316', '/tag/tech':'\u79d1\u6280', '/tag/games':'\u6e38\u620f', '/tag/real-life':'\u73b0\u5b9e', '/rutas/':'\u8def\u7ebf', '/canon/':'\u7ecf\u5178', '/subscribe/':'\u8ba2\u9605' },
-      ja: { '/what-is-421/':'421\u3068\u306f', '/tag/culture':'\u30ab\u30eb\u30c1\u30e3\u30fc', '/tag/tech':'\u30c6\u30c3\u30af', '/tag/games':'\u30b2\u30fc\u30e0', '/tag/real-life':'\u30ea\u30a2\u30eb', '/rutas/':'\u30eb\u30fc\u30c8', '/canon/':'\u30ab\u30ce\u30f3', '/subscribe/':'\u8cfc\u8aad' },
-      ko: { '/what-is-421/':'421\uc774\ub780', '/tag/culture':'\ubb38\ud654', '/tag/tech':'\uae30\uc220', '/tag/games':'\uac8c\uc784', '/tag/real-life':'\ud604\uc2e4', '/rutas/':'\ub8e8\ud2b8', '/canon/':'\uce74\ub17c', '/subscribe/':'\uad6c\ub3c5' }
+      pt: { '/what-is-421/':'O que \u00e9 421', '/tag/culture':'Cultura', '/tag/tech':'Tecnologia', '/tag/games':'Jogos', '/tag/real-life':'Vida real', '/rutas/':'Rotas', '/subscribe/':'Assinar' },
+      fr: { '/what-is-421/':'Qu\u2019est-ce que 421', '/tag/culture':'Culture', '/tag/tech':'Technologie', '/tag/games':'Jeux', '/tag/real-life':'Vie r\u00e9elle', '/rutas/':'Parcours', '/subscribe/':'S\u2019abonner' },
+      tr: { '/what-is-421/':'421 nedir', '/tag/culture':'K\u00fclt\u00fcr', '/tag/tech':'Teknoloji', '/tag/games':'Oyunlar', '/tag/real-life':'Ger\u00e7ek', '/rutas/':'Rotalar', '/subscribe/':'Abone ol' },
+      zh: { '/what-is-421/':'421\u662f\u4ec0\u4e48', '/tag/culture':'\u6587\u5316', '/tag/tech':'\u79d1\u6280', '/tag/games':'\u6e38\u620f', '/tag/real-life':'\u73b0\u5b9e', '/rutas/':'\u8def\u7ebf', '/subscribe/':'\u8ba2\u9605' },
+      ja: { '/what-is-421/':'421\u3068\u306f', '/tag/culture':'\u30ab\u30eb\u30c1\u30e3\u30fc', '/tag/tech':'\u30c6\u30c3\u30af', '/tag/games':'\u30b2\u30fc\u30e0', '/tag/real-life':'\u30ea\u30a2\u30eb', '/rutas/':'\u30eb\u30fc\u30c8', '/subscribe/':'\u8cfc\u8aad' },
+      ko: { '/what-is-421/':'421\uc774\ub780', '/tag/culture':'\ubb38\ud654', '/tag/tech':'\uae30\uc220', '/tag/games':'\uac8c\uc784', '/tag/real-life':'\ud604\uc2e4', '/rutas/':'\ub8e8\ud2b8', '/subscribe/':'\uad6c\ub3c5' }
     };
     if (labels[navLang]) {
       document.querySelectorAll('.intl-nav-link').forEach(function(a) {

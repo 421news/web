@@ -56,6 +56,8 @@
       const dropdownMenu = document.querySelector('.dropdown-menu');
       let isOpen = false;
       let hoverTimeout;
+      // Guarda: el rediseño ya no tiene el desplegable de filtros (evita TypeError null.addEventListener).
+      if (!dropdownContainer || !dropdownToggle || !dropdownMenu) return;
 
       dropdownToggle.addEventListener('click', function(e) {
         e.preventDefault();

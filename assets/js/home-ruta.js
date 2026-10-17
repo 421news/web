@@ -80,7 +80,6 @@
                         tr: { texts: 'yaz\u0131', eyebrow: 'Bu hafta', title: 'Okuma rotalar\u0131', sub: '421\u2019e ilk kez geliyorsan\u0131z, i\u015fte ba\u015flamak i\u00e7in bir yol.', cta: 'Ke\u015ffet', href: '/tr/rutas/' }
                     };
                     var t = i18n[lang] || i18n.en;
-                    var labelTexts = t.texts;
                     var sectionTitle = t.title;
                     var sectionSub = t.sub;
                     var ctaText = t.cta;
@@ -89,7 +88,8 @@
                     var html = '<div class="home-ruta-header">';
                     html += '<div class="home-ruta-header-main">';
                     html += '<h2 class="home-ruta-title"><a href="' + ctaHref + '" class="section-title-link">' + sectionTitle + '</a></h2>';
-                    html += '<div class="home-ruta-meta">' + esc(ruta.nombre) + ' \u00B7 ' + posts.length + ' ' + labelTexts + '</div>';
+                    // Sólo el nombre de la ruta: sin la cantidad de notas (decisión del usuario, 2026-10-15).
+                    html += '<div class="home-ruta-meta">' + esc(ruta.nombre) + '</div>';
                     // El párrafo va debajo del título, en la misma columna; el botón queda solo a la derecha.
                     html += '<p class="home-ruta-tesis">' + sectionSub + '</p>';
                     html += '</div>';

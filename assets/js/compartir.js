@@ -67,7 +67,7 @@
     return f.map(function (x) {
       return conSesion
         ? item('', x[1], x[2], 'href="#" data-descargar="' + x[0] + '"')
-        : item(I.candado, x[1], t.bloq, 'href="#/portal/signup" class="bloq" data-descargar-bloq="' + x[0] + '"');
+        : item(I.candado, x[1], t.bloq, 'href="#/portal/signup" class="bloq" data-acceso-modal data-descargar-bloq="' + x[0] + '"');
     }).join('');
   }
 

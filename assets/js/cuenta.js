@@ -1,21 +1,18 @@
-// Menú de cuenta de la barra (rediseño C). El ícono de cuenta (.nav-cuenta) abre un desplegable:
-//   sin sesión: email + "Enviá el link de acceso" (magic link de Ghost) y "Registrate gratis";
-//   con sesión: inicial, nombre, email y plan; Suscribite si es registrado; Mis lecturas, Mi cuenta, Salir.
+// Menú de cuenta de la barra (rediseño C). El ícono de cuenta (.nav-cuenta):
+//   sin sesión: lleva a la landing de acceso (Mi cuenta, ver acceso.js) con ?volver= la página actual;
+//   con sesión: abre un desplegable con inicial, nombre, email y plan; Suscribite si es registrado;
+//   Mis lecturas, Mi cuenta, Salir.
 // El href del ícono queda como respaldo sin JS. Se cierra con Esc, click afuera o al scrollear (c:cerrar-menus).
 (function () {
   var m = location.pathname.match(/^\/([a-z]{2})\//);
   var lang = m ? m[1] : 'es';
   var es = lang === 'es';
   var T = es ? {
-    entrar: 'Iniciá sesión', intro: 'Te mandamos un link a tu email para entrar. Sin contraseña.', boton: 'Enviá el link de acceso',
-    enviando: 'Enviando…', enviado: 'Listo: revisá tu email para entrar.', error: 'No pudimos mandar el link. Probá de nuevo.',
-    sinCuenta: '¿No tenés cuenta?', registrate: 'Registrate gratis', suscribite: 'Suscribite', lecturas: 'Mis lecturas',
-    cuenta: 'Mi cuenta', salir: 'Salir', paga: 'Suscripción activa', gratis: 'Cuenta gratis', email: 'Tu email'
+    suscribite: 'Suscribite', lecturas: 'Mis lecturas',
+    cuenta: 'Mi cuenta', salir: 'Salir', paga: 'Suscripción activa', gratis: 'Cuenta gratis'
   } : {
-    entrar: 'Sign in', intro: 'We’ll email you a link to sign in. No password.', boton: 'Send me the login link',
-    enviando: 'Sending…', enviado: 'Done: check your email to sign in.', error: 'Couldn’t send the link. Try again.',
-    sinCuenta: 'No account yet?', registrate: 'Sign up for free', suscribite: 'Subscribe', lecturas: 'My reading',
-    cuenta: 'My account', salir: 'Sign out', paga: 'Active subscription', gratis: 'Free account', email: 'Your email'
+    suscribite: 'Subscribe', lecturas: 'My reading',
+    cuenta: 'My account', salir: 'Sign out', paga: 'Active subscription', gratis: 'Free account'
   };
   var URL_ = es
     ? { cuenta: '/es/mi-suscripcion/', lecturas: '/es/mis-lecturas/', sub: '/es/suscribite/' }
@@ -35,12 +32,6 @@
     if (boton) { boton.setAttribute('aria-expanded', 'false'); if (foco) boton.focus(); }
   }
   function html() {
-    if (!miembro) {
-      return '<b class="pc-tit">' + T.entrar + '</b><p>' + T.intro + '</p>' +
-        '<form class="pc-form"><input type="email" required autocomplete="email" placeholder="' + (es ? 'tu@email.com' : 'you@email.com') + '" aria-label="' + T.email + '">' +
-        '<button type="submit" class="c-btn lleno">' + T.boton + '</button><p class="pc-msg" role="status"></p></form>' +
-        '<p class="pc-chico">' + T.sinCuenta + ' <a href="' + URL_.sub + '">' + T.registrate + '</a></p>';
-    }
     var nombre = miembro.name || miembro.email || '';
     var paga = miembro.status === 'paid' || miembro.status === 'comped';
     return '<div class="pc-quien"><span class="pc-inicial" aria-hidden="true">' + esc((nombre.trim().charAt(0) || '?').toUpperCase()) + '</span>' +
@@ -56,6 +47,7 @@
     panel.style.right = Math.max(12, Math.round(window.innerWidth - r.right)) + 'px';
   }
   function abrir(btn) {
+    if (!miembro) { if (window.acceso421) window.acceso421.ir('signin'); else location.href = URL_.cuenta; return; }
     if (panel) { var era = boton === btn; cerrar(false); if (era) return; }
     // Cerrar los otros menús (Más+, idioma, Compartir, ruta): el click no les llega porque se corta acá.
     document.dispatchEvent(new CustomEvent('c:cerrar-otros'));
@@ -65,15 +57,12 @@
     panel.className = 'panel-cuenta-c';
     panel.id = 'panel-cuenta';
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', miembro ? T.cuenta : T.entrar);
+    panel.setAttribute('aria-label', T.cuenta);
     panel.innerHTML = html();
     document.body.appendChild(panel);
     ubicar();
     btn.setAttribute('aria-expanded', 'true');
     var f = panel.querySelector('input, a, button'); if (f) f.focus();
-  }
-  function integridad() {
-    return fetch('/members/api/integrity-token/', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; });
   }
 
   document.addEventListener('click', function (e) {
@@ -90,21 +79,8 @@
     }
     if (panel && !panel.contains(e.target)) cerrar(false);
   }, true);
-  document.addEventListener('submit', function (e) {
-    if (!panel || !e.target.classList.contains('pc-form')) return;
-    e.preventDefault();
-    var input = e.target.querySelector('input'), msg = e.target.querySelector('.pc-msg'), email = input.value.trim();
-    if (!email) return;
-    msg.textContent = T.enviando; msg.className = 'pc-msg';
-    integridad().then(function (token) {
-      var body = { email: email, emailType: 'signin' };
-      if (token) body.integrityToken = token;
-      return fetch('/members/api/send-magic-link/', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    }).then(function (r) { if (!r.ok) throw 0; msg.textContent = T.enviado; msg.className = 'pc-msg ok'; })
-      .catch(function () { msg.textContent = T.error; msg.className = 'pc-msg err'; });
-  });
   document.addEventListener('keydown', function (e) { if (panel && e.key === 'Escape') cerrar(true); });
   document.addEventListener('c:cerrar-menus', function () { cerrar(false); });
-  // Al redimensionar se reubica (no se cierra: en el celular el teclado del email cambia el alto de la ventana).
+  // Al redimensionar se reubica, no se cierra.
   window.addEventListener('resize', function () { if (panel && boton) ubicar(); });
 })();

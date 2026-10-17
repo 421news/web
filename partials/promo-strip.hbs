@@ -149,6 +149,11 @@
 
   var esMobile = window.matchMedia('(max-width: 767px)').matches;
 
+  // Llamados en secuencia (2026-10-16, decisión del usuario): primero esta barra; cuando se cierra,
+  // el cartel de suscripción (subscribe-popup.hbs); recién después, al bajar, el pill flotante
+  // (hide-show-nav.js). Esta bandera les avisa que la barra va a salir y los frena hasta el cierre.
+  window.pz421Pendiente = true;
+
   // El evento se manda por sendBeacon: no bloquea la navegación y sobrevive al
   // unload, que es justo cuando se dispara el click. text/plain evita el
   // preflight de CORS (es una "simple request"), o sea un round-trip menos.
@@ -205,6 +210,8 @@
     try { localStorage.setItem('pz421-' + ID, String(Date.now())); } catch (e) {}
     el.remove();
     document.body.classList.remove('pz421-on');
+    window.pz421Pendiente = false;
+    document.dispatchEvent(new Event('pz421-cerrada'));
     ga(GA_PRE + '_close');
   });
 

@@ -172,7 +172,7 @@
             if (!cnt || !total || !leidas) continue;
             var span = cnt.querySelector('.ml-ruta') || cnt.appendChild(document.createElement('span'));
             span.className = 'ml-ruta';
-            span.textContent = ' · ' + t.deRuta.replace('{n}', leidas).replace('{t}', total);
+            span.textContent = t.deRuta.replace('{n}', leidas).replace('{t}', total);
         }
     }
     var pendiente = null;

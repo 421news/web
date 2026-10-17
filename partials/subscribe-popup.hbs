@@ -96,19 +96,30 @@
   var SCROLL_TRIGGER_PX = 500; // dispara apenas el lector hace el primer/segundo scroll
   var KEY = 'sub_popup_dismissed';
 
-  var dismissed = localStorage.getItem(KEY);
+  var dismissed = null;
+  try { dismissed = localStorage.getItem(KEY); } catch (e) {}
   if (dismissed && (Date.now() - parseInt(dismissed, 10)) < COOLDOWN_DAYS * 86400000) return;
+
+  // Llamados en secuencia: el cartel espera a que se cierre la barra de publicidad (promo-strip.hbs)
+  // y el pill flotante espera al cartel (hide-show-nav.js lee estas banderas y el evento).
+  window.subPopupPendiente = true;
+  function liberar() {
+    window.subPopupPendiente = false;
+    window.subPopupActivo = false;
+    document.dispatchEvent(new Event('sub-popup-cerrado'));
+  }
 
   function dismiss() {
     var popup = document.getElementById('sub-popup');
     if (popup) popup.style.display = 'none';
-    localStorage.setItem(KEY, Date.now().toString());
+    try { localStorage.setItem(KEY, Date.now().toString()); } catch (e) {}
+    liberar();
     if (typeof gtag === 'function') gtag('event', 'popup_dismissed', { event_category: 'engagement' });
   }
 
   document.addEventListener('DOMContentLoaded', function() {
     var popup = document.getElementById('sub-popup');
-    if (!popup) return;
+    if (!popup) { liberar(); return; }
 
     popup.querySelector('.sub-popup-close').addEventListener('click', dismiss);
     popup.querySelector('.sub-popup-later').addEventListener('click', dismiss);
@@ -119,23 +130,29 @@
       btns[i].addEventListener('click', function() {
         var action = this.getAttribute('data-popup-action');
         if (typeof gtag === 'function') gtag('event', action === 'register' ? 'popup_register_click' : 'popup_cta_click', { event_category: 'engagement', event_label: action });
-        localStorage.setItem(KEY, Date.now().toString());
-        if (action === 'register') popup.style.display = 'none';
+        try { localStorage.setItem(KEY, Date.now().toString()); } catch (e) {}
+        if (action === 'register') { popup.style.display = 'none'; liberar(); }
       });
     }
 
     // Scroll trigger — no external fetch, so the popup always fires (robust)
     var triggered = false;
-    function onScroll() {
+    function mostrar() {
       if (triggered) return;
-      if (window.scrollY >= SCROLL_TRIGGER_PX) {
-        triggered = true;
-        window.removeEventListener('scroll', onScroll);
-        popup.style.display = 'flex';
-        if (typeof gtag === 'function') gtag('event', 'popup_shown', { event_category: 'engagement' });
-      }
+      triggered = true;
+      window.removeEventListener('scroll', onScroll);
+      window.subPopupActivo = true;
+      popup.style.display = 'flex';
+      if (typeof gtag === 'function') gtag('event', 'popup_shown', { event_category: 'engagement' });
+    }
+    function onScroll() {
+      // Con la barra de publicidad a la vista (o por salir) el cartel espera a que la cierren.
+      if (triggered || window.pz421Pendiente) return;
+      if (window.scrollY >= SCROLL_TRIGGER_PX) mostrar();
     }
     window.addEventListener('scroll', onScroll, { passive: true });
+    // Cerraron la barra: el cartel sale enseguida, es el paso siguiente de la secuencia.
+    document.addEventListener('pz421-cerrada', function () { setTimeout(mostrar, 500); });
   });
 })();
 </script>

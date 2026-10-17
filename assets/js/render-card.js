@@ -95,9 +95,9 @@
         var tag = post.primary_tag || {};
         var author = post.primary_author || {};
         var tags = post.tags || [];
-        var isCanon = tags.some(function (t) { return t.slug === 'hash-canon'; });
+        // El tag #canon ya no lleva chapa: la landing del Canon se sacó (2026-10-15).
         var isRuta = tags.some(function (t) { return (t.slug || '').indexOf('hash-ruta-') === 0; });
-        var featured = isCanon || isRuta;
+        var featured = isRuta;
         var lang = window.postLang(tags);
 
         var ct = window.getContentType(tags, lang);
@@ -119,14 +119,15 @@
         // sobre la foto (antes eran tarjetas "foil" con título sobre la imagen y textura).
         var chapa = '';
         if (featured) {
-            chapa = isCanon
-                ? '<span class="pc__badge" data-href="/' + lang + '/canon/">Canon</span>'
-                : '<span class="pc__badge" data-href="' + window.rutasUrl(lang) + '">' + window.cardLabel(lang, 'ruta') + '</span>';
+            chapa = '<span class="pc__badge" data-href="' + window.rutasUrl(lang) + '">' + window.cardLabel(lang, 'ruta') + '</span>';
         }
         return '<div class="w-dyn-item">' +
             '<a href="' + post.url + '" class="pc pc__link">' +
             '<div class="pc__cover">' +
-            '<img src="' + window.escHtml(window.ghostImg(imgRaw, 600)) + '" alt="' + title + '" class="pc__img" loading="lazy" width="600" height="400" />' +
+            '<img src="' + window.escHtml(window.ghostImg(imgRaw, 600)) + '"' +
+            ' srcset="' + window.escHtml(window.ghostImg(imgRaw, 300)) + ' 300w, ' + window.escHtml(window.ghostImg(imgRaw, 600)) + ' 600w, ' + window.escHtml(window.ghostImg(imgRaw, 1000)) + ' 1000w"' +
+            ' sizes="(max-width: 767px) 96px, 400px"' +
+            ' alt="' + title + '" class="pc__img" loading="lazy" width="600" height="400" />' +
             chapa + '</div>' +
             body + '</a></div>';
     };

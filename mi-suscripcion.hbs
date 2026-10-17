@@ -155,15 +155,11 @@
           <!-- NOT LOGGED IN -->
           <div id="account-anon" style="display: none;">
             <div class="c-login">
+              {{!-- Landing de acceso: el formulario (iniciar sesión / registrarse) lo arma assets/js/acceso.js;
+                   ?registro=1 abre el registro y ?volver= es adonde lleva el link del mail. --}}
               <span class="c-fino">Tu cuenta</span>
-              <h1>Mi cuenta</h1>
-              <p class="c-dek">Ingres&aacute; tu email y te mandamos un link para entrar. Sin contrase&ntilde;a.</p>
-              <form id="anon-login-form">
-                <input type="email" id="anon-login-email" placeholder="tu@email.com" required autocomplete="email" aria-label="Email">
-                <button type="submit" class="c-btn lleno" id="anon-login-submit">Envi&aacute; el link de acceso</button>
-                <div class="login-msg" id="anon-login-msg" role="status"></div>
-              </form>
-              <p class="c-meta" style="margin-top:18px">&iquest;No ten&eacute;s cuenta? <a href="/es/suscribite/">Registrate gratis</a></p>
+              <h1 data-acceso-titulo>Mi cuenta</h1>
+              <div data-acceso></div>
             </div>
           </div>
 
@@ -294,25 +290,6 @@
       setMsg('[data-msg="email"]', 'Te mandamos un mail a ' + val + ' para confirmar el cambio.', 'ok');
     })
     .catch(function() { setMsg('[data-msg="email"]', 'No se pudo enviar la confirmación. Probá de nuevo.', 'err'); });
-  });
-
-  // Anon login → send-magic-link (signin)
-  var anonForm = document.getElementById('anon-login-form');
-  anonForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    var val = document.getElementById('anon-login-email').value.trim();
-    var msg = document.getElementById('anon-login-msg');
-    if (!val) return;
-    msg.textContent = 'Enviando…'; msg.className = 'login-msg';
-    getIntegrityToken().then(function(token) {
-      var body = { email: val, emailType: 'signin' };
-      if (token) body.integrityToken = token;
-      return fetch('/members/api/send-magic-link/', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    })
-    .then(function(r) { if (!r.ok) throw 0;
-      msg.textContent = 'Te mandamos un link a ' + val + ' para entrar.'; msg.className = 'login-msg ok';
-    })
-    .catch(function() { msg.textContent = 'No pudimos enviar el link. Probá de nuevo.'; msg.className = 'login-msg err'; });
   });
 
   // Logout
