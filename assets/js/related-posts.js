@@ -32,18 +32,20 @@
             var related = map[slug];
             if (!related || !related.length) return; // keep Handlebars fallback
 
-            // Fetch all related posts in parallel
-            return Promise.all(related.map(function (s) {
-                return fetch(API_BASE + '/posts/slug/' + s + '/?key=' + CONTENT_KEY + '&include=tags,authors', { headers: { 'Accept-Version': 'v5.0' } })
-                    .then(function (r) { return r.json(); })
-                    .then(function (d) { return d.posts && d.posts[0]; })
-                    .catch(function () { return null; });
-            }));
+            // Un solo pedido con todas las candidatas (hasta 8, v2), sin las #oculta (tienen URL pero no
+            // salen en ningún listado, 2026-10-16); se respeta el orden de relevancia del webhook.
+            var filtro = 'slug:[' + related.join(',') + ']+tag:-hash-oculta';
+            return fetch(API_BASE + '/posts/?key=' + CONTENT_KEY + '&include=tags,authors&limit=' + related.length + '&filter=' + encodeURIComponent(filtro), { headers: { 'Accept-Version': 'v5.0' } })
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    var porSlug = {};
+                    (d.posts || []).forEach(function (p) { porSlug[p.slug] = p; });
+                    return related.map(function (s) { return porSlug[s]; });
+                });
         })
         .then(function (posts) {
             if (!posts) return;
-            // Las notas con el tag interno #oculta tienen URL pero no salen en ningún listado (2026-10-16).
-            posts = posts.filter(function (p) { return p && !(p.tags || []).some(function (t) { return t.slug === 'hash-oculta'; }); });
+            posts = posts.filter(Boolean).slice(0, 4);
             if (!posts.length) return;
 
             container.innerHTML = posts.map(window.renderCard).join('');

@@ -15,23 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install Python dependencies
-        run: pip install scikit-learn numpy
-
-      - name: Install Node dependencies
-        run: npm install
-        working-directory: .
-
-      - name: Run update-related.py
-        run: python3 scripts/update-related.py
+      # v2 (2026-10-16): una sola fuente. El webhook calcula las relacionadas (scripts/webhook-hreflang/relacionadas.js)
+      # y este job sólo guarda una copia en el theme, que es el respaldo si Render no responde. Antes corría
+      # scripts/update-related.py con otro algoritmo y las dos listas no coincidían.
+      - name: Bajar relacionadas del webhook
+        run: |
+          curl -sf --max-time 120 https://webhook-hreflang.onrender.com/api/related-posts.json -o /tmp/rel.json
+          node -e "const d=require('/tmp/rel.json'); const n=Object.keys(d).length; if(n<1000) { console.error('Muy pocas notas: '+n); process.exit(1); } console.log(n+' notas')"
+          cp /tmp/rel.json assets/data/related-posts.json
 
       - name: Commit updated related-posts.json
         run: |

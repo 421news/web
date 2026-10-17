@@ -32,6 +32,7 @@ const cobros = require('./cobros-rechazados');
 const lecturas = require('./lecturas');
 const traductorEn = require('./traductor-en');
 const notaDescarga = require('./nota-descarga');
+const relacionadas = require('./relacionadas');
 const checkouts = require('./checkouts-abandonados');
 
 // --- Ghost API helpers ---
@@ -662,7 +663,8 @@ async function fetchAllPostsForRelated() {
     const data = await contentAPIGet(
       `/ghost/api/content/posts/?key=${GHOST_CONTENT_KEY}` +
       `&page=${page}&limit=100` +
-      `&include=tags&fields=slug,title,excerpt,custom_excerpt`
+      // v2: con el cuerpo (plaintext) y el autor; sin `fields`, que pisa a `include` y se pierden los tags.
+      `&include=tags,authors&formats=plaintext`
     );
     if (!data.posts || data.posts.length === 0) break;
     allPosts.push(...data.posts);
@@ -683,8 +685,9 @@ async function recomputeRelatedPosts() {
   const enPosts = allPosts.filter(p => (p.tags || []).some(t => t.slug === 'hash-en'));
   console.log(`[related] ES: ${esPosts.length} | EN: ${enPosts.length}`);
 
-  const esRelated = computeRelatedForLang(esPosts, ES_STOP);
-  const enRelated = computeRelatedForLang(enPosts, EN_STOP);
+  // v2 (relacionadas.js): cuerpo + tags + bajada, sin #oculta/#satelite/wiki, máx. 2 por autor, 8 candidatas.
+  const esRelated = relacionadas.calcular(esPosts, ES_STOP);
+  const enRelated = relacionadas.calcular(enPosts, EN_STOP);
 
   relatedPostsJSON = { ...esRelated, ...enRelated };
   relatedPostsReady = true;
@@ -1186,7 +1189,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.23.1', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.24.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
