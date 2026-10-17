@@ -952,3 +952,8 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .rev-menu[hidden] { display: none; }
 .rev-menu .c-menu-item svg { width: 14px; height: 14px; }
 @media (max-width: 767px) { .rev-menu { min-width: 220px; } }
+/* Grilla de anteriores: el botón Descargar queda al pie de cada tarjeta, alineado en la fila aunque el
+   título ocupe una o dos líneas (2026-10-16). */
+.rev-grilla .rev-item { display: flex; flex-direction: column; }
+.rev-grilla .rev-item figcaption { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.rev-grilla .rev-item .rev-dls { margin-top: auto; padding-top: 6px; }
