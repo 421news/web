@@ -34,6 +34,7 @@ const traductorEn = require('./traductor-en');
 const notaDescarga = require('./nota-descarga');
 const relacionadas = require('./relacionadas');
 const checkouts = require('./checkouts-abandonados');
+const bajas = require('./bajas-regreso');
 
 // --- Ghost API helpers ---
 
@@ -1189,7 +1190,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.24.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.25.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -2272,6 +2273,8 @@ cobros.init({ ghostRequest });
 cobros.cron();
 checkouts.init({ ghostRequest });
 checkouts.cron();
+bajas.init({ ghostRequest });
+bajas.cron();
 app.options('/api/pza/e', promo.preflight);
 // express.json() global no toca un body text/plain (sendBeacon manda así para
 // evitar el preflight), por eso el parser de texto va acá.
@@ -3043,6 +3046,18 @@ app.get('/api/checkouts/preview', async (req, res) => {
 app.post('/api/checkouts/run', async (req, res) => {
   if (!process.env.EMAILS_RUN_KEY || req.get('x-webhook-key') !== process.env.EMAILS_RUN_KEY) return res.status(403).json({ error: 'forbidden' });
   try { res.json(await checkouts.correr({})); }
+  catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// Mail de regreso a las bajas de MercadoPago: preview sin mandar (trae mails, pide key) y corrida manual.
+app.get('/api/bajas/preview', async (req, res) => {
+  if (!process.env.EMAILS_RUN_KEY || req.query.key !== process.env.EMAILS_RUN_KEY) return res.status(403).json({ error: 'forbidden' });
+  try { res.json(await bajas.correr({ dry: true })); }
+  catch (e) { res.status(500).json({ error: e.message }); }
+});
+app.post('/api/bajas/run', async (req, res) => {
+  if (!process.env.EMAILS_RUN_KEY || req.get('x-webhook-key') !== process.env.EMAILS_RUN_KEY) return res.status(403).json({ error: 'forbidden' });
+  try { res.json(await bajas.correr({})); }
   catch (e) { res.status(500).json({ error: e.message }); }
 });
 

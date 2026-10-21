@@ -87,6 +87,13 @@ function mp(path) {
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+async function emailDePagos(payerId) {
+  if (!payerId) return '';
+  const r = await mp(`/v1/payments/search?payer.id=${payerId}&sort=date_created&criteria=desc&limit=5`);
+  const p = ((r && r.results) || []).find(x => x.payer && x.payer.email);
+  return p ? p.payer.email.toLowerCase().trim() : '';
+}
+
 async function caidosMP() {
   const fuera = [];
   for (const estado of ['authorized', 'paused']) {
@@ -108,6 +115,8 @@ async function caidosMP() {
         if (pago.status !== 'rejected') continue;
         let email = '';
         try { email = (JSON.parse(s.external_reference || '{}').email || '').toLowerCase().trim(); } catch (e) {}
+        // Las subs viejas no traen el mail en la referencia, pero los pagos del pagador sí (2026-10-21).
+        if (!email) email = (s.payer_email || '').toLowerCase().trim() || await emailDePagos(s.payer_id);
         fuera.push({
           canal: 'MercadoPago',
           email,
@@ -216,6 +225,9 @@ async function correr({ dry = false } = {}) {
   const viejos = todos.filter(c => !reciente(c));
   const nuevos = todos.filter(c => {
     if (!c.email || !reciente(c)) return false;
+    // Un incidente que antes salió "sin email" ya fue al resumen de admin (y se gestionó a mano):
+    // que el mail ahora aparezca no lo vuelve nuevo.
+    if (store.avisados[`admin|${c.id}`]) return false;
     const antes = store.avisados[`${c.email}|${c.id}`];
     return !antes || (ahora - new Date(antes).getTime()) > REAVISO_DIAS * 86400000;
   });
