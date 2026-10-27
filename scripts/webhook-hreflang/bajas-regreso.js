@@ -105,7 +105,10 @@ async function mp(path) {
     return r.ok ? r.json() : null;
   } catch (e) { return null; }
 }
-const refDe = s => { try { const o = JSON.parse(s.external_reference || '{}'); return { email: (o.email || '').toLowerCase().trim(), nombre: o.name || '' }; } catch (e) { return { email: '', nombre: '' }; } };
+// MP rechaza el external_reference si trae un email a la vista (400 invalid_field_content, desde oct-2026):
+// las altas nuevas lo guardan en base64url; las viejas siguen en JSON plano.
+const parseRef = s => JSON.parse(!s ? '{}' : s[0] === '{' ? s : Buffer.from(s, 'base64url').toString());
+const refDe = s => { try { const o = parseRef(s.external_reference); return { email: (o.email || '').toLowerCase().trim(), nombre: o.name || '' }; } catch (e) { return { email: '', nombre: '' }; } };
 
 // Todas las preapprovals de un estado (deduplicadas por id: MP repite ids entre páginas).
 async function porEstado(status) {

@@ -20,6 +20,9 @@
 
 const https = require('https');
 
+// MP rechaza el external_reference si trae un email a la vista (400 invalid_field_content, desde oct-2026):
+// las altas nuevas lo guardan en base64url; las viejas siguen en JSON plano.
+const parseRef = s => JSON.parse(!s ? '{}' : s[0] === '{' ? s : Buffer.from(s, 'base64url').toString());
 const ACTIVO = (process.env.COBROS || 'on').toLowerCase() !== 'off';
 const RESEND = process.env.RESEND_API_KEY || '';
 const MP_TOKEN = process.env.MERCADOPAGO_ACCESS_TOKEN || process.env.MP_ACCESS_TOKEN || '';
@@ -114,7 +117,7 @@ async function caidosMP() {
         const pago = ultima.payment || {};
         if (pago.status !== 'rejected') continue;
         let email = '';
-        try { email = (JSON.parse(s.external_reference || '{}').email || '').toLowerCase().trim(); } catch (e) {}
+        try { email = (parseRef(s.external_reference).email || '').toLowerCase().trim(); } catch (e) {}
         // Las subs viejas no traen el mail en la referencia, pero los pagos del pagador sí (2026-10-21).
         if (!email) email = (s.payer_email || '').toLowerCase().trim() || await emailDePagos(s.payer_id);
         fuera.push({

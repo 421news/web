@@ -40,6 +40,9 @@ function promoToken(email, tipo) {
     .update(String(email).toLowerCase().trim() + '|' + tipo).digest('hex').slice(0, 24);
 }
 const isYearlyPlan = planType => String(planType || '').endsWith('-yearly');
+// MP rechaza el external_reference si trae un email a la vista (400 invalid_field_content, desde oct-2026):
+// las altas nuevas lo guardan en base64url; las viejas siguen en JSON plano.
+const parseRef = s => JSON.parse(!s ? '{}' : s[0] === '{' ? s : Buffer.from(s, 'base64url').toString());
 
 // --- CORS middleware ---
 app.use((req, res, next) => {
@@ -351,7 +354,7 @@ function buildCancelledLabels(existingLabels) {
 // --- Routes ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.10.1' });
+  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.10.2' });
 });
 
 // GET /prices — what we will ACTUALLY debit, in ARS.
@@ -412,8 +415,8 @@ app.post('/subscribe', async (req, res) => {
       ? '421 Wizard Mensual (oferta de regreso)'
       : `421 ${isMecenas(formSubType) ? 'Mecenas' : 'Wizard'} ${isYearly ? 'Anual' : 'Mensual'}`;
 
-    // Store email + name + plan in external_reference for IPN lookup
-    const externalRef = JSON.stringify({
+    // Store email + name + plan in external_reference for IPN lookup (en base64url: ver parseRef)
+    const externalRef = Buffer.from(JSON.stringify({
       type: formSubType,
       email: formEmail,
       name: formName || '',
@@ -421,7 +424,7 @@ app.post('/subscribe', async (req, res) => {
       ...(isPromo(formSubType)
         ? { promoHasta: new Date(Date.now() + PROMO_MESES * 30 * 86400000).toISOString().slice(0, 10) }
         : {})
-    });
+    })).toString('base64url');
 
     console.log(`[mp] Creating subscription: ${formSubType}, ${formEmail}, $${priceUSD} USD = $${amountARS} ARS (oficial: ${oficialRate})`);
 
@@ -518,7 +521,7 @@ async function handlePreapprovalUpdate(preapprovalId) {
   // Parse external_reference to get email/name/plan
   let email, name, planType;
   try {
-    const ref = JSON.parse(data.external_reference || '{}');
+    const ref = parseRef(data.external_reference);
     email = ref.email || data.payer_email;
     name = ref.name || '';
     planType = ref.type || 'wizard-monthly';
@@ -606,7 +609,7 @@ async function handlePaymentNotification(paymentId) {
   // Parse external_reference if available
   let planType = 'wizard-monthly';
   try {
-    const ref = JSON.parse(data.external_reference || '{}');
+    const ref = parseRef(data.external_reference);
     planType = ref.type || 'wizard-monthly';
   } catch (e) {
     // Not JSON, try to infer
@@ -817,7 +820,7 @@ async function reconcileComped() {
       if (st !== 200) { console.error(`[reconcile] MP ${status} offset ${offset}: HTTP ${st}`); break; }
       total = data.paging ? data.paging.total : 0;
       for (const s of (data.results || [])) {
-        let e = ''; try { e = (JSON.parse(s.external_reference || '{}').email || '').toLowerCase().trim(); } catch (x) {}
+        let e = ''; try { e = (parseRef(s.external_reference).email || '').toLowerCase().trim(); } catch (x) {}
         if (s.payer_id) payers.set(String(s.payer_id), e || payers.get(String(s.payer_id)) || '');
         if (status === 'authorized' && Number((s.auto_recurring || {}).frequency) === 12 && s.payer_id) anualesActivas.push(s);
       }
@@ -996,11 +999,11 @@ async function runPricePeg() {
     const ar = s.auto_recurring || {};
     const amt = ar.transaction_amount;
     if (/TEST|borrar/i.test(s.reason || '')) continue;
-    let refType = ''; try { refType = JSON.parse(s.external_reference || '{}').type || ''; } catch (e) {}
+    let refType = ''; try { refType = parseRef(s.external_reference).type || ''; } catch (e) {}
     // Oferta de regreso: se mantiene el precio promocional hasta promoHasta y
     // después el peg la lleva al precio del tier normal (nunca baja).
     if (isPromo(refType)) {
-      let hasta = ''; try { hasta = JSON.parse(s.external_reference || '{}').promoHasta || ''; } catch (e) {}
+      let hasta = ''; try { hasta = parseRef(s.external_reference).promoHasta || ''; } catch (e) {}
       const usd = (!hasta || hasta >= new Date().toISOString().slice(0, 10)) ? PRICES_USD[refType] : 10;
       const target = Math.round(usd * oficial / 100) * 100;
       if (target > amt) changes.push({ id: s.id, from: amt, to: target, ar });
