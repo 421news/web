@@ -354,7 +354,7 @@ function buildCancelledLabels(existingLabels) {
 // --- Routes ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.10.2' });
+  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.11.0' });
 });
 
 // GET /prices — what we will ACTUALLY debit, in ARS.
@@ -444,16 +444,47 @@ app.post('/subscribe', async (req, res) => {
 
     if (status >= 200 && status < 300 && data.init_point) {
       console.log(`[mp] Subscription created: ${data.id}, redirect: ${data.init_point}`);
+      fallasSubscribe = 0;
       return res.json({ success: true, redirectUrl: data.init_point });
     }
 
     console.error(`[mp] MP API error (${status}): ${JSON.stringify(data).slice(0, 300)}`);
+    avisarFallaSubscribe(formEmail, `MP ${status}: ${JSON.stringify(data).slice(0, 300)}`);
     return res.status(500).json({ success: false, message: 'Error creating subscription' });
   } catch (err) {
     console.error(`[mp] Subscribe error: ${err.message}`);
+    avisarFallaSubscribe(formEmail, err.message);
     return res.status(500).json({ success: false, message: 'Server error' });
   }
 });
+
+// Aviso a admin@ si el botón de suscripción falla dos veces seguidas (2026-10-27).
+// Estuvo roto del 12 al 27/10/2026 sin que nadie se enterara. Como mucho un mail cada
+// 6 h mientras siga fallando; la primera alta que sale bien pone el contador en cero.
+let fallasSubscribe = 0;
+let ultimoAvisoSubscribe = 0;
+function avisarFallaSubscribe(email, error) {
+  fallasSubscribe++;
+  if (fallasSubscribe < 2 || Date.now() - ultimoAvisoSubscribe < 6 * 3600000) return;
+  const key = process.env.RESEND_API_KEY;
+  if (!key) { console.error('[alerta] falta RESEND_API_KEY: no se avisa la falla de /subscribe'); return; }
+  ultimoAvisoSubscribe = Date.now();
+  const esc = s => String(s).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
+  const body = JSON.stringify({
+    from: '421 <admin@421.news>',
+    to: ['admin@421.news'],
+    subject: `⚠️ El botón de suscripción de Mercado Pago está fallando (${fallasSubscribe} seguidas)`,
+    html: `<p>Van <b>${fallasSubscribe}</b> intentos seguidos de suscribirse por Mercado Pago que fallan.</p>
+<p>Último: ${esc(email)}<br>Error: <code>${esc(error)}</code></p>
+<p>Logs: Render → mercadopago-ghost. Mientras siga fallando, este aviso se repite cada 6 h.</p>`
+  });
+  const req = https.request({
+    hostname: 'api.resend.com', path: '/emails', method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }
+  }, r => { r.resume(); console.log(`[alerta] aviso de falla de /subscribe a admin@: HTTP ${r.statusCode}`); });
+  req.on('error', e => console.error(`[alerta] no salió el aviso: ${e.message}`));
+  req.end(body);
+}
 
 // GET /promo/token?email=&type=&key= — genera el token del link de la oferta.
 // Solo para armar el envío: exige PROMO_ADMIN_KEY y no toca nada.
