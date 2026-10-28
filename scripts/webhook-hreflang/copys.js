@@ -94,12 +94,14 @@ ${FIRMA}`.trim()
   },
 
   // ──────────────────────────────────────────── bienvenida (altas nuevas, drip)
+  // La 1 NO la manda el drip: es el texto del welcome email de Ghost para los free (se pega a mano en
+  // Settings → Membership → Welcome emails). 2/3/4 van en el drip semanal.
   'bienvenida-1': {
-    nombre: 'Bienvenida 1 — semana 1 desde el alta',
+    nombre: 'Bienvenida 1 — welcome email de Ghost (free), se carga a mano en el Admin',
     asunto: 'Por dónde se entra a 421',
     html: `
 <p>Hola,</p>
-<p>Te registraste en 421 hace unos días, así que va una orientación corta.</p>
+<p>Gracias por registrarte en 421. Va una orientación corta.</p>
 <p>421 es un medio de orientación intelectual: cultura, tecnología, juegos y vida real, con notas largas que se pueden leer sin apuro.</p>
 <p>Si no sabés por dónde empezar, andá a las <a href="${RUTAS_URL}">Rutas</a>: son recorridos temáticos, armados para leer en orden. Elegís el tema que te interese y ya tenés por dónde seguir.</p>
 <p>Nada más por ahora. Leé tranquilo.</p>

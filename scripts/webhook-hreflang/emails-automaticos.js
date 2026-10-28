@@ -181,7 +181,7 @@ const FREE = 'status:free';
 const semanasAtras = (hoy, n) => new Date(new Date(hoy) - n * 7 * 86400000).toISOString().slice(0, 10);
 
 const CAMPANAS = [
-  { id: 'bienvenida-1', tipo: 'drip', ventana: [1, 2] },
+  // bienvenida-1 ya no va acá: la reemplaza el welcome email de Ghost (Settings → Membership), que sale al registrarse.
   { id: 'bienvenida-2', tipo: 'drip', ventana: [2, 3] },
   { id: 'bienvenida-3', tipo: 'drip', ventana: [4, 5] },
   { id: 'bienvenida-4', tipo: 'drip', ventana: [6, 7] },
