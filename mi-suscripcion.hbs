@@ -141,7 +141,7 @@
                 <div class="c-caja">
                   <span class="c-fino">Accesos</span>
                   <a href="/es/mis-lecturas/" class="c-acceso"><div><b>Mis lecturas</b><small>Retom&aacute; donde dejaste y mir&aacute; lo que ya le&iacute;ste</small></div><span aria-hidden="true">›</span></a>
-                  <a href="https://mtg.421.news" target="_blank" rel="noopener" class="c-acceso" id="acceso-mtg" hidden><div><b>MTG Collection</b><small>Tu colecci&oacute;n de cartas Magic</small></div><span aria-hidden="true">›</span></a>
+                  <a href="/es/mi-suscripcion/?mtg=1" target="_blank" rel="noopener" class="c-acceso" id="acceso-mtg" hidden><div><b>MTG Collection</b><small>Tu colecci&oacute;n de cartas Magic</small></div><span aria-hidden="true">›</span></a>
                 </div>
 
                 <div class="c-caja c-salir">
@@ -176,6 +176,27 @@
       .catch(function() { return ''; });
   }
 
+  // Puente de login de la app de Magic: con ?mtg=1 y sesión iniciada vuelve a
+  // mtg.421.news con el token de member en el fragmento (no viaja a ningún
+  // servidor). El destino es fijo. Sin sesión sigue la página normal, con el
+  // formulario de acceso, y el link del mail trae de nuevo acá (?volver=).
+  if (/(^|[?&])mtg=1(&|$)/.test(location.search.slice(1))) {
+    document.getElementById('account-loading').textContent = 'Volviendo a MTG Collection…';
+    fetch('/members/api/session', { credentials: 'same-origin' })
+      .then(function(r) { return r.ok ? r.text() : ''; })
+      .then(function(t) {
+        if (!t) throw 0;
+        location.replace('https://mtg.421.news/#ghost=' + encodeURIComponent(t));
+      })
+      .catch(function() {
+        document.getElementById('account-loading').textContent = 'Cargando…';
+        cargarCuenta();
+      });
+  } else {
+    cargarCuenta();
+  }
+
+  function cargarCuenta() {
   fetch('/members/api/member/', { credentials: 'same-origin' })
     .then(function(res) { if (!res.ok) throw new Error('anon'); return res.json(); })
     .then(function(member) {
@@ -220,6 +241,7 @@
       document.getElementById('account-loading').style.display = 'none';
       document.getElementById('account-anon').style.display = '';
     });
+  }
 
   // Newsletter toggle → PUT member (sin modal)
   document.addEventListener('change', function(e) {
