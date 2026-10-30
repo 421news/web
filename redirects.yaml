@@ -1072,6 +1072,13 @@
   "^/routes/?$": /en/routes/
   "^/subscribe/?$": /en/subscribe/
   "^/what-is-421/?$": /en/what-is-421/
+  # Mismo caso, encontrado en la auditoría de Ahrefs (2026-10-30): páginas que alimentan una ruta
+  # de routes.yaml y que el sitemap lista por su slug crudo. El catch-all las mandaba a /es/ → 404.
+  "^/magazine-en/?$": /en/magazine/
+  "^/pitch-us-en/?$": /en/pitch-us/
+  "^/random-podcast-juan-ruocco-en/?$": /en/podcast/
+  "^/reviews/?$": /en/reviews/
+  "^/home-(en|pt|fr|zh|ja|ko|tr)/?$": /$1/
 
   # === Traducciones duplicadas consolidadas (2026-08-23) ===
   # Cada nota tenía DOS versiones publicadas en el mismo idioma. Eso es hreflang
