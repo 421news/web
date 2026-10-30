@@ -59,8 +59,12 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
          post/page/tag/author/error. Se volvió explícito porque esa derivación se
          rompe sola: bindear `data: page.X` a una colección hace que `page` sea
          truthy y el chain dejaba de renderizar, borrando el hreflang de las 9
-         homes en silencio. Ver el partial. --}}
-    {{#block "hreflangHomes"}}{{/block}}
+         homes en silencio. Ver el partial.
+
+         En la página 2 en adelante de una home (/es/page/2/) no sale: el set
+         apunta a las homes y no a esa página, y Ahrefs lo marca como hreflang sin
+         autorreferencia (2026-10-30). --}}
+    {{#is "paged"}}{{else}}{{#block "hreflangHomes"}}{{/block}}{{/is}}
     {{!-- Server-side hreflang for posts is provided by codeinjection_head (migrated 2026-02 + webhook for new posts). --}}
     {{!-- The legacy self-referential block here was creating duplicate hreflang="es" entries when paired with codeinjection. Removed v3.33.42. --}}
     <script>
