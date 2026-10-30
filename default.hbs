@@ -148,8 +148,8 @@ el script de mas abajo, que ajusta document.documentElement.lang segun el path. 
          se tragaba el error y el listado quedaba vacío). Se encadena .then(window.esperarRenderCard). --}}
     <script>(function(){var dcl=false;document.addEventListener('DOMContentLoaded',function(){dcl=true;});window.esperarRenderCard=function(v){return window.renderCard||dcl?v:new Promise(function(ok){document.addEventListener('DOMContentLoaded',function(){ok(v);});});};})();</script>
     {{!-- Focal points: aplica object-position a feature images según foco detectado (no cambia ratios) --}}
-    <script>window.__FOCAL_SRC="{{asset "data/feature-focal.json"}}";</script>
-    <script src="{{asset "js/focal-points.js"}}" defer></script>
+    <script>window.__FOCAL_SRC="{{asset "data/feature-focal-2.json"}}";</script>
+    <script src="{{asset "js/focal-points-2.js"}}" defer></script>
   </head>
   <body class='{{body_class}}'>
     <a class="saltar" href="#contenido">Saltar al contenido</a>

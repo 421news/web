@@ -17,16 +17,19 @@
   // Webhook primero (incluye posts nuevos publicados desde el último backfill);
   // si falla o tarda, cae al asset commiteado del theme. Sin webhook → asset.
   var WEBHOOK = 'https://webhook-hreflang.onrender.com/api/feature-focal.json';
-  var ASSET = window.__FOCAL_SRC || '/assets/data/feature-focal.json';
-  var SELECTOR = '.home-featured-bg, .pc__img, .featured-post-image img, .post-mhero-image img';
+  var ASSET = window.__FOCAL_SRC || '/assets/data/feature-focal-2.json';
+  // Rediseño C (v4): .c-lead-img (destacado de home y tags), .nota-cab-img (cabecera de nota), .hl-post_img, .mr-thumb.
+  var SELECTOR = '.pc__img, .c-lead-img img, .nota-cab-img img, .hl-post_img, .mr-thumb, .home-featured-bg, .featured-post-image img, .post-mhero-image img';
   var map = null;
 
-  // Misma normalización que el script de backfill: queda "2026/06/foo.webp"
+  // Misma normalización que el script de backfill: queda "2026/06/foo.webp".
+  // Las variantes vienen como size/wN/format/webp/…: sin sacar también el
+  // format/ no coincidía ninguna (todo quedaba al centro hasta v4.1.2).
   function focalKey(url) {
     if (!url) return null;
     var i = url.indexOf('/content/images/');
     if (i < 0) return null;
-    var p = url.slice(i + 16).replace(/^size\/[^/]+\//, '');
+    var p = url.slice(i + 16).replace(/^(size\/[^/]+\/|format\/[^/]+\/)+/, '');
     return p.split('?')[0];
   }
 

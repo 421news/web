@@ -31,7 +31,7 @@ const path = require('path');
 const CONTENT_KEY = '420da6f85b5cc903b347de9e33';
 const GHOST_HOST = '421bn.ghost.io';
 const RESIZE_BASE = 'https://www.421.news/content/images/size/w800/'; // versión liviana
-const OUT_PATH = path.join(__dirname, '..', 'assets', 'data', 'feature-focal.json');
+const OUT_PATH = path.join(__dirname, '..', 'assets', 'data', 'feature-focal-2.json');
 const CONCURRENCY = 5;
 
 const MODELS = { sonnet: 'claude-sonnet-4-6', haiku: 'claude-haiku-4-5' };
@@ -57,7 +57,7 @@ Devolvé SOLO un objeto JSON, sin texto extra, con el punto que SIEMPRE debe que
 function focalKey(url) {
   const i = url.indexOf('/content/images/');
   if (i < 0) return null;
-  let p = url.slice(i + '/content/images/'.length).replace(/^size\/[^/]+\//, '');
+  let p = url.slice(i + '/content/images/'.length).replace(/^(size\/[^/]+\/|format\/[^/]+\/)+/, '');
   return p.split('?')[0];
 }
 function mediaType(key) {
