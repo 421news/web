@@ -37,6 +37,10 @@ const Anthropic = require('@anthropic-ai/sdk');
 const MODEL = 'claude-opus-5-5';   // desde v2.21.0 (antes claude-opus-5): mejor y 20% más barato
 // Intl con Sonnet 5.5 desde v2.26.0 (2026-10-29): la mitad de precio que Opus para el 3% de las visitas.
 const MODEL_INTL = 'claude-sonnet-5-5';
+// Intl por Batch API desde v2.27.0 (2026-10-30): mitad de precio, sale entre minutos y horas más tarde.
+// TRADUCCION_BATCH=off lo apaga. El inglés nunca va por batch (tiene que salir al toque para el par ES/EN).
+const BATCH_INTL = String(process.env.TRADUCCION_BATCH || 'on').toLowerCase() !== 'off';
+const PRECIOS = { 'claude-opus-5-5': [4, 20], 'claude-sonnet-5-5': [2, 10] };   // US$ por millón (entrada, salida)
 const { META_DE } = require('./hreflang-cluster');
 const SITE = 'https://www.421.news';
 const HOSTS = new Set(['www.421.news', '421.news', '421bn.ghost.io']);
@@ -105,7 +109,7 @@ function init(d) {
 }
 
 function estado() {
-  return { modelo: MODEL, modeloIntl: MODEL_INTL, pausados: [...PAUSADOS], modo: modo(DIR.en), modoEs: modo(DIR.es), modoIntl: modo(DIR.pt), clave: !!client, enCurso: [...enCurso], ultimas: historial.slice(-10) };
+  return { modelo: MODEL, modeloIntl: MODEL_INTL, batchIntl: BATCH_INTL, pausados: [...PAUSADOS], modo: modo(DIR.en), modoEs: modo(DIR.es), modoIntl: modo(DIR.pt), clave: !!client, enCurso: [...enCurso], ultimas: historial.slice(-10) };
 }
 
 function registrar(r) {
@@ -301,21 +305,41 @@ const REGLAS = `Markup rules for body segments:
 Return one translation per input id, same ids.`;
 
 async function llamar(payload, esquema, d) {
-  const stream = client.beta.messages.stream({
+  const params = {
     model: d.intl ? MODEL_INTL : MODEL,
     max_tokens: 64000,
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
     thinking: { type: 'adaptive' },
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: esquema } },
     system: `${VOZ[d.a]}\n\n${REGLAS}`,
     messages: [{ role: 'user', content: payload }],
-  });
-  const msg = await stream.finalMessage();
+  };
+  // Batches no acepta `fallbacks`: un rechazo en intl falla ese idioma y el barrido lo reintenta.
+  const msg = d.intl && BATCH_INTL
+    ? await porBatch(params)
+    : await client.beta.messages.stream({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }).finalMessage();
+  msg.usage.batch = d.intl && BATCH_INTL;
   if (msg.stop_reason === 'refusal') throw new Error('el modelo rechazó el pedido');
   if (msg.stop_reason === 'max_tokens') throw new Error('respuesta cortada (max_tokens)');
   const texto = msg.content.filter(b => b.type === 'text').map(b => b.text).join('');
   return { data: JSON.parse(texto), usage: msg.usage };
+}
+
+// Un pedido por batch; se consulta cada 30 s. Si el proceso se reinicia en el medio, el barrido lo relanza
+// (ese pedido se paga dos veces). Tope de 24 h, lo mismo que tarda como máximo la Batch API.
+async function porBatch(params) {
+  const b = await client.messages.batches.create({ requests: [{ custom_id: 'traduccion', params }] });
+  const t0 = Date.now();
+  for (;;) {
+    await new Promise(r => setTimeout(r, 30 * 1000));
+    const est = await client.messages.batches.retrieve(b.id);
+    if (est.processing_status === 'ended') break;
+    if (Date.now() - t0 > 24 * 3600 * 1000) throw new Error(`batch ${b.id} sin terminar en 24 h`);
+  }
+  for await (const r of await client.messages.batches.results(b.id)) {
+    if (r.result.type === 'succeeded') return r.result.message;
+    throw new Error(`batch ${b.id}: ${r.result.type}${r.result.error ? ' ' + JSON.stringify(r.result.error).slice(0, 200) : ''}`);
+  }
+  throw new Error(`batch ${b.id} sin resultados`);
 }
 
 const ESQUEMA_LOTE = {
@@ -563,7 +587,8 @@ async function traducirA(es, d, opts = {}) {
       twitter_image: es.twitter_image || null, twitter_title: meta.twitter_title || null, twitter_description: meta.twitter_description || null,
       codeinjection_head: `<meta name="${d.metaDestino}" content="${es.slug}" />`,
     };
-    const costo = uso.reduce((s, u) => s + (u.input_tokens || 0) * 4 / 1e6 + (u.output_tokens || 0) * 20 / 1e6, 0);   // Opus 5.5
+    const [pIn, pOut] = PRECIOS[d.intl ? MODEL_INTL : MODEL] || [4, 20];
+    const costo = uso.reduce((s, u) => s + ((u.input_tokens || 0) * pIn + (u.output_tokens || 0) * pOut) / 1e6 * (u.batch ? 0.5 : 1), 0);
     const resumen = { direccion: `${d.de}→${d.a}`, origen: es.slug, destino: slug, es: d.a === 'en' ? es.slug : slug, en: d.a === 'en' ? slug : es.slug, unidades: unidades.length, marcadoRoto: fallidas.length, usd: Math.round(costo * 1000) / 1000, segundos: Math.round((Date.now() - t0) / 1000) };
     if (seco) return { ok: true, seco: true, ...resumen, post, fallidas };
 
@@ -624,4 +649,4 @@ function cron() {
   setInterval(barrer, 10 * 60 * 1000).unref();
 }
 
-module.exports = { init, traducir, estado, cron, barrer, _test: { recolectar, serializar, parsear, limpiarSlug, linksEnHtml } };
+module.exports = { init, traducir, estado, cron, barrer, _test: { recolectar, serializar, parsear, limpiarSlug, linksEnHtml, llamar } };
