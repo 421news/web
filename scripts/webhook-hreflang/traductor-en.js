@@ -35,6 +35,8 @@
 const Anthropic = require('@anthropic-ai/sdk');
 
 const MODEL = 'claude-opus-5-5';   // desde v2.21.0 (antes claude-opus-5): mejor y 20% más barato
+// Intl con Sonnet 5.5 desde v2.26.0 (2026-10-29): la mitad de precio que Opus para el 3% de las visitas.
+const MODEL_INTL = 'claude-sonnet-5-5';
 const { META_DE } = require('./hreflang-cluster');
 const SITE = 'https://www.421.news';
 const HOSTS = new Set(['www.421.news', '421.news', '421bn.ghost.io']);
@@ -81,7 +83,10 @@ for (const [l, idioma] of Object.entries(INTL)) {
     idioma, sufijo: `-${l}`, metaDestino: 'spanish-version', metaFuente: META_DE[l], tags: TAGS_INTL, keep: KEEP_INTL,
     paginas: { '/es/': `/${l}/`, '/es/rutas/': `/${l}/rutas/`, '/es/canon/': `/${l}/canon/`, '/es/suscribite/': `/${l}/subscribe/`, '/es/que-es-421/': `/${l}/what-is-421/` } };
 }
-const DESTINOS_ES = ['en', ...Object.keys(INTL)];
+// ja/ko/tr en pausa desde el 2026-10-29 (0,9% de las visitas): no reciben notas nuevas. Siguen en INTL para que
+// las traducciones que ya existen se reconozcan igual.
+const PAUSADOS = new Set(['ja', 'ko', 'tr']);
+const DESTINOS_ES = ['en', ...Object.keys(INTL).filter(l => !PAUSADOS.has(l))];
 
 let deps = null;   // { ghostRequest, shouldAutoTranslate, postPorSlug, escribirMetaPar, syncCluster }
 let client = null;
@@ -100,7 +105,7 @@ function init(d) {
 }
 
 function estado() {
-  return { modelo: MODEL, modo: modo(DIR.en), modoEs: modo(DIR.es), modoIntl: modo(DIR.pt), clave: !!client, enCurso: [...enCurso], ultimas: historial.slice(-10) };
+  return { modelo: MODEL, modeloIntl: MODEL_INTL, pausados: [...PAUSADOS], modo: modo(DIR.en), modoEs: modo(DIR.es), modoIntl: modo(DIR.pt), clave: !!client, enCurso: [...enCurso], ultimas: historial.slice(-10) };
 }
 
 function registrar(r) {
@@ -297,7 +302,7 @@ Return one translation per input id, same ids.`;
 
 async function llamar(payload, esquema, d) {
   const stream = client.beta.messages.stream({
-    model: MODEL,
+    model: d.intl ? MODEL_INTL : MODEL,
     max_tokens: 64000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
