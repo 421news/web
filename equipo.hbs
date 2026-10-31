@@ -324,7 +324,7 @@ document.documentElement.classList.add('is-analytics');
       if (!token) { estado('auth-signin'); return; }
       return fetch(CHECK, { headers: { Authorization: 'Bearer ' + token } })
         .then(function (r) {
-          if (r.status === 200) { estado('hub'); saludar(); cargarTablero(token); return; }
+          if (r.status === 200) { try { sessionStorage.setItem('eq421', '1'); } catch (e) {} estado('hub'); saludar(); cargarTablero(token); return; }
           if (r.status === 401) { estado('auth-signin'); return; }
           estado('auth-denied'); quienSoy();
         })

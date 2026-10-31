@@ -628,5 +628,14 @@
 })();
 </script>
 
+<script>
+// Si se llega desde el panel del equipo (marca de sesión que deja /es/equipo/), el logo vuelve al
+// panel. Para cualquier otro (los anunciantes) sigue yendo a 421.news.
+(function(){
+  try { if (sessionStorage.getItem('eq421') !== '1') return; } catch (e) { return; }
+  var ls = document.querySelectorAll('a.logo-link');
+  for (var i = 0; i < ls.length; i++) { ls[i].href = '/es/equipo/'; ls[i].removeAttribute('target'); }
+})();
+</script>
 </body>
 </html>
