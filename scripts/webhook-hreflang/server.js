@@ -2378,9 +2378,15 @@ async function enrichArticleTitles(data) {
 // históricas). Fuera quedan localhost, 421bn.ghost.io (vistas previas) y proxies ajenos.
 const GA4_HOSTS = ['www.421.news', '421.news', 'mtg.421.news', 'www-421-news.translate.goog',
   'www.cuatroveintiuno.com', 'www-cuatroveintiuno-com.translate.goog'];
+// Sin Singapur ni China (2026-10-30): desde oct 2025 llegan miles de sesiones directas, de escritorio,
+// una página de 5–25 s por visita y "100% engaged": crawlers con navegador completo (los de IA corren
+// en nubes de Singapur), no lectores. Inflaban usuarios ~7% y bajaban el peso de Argentina.
+const GA4_PAISES_BOT = ['Singapore', 'China'];
 function soloNuestros(body) {
   const hosts = { filter: { fieldName: 'hostName', inListFilter: { values: GA4_HOSTS } } };
-  return { ...body, dimensionFilter: body.dimensionFilter ? { andGroup: { expressions: [hosts, body.dimensionFilter] } } : hosts };
+  const sinBots = { notExpression: { filter: { fieldName: 'country', inListFilter: { values: GA4_PAISES_BOT } } } };
+  const base = [hosts, sinBots];
+  return { ...body, dimensionFilter: { andGroup: { expressions: body.dimensionFilter ? [...base, body.dimensionFilter] : base } } };
 }
 
 // --- Full GA4 refresh ---
