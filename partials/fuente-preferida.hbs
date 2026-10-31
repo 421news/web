@@ -1,0 +1,10 @@
+{{!-- Botón "fuente preferida" de Google (2026-10-30): quien lo toca suma 421 a sus fuentes preferidas
+      y Google le muestra más 421 en Top Stories, AI Overviews/AI Mode y Discover. Va por el deeplink
+      oficial, sin el script de Google (publisher.js), para no sumar JS de terceros a cada nota.
+      Se llama dentro del contexto del post: el texto sale del tag de idioma. --}}
+<div class="fuente-preferida">
+  <a class="fuente-preferida-btn" href="https://www.google.com/preferences/source?q=421.news" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.6 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.68 3.7 14.55 2.75 12 2.75 6.9 2.75 2.75 6.9 2.75 12S6.9 21.25 12 21.25c5.34 0 8.88-3.75 8.88-9.04 0-.6-.06-1.06-.14-1.11z"/></svg>
+    <span>{{#has tag="#en"}}Add 421 as a preferred source on Google{{else}}{{#has tag="#pt"}}Adicione a 421 como fonte preferida no Google{{else}}{{#has tag="#fr"}}Ajoutez 421 comme source préférée sur Google{{else}}{{#has tag="#zh"}}在 Google 上将 421 设为首选来源{{else}}{{#has tag="#ja"}}Google で 421 を優先ソースに追加{{else}}{{#has tag="#ko"}}Google에서 421을 선호 출처로 추가{{else}}{{#has tag="#tr"}}421'i Google'da tercih edilen kaynak yapın{{else}}Agregá 421 como fuente preferida en Google{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}</span>
+  </a>
+</div>

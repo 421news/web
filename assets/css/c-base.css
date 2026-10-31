@@ -396,6 +396,12 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .post-author-bio { font: 400 16px/1.55 var(--serif) !important; color: var(--suave) !important; font-style: normal !important; }
 .post-author-libros { color: var(--ink) !important; font-weight: 700; text-decoration-color: var(--acc-texto) !important; }
 
+/* ── Botón "fuente preferida" de Google (partials/fuente-preferida.hbs) ── */
+.fuente-preferida { max-width: 700px; margin: 24px auto 0; }
+.fuente-preferida-btn { display: inline-flex; align-items: center; gap: 8px; font: 700 12px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+  padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; transition: background .15s, color .15s; }
+.fuente-preferida-btn:hover { background: var(--ink); color: var(--bg); }
+
 /* ── Comentarios ── */
 .post-comments { max-width: 1320px; margin: 0 auto; }
 .c421-title { font: 900 30px var(--sans) !important; color: var(--ink) !important; }
