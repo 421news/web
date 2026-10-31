@@ -19,6 +19,7 @@
       {{!-- Descargar viene en el HTML (antes lo agregaba compartir.js al cargar y la fila saltaba de renglón en el celular). --}}
       <button type="button" class="btn neutro nota-cab-descargar" data-abrir-descargar aria-haspopup="true" aria-expanded="false" aria-label="{{#has tag="#es"}}Descargar{{else}}Download{{/has}}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>{{#has tag="#es"}}Descargar{{else}}Download{{/has}}</span></button>
     </div>
+    {{> "fuente-preferida"}}
   </div>
   {{#if feature_image}}
   <figure class="nota-cab-img">

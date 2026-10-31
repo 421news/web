@@ -325,6 +325,9 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .btn.neutro { border-color: var(--linea) !important; color: var(--ink) !important; }
 .btn.neutro:hover { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
 .btn svg { width: 15px; height: 15px; }
+/* Botón "fuente preferida" de Google (partials/fuente-preferida.hbs): renglón propio debajo de las acciones */
+.nota-cab-fuente { display: flex; }
+.nota-cab-fuente .btn { display: inline-flex; align-items: center; gap: 8px; }
 .nota-cab-traduccion:empty { display: none; }
 .nota-cab-traduccion .btn-translate { display: inline-flex; align-items: center; gap: 8px; font: 700 13px var(--sans); letter-spacing: .06em; text-transform: uppercase;
   text-decoration: none; border: 1.5px solid var(--linea); color: var(--ink); background: none; border-radius: 999px; padding: 10px 20px; }
@@ -395,12 +398,6 @@ body.light-mode .home-wizard-cta .hwc-eyebrow, body.light-mode .home-wizard-cta 
 .post-author-name, .post-author-name a { font: 900 24px var(--sans) !important; color: var(--ink) !important; text-decoration: none; }
 .post-author-bio { font: 400 16px/1.55 var(--serif) !important; color: var(--suave) !important; font-style: normal !important; }
 .post-author-libros { color: var(--ink) !important; font-weight: 700; text-decoration-color: var(--acc-texto) !important; }
-
-/* ── Botón "fuente preferida" de Google (partials/fuente-preferida.hbs) ── */
-.fuente-preferida { max-width: 700px; margin: 24px auto 0; }
-.fuente-preferida-btn { display: inline-flex; align-items: center; gap: 8px; font: 700 12px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase;
-  padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; transition: background .15s, color .15s; }
-.fuente-preferida-btn:hover { background: var(--ink); color: var(--bg); }
 
 /* ── Comentarios ── */
 .post-comments { max-width: 1320px; margin: 0 auto; }
