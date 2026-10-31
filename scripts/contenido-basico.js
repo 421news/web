@@ -5,7 +5,7 @@
  * assets/data/rutas.json. Para que lectores de pantalla, navegadores de sólo texto, buscadores
  * y cualquiera con el JS roto vean igual los títulos, los links y el orden, este script genera
  * dos partials con ese contenido ya escrito, un bloque por idioma:
- *   partials/basico-rutas.hbs   (lo incluyen rutas.hbs, routes.hbs y rutas-intl.hbs)
+ *   partials/basico-rutas.hbs   (lo incluyen rutas.hbs, routes.hbs y partials/rutas-intl-cuerpo.hbs)
  *   partials/basico-home-rutas.hbs  (la franja de rutas de las 8 homes: los nombres, con link a cada una)
  * rutas.js reemplaza ese HTML por la versión rica al cargar. (Hasta el 2026-10-15 generaba también
  * basico-canon.hbs, para la landing del Canon; la landing se sacó y sus URLs van a la ruta

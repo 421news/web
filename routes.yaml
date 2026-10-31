@@ -103,22 +103,22 @@ routes:
 
   # === International rutas ===
   /zh/rutas/:
-    template: rutas-intl
+    template: rutas-intl-zh
     data: page.rutas-zh
   /ja/rutas/:
-    template: rutas-intl
+    template: rutas-intl-ja
     data: page.rutas-ja
   /ko/rutas/:
-    template: rutas-intl
+    template: rutas-intl-ko
     data: page.rutas-ko
   /tr/rutas/:
-    template: rutas-intl
+    template: rutas-intl-tr
     data: page.rutas-tr
   /pt/rutas/:
-    template: rutas-intl
+    template: rutas-intl-pt
     data: page.rutas-pt
   /fr/rutas/:
-    template: rutas-intl
+    template: rutas-intl-fr
     data: page.rutas-fr
 
   # === International tag pages (4 primary tags x 6 langs) ===
@@ -126,185 +126,185 @@ routes:
     controller: channel
     filter: 'tag:culture+tag:hash-zh'
     limit: 8
-    template: tag-intl
+    template: tag-intl-zh
     data: tag.culture
   /zh/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-zh'
     limit: 8
-    template: tag-intl
+    template: tag-intl-zh
     data: tag.tech
   /zh/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-zh'
     limit: 8
-    template: tag-intl
+    template: tag-intl-zh
     data: tag.games
   /zh/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-zh'
     limit: 8
-    template: tag-intl
+    template: tag-intl-zh
     data: tag.real-life
   /ja/tag/culture/:
     controller: channel
     filter: 'tag:culture+tag:hash-ja'
     limit: 8
-    template: tag-intl
+    template: tag-intl-ja
     data: tag.culture
   /ja/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-ja'
     limit: 8
-    template: tag-intl
+    template: tag-intl-ja
     data: tag.tech
   /ja/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-ja'
     limit: 8
-    template: tag-intl
+    template: tag-intl-ja
     data: tag.games
   /ja/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-ja'
     limit: 8
-    template: tag-intl
+    template: tag-intl-ja
     data: tag.real-life
   /ko/tag/culture/:
     controller: channel
     filter: 'tag:culture+tag:hash-ko'
     limit: 8
-    template: tag-intl
+    template: tag-intl-ko
     data: tag.culture
   /ko/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-ko'
     limit: 8
-    template: tag-intl
+    template: tag-intl-ko
     data: tag.tech
   /ko/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-ko'
     limit: 8
-    template: tag-intl
+    template: tag-intl-ko
     data: tag.games
   /ko/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-ko'
     limit: 8
-    template: tag-intl
+    template: tag-intl-ko
     data: tag.real-life
   /tr/tag/culture/:
     controller: channel
     filter: 'tag:culture+tag:hash-tr'
     limit: 8
-    template: tag-intl
+    template: tag-intl-tr
     data: tag.culture
   /tr/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-tr'
     limit: 8
-    template: tag-intl
+    template: tag-intl-tr
     data: tag.tech
   /tr/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-tr'
     limit: 8
-    template: tag-intl
+    template: tag-intl-tr
     data: tag.games
   /tr/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-tr'
     limit: 8
-    template: tag-intl
+    template: tag-intl-tr
     data: tag.real-life
   /pt/tag/culture/:
     controller: channel
     filter: 'tag:culture+tag:hash-pt'
     limit: 8
-    template: tag-intl
+    template: tag-intl-pt
     data: tag.culture
   /pt/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-pt'
     limit: 8
-    template: tag-intl
+    template: tag-intl-pt
     data: tag.tech
   /pt/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-pt'
     limit: 8
-    template: tag-intl
+    template: tag-intl-pt
     data: tag.games
   /pt/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-pt'
     limit: 8
-    template: tag-intl
+    template: tag-intl-pt
     data: tag.real-life
   /fr/tag/culture/:
     controller: channel
     filter: 'tag:culture+tag:hash-fr'
     limit: 8
-    template: tag-intl
+    template: tag-intl-fr
     data: tag.culture
   /fr/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-fr'
     limit: 8
-    template: tag-intl
+    template: tag-intl-fr
     data: tag.tech
   /fr/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-fr'
     limit: 8
-    template: tag-intl
+    template: tag-intl-fr
     data: tag.games
   /fr/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-fr'
     limit: 8
-    template: tag-intl
+    template: tag-intl-fr
     data: tag.real-life
 
   # === International "what is 421" pages ===
   /zh/what-is-421/:
-    template: page-intl
+    template: page-intl-zh
     data: page.what-is-421-zh
   /ja/what-is-421/:
-    template: page-intl
+    template: page-intl-ja
     data: page.what-is-421-ja
   /ko/what-is-421/:
-    template: page-intl
+    template: page-intl-ko
     data: page.what-is-421-ko
   /tr/what-is-421/:
-    template: page-intl
+    template: page-intl-tr
     data: page.what-is-421-tr
   /pt/what-is-421/:
-    template: page-intl
+    template: page-intl-pt
     data: page.what-is-421-pt
   /fr/what-is-421/:
-    template: page-intl
+    template: page-intl-fr
     data: page.what-is-421-fr
 
   # === International subscribe pages ===
   /zh/subscribe/:
-    template: subscribe-intl
+    template: subscribe-intl-zh
     data: page.subscribe-zh
   /ja/subscribe/:
-    template: subscribe-intl
+    template: subscribe-intl-ja
     data: page.subscribe-ja
   /ko/subscribe/:
-    template: subscribe-intl
+    template: subscribe-intl-ko
     data: page.subscribe-ko
   /tr/subscribe/:
-    template: subscribe-intl
+    template: subscribe-intl-tr
     data: page.subscribe-tr
   /pt/subscribe/:
-    template: subscribe-intl
+    template: subscribe-intl-pt
     data: page.subscribe-pt
   /fr/subscribe/:
-    template: subscribe-intl
+    template: subscribe-intl-fr
     data: page.subscribe-fr
 
   /es/tag/cultura/:

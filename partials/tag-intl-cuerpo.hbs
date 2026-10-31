@@ -1,0 +1,130 @@
+
+<div class="page-wrapper">
+  {{> "general-styling"}}
+  {{> "site-nav-intl"}}
+  <main>
+    {{#tag}}
+    <section class="c-sec-cab section-hero-block">
+      <div class="global-container c-sec-cab-in">
+        <div>
+          <h1><span class="marca" id="tag-intl-titulo">{{name}}</span></h1>
+        </div>
+        {{#if description}}<p class="c-dek" id="tag-intl-dek">{{description}}</p>{{/if}}
+      </div>
+    </section>
+    {{/tag}}
+    <div class="preview-section">
+      <div class="global-container">
+        <div class="pv-huge">
+          {{!-- Desde el rediseño C estas rutas son canales (routes.yaml: controller channel, filtro tag + idioma),
+               así que Ghost trae las notas en el HTML. El fetch de abajo queda de respaldo si la página
+               llega sin notas (p. ej. theme nuevo con el routes.yaml viejo todavía subido). --}}
+          <h2 class="sr-only" id="tag-intl-notas">Posts</h2>
+          <div id="tag-intl-posts" class="post-grid w-dyn-list c-tag-lista">
+            <div class="post-cols w-dyn-items last-posts-section">
+              {{#foreach posts}}{{> "post-card"}}{{/foreach}}
+            </div>
+          </div>
+          {{#if pagination.next}}<button class="btn-load-more" id="load-more">Load more</button>{{/if}}
+        </div>
+      </div>
+    </div>
+  </main>
+  {{> "site-footer"}}
+</div>
+<script>
+(function() {
+  var CONTENT_KEY = '420da6f85b5cc903b347de9e33';
+  var path = window.location.pathname;
+  var m = path.match(/^\/([a-z]{2})\/tag\/([^/]+)/);
+  if (!m) return;
+  var lang = m[1];
+  var tagSlug = m[2];
+  var langTag = 'hash-' + lang;
+
+  // Los tags en Ghost se llaman en minúscula e inglés (culture, tech): el título va en el idioma de la página.
+  var titulos = {
+    pt: { culture: 'Cultura', tech: 'Tecnologia', games: 'Jogos', 'real-life': 'Vida real' },
+    fr: { culture: 'Culture', tech: 'Technologie', games: 'Jeux', 'real-life': 'Vie réelle' },
+    zh: { culture: '文化', tech: '科技', games: '游戏', 'real-life': '现实' },
+    ja: { culture: 'カルチャー', tech: 'テック', games: 'ゲーム', 'real-life': 'リアル' },
+    ko: { culture: '문화', tech: '기술', games: '게임', 'real-life': '현실' },
+    tr: { culture: 'Kültür', tech: 'Teknoloji', games: 'Oyunlar', 'real-life': 'Gerçek hayat' }
+  };
+  var notas = { pt: 'Textos', fr: 'Articles', zh: '文章', ja: '記事', ko: '글', tr: 'Yazılar' };
+  var nEl = document.getElementById('tag-intl-notas');
+  if (nEl && notas[lang]) nEl.textContent = notas[lang];
+  var tEl = document.getElementById('tag-intl-titulo');
+  if (tEl && titulos[lang] && titulos[lang][tagSlug]) tEl.textContent = titulos[lang][tagSlug];
+  // La descripción del tag en Ghost está en inglés (es una sola para los 6 idiomas).
+  var descripciones = {
+    culture: {
+      pt: 'Ensaios, reportagens e análises sobre arte, cinema, música e cultura pop. Olhares críticos sobre o que importa.',
+      fr: 'Essais, enquêtes et analyses sur l’art, le cinéma, la musique et la culture pop. Un regard critique sur ce qui compte.',
+      zh: '关于艺术、电影、音乐和流行文化的随笔、专题与分析。对重要事物的批判性视角。',
+      ja: 'アート、映画、音楽、ポップカルチャーをめぐるエッセイ、特集、分析。大事なことへの批評的なまなざし。',
+      ko: '예술, 영화, 음악, 대중문화에 관한 에세이와 기획, 분석. 중요한 것들에 대한 비판적 시선.',
+      tr: 'Sanat, sinema, müzik ve popüler kültür üzerine denemeler, dosyalar ve analizler. Önemli olana eleştirel bakış.'
+    },
+    tech: {
+      pt: 'Textos sobre privacidade digital, software livre, IA e soberania tecnológica. Tecnologia com olhar crítico.',
+      fr: 'Articles sur la vie privée numérique, le logiciel libre, l’IA et la souveraineté technologique. La technologie avec un regard critique.',
+      zh: '关于数字隐私、开源软件、人工智能与技术主权的文章。以批判的眼光看技术。',
+      ja: 'デジタルプライバシー、オープンソース、AI、技術主権についての記事。批評的な視点で見るテクノロジー。',
+      ko: '디지털 프라이버시, 오픈소스, AI, 기술 주권에 관한 글. 비판적 시선으로 보는 기술.',
+      tr: 'Dijital mahremiyet, açık kaynak, yapay zekâ ve teknolojik egemenlik üzerine yazılar. Eleştirel bir gözle teknoloji.'
+    },
+    games: {
+      pt: 'Análises e ensaios sobre jogos de tabuleiro, jogos de cartas e videogames. A cultura do jogo levada a sério.',
+      fr: 'Analyses et essais sur les jeux de société, les jeux de cartes et les jeux vidéo. La culture du jeu prise au sérieux.',
+      zh: '关于桌游、卡牌游戏和电子游戏的分析与随笔。认真对待游戏文化。',
+      ja: 'ボードゲーム、カードゲーム、ビデオゲームをめぐる分析とエッセイ。遊びの文化を真剣に。',
+      ko: '보드게임, 카드게임, 비디오게임에 관한 분석과 에세이. 놀이 문화를 진지하게.',
+      tr: 'Kutu oyunları, kart oyunları ve video oyunları üzerine analizler ve denemeler. Oyun kültürünü ciddiye alıyoruz.'
+    },
+    'real-life': {
+      pt: 'Textos sobre filosofia do cotidiano, sociedade, política e a vida além da tela.',
+      fr: 'Des textes sur la philosophie du quotidien, la société, la politique et la vie au-delà de l’écran.',
+      zh: '关于日常哲学、社会、政治以及屏幕之外的生活的文章。',
+      ja: '日常の哲学、社会、政治、そして画面の外の生活についての文章。',
+      ko: '일상의 철학, 사회, 정치, 그리고 화면 너머의 삶에 관한 글.',
+      tr: 'Gündelik felsefe, toplum, siyaset ve ekranın ötesindeki hayat üzerine yazılar.'
+    }
+  };
+  var dEl = document.getElementById('tag-intl-dek');
+  if (dEl && descripciones[tagSlug] && descripciones[tagSlug][lang]) dEl.textContent = descripciones[tagSlug][lang];
+
+  var filter = 'tag:' + tagSlug + '+tag:' + langTag + '+tag:-hash-oculta';
+  var url = '/ghost/api/content/posts/?key=' + CONTENT_KEY + '&include=tags,authors&limit=20&filter=' + encodeURIComponent(filter) + '&order=published_at%20desc';
+
+  var yaVino = document.querySelector('#tag-intl-posts .pc');
+  if (yaVino) {
+    // "Cargar más" con pagination.js, con el mismo filtro y el mismo tamaño de página que el canal
+    // (se cuenta lo que pintó el servidor: Ghost no siempre usa posts_per_page en los canales).
+    var btn = document.getElementById('load-more');
+    var mas = { pt: 'Carregar mais', fr: 'Charger plus', zh: '加载更多', ja: 'もっと読む', ko: '더 보기', tr: 'Daha fazla' };
+    var tam = document.querySelectorAll('#tag-intl-posts .pc').length;
+    if (btn) { btn.setAttribute('data-filter', filter); btn.setAttribute('data-limit', String(tam)); if (mas[lang]) btn.textContent = mas[lang]; }
+    return;
+  }
+  fetch(url, { headers: { 'Accept-Version': 'v5.0' } })
+    .then(function(r) { return r.json(); })
+    .then(window.esperarRenderCard)
+    .then(function(data) {
+      var posts = data.posts || [];
+      var container = document.querySelector('#tag-intl-posts .w-dyn-items');
+      if (!container) return;
+      if (!posts.length) {
+        container.innerHTML = '<p style="text-align:center;opacity:0.6">No posts yet.</p>';
+        return;
+      }
+      var html = '';
+      posts.forEach(function(post) {
+        html += window.renderCard(post);
+      });
+      container.innerHTML = html;
+    })
+    .catch(function() {});
+})();
+</script>
+<script src="{{asset "js/pagination.js"}}" defer></script>
