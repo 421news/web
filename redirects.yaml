@@ -386,7 +386,7 @@
   "^/es/noise-and-sound-desert/?$": /en/noise-and-sound-desert/
   "^/es/snes-the-mythic-videogames-machine/?$": /en/snes-the-mythic-videogames-machine/
   "^/es/nes-and-the-8-bit-consoles/?$": /en/nes-and-the-8-bit-consoles/
-  "^/es/famicom-nes-family-game-8bit-trinity/?$": /en/famicom-nes-family-game-8bit-trinity/
+  "^/es/famicom-nes-family-game-8bit-trinity/?$": /en/nes-and-the-8-bit-consoles/
   "^/es/constitutional-law-in-star-wars/?$": /en/constitutional-law-in-star-wars/
   "^/es/collecting-vintage-designer-clothing/?$": /en/collecting-vintage-designer-clothing/
   "^/es/babasonicos-the-parallel-discography-of-the-90s-outlaws/?$": /en/babasonicos-the-parallel-discography-of-the-90s-outlaws/
@@ -442,26 +442,26 @@
   "^/es/chainsaw-man-reze-arc-tatsuki-fujimoto/?$": /en/chainsaw-man-reze-arc-tatsuki-fujimoto/
   "^/es/formula-1-the-sound-of-a-heart-at-full-speed/?$": /en/formula-1-race-f1-silverstone/
   "^/es/red-the-first-color-an-analysis-of-the-painting-of-charles-iii/?$": /en/red-the-first-color-an-analysis-of-king-charles-iii-portrait/
-  "^/es/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/?$": /en/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/
+  "^/es/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/?$": /en/lazer-community-and-architecture-lina-bo-bardis-legacy-in-sao-paulo/
   "^/es/grand-theft-auto-iv-a-window-to-a-world-that-no-longer-exists/?$": /en/grand-theft-auto-iv-a-window-to-a-world-that-no-longer-exists/
   "^/es/421-first-anniversary/?$": /en/421-first-anniversary/
   "^/es/how-to-watch-japanese-sumo/?$": /en/how-to-watch-japanese-sumo/
-  "^/es/katsuhiro-otomo-reading-guide-for-beginners/?$": /en/katsuhiro-otomo-reading-guide-for-beginners/
+  "^/es/katsuhiro-otomo-reading-guide-for-beginners/?$": /en/katsuhiro-otomos-reading-guide-for-beginners/
   "^/es/sir-a-second-meme-has-hit-my-brain/?$": /en/sir-a-second-meme-has-hit-my-brain/
   "^/es/android-phones-without-google/?$": /en/android-phones-without-google/
   "^/es/nick-land-the-apostle-of-chaos/?$": /en/nick-land-the-apostle-of-chaos/
   "^/es/common-side-effects-the-mushroom-vs-the-system/?$": /en/common-side-effects-the-mushroom-vs-the-system/
-  "^/es/polymarket-collective-intelligence-prediction-markets/?$": /en/polymarket-collective-intelligence-prediction-markets/
+  "^/es/polymarket-collective-intelligence-prediction-markets/?$": /en/polymarket-collective-intelligence-and-prediction-markets/
   "^/es/cairn-the-simplest-system-to-start-tabletop-rpg/?$": /en/cairn-the-simplest-system-to-start-tabletop-rpg/
   "^/es/new-devices-and-peripherals-for-retrogaming/?$": /en/new-devices-and-peripherals-for-retrogaming/
   "^/es/how-to-buy-magic-the-gathering-on-amazon/?$": /en/how-to-buy-magic-the-gathering-on-amazon/
   "^/es/andres-calamaro-in-the-80s-early-albums/?$": /en/andres-calamaro-in-the-80s-early-albums/
   "^/es/one-piece-chainsaw-man-the-power-of-the-scribble-in-manga/?$": /en/one-piece-chainsaw-man-the-power-of-the-scribble-in-manga/
   "^/es/introduction-to-fpv-drones/?$": /en/introduction-to-fpv-drones/
-  "^/es/davey-wreden-the-stanley-parable-games-as-artistic-language/?$": /en/davey-wreden-the-stanley-parable-games-as-artistic-language/
+  "^/es/davey-wreden-the-stanley-parable-games-as-artistic-language/?$": /en/davey-wreden-videogames/
   "^/es/viagra-boys-the-fine-art-of-self-determination/?$": /en/viagra-boys-the-fine-art-of-self-determination/
   "^/es/tony-hawks-pro-skater-history-and-analysis/?$": /en/tony-hawks-pro-skater-history-and-analysis/
-  "^/es/fantastic-four-comics-reading-guide/?$": /en/fantastic-four-comics-reading-guide/
+  "^/es/fantastic-four-comics-reading-guide/?$": /en/fantastic-four-comic-book-reading-guide-for-beginners/
   "^/es/gencon-2025-board-game-convention/?$": /en/gencon-2025-board-game-convention/
   "^/es/evo-2025-las-vegas-fighting-games/?$": /en/evo-2025-las-vegas-fighting-games/
   "^/es/defense-internet-anonymity/?$": /en/defense-internet-anonymity/
@@ -489,7 +489,7 @@
   "^/es/northrop-grumman-b-2-spirit-bomber/?$": /en/northrop-grumman-b-2-spirit-bomber/
   "^/es/santiago-motorizado-el-mato-song-analysis/?$": /en/santiago-motorizado-el-mato-song-analysis/
   "^/es/jorge-lucas-cazador-comic-2/?$": /en/jorge-lucas-cazador-comic-2/
-  "^/es/lcb-studios-pixel-pulps-grizzly-man-2/?$": /en/lcb-studios-pixel-pulps-grizzly-man-2/
+  "^/es/lcb-studios-pixel-pulps-grizzly-man-2/?$": /en/lcb-studios-the-creators-of-pixel-pulp/
   "^/es/something-like-a-happy-journalists-day/?$": /en/something-like-a-happy-journalists-day/
   "^/es/acero-liquido-alcatena-tabletop-rpg/?$": /en/acero-liquido-alcatena-tabletop-rpg/
   "^/es/magic-the-gathering-community-formats/?$": /en/magic-the-gathering-community-formats/
@@ -522,7 +522,7 @@
   "^/es/cosquin-rock-2025-concert-photos/?$": /en/cosquin-rock-2025-concert-photos/
   "^/es/milei-libra-crypto-scam/?$": /en/milei-libra-crypto-scam/
   "^/es/hernan-panessi-how-to-get-away-with-it-as-a-freelance-journalist/?$": /en/hernan-panessi-how-to-get-away-with-it-as-a-freelance-journalist/
-  "^/es/batman-comics-reading-guide/?$": /en/batman-comics-reading-guide/
+  "^/es/batman-comics-reading-guide/?$": /en/batman-comic-book-reading-guide-for-beginners/
   "^/es/fentanyl-history-and-effects-of-the-zombie-drug/?$": /en/fentanyl-history-and-effects-of-the-zombie-drug/
   "^/es/a-visual-language-for-skateboarding/?$": /en/a-visual-language-for-skateboarding/
   "^/es/ultra-body-extreme-a-new-combat-concept-born-in-quilmes/?$": /en/ultra-body-extreme-a-new-combat-concept-born-in-quilmes/
@@ -555,19 +555,19 @@
   "^/es/economics-lessons-from-fallout/?$": /en/economics-lessons-from-fallout/
   "^/es/amazon-kindle-evolution/?$": /en/amazon-kindle-evolution/
   "^/es/new-media-and-rituals-for-late-night-leisure/?$": /en/new-media-and-rituals-for-late-night-leisure/
-  "^/es/progressive-death-metal/?$": /en/progressive-death-metal/
+  "^/es/progressive-death-metal/?$": /en/new-wave-progressive-death-metal/
   "^/es/brave-web-browser/?$": /en/brave-web-browser/
   "^/es/smoking-marijuana-vs-drinking-alcohol/?$": /en/smoking-marijuana-vs-drinking-alcohol/
   "^/es/immunity-dog-the-dog-that-protects-you-from-internet-horror/?$": /en/immunity-dog-the-dog-that-protects-you-from-internet-horror/
   "^/es/playstation-2-the-resurrection/?$": /en/playstation-2-the-resurrection/
   "^/es/medical-cannabis-reprocann-milei-bullrich/?$": /en/medical-cannabis-reprocann-milei-bullrich/
-  "^/es/how-to-make-homemade-bread-2/?$": /en/how-to-make-homemade-bread-2/
+  "^/es/how-to-make-homemade-bread-2/?$": /en/how-to-make-homemade-bread/
   "^/es/gi-joe-argen-seven-argentinian-treasures-sought-worldwide/?$": /en/gi-joe-argen-seven-argentinian-treasures-sought-worldwide/
   "^/es/coca-cola-is-gambling/?$": /en/coca-cola-is-gambling/
   "^/es/rollercoaster-tycoon-success-great-game/?$": /en/rollercoaster-tycoon-success-great-game/
   "^/es/mork-borg-tabletop-rpg/?$": /en/mork-borg-tabletop-rpg/
   "^/es/magaiba-argentina-first-successful-memecoin/?$": /en/magaiba-argentina-first-successful-memecoin/
-  "^/es/how-to-make-homemade-milanesas-2/?$": /en/how-to-make-homemade-milanesas-2/
+  "^/es/how-to-make-homemade-milanesas-2/?$": /en/how-to-make-homemade-milanesas/
   "^/es/godzilla-minus-one-shin-godzilla-traumas-always-return/?$": /en/godzilla-minus-one-shin-godzilla-traumas-always-return/
   "^/es/cyberpatrolling-federal-police-argentina/?$": /en/cyberpatrolling-federal-police-argentina/
   "^/es/airplane-light-aircraft-parachute-paragliding/?$": /en/airplane-light-aircraft-parachute-paragliding/
@@ -770,7 +770,7 @@
   "^/noise-and-sound-desert/?$": /en/noise-and-sound-desert/
   "^/snes-the-mythic-videogames-machine/?$": /en/snes-the-mythic-videogames-machine/
   "^/nes-and-the-8-bit-consoles/?$": /en/nes-and-the-8-bit-consoles/
-  "^/famicom-nes-family-game-8bit-trinity/?$": /en/famicom-nes-family-game-8bit-trinity/
+  "^/famicom-nes-family-game-8bit-trinity/?$": /en/nes-and-the-8-bit-consoles/
   "^/constitutional-law-in-star-wars/?$": /en/constitutional-law-in-star-wars/
   "^/collecting-vintage-designer-clothing/?$": /en/collecting-vintage-designer-clothing/
   "^/babasonicos-the-parallel-discography-of-the-90s-outlaws/?$": /en/babasonicos-the-parallel-discography-of-the-90s-outlaws/
@@ -826,26 +826,26 @@
   "^/chainsaw-man-reze-arc-tatsuki-fujimoto/?$": /en/chainsaw-man-reze-arc-tatsuki-fujimoto/
   "^/formula-1-the-sound-of-a-heart-at-full-speed/?$": /en/formula-1-race-f1-silverstone/
   "^/red-the-first-color-an-analysis-of-the-painting-of-charles-iii/?$": /en/red-the-first-color-an-analysis-of-king-charles-iii-portrait/
-  "^/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/?$": /en/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/
+  "^/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/?$": /en/lazer-community-and-architecture-lina-bo-bardis-legacy-in-sao-paulo/
   "^/grand-theft-auto-iv-a-window-to-a-world-that-no-longer-exists/?$": /en/grand-theft-auto-iv-a-window-to-a-world-that-no-longer-exists/
   "^/421-first-anniversary/?$": /en/421-first-anniversary/
   "^/how-to-watch-japanese-sumo/?$": /en/how-to-watch-japanese-sumo/
-  "^/katsuhiro-otomo-reading-guide-for-beginners/?$": /en/katsuhiro-otomo-reading-guide-for-beginners/
+  "^/katsuhiro-otomo-reading-guide-for-beginners/?$": /en/katsuhiro-otomos-reading-guide-for-beginners/
   "^/sir-a-second-meme-has-hit-my-brain/?$": /en/sir-a-second-meme-has-hit-my-brain/
   "^/android-phones-without-google/?$": /en/android-phones-without-google/
   "^/nick-land-the-apostle-of-chaos/?$": /en/nick-land-the-apostle-of-chaos/
   "^/common-side-effects-the-mushroom-vs-the-system/?$": /en/common-side-effects-the-mushroom-vs-the-system/
-  "^/polymarket-collective-intelligence-prediction-markets/?$": /en/polymarket-collective-intelligence-prediction-markets/
+  "^/polymarket-collective-intelligence-prediction-markets/?$": /en/polymarket-collective-intelligence-and-prediction-markets/
   "^/cairn-the-simplest-system-to-start-tabletop-rpg/?$": /en/cairn-the-simplest-system-to-start-tabletop-rpg/
   "^/new-devices-and-peripherals-for-retrogaming/?$": /en/new-devices-and-peripherals-for-retrogaming/
   "^/how-to-buy-magic-the-gathering-on-amazon/?$": /en/how-to-buy-magic-the-gathering-on-amazon/
   "^/andres-calamaro-in-the-80s-early-albums/?$": /en/andres-calamaro-in-the-80s-early-albums/
   "^/one-piece-chainsaw-man-the-power-of-the-scribble-in-manga/?$": /en/one-piece-chainsaw-man-the-power-of-the-scribble-in-manga/
   "^/introduction-to-fpv-drones/?$": /en/introduction-to-fpv-drones/
-  "^/davey-wreden-the-stanley-parable-games-as-artistic-language/?$": /en/davey-wreden-the-stanley-parable-games-as-artistic-language/
+  "^/davey-wreden-the-stanley-parable-games-as-artistic-language/?$": /en/davey-wreden-videogames/
   "^/viagra-boys-the-fine-art-of-self-destruction/?$": /en/viagra-boys-the-fine-art-of-self-destruction/
   "^/tony-hawks-pro-skater-history-and-analysis/?$": /en/tony-hawks-pro-skater-history-and-analysis/
-  "^/fantastic-four-comics-reading-guide/?$": /en/fantastic-four-comics-reading-guide/
+  "^/fantastic-four-comics-reading-guide/?$": /en/fantastic-four-comic-book-reading-guide-for-beginners/
   "^/gencon-2025-board-game-convention/?$": /en/gencon-2025-board-game-convention/
   "^/evo-2025-las-vegas-fighting-games/?$": /en/evo-2025-las-vegas-fighting-games/
   "^/defense-internet-anonymity/?$": /en/defense-internet-anonymity/
@@ -873,7 +873,7 @@
   "^/northrop-grumman-b-2-spirit-bomber/?$": /en/northrop-grumman-b-2-spirit-bomber/
   "^/santiago-motorizado-el-mato-song-analysis/?$": /en/santiago-motorizado-el-mato-song-analysis/
   "^/jorge-lucas-cazador-comic-2/?$": /en/jorge-lucas-cazador-comic-2/
-  "^/lcb-studios-pixel-pulps-grizzly-man-2/?$": /en/lcb-studios-pixel-pulps-grizzly-man-2/
+  "^/lcb-studios-pixel-pulps-grizzly-man-2/?$": /en/lcb-studios-the-creators-of-pixel-pulp/
   "^/something-like-a-happy-journalists-day/?$": /en/something-like-a-happy-journalists-day/
   "^/acero-liquido-alcatena-tabletop-rpg/?$": /en/acero-liquido-alcatena-tabletop-rpg/
   "^/magic-the-gathering-community-formats/?$": /en/magic-the-gathering-community-formats/
@@ -906,7 +906,7 @@
   "^/cosquin-rock-2025-concert-photos/?$": /en/cosquin-rock-2025-concert-photos/
   "^/milei-libra-crypto-scam/?$": /en/milei-libra-crypto-scam/
   "^/hernan-panessi-how-to-get-away-with-it-as-a-freelance-journalist/?$": /en/hernan-panessi-how-to-get-away-with-it-as-a-freelance-journalist/
-  "^/batman-comics-reading-guide/?$": /en/batman-comics-reading-guide/
+  "^/batman-comics-reading-guide/?$": /en/batman-comic-book-reading-guide-for-beginners/
   "^/fentanyl-history-and-effects-of-the-zombie-drug/?$": /en/fentanyl-history-and-effects-of-the-zombie-drug/
   "^/a-visual-language-for-skateboarding/?$": /en/a-visual-language-for-skateboarding/
   "^/ultra-body-extreme-a-new-combat-concept-born-in-quilmes/?$": /en/ultra-body-extreme-a-new-combat-concept-born-in-quilmes/
@@ -939,19 +939,19 @@
   "^/economics-lessons-from-fallout/?$": /en/economics-lessons-from-fallout/
   "^/amazon-kindle-evolution/?$": /en/amazon-kindle-evolution/
   "^/new-media-and-rituals-for-late-night-leisure/?$": /en/new-media-and-rituals-for-late-night-leisure/
-  "^/progressive-death-metal/?$": /en/progressive-death-metal/
+  "^/progressive-death-metal/?$": /en/new-wave-progressive-death-metal/
   "^/brave-web-browser/?$": /en/brave-web-browser/
   "^/smoking-marijuana-vs-drinking-alcohol/?$": /en/smoking-marijuana-vs-drinking-alcohol/
   "^/immunity-dog-the-dog-that-protects-you-from-internet-horror/?$": /en/immunity-dog-the-dog-that-protects-you-from-internet-horror/
   "^/playstation-2-the-resurrection/?$": /en/playstation-2-the-resurrection/
   "^/medical-cannabis-reprocann-milei-bullrich/?$": /en/medical-cannabis-reprocann-milei-bullrich/
-  "^/how-to-make-homemade-bread-2/?$": /en/how-to-make-homemade-bread-2/
+  "^/how-to-make-homemade-bread-2/?$": /en/how-to-make-homemade-bread/
   "^/gi-joe-argen-seven-argentinian-treasures-sought-worldwide/?$": /en/gi-joe-argen-seven-argentinian-treasures-sought-worldwide/
   "^/coca-cola-is-gambling/?$": /en/coca-cola-is-gambling/
   "^/rollercoaster-tycoon-success-great-game/?$": /en/rollercoaster-tycoon-success-great-game/
   "^/mork-borg-tabletop-rpg/?$": /en/mork-borg-tabletop-rpg/
   "^/magaiba-argentina-first-successful-memecoin/?$": /en/magaiba-argentina-first-successful-memecoin/
-  "^/how-to-make-homemade-milanesas-2/?$": /en/how-to-make-homemade-milanesas-2/
+  "^/how-to-make-homemade-milanesas-2/?$": /en/how-to-make-homemade-milanesas/
   "^/godzilla-minus-one-shin-godzilla-traumas-always-return/?$": /en/godzilla-minus-one-shin-godzilla-traumas-always-return/
   "^/cyberpatrolling-federal-police-argentina/?$": /en/cyberpatrolling-federal-police-argentina/
   "^/airplane-light-aircraft-parachute-paragliding/?$": /en/airplane-light-aircraft-parachute-paragliding/

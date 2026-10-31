@@ -29,6 +29,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # Reglas que ya se rompieron una vez sin dar error (lang por idioma, tags con barra, guard de la
+      # paginación, redirects sin cadenas, scripts inline que compilan…). Si falla, el theme no se sube.
+      # Detalle: seo/seo-readme.md → "Reglas de la auditoría del 2026-10-30".
+      - name: Chequeo de regresiones
+        run: node scripts/chequeo-theme.js
+
       # Rutas y canon en el HTML (accesibilidad / sin JS): partials derivados de assets/data/rutas.json.
       # Si la Content API no responde, se sigue con los partials commiteados.
       - name: Contenido básico de rutas y canon
