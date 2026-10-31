@@ -1,4 +1,11 @@
 301:
+  # Duplicados EN consolidados en la versión vinculada al castellano (2026-10-30)
+  "^/en/superman-comic-book-reading-guide-for-beginners/?$": /en/superman-comics-reading-guide-for-beginners/
+  "^/en/formula-1-the-sound-of-a-heart-at-full-speed/?$": /en/formula-1-race-f1-silverstone/
+  "^/en/red-the-first-color-an-analysis-of-the-painting-of-charles-iii/?$": /en/red-the-first-color-an-analysis-of-king-charles-iii-portrait/
+  "^/en/black-sabbath-and-back-to-the-beginning-a-farewell-at-the-height-of-history/?$": /en/black-sabbath-farewell-back-to-the-beginning/
+  "^/en/computer-cleaning-maintenance-guide/?$": /en/pc-cleaning-and-maintenance-guide/
+  "^/en/row-rouzed-argentina-4chan/?$": /en/row-rouzed-argentinas-4chan/
   # === Existentes (migrados del YAML original, targets actualizados a /es/) ===
   ^/en/latest-posts/: /en/last-posts/
   ^/en/how-to-make-homemade-bread-2/?$: /en/how-to-make-homemade-bread/
@@ -412,7 +419,7 @@
   "^/es/demon-slayer-kimetsu-no-yaiba-and-our-inner-demons/?$": /en/demon-slayer-kimetsu-no-yaiba-and-our-inner-demons/
   "^/es/421-collection-dungeons-and-dragons-black-box/?$": /en/421-collection-dungeons-and-dragons-black-box/
   "^/es/gad-3/?$": /en/gad-3/
-  "^/es/computer-cleaning-maintenance-guide/?$": /en/computer-cleaning-maintenance-guide/
+  "^/es/computer-cleaning-maintenance-guide/?$": /en/pc-cleaning-and-maintenance-guide/
   "^/es/pc-cleaning-and-maintenance-guide/?$": /en/pc-cleaning-and-maintenance-guide/
   "^/es/saint-george-dragon-slayer/?$": /en/saint-george-dragon-slayer/
   "^/es/alien-jaws-in-space/?$": /en/alien-jaws-in-space/
@@ -422,7 +429,7 @@
   "^/es/batman-comic-book-reading-guide-for-beginners/?$": /en/batman-comic-book-reading-guide-for-beginners/
   "^/es/fantastic-four-comic-book-reading-guide-for-beginners/?$": /en/fantastic-four-comic-book-reading-guide-for-beginners/
   "^/es/katsuhiro-otomos-reading-guide-for-beginners/?$": /en/katsuhiro-otomos-reading-guide-for-beginners/
-  "^/es/superman-comic-book-reading-guide-for-beginners/?$": /en/superman-comic-book-reading-guide-for-beginners/
+  "^/es/superman-comic-book-reading-guide-for-beginners/?$": /en/superman-comics-reading-guide-for-beginners/
   "^/es/catalog-of-argentine-dinosaurs-third-millennium/?$": /en/catalog-of-argentine-dinosaurs-third-millennium/
   "^/es/kendrick-lamar-the-virtuous-circle-of-hip-hop/?$": /en/kendrick-lamar-the-virtuous-circle-of-hip-hop/
   "^/es/new-argentine-music-winter-2025-albums/?$": /en/new-argentine-music-winter-2025-albums/
@@ -433,8 +440,8 @@
   "^/es/age-of-empires-ii-advancing-to-the-castle-age/?$": /en/age-of-empires-ii-advancing-to-the-castle-age/
   "^/es/ghost-in-the-shell-1995-en/?$": /en/ghost-in-the-shell-1995-en/
   "^/es/chainsaw-man-reze-arc-tatsuki-fujimoto/?$": /en/chainsaw-man-reze-arc-tatsuki-fujimoto/
-  "^/es/formula-1-the-sound-of-a-heart-at-full-speed/?$": /en/formula-1-the-sound-of-a-heart-at-full-speed/
-  "^/es/red-the-first-color-an-analysis-of-the-painting-of-charles-iii/?$": /en/red-the-first-color-an-analysis-of-the-painting-of-charles-iii/
+  "^/es/formula-1-the-sound-of-a-heart-at-full-speed/?$": /en/formula-1-race-f1-silverstone/
+  "^/es/red-the-first-color-an-analysis-of-the-painting-of-charles-iii/?$": /en/red-the-first-color-an-analysis-of-king-charles-iii-portrait/
   "^/es/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/?$": /en/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/
   "^/es/grand-theft-auto-iv-a-window-to-a-world-that-no-longer-exists/?$": /en/grand-theft-auto-iv-a-window-to-a-world-that-no-longer-exists/
   "^/es/421-first-anniversary/?$": /en/421-first-anniversary/
@@ -464,7 +471,7 @@
   "^/es/formula-1-race-f1-silverstone/?$": /en/formula-1-race-f1-silverstone/
   "^/es/the-first-masked-wrestlers-in-lucha-libre/?$": /en/the-first-masked-wrestlers-in-lucha-libre/
   "^/es/cia-argentina-air-force-aliens/?$": /en/cia-argentina-air-force-aliens/
-  "^/es/black-sabbath-and-back-to-the-beginning-a-farewell-at-the-height-of-history/?$": /en/black-sabbath-and-back-to-the-beginning-a-farewell-at-the-height-of-history/
+  "^/es/black-sabbath-and-back-to-the-beginning-a-farewell-at-the-height-of-history/?$": /en/black-sabbath-farewell-back-to-the-beginning/
   "^/es/everything-about-being-a-magic-the-gathering-judge/?$": /en/everything-about-being-a-magic-the-gathering-judge/
   "^/es/tetris-cia-art-politics-espionage/?$": /en/tetris-cia-art-politics-espionage/
   "^/es/new-argentine-music-first-half-2025-albums/?$": /en/new-argentine-music-first-half-2025-albums/
@@ -578,7 +585,7 @@
   "^/es/meme-vector-of-ideas-digital-ecosystems/?$": /en/meme-vector-of-ideas-digital-ecosystems/
   "^/es/buenos-aires-death-match-thrasher-argentina-skateboarding/?$": /en/buenos-aires-death-match-thrasher-argentina-skateboarding/
   "^/es/row-rouzed-argentinas-4chan/?$": /en/row-rouzed-argentinas-4chan/
-  "^/es/row-rouzed-argentina-4chan/?$": /en/row-rouzed-argentina-4chan/
+  "^/es/row-rouzed-argentina-4chan/?$": /en/row-rouzed-argentinas-4chan/
   "^/es/memes-and-assassination/?$": /en/memes-and-assassination/
   "^/es/gundam-a-trojan-horse-for-mecha-subculture/?$": /en/gundam-a-trojan-horse-for-mecha-subculture/
   "^/es/the-things-where-they-no-longer-were-independent-cinema/?$": /en/the-things-where-they-no-longer-were-independent-cinema/
@@ -796,7 +803,7 @@
   "^/demon-slayer-kimetsu-no-yaiba-and-our-inner-demons/?$": /en/demon-slayer-kimetsu-no-yaiba-and-our-inner-demons/
   "^/421-collection-dungeons-and-dragons-black-box/?$": /en/421-collection-dungeons-and-dragons-black-box/
   "^/gad-3/?$": /en/gad-3/
-  "^/computer-cleaning-maintenance-guide/?$": /en/computer-cleaning-maintenance-guide/
+  "^/computer-cleaning-maintenance-guide/?$": /en/pc-cleaning-and-maintenance-guide/
   "^/pc-cleaning-and-maintenance-guide/?$": /en/pc-cleaning-and-maintenance-guide/
   "^/saint-george-dragon-slayer/?$": /en/saint-george-dragon-slayer/
   "^/alien-jaws-in-space/?$": /en/alien-jaws-in-space/
@@ -806,7 +813,7 @@
   "^/batman-comic-book-reading-guide-for-beginners/?$": /en/batman-comic-book-reading-guide-for-beginners/
   "^/fantastic-four-comic-book-reading-guide-for-beginners/?$": /en/fantastic-four-comic-book-reading-guide-for-beginners/
   "^/katsuhiro-otomos-reading-guide-for-beginners/?$": /en/katsuhiro-otomos-reading-guide-for-beginners/
-  "^/superman-comic-book-reading-guide-for-beginners/?$": /en/superman-comic-book-reading-guide-for-beginners/
+  "^/superman-comic-book-reading-guide-for-beginners/?$": /en/superman-comics-reading-guide-for-beginners/
   "^/catalog-of-argentine-dinosaurs-third-millennium/?$": /en/catalog-of-argentine-dinosaurs-third-millennium/
   "^/kendrick-lamar-the-virtuous-circle-of-hip-hop/?$": /en/kendrick-lamar-the-virtuous-circle-of-hip-hop/
   "^/new-argentine-music-winter-2025-albums/?$": /en/new-argentine-music-winter-2025-albums/
@@ -817,8 +824,8 @@
   "^/age-of-empires-ii-advancing-to-the-castle-age/?$": /en/age-of-empires-ii-advancing-to-the-castle-age/
   "^/ghost-in-the-shell-1995-en/?$": /en/ghost-in-the-shell-1995-en/
   "^/chainsaw-man-reze-arc-tatsuki-fujimoto/?$": /en/chainsaw-man-reze-arc-tatsuki-fujimoto/
-  "^/formula-1-the-sound-of-a-heart-at-full-speed/?$": /en/formula-1-the-sound-of-a-heart-at-full-speed/
-  "^/red-the-first-color-an-analysis-of-the-painting-of-charles-iii/?$": /en/red-the-first-color-an-analysis-of-the-painting-of-charles-iii/
+  "^/formula-1-the-sound-of-a-heart-at-full-speed/?$": /en/formula-1-race-f1-silverstone/
+  "^/red-the-first-color-an-analysis-of-the-painting-of-charles-iii/?$": /en/red-the-first-color-an-analysis-of-king-charles-iii-portrait/
   "^/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/?$": /en/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/
   "^/grand-theft-auto-iv-a-window-to-a-world-that-no-longer-exists/?$": /en/grand-theft-auto-iv-a-window-to-a-world-that-no-longer-exists/
   "^/421-first-anniversary/?$": /en/421-first-anniversary/
@@ -848,7 +855,7 @@
   "^/formula-1-race-f1-silverstone/?$": /en/formula-1-race-f1-silverstone/
   "^/the-first-masked-wrestlers-in-lucha-libre/?$": /en/the-first-masked-wrestlers-in-lucha-libre/
   "^/cia-argentina-air-force-aliens/?$": /en/cia-argentina-air-force-aliens/
-  "^/black-sabbath-and-back-to-the-beginning-a-farewell-at-the-height-of-history/?$": /en/black-sabbath-and-back-to-the-beginning-a-farewell-at-the-height-of-history/
+  "^/black-sabbath-and-back-to-the-beginning-a-farewell-at-the-height-of-history/?$": /en/black-sabbath-farewell-back-to-the-beginning/
   "^/everything-about-being-a-magic-the-gathering-judge/?$": /en/everything-about-being-a-magic-the-gathering-judge/
   "^/tetris-cia-art-politics-espionage/?$": /en/tetris-cia-art-politics-espionage/
   "^/new-argentine-music-first-half-2025-albums/?$": /en/new-argentine-music-first-half-2025-albums/
@@ -962,7 +969,7 @@
   "^/meme-vector-of-ideas-digital-ecosystems/?$": /en/meme-vector-of-ideas-digital-ecosystems/
   "^/buenos-aires-death-match-thrasher-argentina-skateboarding/?$": /en/buenos-aires-death-match-thrasher-argentina-skateboarding/
   "^/row-rouzed-argentinas-4chan/?$": /en/row-rouzed-argentinas-4chan/
-  "^/row-rouzed-argentina-4chan/?$": /en/row-rouzed-argentina-4chan/
+  "^/row-rouzed-argentina-4chan/?$": /en/row-rouzed-argentinas-4chan/
   "^/memes-and-assassination/?$": /en/memes-and-assassination/
   "^/gundam-a-trojan-horse-for-mecha-subculture/?$": /en/gundam-a-trojan-horse-for-mecha-subculture/
   "^/the-things-where-they-no-longer-were-independent-cinema/?$": /en/the-things-where-they-no-longer-were-independent-cinema/
