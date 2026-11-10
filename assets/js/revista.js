@@ -142,7 +142,9 @@
       var cover = '';
       var creditos = [];
       var figure = h2.nextElementSibling;
-      while (figure && !figure.matches('figure.kg-image-card') && !figure.matches('h2')) {
+      // Un h2 vacío (queda fácil en el editor de Ghost) no corta la edición.
+      var esCorte = function (el) { return el.matches('h2') && el.textContent.trim() !== ''; };
+      while (figure && !figure.matches('figure.kg-image-card') && !esCorte(figure)) {
         figure = figure.nextElementSibling;
       }
       if (figure && figure.matches('figure.kg-image-card')) {
@@ -185,7 +187,7 @@
       var pdf = '';
       var size = '';
       var fileCard = figure ? figure.nextElementSibling : h2.nextElementSibling;
-      while (fileCard && !fileCard.matches('.kg-file-card') && !fileCard.matches('h2')) {
+      while (fileCard && !fileCard.matches('.kg-file-card') && !esCorte(fileCard)) {
         fileCard = fileCard.nextElementSibling;
       }
       if (fileCard && fileCard.matches('.kg-file-card')) {
