@@ -27,7 +27,7 @@
         <div class="global-container">
           <div class="preview-section">
             <div class="global-container">
-              <div class="post-author-card author-page-card">
+              <div class="post-author-card author-page-card{{#unless profile_image}} sin-foto{{/unless}}">
                 {{#if profile_image}}
                   <img
                     src="{{img_url profile_image size="m" format="webp"}}"
