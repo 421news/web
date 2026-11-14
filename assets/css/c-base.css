@@ -535,7 +535,7 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
 .c-cuenta { padding: 0 !important; }
 .c-cuenta-cargando { text-align: center; padding: calc(var(--nav-h) + 4rem) 0 4rem; color: var(--muted); font: 700 16px var(--sans); }
 .c-cuenta-cab { padding-top: 56px !important; padding-bottom: 28px !important; }
-.c-cuenta-cab h1 { font: 900 clamp(40px, 5vw, 64px)/1.05 var(--sans); letter-spacing: -.02em; margin: 8px 0 10px; color: var(--ink); font-style: normal; }
+.c-cuenta-cab h1, .c-cuenta-cab .c-cuenta-hola { font: 900 clamp(40px, 5vw, 64px)/1.05 var(--sans); letter-spacing: -.02em; margin: 8px 0 10px; color: var(--ink); font-style: normal; }
 .c-cuenta-estado { display: inline-block; margin-top: 14px; color: var(--acc-texto); font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; }
 .c-cuenta-grid { display: grid !important; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 36px !important; padding-bottom: 64px !important; }
 .c-col, #block-paid, #block-free { display: grid; gap: 24px; }
