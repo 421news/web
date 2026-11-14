@@ -176,13 +176,18 @@ async function refrescar(motivo) {
         try {
           const pgs = await consultar(tk, prop, st, ini, fin, ['page'], TOP * 2);
           topNuevo[tipo] = topNuevo[tipo] || [];
+          // La propiedad de dominio devuelve cada host por separado (421.news/ y www.421.news/):
+          // al quedarse con el path se suman, si no la home aparecía dos veces en el ranking.
+          const porPath = new Map();
           for (const f of pgs) {
             let u = f.keys[0].split('//')[1] || '';
             u = u.indexOf('/') > -1 ? u.slice(u.indexOf('/')) : '/';
-            const it = { u, c: Math.round(f.clicks), i: Math.round(f.impressions) };
+            const it = porPath.get(u) || { u, c: 0, i: 0 };
+            it.c += Math.round(f.clicks); it.i += Math.round(f.impressions);
             if (dom !== '421.news') it.x = 1;
-            topNuevo[tipo].push(it);
+            porPath.set(u, it);
           }
+          topNuevo[tipo].push(...porPath.values());
         } catch (e) { /* el ranking es accesorio: si falla, quedan los totales */ }
       }
     }
