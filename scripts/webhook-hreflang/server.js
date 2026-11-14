@@ -1192,7 +1192,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.27.1', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.27.2', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -1565,6 +1565,11 @@ async function auditarHreflang() {
     const real = idiomaDe(publicados.get(destino));
     if (real !== esperado) { idiomaMal.push([p.slug, destino, `es ${real}, se esperaba ${esperado}`]); return; }
 
+    // Las traducciones intl heredan el meta del original (apuntan a la nota EN o ES del par), así
+    // que la vuelta nunca es a ellas. Antes se las salteaba por el sufijo -N del slug, pero desde el
+    // 2026-10-05 las nuevas nacen con slug en su idioma (liang-zi-li-xue-dang-qian) y daban 228
+    // CRUZADOS falsos que tapaban cualquier cruce real. El cruce sólo se mide entre ES y EN.
+    if (!['es', 'en'].includes(idiomaDe(p))) return;
     const vuelta = parDe(publicados.get(destino).codeinjection_head);
     if (vuelta && base(vuelta) !== base(p.slug)) cruzados.push([p.slug, destino, vuelta]);
   });
