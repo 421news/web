@@ -18,7 +18,7 @@
      sigue siendo amarillo donde va sobre negro (barra, pie, banner, chapas): para eso, este valor fijo. */
   --amarillo-fijo: #fcd221;
   --banda: var(--amarillo-fijo); --banda-txt: var(--negro); --banda-btn: var(--negro); --banda-btn-txt: var(--amarillo-fijo);
-  --rutas-bg: var(--verde);   /* el verde del logo */
+  --rutas-bg: var(--verde-texto);   /* verde oscuro: excepción decidida el 2026-11-15, ver la sección Rutas */
   --sans: 'Nunito Sans', 'Nunito Sans Respaldo', system-ui, sans-serif;
   /* Tipografías (2026-10-06): Lora SÓLO para el texto de lectura (.rich-text: cuerpo de notas y páginas).
      Fuera de ahí --serif vale lo mismo que --sans, así cualquier regla vieja que pida la serif queda en Nunito. */
@@ -246,16 +246,17 @@ body:has(#pz421) { --pz-reserva: var(--pz421-h, 109px); }
 }
 
 /* ── Home: ruta de la semana (banda de tono cálido con filete de acento arriba) ── */
-/* Rutas (sección de la home, cinta y cierre de ruta en las notas): banda con el verde del logo en los dos temas.
-   Sin amarillo sobre verde (decisión del usuario, 2026-10-15): títulos, etiquetas, botones y acentos en blanco;
-   la letra chica (tesis, autor, minutos) en negro, porque el blanco sobre este verde da 3,1:1. Los tokens se
-   redefinen acá para que tarjetas, metas y botones hereden la combinación sin reglas aparte. */
+/* Rutas (sección de la home, cinta y cierre de ruta en las notas): banda en VERDE OSCURO (#0b6450) en los dos temas,
+   con TODA la letra en blanco (7:1). Decisión del usuario, 2026-11-15: la mezcla anterior (verde del logo con títulos
+   en blanco y letra chica en negro) confundía. Es la única excepción a "en los fondos va el verde del logo"; el del
+   logo queda acá sólo como filete de arriba. Sin amarillo sobre verde (salvo las chapas, que van sobre su fondo negro).
+   Los tokens se redefinen acá para que tarjetas, metas y botones hereden la combinación sin reglas aparte. */
 .home-ruta-section, .r421-cinta, .r421-fin {
-  --ink: #fff; --suave: var(--negro); --muted: var(--negro); --linea: rgba(26, 26, 26, .22);
-  --acc: #fff; --acc-txt: var(--negro); --acc-texto: #fff; --bg3: #128a6d; --r421-linea: rgba(26, 26, 26, .25);
-  --sel-bg: var(--negro); --sel-txt: #fff; --sel2-bg: var(--negro); --sel2-txt: #fff;
+  --ink: #fff; --suave: #fff; --muted: #fff; --linea: rgba(255, 255, 255, .25);
+  --acc: #fff; --acc-txt: var(--verde-texto); --acc-texto: #fff; --bg3: #0f5646; --r421-linea: rgba(255, 255, 255, .3);
+  --sel-bg: #fff; --sel-txt: var(--verde-texto); --sel2-bg: #fff; --sel2-txt: var(--verde-texto);
 }
-.home-ruta-section, body.light-mode .home-ruta-section { background: var(--rutas-bg) !important; border-top: 3px solid var(--acc); color: var(--ink); }
+.home-ruta-section, body.light-mode .home-ruta-section { background: var(--rutas-bg) !important; border-top: 3px solid var(--verde); color: var(--ink); }
 .home-ruta-eyebrow { color: var(--acc-texto) !important; font: 700 12px var(--sans) !important; letter-spacing: .1em; text-transform: uppercase; }
 .home-ruta-title, .home-ruta-title a { font: 900 30px/1.1 var(--sans) !important; color: var(--ink) !important; text-decoration: none; }
 .home-ruta-meta { color: var(--muted) !important; font: 400 13px var(--sans) !important; }
