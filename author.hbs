@@ -19,11 +19,15 @@
 <style>
   .author-page-card { margin-top: 0; }
   .author-page-card h1.post-author-name { margin: 0 0 0.85rem; }
+  /* Sin esto quedaban ~270px de negro entre "Cargar más" y el footer (12rem de .pv-xhuge + 5rem de .pv-huge). */
+  .author-page-main { padding-bottom: 0; }
+  .author-page-main .pv-huge { padding-bottom: 4rem; }
+  @media (max-width: 767px) { .author-page-main .pv-huge { padding-bottom: 2.5rem; } }
 </style>
   <div class="page-wrapper">
     {{> "site-nav-es" }}
     <div>
-      <div class="pv-xhuge">
+      <div class="pv-xhuge author-page-main">
         <div class="global-container">
           <div class="preview-section">
             <div class="global-container">
