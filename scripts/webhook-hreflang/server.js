@@ -906,7 +906,9 @@ const INTERNAL_KEEP_INTL = new Set(['hash-ensayo', 'hash-cronica', 'hash-guia', 
 const EXCLUDE_TAGS_TRANSLATE = new Set(['wiki', 'satelite']);
 const EXCLUDE_SLUG_PATTERNS_TRANSLATE = [
   /^revista-421-numero/, /suscribi/, /^email-/, /^re-suscribite/,
-  /wizard/, /^renova-/, /^promo-/, /^una-nueva-revista/,
+  // Sin /^promo-/: el 2026-11-20 dejó sin traducir la nota de la banda Promo X Cierre.
+  // Las campañas con ese slug ya caen por email_only o por /wizard/.
+  /wizard/, /^renova-/, /^una-nueva-revista/,
   /^no-pierdas-la-magia/, /^421-se-sostiene/, /^sumate-para-que/,
   /^subi-de-nivel/, /^ultimo-dia-/, /^ultima-chance-/,
 ];
@@ -1192,7 +1194,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.27.3', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.27.4', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
