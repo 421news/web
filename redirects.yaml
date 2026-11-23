@@ -173,6 +173,56 @@
   "^/author/pablo/?$": /author/pablo-gowezniansky/
   "^/author/pablow/?$": /author/pablowasserman/
   "^/author/debora/?$": /author/deboraraquel/
+  # === Authors sin apellido en el slug (2026-11-23) ===
+  "^/author/alex/?$": /author/alex-dan-leibovich/
+  "^/author/ines/?$": /author/ines-yasuda/
+  "^/author/raimundo/?$": /author/raimundo-fernandez-moujan/
+  "^/author/ernesto/?$": /author/ernesto-manuel-roman/
+  "^/author/lautaro/?$": /author/lautaro-taborda/
+  "^/author/guido/?$": /author/guido-giambartolomei/
+  "^/author/jesus/?$": /author/jesus-ricardo-zamora-moreno/
+  "^/author/leticia/?$": /author/leticia-cesarino/
+  "^/author/tomas/?$": /author/tomas-milgron/
+  "^/author/christian/?$": /author/christian-de-ronde/
+  "^/author/maximo/?$": /author/maximo-canton/
+  "^/author/ezequiel/?$": /author/ezequiel-gatto/
+  "^/author/fernando/?$": /author/fernando-wirtz/
+  "^/author/gaspar/?$": /author/gaspar-basualdo/
+  "^/author/pierre/?$": /author/pierre-froidevaux/
+  "^/author/florencia/?$": /author/florencia-castro-possi/
+  "^/author/andres/?$": /author/andres-arroyave/
+  "^/author/lucas/?$": /author/lucas-garofalo/
+  "^/author/damian/?$": /author/damian-silberstein/
+  "^/author/ariel/?$": /author/ariel-pukacz/
+  "^/author/angel/?$": /author/angel-maldonado/
+  "^/author/baltasar/?$": /author/baltasar-alcaide/
+  "^/author/tobias/?$": /author/tobias-j-schleider/
+  "^/author/facundo/?$": /author/facundo-dell-aqua/
+  "^/author/sebastian/?$": /author/sebastian-contreras/
+  "^/author/fabrizio/?$": /author/fabrizio-cristodero/
+  "^/author/manuel/?$": /author/manuel-puebla/
+  "^/author/jeremias/?$": /author/jeremias-lino/
+  "^/author/simon/?$": /author/simon-ventos-taborga/
+  "^/author/franco/?$": /author/franco-david-schiavoni/
+  "^/author/julian/?$": /author/julian-carrizo/
+  "^/author/miguel/?$": /author/miguel-barbosa/
+  "^/author/sofia/?$": /author/sofia-checchi/
+  "^/author/jonah/?$": /author/jonah-schwartz/
+  "^/author/mariano/?$": /author/mariano-rositano/
+  "^/author/hernan/?$": /author/hernan-dalessio/
+  "^/author/felipe/?$": /author/felipe-ojalvo/
+  "^/author/martin/?$": /author/martin-rodriguez-osses/
+  "^/author/santiago/?$": /author/santiago-petruzziello/
+  "^/author/mauricio/?$": /author/mauricio-vera/
+  "^/author/brian-2/?$": /author/brian-sotos/
+  "^/author/sasha/?$": /author/sasha-pak/
+  "^/author/ima/?$": /author/imanol-pardina/
+  "^/author/inca/?$": /author/natali-incaminato/
+  "^/author/doniamime/?$": /author/mime-parra/
+  "^/author/clarir/?$": /author/clari-ruocco/
+  "^/author/ene_magali/?$": /author/nadia-magali-robaldo/
+  "^/author/svpersticion/?$": /author/candela-perez-celayez/
+  "^/author/kam1kaze/?$": /author/eugenio-tomas-mongi/
 
   # === Tags ES en path EN ===
   "^/en/tag/juegos/?$": /en/tag/games/
