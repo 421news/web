@@ -94,9 +94,14 @@ El script de mas abajo, que ajusta document.documentElement.lang segun el path, 
 
          Todo lo que se emite está en partials/social-meta.hbs, que es el único
          lugar del theme que escribe og:* / twitter:*. Ver ahí el porqué. --}}
+    {{!-- En / (is "home" matchea sólo la raíz) la metacard completa la emite ghost_head desde Settings
+         (og/X title, description e imagen propios de la landing). La del theme la duplicaba con otro texto y otra
+         imagen; desde 2026-11-23 acá sólo se agrega og:locale, que Ghost no emite. --}}
+    {{#is "home"}}<meta property="og:locale" content="es_AR" />{{else}}
     {{#unless post}}{{#unless page}}{{#unless tag}}{{#unless author}}{{#unless error}}
     {{> social-meta}}
     {{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}
+    {{/is}}
     {{!-- Las 9 homes bindeadas a page.home-xx (Fase 4, 2026-11-23) tienen page, así que social-meta no sale
          y ghost_head no emite og:locale. Cada plantilla de home lo declara entero en el bloque ogLocaleHome;
          en cualquier otra página el bloque está vacío y no imprime nada. --}}
