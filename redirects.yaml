@@ -1114,8 +1114,10 @@
   "^/en/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/?$": /en/lazer-community-and-architecture-lina-bo-bardis-legacy-in-sao-paulo/
 
   # === LLMs.txt (redirect to theme asset) ===
-  "^/llms\\.txt$": /assets/llms.txt
-  "^/llms-full\\.txt$": /assets/llms-full.txt
+  "^/llms\\.txt$": /assets/llms-v2.txt
+  "^/llms-full\\.txt$": /assets/llms-full-v2.txt
+  # === IndexNow: la clave tiene que leerse en la raiz (webhook indexnow.js, env INDEXNOW_KEY) ===
+  "^/81194e2e3e336349f4c90a29603f3ae4\\.txt$": /assets/81194e2e3e336349f4c90a29603f3ae4.txt
 
   # === Páginas EN cuyo slug de Ghost vive en la raíz (agregado 2026-08-16) ===
   # El sitemap que Ghost genera lista las páginas por su slug crudo (/subscribe/), no por la
@@ -1135,7 +1137,7 @@
   "^/pitch-us-en/?$": /en/pitch-us/
   "^/random-podcast-juan-ruocco-en/?$": /en/podcast/
   "^/reviews/?$": /en/reviews/
-  "^/home-(en|pt|fr|zh|ja|ko|tr)/?$": /$1/
+  "^/home-(es|en|pt|fr|zh|ja|ko|tr)/?$": /$1/
 
   # === Traducciones duplicadas consolidadas (2026-08-23) ===
   # Cada nota tenía DOS versiones publicadas en el mismo idioma. Eso es hreflang

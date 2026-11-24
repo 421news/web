@@ -16,6 +16,10 @@
 {{#contentFor "ogImage"}}https://www.421.news/content/images/2026/05/revista-10-trimmed.jpg{{/contentFor}}
 {{#contentFor "ogImageWidth"}}2000{{/contentFor}}
 {{#contentFor "ogImageHeight"}}1125{{/contentFor}}
+{{!-- Título fijado acá (plan SEO 2026-11-23, Fase 4 extendida a /es/): cuando la colección se
+     bindee a page.home-es, la rama dinámica de default.hbs le pegaría "| 421.news" al meta_title.
+     Hoy es idéntico al default, así que no cambia nada hasta el bindeo. --}}
+{{#contentFor "metaTitle"}}421 | Cultura, tecnología, juegos y vida real{{/contentFor}}
 
 <div class="page-wrapper">
   {{> "general-styling"}}

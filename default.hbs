@@ -24,7 +24,7 @@ El script de mas abajo, que ajusta document.documentElement.lang segun el path, 
     <title>{{#block "metaTitle"}}{{#is "post,page,author,tag"}}{{meta_title}} | 421.news{{else}}421 | Cultura, tecnología, juegos y vida real{{/is}}{{/block}}</title>
     <meta charset='utf-8' />
     <meta content='width=device-width, initial-scale=1' name='viewport' />
-    <meta name="robots" content="max-image-preview:large">
+    {{!-- Sin meta robots propia: ghost_head ya emite max-image-preview:large en todas las paginas y la nuestra la duplicaba (plan SEO 2026-11-23). --}}
     {{!-- Description: aplica a TODAS las collection homes (/es/, /en/, /pt/, ...) pero NO a la raíz.
          En / Ghost ya emite la suya desde el "site description" de Settings vía {{ghost_head}}, así que
          emitir la nuestra dejaba DOS <meta name="description"> en la única página que rankea #1 por marca.

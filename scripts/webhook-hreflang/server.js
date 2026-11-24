@@ -20,6 +20,7 @@ const REVENUE_ENABLED = !!(MP_TOKEN && GHOST_ADMIN_KEY);
 
 // Bot de X: publica cada nota nueva en español. Apagado salvo X_BOT=on|dry
 const xBot = require('./x-bot');
+const indexNow = require('./indexnow');
 const C = require('./hreflang-cluster');
 const curaduria = require('./curaduria');
 const autoresRanking = require('./autores');
@@ -1194,7 +1195,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.27.4', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.28.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado(), indexNow: indexNow.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -1232,6 +1233,9 @@ app.post('/webhook/hreflang', async (req, res) => {
       });
     }
   }
+
+  // IndexNow (fire-and-forget): avisa a Bing de la URL publicada o editada. Apagado sin INDEXNOW_KEY.
+  indexNow.manejarWebhook(req.body).catch(err => console.error(`[indexnow] Error: ${err.message}`));
 
   // Bot de X (fire-and-forget). El gate por idioma vive adentro, una cuenta por
   // idioma: este webhook también dispara con las 6 traducciones intl de cada nota.
