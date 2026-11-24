@@ -97,6 +97,10 @@ El script de mas abajo, que ajusta document.documentElement.lang segun el path, 
     {{#unless post}}{{#unless page}}{{#unless tag}}{{#unless author}}{{#unless error}}
     {{> social-meta}}
     {{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}
+    {{!-- Las 9 homes bindeadas a page.home-xx (Fase 4, 2026-11-23) tienen page, así que social-meta no sale
+         y ghost_head no emite og:locale. Cada plantilla de home lo declara entero en el bloque ogLocaleHome;
+         en cualquier otra página el bloque está vacío y no imprime nada. --}}
+    {{#if page}}{{#block "ogLocaleHome"}}{{/block}}{{/if}}
 
     {{!-- Preload feature image on post pages (LCP element) --}}
     {{#is "post"}}{{#post}}{{#if feature_image}}

@@ -4,6 +4,7 @@
      Antes lo emitía default.hbs por exclusión, y esa derivación se rompe al
      bindear `data: page.X` a la colección. Ver partials/hreflang-homes.hbs. --}}
 {{#contentFor "hreflangHomes"}}{{> hreflang-homes}}{{/contentFor}}
+{{#contentFor "ogLocaleHome"}}<meta property="og:locale" content="ko_KR" />{{/contentFor}}
 
 {{!-- Meta SERVER-SIDE. Antes se armaban por JS (document.title + setMeta), así que el HTML crudo de
      /ko/ salía con título y descripción en español y og:locale=es_AR: cualquier crawler o scraper que

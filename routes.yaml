@@ -397,34 +397,42 @@ collections:
     permalink: /es/{slug}/
     template: index
     filter: 'tag:-hash-en+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr+tag:-hash-pt+tag:-hash-fr'
+    data: page.home-es
   /en/:
     permalink: /en/{slug}/
     template: en
     filter: 'tag:hash-en'
+    data: page.home-en
   /zh/:
     permalink: /zh/{slug}/
     template: zh
     filter: 'tag:hash-zh'
+    data: page.home-zh
   /ja/:
     permalink: /ja/{slug}/
     template: ja
     filter: 'tag:hash-ja'
+    data: page.home-ja
   /ko/:
     permalink: /ko/{slug}/
     template: ko
     filter: 'tag:hash-ko'
+    data: page.home-ko
   /tr/:
     permalink: /tr/{slug}/
     template: tr
     filter: 'tag:hash-tr'
+    data: page.home-tr
   /pt/:
     permalink: /pt/{slug}/
     template: pt
     filter: 'tag:hash-pt'
+    data: page.home-pt
   /fr/:
     permalink: /fr/{slug}/
     template: fr
     filter: 'tag:hash-fr'
+    data: page.home-fr
 
 taxonomies:
   author: /author/{slug}/
