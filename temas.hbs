@@ -1,0 +1,31 @@
+{{!< default}}
+{{!-- Índice de hubs temáticos, /es/temas/ (data: page.temas). Cada tarjeta sale de una página tema-X; el link es su canonical_url (= la ruta), porque el url de una página bindeada sigue siendo el de la raíz. --}}
+<div class="page-wrapper">
+  {{> "general-styling"}}
+  {{> "site-nav-es"}}
+  <main>
+    {{#page}}
+    {{> "section-hero" eyebrow="421 · temas" title=title tesis=custom_excerpt}}
+    {{/page}}
+    <div class="preview-section">
+      <div class="global-container">
+        <div class="pv-large c-temas-indice">
+          {{#get "pages" filter="slug:~^'tema-'" limit="20" order="title asc" as |hubs|}}
+            {{#foreach hubs}}
+            <article class="c-tema-tarjeta">
+              <h2><a href="{{canonical_url}}">{{title}}</a></h2>
+              {{#if custom_excerpt}}<p class="c-dek">{{custom_excerpt}}</p>{{/if}}
+            </article>
+            {{/foreach}}
+          {{/get}}
+        </div>
+      </div>
+    </div>
+  </main>
+  {{> "site-footer"}}
+</div>
+<style>
+  .c-temas-indice { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 2rem 2.4rem; }
+  .c-tema-tarjeta h2 { font-size: 1.5rem; margin: 0 0 .5rem; }
+  .c-tema-tarjeta h2 a { color: inherit; text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 4px; }
+</style>

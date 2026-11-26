@@ -79,6 +79,34 @@ routes:
   /en/glossary/:
     template: page-en
     data: page.glossary
+  # Hubs temáticos (plan SEO 2026-11, punto 13): página tema-X + notas con el tag interno #tema-X.
+  /es/temas/:
+    template: temas
+    data: page.temas
+  /es/temas/anime-y-manga/:
+    template: tema
+    data: page.tema-anime-y-manga
+  /es/temas/dinosaurios/:
+    template: tema
+    data: page.tema-dinosaurios
+  /es/temas/terror/:
+    template: tema
+    data: page.tema-terror
+  /es/temas/coleccionismo/:
+    template: tema
+    data: page.tema-coleccionismo
+  /es/temas/comics/:
+    template: tema
+    data: page.tema-comics
+  /es/temas/cultura-de-internet/:
+    template: tema
+    data: page.tema-cultura-de-internet
+  /es/temas/aceleracionismo/:
+    template: tema
+    data: page.tema-aceleracionismo
+  /es/temas/videojuegos-retro/:
+    template: tema
+    data: page.tema-videojuegos-retro
   /es/juan-ruocco-libros/:
     template: libros
     data: page.juan-ruocco-libros

@@ -1,0 +1,51 @@
+{{!< default}}
+{{!-- Hub temático (plan SEO 2026-11, punto 13, 2026-11-26). Ruta /es/temas/X/ con data: page.tema-X.
+     La página de Ghost trae el título, la bajada (custom_excerpt) y la introducción con "Para empezar"
+     (el cuerpo); las notas salen del tag interno #tema-X (slug hash-tema-X), en orden de publicación.
+     Default.hbs le saca el schema de Ghost (page.slug empieza con "tema"): el CollectionPage va acá. --}}
+<div class="page-wrapper">
+  {{> "general-styling"}}
+  {{> "site-nav-es"}}
+  <main>
+    {{#page}}
+    <section class="c-tag-cab">
+      <div class="global-container c-tag-cab-in">
+        <div>
+          <nav class="c-miga" aria-label="Migas"><a href="/es/">Inicio</a> › <a href="/es/temas/">Temas</a> › <span>{{title}}</span></nav>
+          <h1>{{title}}</h1>
+          {{#if custom_excerpt}}<p class="c-dek">{{custom_excerpt}}</p>{{/if}}
+        </div>
+        <span class="c-fino">{{#get "posts" filter="tag:hash-{{slug}}+tag:-hash-oculta" limit="1" fields="id" as |x pg|}}{{pg.total}} {{#match pg.total 1}}nota{{else}}notas{{/match}}{{/get}}</span>
+      </div>
+    </section>
+    <div class="global-container">
+      <div class="pv-large c-tema-intro">
+        <div class="rich-text w-richtext">{{content}}</div>
+      </div>
+    </div>
+    <div class="preview-section c-tag-lista">
+      <div class="global-container">
+        <h2>Todas las notas</h2>
+        <div class="last-posts-section c-grid4">
+          {{#get "posts" include="tags,authors" filter="tag:hash-{{slug}}+tag:-hash-oculta" limit="100" order="published_at desc" as |articles|}}
+            {{#foreach articles}}{{> "post-card"}}{{/foreach}}
+          {{/get}}
+        </div>
+        <section class="c-otros-temas">
+          <div class="c-sec-head"><h2>Otros temas</h2><a class="c-btn" href="/es/temas/">Ver todos</a></div>
+          <nav class="c-temas" aria-label="Otros temas">{{> "temas-lista"}}</nav>
+          <script>document.querySelectorAll('.c-otros-temas .c-temas a').forEach(function (a) { if (location.pathname.indexOf(a.getAttribute('href')) === 0) a.remove(); });</script>
+        </section>
+      </div>
+    </div>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[
+      {"@type":"CollectionPage","@id":"{{url absolute="true"}}","url":"{{url absolute="true"}}","name":"{{title}}","inLanguage":"es","isPartOf":{"@id":"https://www.421.news/#website"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.421.news/es/"},{"@type":"ListItem","position":2,"name":"Temas","item":"https://www.421.news/es/temas/"},{"@type":"ListItem","position":3,"name":"{{title}}"}]}
+    ]}
+    </script>
+    {{/page}}
+  </main>
+  {{> "site-footer"}}
+</div>
+<style>.c-tema-intro { max-width: 46rem; } .c-tag-lista h2 { margin-bottom: 1.4rem; }</style>
