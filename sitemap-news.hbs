@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{{!-- News sitemap para Google News (plan SEO 2026-11, punto 17). Ruta /sitemap-news/ con content_type xml
+     en routes.yaml; el catch-all de redirects.yaml ya excluye todo lo que empieza con "sitemap".
+     Google pide sólo notas de los últimos 2 días y como mucho 1.000: Handlebars no puede filtrar por fecha
+     relativa, así que van las 40 más recientes (alrededor de 2 días de publicación en los 8 idiomas); las
+     más viejas Google las ignora. Sin las ocultas. Los títulos van con el escape de Handlebars, que produce
+     entidades válidas en XML. news:name tiene que coincidir con el nombre en Publisher Center. --}}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+{{#get "posts" filter="tag:-hash-oculta" limit="40" order="published_at desc" include="tags"}}{{#foreach posts}}
+  <url>
+    <loc>{{url absolute="true"}}</loc>
+    <news:news>
+      <news:publication>
+        <news:name>421.news</news:name>
+        <news:language>{{#has tag="#en"}}en{{else}}{{#has tag="#pt"}}pt{{else}}{{#has tag="#fr"}}fr{{else}}{{#has tag="#zh"}}zh-cn{{else}}{{#has tag="#ja"}}ja{{else}}{{#has tag="#ko"}}ko{{else}}{{#has tag="#tr"}}tr{{else}}es{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}{{/has}}</news:language>
+      </news:publication>
+      <news:publication_date>{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}</news:publication_date>
+      <news:title>{{title}}</news:title>
+    </news:news>
+  </url>
+{{/foreach}}{{/get}}
+</urlset>

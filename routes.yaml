@@ -1,5 +1,9 @@
 routes:
   /: landing
+  # News sitemap (plan SEO 2026-11, punto 17): plantilla sitemap-news.hbs, XML.
+  /sitemap-news/:
+    template: sitemap-news
+    content_type: xml
   /es/por-que-te-fuiste/:
     template: page
     data: page.por-que-te-fuiste
@@ -72,6 +76,9 @@ routes:
   /es/glosario/:
     template: page
     data: page.glosario
+  /en/glossary/:
+    template: page-en
+    data: page.glossary
   /es/juan-ruocco-libros/:
     template: libros
     data: page.juan-ruocco-libros

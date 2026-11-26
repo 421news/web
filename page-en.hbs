@@ -1,0 +1,30 @@
+{{!< default}}
+{{!-- Página genérica en inglés (primera: /en/glossary/, 2026-11-26). Copia de page.hbs con htmlLang en y la nav EN:
+     las plantillas no se comparten entre idiomas (regla de la auditoría del 2026-10-30). --}}
+{{#contentFor "htmlLang"}}en{{/contentFor}}
+
+
+  <div class="page-wrapper">
+    {{> "site-nav-en"}}
+    <main style="min-height: 80vh;">
+      {{#page}}
+        {{> "section-hero"
+            eyebrow="421 · page"
+            title=title
+            tesis=excerpt}}
+      {{/page}}
+      <div class="pv-large">
+        <div class="global-container">
+          {{#page}}
+            {{#if feature_image}}
+              <img src="{{feature_image}}" loading="lazy" alt="{{title}}" class="page-hero_img">
+            {{/if}}
+          {{/page}}
+          <div class="pt-medium">
+            <div class="rich-text w-richtext">{{#page}}{{content}}{{/page}}</div>
+          </div>
+        </div>
+      </div>
+    </main>
+    {{> "site-footer"}}
+  </div>
