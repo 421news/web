@@ -10,7 +10,7 @@
 {{!-- Meta SERVER-SIDE. Antes se armaban por JS (document.title + setMeta), así que el HTML crudo de
      /ko/ salía con título y descripción en español y og:locale=es_AR: cualquier crawler o scraper que
      no ejecuta JS veía esta home como si fuera la española. Mismos strings que ya usaba el JS. --}}
-{{#contentFor "metaTitle"}}421 | 인지 다이어트를 위한 양질의 정보{{/contentFor}}
+{{#contentFor "metaTitle"}}421 | 인지 다이어트를 위한 양질의 정보{{#is "paged"}} – {{pagination.page}}페이지{{/is}}{{/contentFor}}
 {{#contentFor "ogTitle"}}421 | 인지 다이어트를 위한 양질의 정보{{/contentFor}}
 {{#contentFor "metaDescription"}}문화, 기술, 게임, 현실에 대한 아르헨티나 디지털 미디어.{{/contentFor}}
 {{#contentFor "ogDescription"}}문화, 기술, 게임, 현실에 대한 아르헨티나 디지털 미디어.{{/contentFor}}

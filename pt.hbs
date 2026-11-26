@@ -10,7 +10,7 @@
 {{!-- Meta SERVER-SIDE. Antes se armaban por JS (document.title + setMeta), así que el HTML crudo de
      /pt/ salía con título y descripción en español y og:locale=es_AR: cualquier crawler o scraper que
      no ejecuta JS veía esta home como si fuera la española. Mismos strings que ya usaba el JS. --}}
-{{#contentFor "metaTitle"}}421 | Informação de qualidade para sua dieta cognitiva{{/contentFor}}
+{{#contentFor "metaTitle"}}421 | Informação de qualidade para sua dieta cognitiva{{#is "paged"}} – Página {{pagination.page}}{{/is}}{{/contentFor}}
 {{#contentFor "ogTitle"}}421 | Informação de qualidade para sua dieta cognitiva{{/contentFor}}
 {{#contentFor "metaDescription"}}Mídia digital argentina sobre cultura, tecnologia, jogos e vida real.{{/contentFor}}
 {{#contentFor "ogDescription"}}Mídia digital argentina sobre cultura, tecnologia, jogos e vida real.{{/contentFor}}

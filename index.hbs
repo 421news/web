@@ -21,7 +21,7 @@
 {{!-- Título fijado acá (plan SEO 2026-11-23, Fase 4 extendida a /es/): cuando la colección se
      bindee a page.home-es, la rama dinámica de default.hbs le pegaría "| 421.news" al meta_title.
      Hoy es idéntico al default, así que no cambia nada hasta el bindeo. --}}
-{{#contentFor "metaTitle"}}421 | Cultura, tecnología, juegos y vida real{{/contentFor}}
+{{#contentFor "metaTitle"}}421 | Cultura, tecnología, juegos y vida real{{#is "paged"}} – Página {{pagination.page}}{{/is}}{{/contentFor}}
 
 <div class="page-wrapper">
   {{> "general-styling"}}
