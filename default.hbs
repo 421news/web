@@ -84,8 +84,10 @@ El script de mas abajo, que ajusta document.documentElement.lang segun el path, 
     <link rel="author" type="text/plain" href="https://www.421.news/assets/data/llms.txt" title="LLM Context" />
     {{!-- En la raíz y las 8 homes el schema lo pone partials/schema-org.hbs (NewsMediaOrganization + WebSite +
          CollectionPage). Desde la Fase 4 las homes tienen page.home-xx y ghost_head emitía un Article firmado
-         por "Admin": por eso ahí se excluye (plan SEO 2026-11, punto 9). En el resto, el de Ghost. --}}
-    {{#is "home,index"}}{{ghost_head exclude="schema"}}{{else}}{{ghost_head}}{{/is}}
+         por "Admin": por eso ahí se excluye (plan SEO 2026-11, punto 9). En el resto, el de Ghost.
+         Las homes se detectan por el slug de su página (home-xx): con data: page.X el contexto deja de ser
+         "index", así que is "index" no las agarra (probado en vivo). --}}
+    {{#is "home"}}{{ghost_head exclude="schema"}}{{else}}{{#match page.slug "~^" "home-"}}{{ghost_head exclude="schema"}}{{else}}{{ghost_head}}{{/match}}{{/is}}
     {{!-- Metacard social de las 9 homes de colección (/, /es/, /en/ y las 6 intl).
          El unless chain es porque el helper is "home" matchea SOLO /, nunca /es/,
          que es una collection: es la trampa recurrente del theme.
