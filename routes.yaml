@@ -68,6 +68,10 @@ routes:
   /es/que-es-421/:
     template: que-es-421
     data: page.que-es-421
+  # Glosario (plan SEO 2026-11, Tier 2, punto 7). El DefinedTermSet va en el code injection de la página.
+  /es/glosario/:
+    template: page
+    data: page.glosario
   /es/juan-ruocco-libros/:
     template: libros
     data: page.juan-ruocco-libros

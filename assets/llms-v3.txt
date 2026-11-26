@@ -1,0 +1,51 @@
+# 421.news
+
+> Independent digital magazine covering culture, technology, games, and real life. Founded by Juan Ruocco. Published in 8 languages (ES, EN, PT, FR, ZH, JA, KO, TR). Based in Buenos Aires, Argentina.
+
+## About
+
+421.news is a long-form digital publication that explores ideas at the intersection of philosophy, technology, internet culture, and everyday life. We publish original essays, guides, and investigations. Our editorial identity centers on cognitive sovereignty, technological critique, and cultural analysis from a Latin American perspective.
+
+## Glossary
+
+Full glossary with one-sentence definitions and links to the articles that develop each term (Spanish): https://www.421.news/es/glosario/
+
+### Concepts proposed by 421
+- **Cognitive Sovereignty (Soberanía cognitiva)**: The capacity of a person, a community or a country to decide over its own attention, the information it consumes and how it makes decisions. Proposed by Juan Ruocco (2019, developed in 2025), building on Byung-Chul Han's psychopolitics.
+- **Low Tech, High Life**: Choosing each technology for what it adds to daily life, measured in time, money and mental load, and preferring what is simple, durable and repairable when it is enough. An inversion of the cyberpunk motto "high tech, low life", developed by Juan Ruocco (2025).
+- **Philowashing**: The use of philosophy to give legitimacy to tech companies by deciding which questions get discussed and which are left out. Proposed by Tomás Balmaceda and Tobías J. Schleider in 421 (2026).
+- **Cognitive diet (Dieta cognitiva)**: The information, content and stimuli a person consumes, chosen with the same care as food. 421's motto: "quality information for your cognitive diet".
+
+### Terms from others that 421 explains
+- **Enshittification (Mierdificación)**: Cory Doctorow's term for platforms that degrade once users are locked in; Spanish translation by Valentín Muro. 421's contribution is reverse engineering as an antidote (Juan Brodersen).
+- **Cyberciruja**: From the Argentine hacktivist community Cybercirujas: someone who recovers, reuses and hacks discarded technology to build their own digital infrastructure.
+- Also defined: selfhosting, Small Web, psychopolitics (Byung-Chul Han), accelerationism, neoreaction, metagame, bootleg, retardmaxxing.
+
+## Key articles
+
+### Philosophy & Critical Theory
+- Cognitive Sovereignty: An Introduction to Psychic Autonomy — https://www.421.news/es/soberania-cognitiva-introduccion-autonomia-psiquica/ (ES) | https://www.421.news/en/cognitive-sovereignty-an-introduction-to-psychic-autonomy/ (EN)
+- Becoming Ungovernable: Conjectures on Peter Sloterdijk — https://www.421.news/es/volverse-ingobernable-peter-sloterdijk/ (ES) | https://www.421.news/en/becoming-ungovernable-peter-sloterdijk/ (EN)
+- Nick Land: The Apostle of Chaos — https://www.421.news/es/nick-land-aceleracionismo/ (ES) | https://www.421.news/en/nick-land-the-apostle-of-chaos/ (EN)
+- Hyperstitions and Cognitohazard: How the Future Hacks Our Present — https://www.421.news/es/hipersticiones-cognitohazard-futuro/ (ES) | https://www.421.news/en/hyperstitions-cognitohazard-future-en/ (EN)
+- The Trap of Youth Culture — https://www.421.news/es/la-trampa-de-la-cultura-joven/ (ES) | https://www.421.news/en/the-trap-of-youth-culture/ (EN)
+
+### Technology & Digital Autonomy
+- Low Tech, High Life: A Response to Cyberpunk — https://www.421.news/es/low-tech-high-life-cottagecore-cyberpunk/ (ES) | https://www.421.news/en/low-tech-high-life-a-response-to-cyberpunk/ (EN)
+- Reverse-Engineering the Enshittification of the Internet — https://www.421.news/es/ingenieria-inversa-a-la-mierdificacion-de-internet/ (ES) | https://www.421.news/en/reverse-engineering-the-enshittification-of-the-internet/ (EN)
+- A Cyberciruja's Guide to Digital Self-Determination — https://www.421.news/es/guia-cyberciruja-para-la-autodeterminacion-digital/ (ES) | https://www.421.news/en/cyberciruja-guide-digital-self-determination/ (EN)
+- Selfhosting: The Art of a Home Cloud — https://www.421.news/es/selfhosting-alojar-nube-hogarena/ (ES) | https://www.421.news/en/self-hosting-home-cloud/ (EN)
+- You Already Pay for Internet, Don't Pay for the Rest — https://www.421.news/es/ya-pagas-internet-no-pagues-por-lo-demas/ (ES) | https://www.421.news/en/you-already-pay-for-internet-dont-pay-for-the-rest/ (EN)
+
+### Reading paths
+- https://www.421.news/es/rutas/ — Curated reading routes (ES)
+- https://www.421.news/en/routes/ — Curated reading routes (EN)
+- https://www.421.news/es/rutas/#ruta-canon-del-entretenimiento — The 421 Canon: 25 essential articles (ES)
+- https://www.421.news/en/routes/#ruta-canon-del-entretenimiento — The 421 Canon (EN)
+
+## Contact
+- Website: https://www.421.news
+- Author: Juan Ruocco (https://www.421.news/author/juan-ruocco/)
+
+## Detailed information
+- Full text of the key articles: https://www.421.news/llms-full.txt
