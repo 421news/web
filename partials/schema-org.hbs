@@ -1,0 +1,61 @@
+{{!-- Datos estructurados de la marca (plan SEO 2026-11, punto 9). Lo incluyen la raíz y las 8 homes.
+     En esas páginas default.hbs apaga el schema de ghost_head (exclude="schema"): desde la Fase 4 las
+     homes tienen page.home-xx y Ghost emitía un Article firmado por "Admin". Este es el único schema ahí.
+     Parámetros: pageUrl (URL de la home), pageLang (BCP 47), pageName (título visible de la home). --}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://www.421.news/#org",
+      "name": "421",
+      "alternateName": ["421.news", "cuatro veintiuno", "421 Broadcasting Network"],
+      "url": "https://www.421.news/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://storage.ghost.io/c/2b/7f/2b7f69fc-a243-4d2f-ae8e-db8312c6653a/content/images/2026/02/logo-421-publisher.png"
+      },
+      "description": "Medio digital independiente con base en Buenos Aires. Ensayos, crónicas, guías y entrevistas sobre cultura, tecnología, juegos y vida real, en 8 idiomas.",
+      "foundingDate": "2023",
+      "foundingLocation": { "@type": "Place", "name": "Buenos Aires, Argentina" },
+      "publishingPrinciples": "https://www.421.news/es/que-es-421/",
+      "sameAs": [
+        "https://x.com/421net",
+        "https://www.instagram.com/421net/",
+        "https://www.youtube.com/@421net"
+      ],
+      "founder": {
+        "@type": "Person",
+        "@id": "https://www.421.news/author/juan-ruocco/#person",
+        "name": "Juan Ruocco",
+        "url": "https://www.421.news/author/juan-ruocco/",
+        "sameAs": [
+          "https://www.juanruocco.com/",
+          "https://x.com/realjuanruocco",
+          "https://www.instagram.com/realjuanruocco/",
+          "https://www.goodreads.com/author/show/19864801.Juan_Ruocco"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.421.news/#website",
+      "url": "https://www.421.news/",
+      "name": "421",
+      "publisher": { "@id": "https://www.421.news/#org" },
+      "inLanguage": ["es-AR", "en", "pt", "fr", "zh", "ja", "ko", "tr"]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "{{pageUrl}}#webpage",
+      "url": "{{pageUrl}}",
+      "name": "{{pageName}}",
+      "inLanguage": "{{pageLang}}",
+      "isPartOf": { "@id": "https://www.421.news/#website" },
+      "about": { "@id": "https://www.421.news/#org" },
+      "publisher": { "@id": "https://www.421.news/#org" }
+    }
+  ]
+}
+</script>

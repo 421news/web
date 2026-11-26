@@ -6,43 +6,7 @@
 {{#contentFor "hreflangHomes"}}{{> hreflang-homes}}{{/contentFor}}
 
 
-{{!-- Organization + WebSite JSON-LD para señal de entidad fuerte (marca "421") --}}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://www.421.news/#org",
-      "name": "421",
-      "alternateName": ["421.news", "cuatro veintiuno", "421 Broadcasting Network"],
-      "url": "https://www.421.news/",
-      "logo": "https://www.421.news/content/images/2026/02/logo-421-publisher.png",
-      "description": "Medio digital independiente con base en Buenos Aires. Cultura, tecnología, juegos y vida real.",
-      "foundingDate": "2023",
-      "foundingLocation": "Buenos Aires, Argentina",
-      "sameAs": [
-        "https://www.instagram.com/421net/",
-        "https://www.goodreads.com/author/show/19864801.Juan_Ruocco"
-      ],
-      "founder": {
-        "@type": "Person",
-        "name": "Juan Ruocco",
-        "url": "https://www.421.news/author/juan-ruocco/"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://www.421.news/#website",
-      "url": "https://www.421.news/",
-      "name": "421",
-      "description": "421 — Medio digital independiente sobre cultura, tecnología, juegos y vida real",
-      "publisher": { "@id": "https://www.421.news/#org" },
-      "inLanguage": ["es-AR", "en", "pt", "fr", "zh", "ja", "ko", "tr"]
-    }
-  ]
-}
-</script>
+{{> schema-org pageUrl="https://www.421.news/" pageLang="es-AR" pageName="421 — Medio digital independiente"}}
 
 <style>
   /* Rediseño C. La ven los buscadores y quien navega sin JavaScript: a todos los demás
