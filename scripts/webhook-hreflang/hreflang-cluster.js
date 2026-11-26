@@ -112,11 +112,21 @@ function clustersFrom(posts) {
   return out;
 }
 
-/** Los <link> del set completo, self incluido. Orden estable: LANGS. */
+/**
+ * Los <link> del set completo, self incluido. Orden estable: LANGS, y al final
+ * el x-default (punto 16 del plan SEO, 2026-11-25): la versión EN si existe,
+ * si no la ES, si no la única que haya. EN porque el x-default es para el lector
+ * cuyo idioma no está en el set (alemán, italiano…), y para él el inglés sirve
+ * más que el castellano. La raíz `/` tiene su propio x-default (hreflang-homes).
+ */
 function linksFor(members) {
-  return LANGS
-    .filter(l => members[l])
-    .map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}/${l}/${members[l].slug}/" />`);
+  const langs = LANGS.filter(l => members[l]);
+  if (!langs.length) return [];
+  const href = l => `${SITE}/${l}/${members[l].slug}/`;
+  const def = members.en ? 'en' : members.es ? 'es' : langs[0];
+  return langs
+    .map(l => `<link rel="alternate" hreflang="${l}" href="${href(l)}" />`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${href(def)}" />`);
 }
 
 const RX_HREFLANG = /[ \t]*<link[^>]*rel="alternate"[^>]*hreflang="[a-z-]+"[^>]*>[ \t]*\r?\n?/gi;

@@ -33,8 +33,18 @@
 {{> "subscribe-card-base"}}
 <template id="mps421-tpl">
   <div class="mps421-wrap">
-    {{!-- El castellano va server-side por ser el idioma mayoritario; el resto lo
-          reescribe el JS a partir de la URL, como el resto del theme. --}}
+    {{!-- Castellano e inglés van server-side (es lo que lee el bot sin JS); el
+          resto lo reescribe el JS a partir de la URL, como el resto del theme. --}}
+    {{#has tag="#en"}}
+    {{> "subscribe-card"
+        eyebrow="Subscribe"
+        title="No 421 article"
+        titleAccent="is behind a paywall"
+        text="And every contributor is paid for their work. Both things depend on our subscribers."
+        btn="Subscribe"
+        href="/en/subscribe/"
+        place="post-en" camp="sub-mid-post" ev="midpost_subscribe"}}
+    {{else}}
     {{> "subscribe-card"
         eyebrow="Suscribite"
         title="Las notas de 421"
@@ -43,6 +53,7 @@
         btn="Suscribite"
         href="/es/suscribite/"
         place="post-es" camp="sub-mid-post" ev="midpost_subscribe"}}
+    {{/has}}
   </div>
 </template>
 

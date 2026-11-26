@@ -3,6 +3,20 @@
   {{> "general-styling"}}
   {{> "site-nav-intl"}}
   <main>
+    {{!-- Desde el 2026-11-26 (plan SEO, punto 16) cada ruta /xx/tag/Y/ lleva data: page.tag-xx-Y: una
+         página de Ghost por idioma con el nombre, la bajada y los metas traducidos (antes salían del tag,
+         que está en inglés y es uno solo para los 6 idiomas). La rama del tag queda para el routes.yaml
+         viejo; el JS de abajo sigue traduciendo el h1 y la bajada en ese caso. --}}
+    {{#if page}}
+    <section class="c-sec-cab section-hero-block">
+      <div class="global-container c-sec-cab-in">
+        <div>
+          <h1><span class="marca">{{page.title}}</span></h1>
+        </div>
+        {{#if page.custom_excerpt}}<p class="c-dek">{{page.custom_excerpt}}</p>{{/if}}
+      </div>
+    </section>
+    {{else}}
     {{#tag}}
     <section class="c-sec-cab section-hero-block">
       <div class="global-container c-sec-cab-in">
@@ -13,6 +27,7 @@
       </div>
     </section>
     {{/tag}}
+    {{/if}}
     <div class="preview-section">
       <div class="global-container">
         <div class="pv-huge">

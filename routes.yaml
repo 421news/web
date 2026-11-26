@@ -131,145 +131,145 @@ routes:
     filter: 'tag:culture+tag:hash-zh'
     limit: 8
     template: tag-intl-zh
-    data: tag.culture
+    data: page.tag-zh-culture
   /zh/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-zh'
     limit: 8
     template: tag-intl-zh
-    data: tag.tech
+    data: page.tag-zh-tech
   /zh/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-zh'
     limit: 8
     template: tag-intl-zh
-    data: tag.games
+    data: page.tag-zh-games
   /zh/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-zh'
     limit: 8
     template: tag-intl-zh
-    data: tag.real-life
+    data: page.tag-zh-real-life
   /ja/tag/culture/:
     controller: channel
     filter: 'tag:culture+tag:hash-ja'
     limit: 8
     template: tag-intl-ja
-    data: tag.culture
+    data: page.tag-ja-culture
   /ja/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-ja'
     limit: 8
     template: tag-intl-ja
-    data: tag.tech
+    data: page.tag-ja-tech
   /ja/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-ja'
     limit: 8
     template: tag-intl-ja
-    data: tag.games
+    data: page.tag-ja-games
   /ja/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-ja'
     limit: 8
     template: tag-intl-ja
-    data: tag.real-life
+    data: page.tag-ja-real-life
   /ko/tag/culture/:
     controller: channel
     filter: 'tag:culture+tag:hash-ko'
     limit: 8
     template: tag-intl-ko
-    data: tag.culture
+    data: page.tag-ko-culture
   /ko/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-ko'
     limit: 8
     template: tag-intl-ko
-    data: tag.tech
+    data: page.tag-ko-tech
   /ko/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-ko'
     limit: 8
     template: tag-intl-ko
-    data: tag.games
+    data: page.tag-ko-games
   /ko/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-ko'
     limit: 8
     template: tag-intl-ko
-    data: tag.real-life
+    data: page.tag-ko-real-life
   /tr/tag/culture/:
     controller: channel
     filter: 'tag:culture+tag:hash-tr'
     limit: 8
     template: tag-intl-tr
-    data: tag.culture
+    data: page.tag-tr-culture
   /tr/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-tr'
     limit: 8
     template: tag-intl-tr
-    data: tag.tech
+    data: page.tag-tr-tech
   /tr/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-tr'
     limit: 8
     template: tag-intl-tr
-    data: tag.games
+    data: page.tag-tr-games
   /tr/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-tr'
     limit: 8
     template: tag-intl-tr
-    data: tag.real-life
+    data: page.tag-tr-real-life
   /pt/tag/culture/:
     controller: channel
     filter: 'tag:culture+tag:hash-pt'
     limit: 8
     template: tag-intl-pt
-    data: tag.culture
+    data: page.tag-pt-culture
   /pt/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-pt'
     limit: 8
     template: tag-intl-pt
-    data: tag.tech
+    data: page.tag-pt-tech
   /pt/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-pt'
     limit: 8
     template: tag-intl-pt
-    data: tag.games
+    data: page.tag-pt-games
   /pt/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-pt'
     limit: 8
     template: tag-intl-pt
-    data: tag.real-life
+    data: page.tag-pt-real-life
   /fr/tag/culture/:
     controller: channel
     filter: 'tag:culture+tag:hash-fr'
     limit: 8
     template: tag-intl-fr
-    data: tag.culture
+    data: page.tag-fr-culture
   /fr/tag/tech/:
     controller: channel
     filter: 'tag:tech+tag:hash-fr'
     limit: 8
     template: tag-intl-fr
-    data: tag.tech
+    data: page.tag-fr-tech
   /fr/tag/games/:
     controller: channel
     filter: 'tag:games+tag:hash-fr'
     limit: 8
     template: tag-intl-fr
-    data: tag.games
+    data: page.tag-fr-games
   /fr/tag/real-life/:
     controller: channel
     filter: 'tag:real-life+tag:hash-fr'
     limit: 8
     template: tag-intl-fr
-    data: tag.real-life
+    data: page.tag-fr-real-life
 
   # === International "what is 421" pages ===
   /zh/what-is-421/:

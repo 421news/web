@@ -1094,6 +1094,23 @@
   "^/es/tag/real-life/?$": /es/tag/vida-real/
   "^/es/tag/culture/?$": /es/tag/cultura/
   "^/es/tag/games/?$": /es/tag/juegos/
+  # Tags que sólo usan las notas EN, servidos bajo /es/ por la taxonomía (plan SEO 2026-11, punto 16):
+  # listaban notas en inglés con título y descripción en inglés dentro de la sección en castellano.
+  # Cada uno va a su par ES (verificados los destinos en 200 el 2026-11-26). Incluye /page/N/.
+  "^/es/tag/music(/.*)?$": /es/tag/musica/
+  "^/es/tag/sports(/.*)?$": /es/tag/deportes/
+  "^/es/tag/(movies|films)(/.*)?$": /es/tag/peliculas/
+  "^/es/tag/books(/.*)?$": /es/tag/libros/
+  "^/es/tag/review(/.*)?$": /es/resenas/
+  "^/es/tag/philosophy(/.*)?$": /es/tag/filosofia/
+  "^/es/tag/video-games(/.*)?$": /es/tag/videojuegos/
+  "^/es/tag/sovereignty(/.*)?$": /es/tag/soberania/
+  "^/es/tag/the-canon(/.*)?$": /es/tag/el-canon/
+  "^/es/tag/crypto(/.*)?$": /es/tag/cripto/
+  "^/es/tag/comics(/.*)?$": /es/tag/historieta/
+  "^/es/tag/argentine-video-games(/.*)?$": /es/tag/videojuegos-argentinos/
+  "^/es/tag/technology(/.*)?$": /es/tag/tecnologia/
+  "^/es/tag/essay(/.*)?$": /es/
   "^/en/selfhosting-host-your-own-home-cloud/?$": /en/self-hosting-home-cloud/
   # Estas dos NO eran traducciones faltantes: son erratas del slug (falta "an" y falta "to").
   "^/en/cognitive-sovereignty-introduction-to-psychic-autonomy/?$": /en/cognitive-sovereignty-an-introduction-to-psychic-autonomy/

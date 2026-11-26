@@ -399,7 +399,7 @@ async function handleWebhook(payload) {
 
   if (!esPost) {
     // Sin nota base: al menos dejarle el self-referencial con su idioma REAL.
-    const solo = C.applyToHead(post.codeinjection_head || '', [`<link rel="alternate" hreflang="${lang}" href="${C.SITE}/${lang}/${post.slug}/" />`]);
+    const solo = C.applyToHead(post.codeinjection_head || '', C.linksFor({ [lang]: post }));
     if (!C.mismoBloque(solo, post.codeinjection_head)) {
       await ghostRequest('PUT', `/ghost/api/admin/posts/${post.id}/`, {
         posts: [{ codeinjection_head: solo, updated_at: post.updated_at }]
@@ -1195,7 +1195,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.28.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado(), indexNow: indexNow.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.29.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado(), indexNow: indexNow.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {

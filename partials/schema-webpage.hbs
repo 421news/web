@@ -1,0 +1,17 @@
+{{!-- Idioma de la nota en los datos estructurados (plan SEO 2026-11, punto 16).
+     El Article lo emite ghost_head y no acepta inLanguage, y reemplazarlo desde el
+     theme rompe el JSON en los títulos con comillas (55 al 2026-11-25): Handlebars
+     no escapa para JSON. Este nodo WebPage lleva el mismo @id que el
+     mainEntityOfPage del Article de Ghost (la URL de la nota), así que Google une
+     los dos. Sin textos de la nota a propósito: sólo URLs y el código de idioma.
+     Se incluye desde post-es, post-en y post-intl con el parámetro idioma. --}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "{{url absolute="true"}}",
+  "url": "{{url absolute="true"}}",
+  "inLanguage": "{{idioma}}",
+  "isPartOf": { "@id": "https://www.421.news/#website" }
+}
+</script>
