@@ -2,7 +2,7 @@
 
 {{#author}}
 {{!-- Título sin el nombre del sitio (plan SEO 2026-11, punto 8): Ghost armaba "Nombre - <título del sitio> | 421.news". --}}
-{{#contentFor "metaTitle"}}{{name}}{{#if @root.pagination.prev}} ({{@root.pagination.page}}){{/if}} | 421.news{{/contentFor}}
+{{#contentFor "metaTitle"}}{{name}}{{#is "paged"}} ({{../pagination.page}}){{/is}} | 421.news{{/contentFor}}
 {{!-- SEO: noindex thin authors (<3 posts). Uses {{#author}} which is valid inside author.hbs.
      Meta tag in body is processed by Google (confirmed by John Mueller). --}}
 {{#get "posts" limit="2" filter="authors:{{slug}}" as |authorPosts authorPagination|}}

@@ -1,7 +1,7 @@
 {{!-- Datos estructurados de la marca (plan SEO 2026-11, punto 9). Lo incluyen la raíz y las 8 homes.
      En esas páginas default.hbs apaga el schema de ghost_head (exclude="schema"): desde la Fase 4 las
      homes tienen page.home-xx y Ghost emitía un Article firmado por "Admin". Este es el único schema ahí.
-     Parámetros: pageUrl (URL de la home), pageLang (BCP 47), pageName (título visible de la home). --}}
+     Parámetros: homeUrl (URL de la home), homeLang (BCP 47), homeName (título visible de la home). --}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,10 +48,10 @@
     },
     {
       "@type": "CollectionPage",
-      "@id": "{{pageUrl}}#webpage",
-      "url": "{{pageUrl}}",
-      "name": "{{pageName}}",
-      "inLanguage": "{{pageLang}}",
+      "@id": "{{homeUrl}}#webpage",
+      "url": "{{homeUrl}}",
+      "name": "{{homeName}}",
+      "inLanguage": "{{homeLang}}",
       "isPartOf": { "@id": "https://www.421.news/#website" },
       "about": { "@id": "https://www.421.news/#org" },
       "publisher": { "@id": "https://www.421.news/#org" }

@@ -4,7 +4,7 @@
      Antes lo emitía default.hbs por exclusión, y esa derivación se rompe al
      bindear `data: page.X` a la colección. Ver partials/hreflang-homes.hbs. --}}
 {{#contentFor "hreflangHomes"}}{{> hreflang-homes}}{{/contentFor}}
-{{> schema-org pageUrl="https://www.421.news/ko/" pageLang="ko" pageName="421 | 인지 다이어트를 위한 양질의 정보"}}
+{{> schema-org homeUrl="https://www.421.news/ko/" homeLang="ko" homeName="421 | 인지 다이어트를 위한 양질의 정보"}}
 {{#contentFor "ogLocaleHome"}}<meta property="og:locale" content="ko_KR" />{{/contentFor}}
 
 {{!-- Meta SERVER-SIDE. Antes se armaban por JS (document.title + setMeta), así que el HTML crudo de
