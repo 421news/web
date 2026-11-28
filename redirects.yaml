@@ -1111,6 +1111,8 @@
   "^/es/tag/argentine-video-games(/.*)?$": /es/tag/videojuegos-argentinos/
   "^/es/tag/technology(/.*)?$": /es/tag/tecnologia/
   "^/es/tag/essay(/.*)?$": /es/
+  # Fusión 2026-11-27: "Sobre el Quinto Eón" (capítulo de Liber Null) entró en la reseña, que trae los clicks.
+  "^/es/quinto-eon-peter-carroll/?$": /es/liber-null-y-psiconauta-peter-carroll-magia-caos/
   "^/en/selfhosting-host-your-own-home-cloud/?$": /en/self-hosting-home-cloud/
   # Estas dos NO eran traducciones faltantes: son erratas del slug (falta "an" y falta "to").
   "^/en/cognitive-sovereignty-introduction-to-psychic-autonomy/?$": /en/cognitive-sovereignty-an-introduction-to-psychic-autonomy/
