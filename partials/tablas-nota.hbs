@@ -1,0 +1,11 @@
+{{!-- Tablas en el cuerpo de las notas (reescrituras SEO, 2026-11-27): las guías suman tablas como tarjeta HTML.
+     Sin esto salían con el estilo del navegador (encabezados centrados, sin líneas, serif grande).
+     Va inline y no en assets/css porque Fastly congela /assets/. --}}
+<style>
+.w-richtext table{width:100%;border-collapse:collapse;margin:1.6rem 0 2rem;font-family:var(--sans,"Nunito Sans",sans-serif);font-size:15px;line-height:1.45;display:block;overflow-x:auto}
+.w-richtext thead th{text-align:left;font-weight:800;font-size:13px;letter-spacing:.02em;border-bottom:2px solid currentColor;padding:8px 10px;white-space:nowrap}
+.w-richtext tbody td{text-align:left;vertical-align:top;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);padding:9px 10px}
+.w-richtext tbody tr td:first-child{font-weight:700}
+.w-richtext ol{padding-left:1.4em}
+@media (max-width:600px){.w-richtext table{font-size:14px}}
+</style>
