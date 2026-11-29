@@ -78,13 +78,15 @@ function apareador(lang, posts, esSlugs) {
       const rl = rutasL[i] || r;
       const items = r.slugs.map((s, k) => buscar(s, (rl.slugs || [])[k])).filter(Boolean);
       faltan += r.slugs.length - items.length;
-      html += `  <section class="basico-ruta" id="ruta-${esc(r.id)}">\n    <h2>${hbsSeguro(rl.nombre)}</h2>\n` +
+      // En castellano cada ruta tiene su página (plan SEO 2026-11, punto 13): el nombre la enlaza.
+      const nombre = lang === 'es' ? `<a href="/es/rutas/${esc(r.id)}/">${hbsSeguro(rl.nombre)}</a>` : hbsSeguro(rl.nombre);
+      html += `  <section class="basico-ruta" id="ruta-${esc(r.id)}">\n    <h2>${nombre}</h2>\n` +
         (rl.tesis ? `    <p>${hbsSeguro(rl.tesis)}</p>\n` : '') +
         `    <ol>\n${items.map((p) => `      <li><a href="${esc(new URL(p.url).pathname)}">${hbsSeguro(p.title)}</a></li>`).join('\n')}\n    </ol>\n  </section>\n`;
     });
     const urlRutas = lang === 'en' ? '/en/routes/' : '/' + lang + '/rutas/';
     bloquesHome.push(`{{#match idioma "${lang}"}}\n<ul class="basico basico-home-rutas">\n` +
-      esRutas.map((r, i) => `  <li><a href="${urlRutas}#ruta-${esc(r.id)}">${hbsSeguro((rutasL[i] || r).nombre)}</a></li>`).join('\n') +
+      esRutas.map((r, i) => `  <li><a href="${lang === 'es' ? `/es/rutas/${esc(r.id)}/` : `${urlRutas}#ruta-${esc(r.id)}`}">${hbsSeguro((rutasL[i] || r).nombre)}</a></li>`).join('\n') +
       `\n</ul>\n{{/match}}`);
     bloquesRutas.push(`{{#match idioma "${lang}"}}\n<div class="basico basico-rutas">\n${html}</div>\n{{/match}}`);
 

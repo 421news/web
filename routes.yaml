@@ -23,6 +23,31 @@ routes:
   /es/rutas/:
     template: rutas
     data: page.rutas
+  # Una URL por ruta (plan SEO 2026-11, punto 13): página ruta-X armada por seo/rutas/publicar-rutas.js.
+  /es/rutas/autonomia-en-accion/:
+    template: ruta
+    data: page.ruta-autonomia-en-accion
+  /es/rutas/cultura-pop-como-teoria/:
+    template: ruta
+    data: page.ruta-cultura-pop-como-teoria
+  /es/rutas/argentina-como-laboratorio/:
+    template: ruta
+    data: page.ruta-argentina-como-laboratorio
+  /es/rutas/filosofia-para-la-vida-real/:
+    template: ruta
+    data: page.ruta-filosofia-para-la-vida-real
+  /es/rutas/canon-del-entretenimiento/:
+    template: ruta
+    data: page.ruta-canon-del-entretenimiento
+  /es/rutas/internet-no-murio/:
+    template: ruta
+    data: page.ruta-internet-no-murio
+  /es/rutas/hazlo-tu-mismo/:
+    template: ruta
+    data: page.ruta-hazlo-tu-mismo
+  /es/rutas/inteligencia-artificial/:
+    template: ruta
+    data: page.ruta-inteligencia-artificial
   /es/resenas/:
     template: resenas
     data: page.resenas

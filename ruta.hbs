@@ -1,0 +1,67 @@
+{{!< default}}
+{{!-- Página propia de una ruta de lectura (plan SEO 2026-11, punto 13, 2026-11-28). Ruta /es/rutas/X/ con
+     data: page.ruta-X. La página de Ghost la arma seo/rutas/publicar-rutas.js desde assets/data/rutas.json:
+     título = nombre, bajada = tesis, cuerpo = los pasos en orden (tarjeta HTML ol.ruta-pasos).
+     Default.hbs le saca el schema de Ghost (page.slug empieza con "ruta-"): el CollectionPage va acá y el
+     ItemList de los pasos, en el code injection de la página. --}}
+<div class="page-wrapper">
+  {{> "general-styling"}}
+  {{> "site-nav-es"}}
+  <main>
+    {{#page}}
+    <section class="c-tag-cab">
+      <div class="global-container c-tag-cab-in">
+        <div>
+          <nav class="c-miga" aria-label="Migas"><a href="/es/">Inicio</a> › <a href="/es/rutas/">Rutas de lectura</a> › <span>{{title}}</span></nav>
+          <h1>{{title}}</h1>
+          {{#if custom_excerpt}}<p class="c-dek">{{custom_excerpt}}</p>{{/if}}
+        </div>
+        <span class="c-fino">Ruta de lectura · 8 textos</span>
+      </div>
+    </section>
+    <div class="global-container">
+      <div class="ruta-cuerpo">{{content}}</div>
+      <section class="c-otros-temas ruta-otras">
+        <div class="c-sec-head"><h2>Otras rutas</h2><a class="c-btn" href="/es/rutas/">Ver todas</a></div>
+        <nav class="c-temas" aria-label="Otras rutas">{{> "rutas-lista"}}</nav>
+      </section>
+    </div>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[
+      {"@type":"CollectionPage","@id":"{{canonical_url}}","url":"{{canonical_url}}","name":"{{title}}","description":"{{custom_excerpt}}","inLanguage":"es","isPartOf":{"@id":"https://www.421.news/#website"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.421.news/es/"},{"@type":"ListItem","position":2,"name":"Rutas de lectura","item":"https://www.421.news/es/rutas/"},{"@type":"ListItem","position":3,"name":"{{title}}"}]}
+    ]}
+    </script>
+    {{/page}}
+  </main>
+  {{> "site-footer"}}
+</div>
+<script>
+// Como en /es/rutas/: al entrar a una nota desde acá, ruta-nav.js muestra ESTA ruta aunque la nota esté en dos.
+// (El ItemList con los pasos lo pone publicar-rutas.js en el code injection de la página.)
+(function () {
+  var c = document.querySelector('.ruta-cuerpo');
+  if (!c) return;
+  c.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) { try { sessionStorage.setItem('r421-ruta', location.pathname.split('/')[3]); } catch (err) {} }
+  });
+  document.querySelectorAll('.ruta-otras .c-temas a').forEach(function (a) { if (location.pathname.indexOf(a.getAttribute('href')) === 0) a.remove(); });
+})();
+</script>
+<style>
+.ruta-cuerpo { max-width: 60rem; padding: 40px 0 8px; }
+.ruta-pasos { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.ruta-paso { border-bottom: 1px solid var(--linea); }
+.ruta-paso:first-child { border-top: 1px solid var(--linea); }
+.ruta-paso a { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; padding: 26px 0; color: var(--ink); text-decoration: none; }
+.ruta-paso img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 4px; }
+.ruta-paso-n { display: block; font: 900 14px var(--sans); letter-spacing: .12em; color: var(--muted); margin-bottom: 6px; }
+.ruta-paso h2 { font: 800 clamp(21px, 2.2vw, 27px)/1.2 var(--sans); margin: 0 0 8px; color: var(--ink); text-transform: none; font-style: normal; }
+.ruta-paso a:hover h2 { text-decoration: underline; text-underline-offset: 3px; }
+.ruta-paso p { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--suave); margin: 0 0 8px; }
+.ruta-paso-meta { font: 700 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ruta-otras { margin: 48px 0 64px; }
+@media (max-width: 640px) {
+  .ruta-paso a { grid-template-columns: 1fr; gap: 14px; padding: 22px 0; }
+}
+</style>

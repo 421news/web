@@ -92,7 +92,7 @@ El script de mas abajo, que ajusta document.documentElement.lang segun el path, 
          Las homes se detectan por el slug de su página (home-xx): con data: page.X el contexto deja de ser
          "index", así que is "index" no las agarra (probado en vivo). Lo mismo con las 24 páginas tag-xx-Y que
          alimentan los tags intl (punto 16, 2026-11-26): sin el exclude, Ghost les pondría un Article de "Admin". Idem los hubs tema-X y su índice temas (punto 13). --}}
-    {{#is "home"}}{{ghost_head exclude="schema"}}{{else}}{{#match page.slug "~^" "home-"}}{{ghost_head exclude="schema"}}{{else}}{{#match page.slug "~^" "tag-"}}{{ghost_head exclude="schema"}}{{else}}{{#match page.slug "~^" "tema"}}{{ghost_head exclude="schema"}}{{else}}{{ghost_head}}{{/match}}{{/match}}{{/match}}{{/is}}
+    {{#is "home"}}{{ghost_head exclude="schema"}}{{else}}{{#match page.slug "~^" "home-"}}{{ghost_head exclude="schema"}}{{else}}{{#match page.slug "~^" "tag-"}}{{ghost_head exclude="schema"}}{{else}}{{#match page.slug "~^" "tema"}}{{ghost_head exclude="schema"}}{{else}}{{#match page.slug "~^" "ruta-"}}{{ghost_head exclude="schema"}}{{else}}{{ghost_head}}{{/match}}{{/match}}{{/match}}{{/match}}{{/is}}
     {{!-- Metacard social de las 9 homes de colección (/, /es/, /en/ y las 6 intl).
          El unless chain es porque el helper is "home" matchea SOLO /, nunca /es/,
          que es una collection: es la trampa recurrente del theme.

@@ -13,7 +13,8 @@
         "guia-cyberciruja-para-la-autodeterminacion-digital",
         "ia-soberania-cognitiva-low-tech-high-life",
         "como-proteger-cerebro-algoritmo-soberania-cognitiva-bioquimica"
-      ]
+      ],
+      "link": "/es/rutas/autonomia-en-accion/"
     },
     {
       "id": "cultura-pop-como-teoria",
@@ -28,7 +29,8 @@
         "dark-souls-videojuego-tragedia-dignidad-humana",
         "purismo-homero-odisea-nolan-pelicula",
         "borges-precursor-pelicula-backrooms"
-      ]
+      ],
+      "link": "/es/rutas/cultura-pop-como-teoria/"
     },
     {
       "id": "argentina-como-laboratorio",
@@ -43,7 +45,8 @@
         "milei-libra-y-el-criptobardo-de-la-estafa",
         "frontera-argentina-paraguay",
         "argentinosaurus-dinosaurio-argentina"
-      ]
+      ],
+      "link": "/es/rutas/argentina-como-laboratorio/"
     },
     {
       "id": "filosofia-para-la-vida-real",
@@ -58,12 +61,13 @@
         "psicopatas-vs-esquizos-guerra-silenciosa",
         "curtis-yarvin-democracia-monarquia-neorreaccion-neocameralismo",
         "arte-cibernetica-fernando-montes-vera"
-      ]
+      ],
+      "link": "/es/rutas/filosofia-para-la-vida-real/"
     },
     {
       "id": "canon-del-entretenimiento",
       "nombre": "El canon del entretenimiento",
-      "link": "/es/tag/el-canon/",
+      "link": "/es/rutas/canon-del-entretenimiento/",
       "tesis": "Las obras que definieron géneros enteros. Guías de lectura, retrospectivas y análisis que van más allá de la reseña.",
       "slugs": [
         "akira-1988",
@@ -89,7 +93,8 @@
         "epstein-4chan-reddit",
         "memes-meta-ironia-post-ironia",
         "homestuck-webcomic-internet"
-      ]
+      ],
+      "link": "/es/rutas/internet-no-murio/"
     },
     {
       "id": "hazlo-tu-mismo",
@@ -104,7 +109,8 @@
         "telefonos-android-sin-google",
         "selfhosting-alojar-nube-hogarena",
         "como-hostear-la-ia-computadora"
-      ]
+      ],
+      "link": "/es/rutas/hazlo-tu-mismo/"
     },
     {
       "id": "inteligencia-artificial",
@@ -119,7 +125,8 @@
         "los-modelos-de-lenguaje-suenan-con-ovejas-electricas",
         "ia-metodo-cientifico-llm-conocimiento",
         "enciclica-papa-inteligencia-artificial-magnifica-humanitas"
-      ]
+      ],
+      "link": "/es/rutas/inteligencia-artificial/"
     }
   ],
   "canon": [

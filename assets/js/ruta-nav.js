@@ -174,8 +174,8 @@
         var next = posts[cur + 1];
         slot.innerHTML = '<div class="r421-cinta"><div class="r421-cinta-in">' +
             '<div class="r421-nombre"><span class="r421-k">' + esc(rotulo(num)) + '</span>' +
-            // La serie no tiene landing: el nombre lleva al primer episodio.
-            '<a href="' + esc(esSerie ? posts[0].url : ROUTES_URL) + '" data-r421="all">' + esc(ruta.corto || ruta.nombre) + '</a></div>' +
+            // La serie no tiene landing: el nombre lleva al primer episodio. En castellano cada ruta tiene su página.
+            '<a href="' + esc(esSerie ? posts[0].url : lang === 'es' ? '/es/rutas/' + ruta.id + '/' : ROUTES_URL) + '" data-r421="all">' + esc(ruta.corto || ruta.nombre) + '</a></div>' +
             '<div class="r421-avance">' + segs(posts.length, cur) + '<span class="r421-pos">' + esc(of(cur + 1, posts.length)) + '</span></div>' +
             '<div class="r421-acciones">' +
             (next ? '<a class="r421-sig" href="' + esc(next.url) + '" title="' + esc(next.title) + '" data-r421="next">' + esc(t.next) + ': <b>' + esc(next.title) + '</b> ›</a>'
