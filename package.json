@@ -7,7 +7,7 @@
   "keywords": [
     "ghost-theme"
   ],
-  "version": "4.1.35",
+  "version": "4.1.36",
   "engines": {
     "ghost": ">=4.0.0"
   },
