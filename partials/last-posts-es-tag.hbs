@@ -10,17 +10,17 @@
             </div>
             <div class="last-posts-section">
                 {{#if conDestacada}}
-                    {{#get "posts" include="tags,authors" filter="primary_tag:{{tag}}+tag:-'hash-en'+tag:-hash-oculta" limit="17" order="published_at desc" as |articles|}}
+                    {{#get "posts" include="tags,authors" filter="primary_tag:{{tag}}+tag:-'hash-en'+tag:-hash-pt+tag:-hash-fr+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr+tag:-hash-oculta" limit="17" order="published_at desc" as |articles|}}
                         {{#foreach articles from="2"}}{{> "post-card"}}{{/foreach}}
                     {{/get}}
                 {{else}}
-                    {{#get "posts" include="tags,authors" filter="primary_tag:{{tag}}+tag:-'hash-en'+tag:-hash-oculta" limit="16" order="published_at desc" as |articles|}}
+                    {{#get "posts" include="tags,authors" filter="primary_tag:{{tag}}+tag:-'hash-en'+tag:-hash-pt+tag:-hash-fr+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr+tag:-hash-oculta" limit="16" order="published_at desc" as |articles|}}
                         {{#if articles}}{{#foreach articles}}{{> "post-card"}}{{/foreach}}{{else}}No hay posts.{{/if}}
                     {{/get}}
                 {{/if}}
             </div>
             <button class="btn-load-more" id="load-more" data-cursor
-                    data-filter="primary_tag:{{tag}}+tag:-'hash-en'" data-limit="16">
+                    data-filter="primary_tag:{{tag}}+tag:-'hash-en'+tag:-hash-pt+tag:-hash-fr+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr" data-limit="16">
                 Cargar más
             </button>
         </div>
