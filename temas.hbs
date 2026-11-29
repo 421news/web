@@ -1,5 +1,9 @@
 {{!< default}}
-{{!-- Índice de hubs temáticos, /es/temas/ (data: page.temas). Cada tarjeta sale de una página tema-X; el link es su canonical_url (= la ruta), porque el url de una página bindeada sigue siendo el de la raíz. --}}
+{{!-- Índice de hubs temáticos, /es/temas/ (data: page.temas). Diseño "Secciones" (2026-11-28): barra de temas
+     arriba (fija al bajar) y, por tema, título + "Ver las N notas", bajada y las 4 notas de "Para empezar" con la
+     tarjeta de siempre. Cada sección sale de una página tema-X; las 4 notas, del tag interno #empezar-tema-X
+     (lo pone seo/hubs/asignar-temas.js). El link es el canonical_url (= la ruta): el url de una página bindeada
+     sigue siendo el de la raíz. Al final, Magic y Warhammer: sus páginas de tag ya existen, se enlazan ahí. --}}
 <div class="page-wrapper">
   {{> "general-styling"}}
   {{> "site-nav-es"}}
@@ -9,16 +13,39 @@
     {{/page}}
     <div class="preview-section">
       <div class="global-container">
-        <div class="pv-large c-temas-indice">
-          {{#get "pages" filter="slug:~^'tema-'" limit="20" order="title asc" as |hubs|}}
-            {{#foreach hubs}}
-            <article class="c-tema-tarjeta">
-              <h2><a href="{{canonical_url}}">{{title}}</a></h2>
-              {{#if custom_excerpt}}<p class="c-dek">{{custom_excerpt}}</p>{{/if}}
-            </article>
-            {{/foreach}}
-          {{/get}}
-        </div>
+        {{#get "pages" filter="slug:~^'tema-'" limit="20" order="title asc" as |hubs|}}
+        <nav class="c-temas temas-saltos" aria-label="Temas">
+          {{#foreach hubs}}<a href="#{{slug}}">{{title}}</a>{{/foreach}}<a href="#tag-magic-the-gathering">Magic: The Gathering</a><a href="#tag-warhammer">Warhammer</a>
+        </nav>
+        {{#foreach hubs}}
+        <section class="temas-sec" id="{{slug}}">
+          <div class="c-sec-head">
+            <h2><a href="{{canonical_url}}">{{title}}</a></h2>
+            <a class="c-btn" href="{{canonical_url}}">{{#get "posts" filter="tag:hash-{{slug}}+tag:-hash-oculta" limit="1" fields="id" as |x pg|}}Ver las {{pg.total}} notas{{/get}}</a>
+          </div>
+          {{#if custom_excerpt}}<p class="c-dek temas-dek">{{custom_excerpt}}</p>{{/if}}
+          <div class="last-posts-section c-grid4">
+            {{#get "posts" include="tags,authors" filter="tag:hash-empezar-{{slug}}+tag:-hash-oculta" limit="4" order="published_at desc" as |articles|}}
+              {{#foreach articles}}{{> "post-card"}}{{/foreach}}
+            {{/get}}
+          </div>
+        </section>
+        {{/foreach}}
+        {{/get}}
+        {{#get "tags" filter="slug:[magic-the-gathering,warhammer]" order="name asc" limit="2" as |extra|}}
+        {{#foreach extra}}
+        <section class="temas-sec" id="tag-{{slug}}">
+          <div class="c-sec-head">
+            <h2><a href="/es/tag/{{slug}}/">{{#match slug "warhammer"}}Warhammer{{else}}{{name}}{{/match}}</a></h2>
+            <a class="c-btn" href="/es/tag/{{slug}}/">{{#get "posts" filter="tag:{{slug}}+tag:-hash-en+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr+tag:-hash-pt+tag:-hash-fr+tag:-hash-oculta" limit="1" fields="id" as |x pg|}}Ver las {{pg.total}} notas{{/get}}</a>
+          </div>
+          {{#if description}}<p class="c-dek temas-dek">{{description}}</p>{{/if}}
+          <div class="last-posts-section c-grid4">
+            {{#get "posts" include="tags,authors" filter="tag:{{slug}}+tag:-hash-en+tag:-hash-zh+tag:-hash-ja+tag:-hash-ko+tag:-hash-tr+tag:-hash-pt+tag:-hash-fr+tag:-hash-oculta" limit="4" order="published_at desc" as |articles|}}{{#foreach articles}}{{> "post-card"}}{{/foreach}}{{/get}}
+          </div>
+        </section>
+        {{/foreach}}
+        {{/get}}
         <section class="c-otros-temas temas-ver-rutas">
           <div class="c-sec-head"><h2>Rutas de lectura</h2><a class="c-btn" href="/es/rutas/">Ver todas</a></div>
           <nav class="c-temas" aria-label="Rutas de lectura">{{> "rutas-lista"}}</nav>
@@ -29,8 +56,16 @@
   {{> "site-footer"}}
 </div>
 <style>
-  .c-temas-indice { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 2rem 2.4rem; }
-  .c-tema-tarjeta h2 { font-size: 1.5rem; margin: 0 0 .5rem; }
-  .temas-ver-rutas, .rutas-ver-temas { margin: 3.5rem 0 4rem; }
-  .c-tema-tarjeta h2 a { color: inherit; text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 4px; }
+  .temas-saltos { position: sticky; top: var(--nav-h, 80px); z-index: 5; background: var(--bg); padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .temas-sec { padding: 44px 0 8px; scroll-margin-top: calc(var(--nav-h, 80px) + 70px); }
+  .temas-sec + .temas-sec { border-top: 1px solid var(--linea); }
+  .temas-sec .c-sec-head h2 { font-size: clamp(24px, 2.6vw, 32px); }
+  .temas-sec .c-sec-head h2 a { color: inherit; text-decoration: none; }
+  .temas-sec .c-sec-head h2 a:hover { text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 4px; }
+  .temas-dek { font-size: 17px; max-width: 60ch; margin: -8px 0 22px; }
+  .temas-ver-rutas { margin: 3.5rem 0 4rem; }
+  @media (max-width: 767px) {
+    .temas-saltos { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 10px 18px; padding: 12px 0; scrollbar-width: none; }
+    .temas-sec { padding-top: 32px; }
+  }
 </style>
