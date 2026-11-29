@@ -1113,6 +1113,86 @@
   "^/es/tag/essay(/.*)?$": /es/
   # Fusión 2026-11-27: "Sobre el Quinto Eón" (capítulo de Liber Null) entró en la reseña, que trae los clicks.
   "^/es/quinto-eon-peter-carroll/?$": /es/liber-null-y-psiconauta-peter-carroll-magia-caos/
+  # URLs intl en su idioma, piloto coreano (2026-11-29): slug ES + -N → slug romanizado. contenido/urls-intl/
+  "^/ko/claude-code-el-fin-del-software-como-lo-conocemos-6/?$": /ko/claude-code-uriga-aldeon-sopeuteuweeo-ui-jongmal/
+  "^/ko/mcluhan-ia-llm-5/?$": /ko/mcluhan-ai-llm/
+  "^/ko/selfhosting-alojar-nube-hogarena-6/?$": /ko/selfhosting-gajeong-keullaudeu-hoseuting/
+  "^/ko/epstein-4chan-reddit-5/?$": /ko/epstein-4chan-reddit-ko/
+  "^/ko/grant-morrison-5/?$": /ko/grant-morrison-ko/
+  "^/ko/argentum-online-6/?$": /ko/argentum-online-ko/
+  "^/ko/helado-heladerias-argentinas-5/?$": /ko/aiseukeurim-areuhentina-aiseukeurim-gage/
+  "^/ko/como-hacer-un-juego-de-mesa-6/?$": /ko/bodeugeim-mandeuneun-bangbeop/
+  "^/ko/de-donde-venimos-los-argentinos-5/?$": /ko/areuhentinain-eun-eodiseo-wanneunga/
+  "^/ko/hauntologia-internet-ruinas-digitales-6/?$": /ko/hontollaji-inteonet-dijiteol-yujeok/
+  "^/ko/gojira-1954-godzilla-7/?$": /ko/gojira-1954-godzilla-ko/
+  "^/ko/alan-moore-comic-magia-anarquia-7/?$": /ko/alan-moore-komikseu-mabeop-mujeongbujuui/
+  "^/ko/frontera-argentina-paraguay-5/?$": /ko/areuhentina-paraguai-gukgyeong/
+  "^/ko/gael-duval-nuevo-ecosistema-mobile-5/?$": /ko/gael-duval-saeroun-mobail-saengtaegye/
+  "^/ko/psicopatas-vs-esquizos-guerra-silenciosa-6/?$": /ko/saikopaeseu-vs-jeongsinbunyeoljeungja-chimmukui-jeonjaeng/
+  "^/ko/ia-crisis-memoria-ram-6/?$": /ko/ai-ram-memori-wigi/
+  "^/ko/crash-ballard-cronenberg-5/?$": /ko/crash-ballard-cronenberg-ko/
+  "^/ko/john-cena-luchador-wwe-6/?$": /ko/john-cena-wwe-reseulleo/
+  "^/ko/la-ley-secreta-de-las-coincidencias-6/?$": /ko/ujeonui-bimil-beopchik/
+  "^/ko/la-trampa-de-la-cultura-joven-7/?$": /ko/jeolmeun-munhwaui-hamjeong/
+  "^/ko/volverse-ingobernable-peter-sloterdijk-6/?$": /ko/tongje-bulneung-doegi-peter-sloterdijk/
+  "^/ko/lecturas-politicas-sobre-lovecraft-6/?$": /ko/lovecraft-e-daehan-jeongchijeok-ilkgi/
+  "^/ko/como-ver-one-piece-5/?$": /ko/one-piece-boneun-bangbeop/
+  "^/ko/metajuego-que-es-6/?$": /ko/metageim-iran-mueosinga/
+  "^/ko/la-historia-de-ricardo-fort-6/?$": /ko/ricardo-fort-ui-iyagi/
+  "^/ko/robocop-1987-paul-verhoeven-5/?$": /ko/robocop-1987-paul-verhoeven-ko/
+  "^/ko/entrevista-luciano-lamberti-cuentos-6/?$": /ko/luciano-lamberti-inteobyu-danpyeonsoseol/
+  "^/ko/derecho-constitucional-en-star-wars-7/?$": /ko/star-wars-ui-heonbeop/
+  "^/ko/poesia-ia-modelos-de-lenguaje-6/?$": /ko/si-ai-eoneo-model/
+  "^/ko/hp-lovecraft-horror-cosmico-6/?$": /ko/hp-lovecraft-ujujeok-gongpo/
+  "^/ko/blade-runner-1982-ridley-scott-6/?$": /ko/blade-runner-1982-ridley-scott-ko/
+  "^/ko/mejores-libros-ciencia-ficcion-5/?$": /ko/choego-ui-gwahak-soseol-chaek/
+  "^/ko/que-es-small-web-como-funciona-6/?$": /ko/small-web-iran-mueosigo-eotteoke-jakdonghaneunga/
+  "^/ko/demon-slayer-kimetsu-no-yaiba-8/?$": /ko/demon-slayer-kimetsu-no-yaiba-ko/
+  "^/ko/san-jorge-santo-matadragones-7/?$": /ko/seong-joji-yongeul-jugin-seongin/
+  "^/ko/fallout-new-vegas-facciones-politica-7/?$": /ko/fallout-new-vegas-jinyeong-jeongchi/
+  "^/ko/bio-ia-deep-learning-investigacion-proteinas-6/?$": /ko/bio-ai-dibreoning-danbaekjil-yeongu/
+  "^/ko/dungeons-dragons-historia-y-legado-lis-6/?$": /ko/dungeons-dragons-yeoksa-wa-yusan/
+  "^/ko/dinosaurios-descubiertos-en-argentina-1-6/?$": /ko/areuhentina-eseo-balgyeondoen-gongnyong-1/
+  "^/ko/ghost-in-the-shell-1995-6/?$": /ko/ghost-in-the-shell-1995-ko/
+  "^/ko/pop-os-linux-5/?$": /ko/pop-os-linux-ko/
+  "^/ko/telefonos-android-sin-google-5/?$": /ko/google-eomneun-android-jeonhwa/
+  "^/ko/nick-land-aceleracionismo-6/?$": /ko/nick-land-gasokjuui/
+  "^/ko/introduccion-al-mundo-de-los-drones-fpv-6/?$": /ko/fpv-deuron-segye-ipmun/
+  "^/ko/pepe-meme-positive-feedback-loop-6/?$": /ko/pepe-meme-positive-feedback-loop-ko/
+  "^/ko/anonimato-en-internet-6/?$": /ko/inteonet-ingmyeongseong/
+  "^/ko/kayfabe-la-lucha-libre-es-real-y-todo-lo-demas-es-falso-6/?$": /ko/kayfabe-peuro-reseulling-eun-jinjjaigo-nameoji-neun-gajja/
+  "^/ko/ingenieria-inversa-a-la-mierdificacion-de-internet-4/?$": /ko/inteonet-jeoljilhwa-ui-ribeoseu-enjinieoring/
+  "^/ko/ya-pagas-internet-no-pagues-por-lo-demas-6/?$": /ko/imi-inteonet-yogeum-naemyeon-nameojineun-naeji-mara/
+  "^/ko/chat-gpt-inteligencia-artificial-filosofia-del-lenguaje-6/?$": /ko/chat-gpt-ingong-jineung-eoneo-cheolhak/
+  "^/ko/como-hacer-tu-primer-videojuego-narrativo-con-bitsy-6/?$": /ko/bitsy-ro-cheot-naereotibeu-bidiogeim-mandeulgi/
+  "^/ko/la-caida-de-4chan-6/?$": /ko/4chan-ui-mollak/
+  "^/ko/guia-cyberciruja-para-la-autodeterminacion-digital-6/?$": /ko/dijiteol-jagyeol-eul-wihan-cyberciruja-gaideu/
+  "^/ko/low-tech-high-life-cottagecore-cyberpunk-5/?$": /ko/low-tech-high-life-cottagecore-cyberpunk-ko/
+  "^/ko/milei-libra-y-el-criptobardo-de-la-estafa-6/?$": /ko/milei-libra-wa-amhohwapye-sagi/
+  "^/ko/guia-de-lectura-comics-batman-7/?$": /ko/batman-komikseu-ilkgi-gaideu/
+  "^/ko/soberania-cognitiva-introduccion-autonomia-psiquica-6/?$": /ko/inji-jukwon-jeongsinjeok-jayulseong-ipmun/
+  "^/ko/remilia-milady-charlotte-fang-nueva-internet-6/?$": /ko/remilia-milady-charlotte-fang-saeroun-inteonet/
+  "^/ko/glosario-de-filosofia-de-la-tecnica-7/?$": /ko/gisul-cheolhak-yongeojip/
+  "^/ko/space-king-warhammer-40k-6/?$": /ko/space-king-warhammer-40k-ko/
+  "^/ko/zerebro-ai-agents-memecoins-6/?$": /ko/zerebro-ai-agents-memecoins-ko/
+  "^/ko/como-hacer-fanzines-para-que-sirven-6/?$": /ko/paenjin-mandeulgi-wa-geu-yongdo/
+  "^/ko/luis-cannobio-capitan-thule-warhammer-6/?$": /ko/luis-cannobio-capitan-thule-warhammer-ko/
+  "^/ko/elogio-computadoras-escritorio-6/?$": /ko/deseukeutop-keompyuteo-changa/
+  "^/ko/economia-videojuego-fallout-7/?$": /ko/bidiogeim-fallout-ui-gyeongje/
+  "^/ko/guia-cultivo-exterior-marihuana-6/?$": /ko/mariwana-yaoe-jaebae-gaideu/
+  "^/ko/como-hacer-pan-casero-6/?$": /ko/jibeseo-ppang-mandeuneun-bangbeop/
+  "^/ko/como-hacer-milanesas-caseras-5/?$": /ko/jibeseo-milanesa-mandeuneun-bangbeop/
+  "^/ko/la-historia-del-parque-rivadavia-6/?$": /ko/parque-rivadavia-ui-yeoksa/
+  "^/ko/magic-the-gathering-juego-social-6/?$": /ko/magic-the-gathering-sahoejeok-geim/
+  "^/ko/warhammer-40k-introduccion-wargames-6/?$": /ko/warhammer-40k-wogeim-ipmun/
+  "^/ko/akira-1988-6/?$": /ko/akira-1988-ko/
+  "^/ko/en-el-principio-fue-el-canon-6/?$": /ko/taecho-e-kaenon-i-isseotda/
+  "^/ko/memes-y-magnicidio-7/?$": /ko/mimgwa-amsal/
+  "^/ko/la-anomalia-milei-6/?$": /ko/milei-isang-hyeonsang/
+  "^/ko/byung-chul-han-juan-ruocco-6/?$": /ko/byung-chul-han-jeongsin-sangtae-ui-jukwon/
+  "^/ko/etnosoldados-internet-memes-manifiestos-6/?$": /ko/minjok-byeongsa-inteonet-mim-seoneonmun/
+  "^/ko/puede-hacer-memes-la-izquierda-7/?$": /ko/jwapa-neun-mim-eul-mandeul-su-inneunga/
+  "^/ko/lo-que-aprendi-leyendo-4chan-pol-6/?$": /ko/4chan-pol-eul-ilgeumyeo-baeun-geot/
   "^/en/selfhosting-host-your-own-home-cloud/?$": /en/self-hosting-home-cloud/
   # Estas dos NO eran traducciones faltantes: son erratas del slug (falta "an" y falta "to").
   "^/en/cognitive-sovereignty-introduction-to-psychic-autonomy/?$": /en/cognitive-sovereignty-an-introduction-to-psychic-autonomy/
@@ -1168,7 +1248,7 @@
   ^/pt/la-trampa-de-la-cultura-joven-3/?$: /pt/la-trampa-de-la-cultura-joven-2/
   ^/pt/como-ver-one-piece-8/?$: /pt/como-ver-one-piece-7/
   ^/tr/demon-slayer-kimetsu-no-yaiba-9/?$: /tr/demon-slayer-kimetsu-no-yaiba-7/
-  ^/ko/demon-slayer-kimetsu-no-yaiba-6/?$: /ko/demon-slayer-kimetsu-no-yaiba-8/
+  ^/ko/demon-slayer-kimetsu-no-yaiba-6/?$: /ko/demon-slayer-kimetsu-no-yaiba-ko/
   ^/tr/masaustu-bilgisayarlarin-ovgusu/?$: /tr/elogio-computadoras-escritorio-7/
   ^/tr/internetin-curutulmesine-tersine-muhendislik-uygulamak/?$: /tr/ingenieria-inversa-a-la-mierdificacion-de-internet-6/
   ^/tr/bir-cybercirujanin-dijital-oz-belirlenim-rehberi/?$: /tr/guia-cyberciruja-para-la-autodeterminacion-digital-7/
