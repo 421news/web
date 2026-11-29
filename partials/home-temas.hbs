@@ -1,6 +1,7 @@
 {{!-- Franja de temas en la home ES (diseño B elegido el 2026-11-28, mockup en mockups/home-temas/).
      Una tarjeta por hub (páginas tema-X, por título): imagen de la nota con el tag interno #portada-tema-X
-     (hubs.json → portada) o, si no hay, de la más reciente de su "Para empezar" (#empezar-tema-X), nombre, bajada y cantidad de notas. El link es el canonical_url de la
+     (hubs.json → portada) o, si no hay, de la más reciente de su "Para empezar" (#empezar-tema-X): se pintan las dos y el CSS oculta la segunda
+     (el else del helper get no corre cuando no hay resultados), nombre, bajada y cantidad de notas. El link es el canonical_url de la
      página (= /es/temas/X/): el url de una página bindeada sigue siendo el de la raíz. --}}
 <section class="home-temas">
   <div class="global-container">
@@ -9,7 +10,7 @@
       {{#get "pages" filter="slug:~^'tema-'" limit="20" order="title asc" as |hubs|}}
       {{#foreach hubs}}
       <a class="home-tema" href="{{canonical_url}}">
-        {{#get "posts" filter="tag:hash-portada-{{slug}}" limit="1" as |q|}}{{#foreach q}}<img src="{{img_url feature_image size="m" format="webp"}}" alt="" loading="lazy" width="600" height="375">{{/foreach}}{{else}}{{#get "posts" filter="tag:hash-empezar-{{slug}}+tag:-hash-oculta" limit="1" order="published_at desc" as |p|}}{{#foreach p}}<img src="{{img_url feature_image size="m" format="webp"}}" alt="" loading="lazy" width="600" height="375">{{/foreach}}{{/get}}{{/get}}
+        {{#get "posts" filter="tag:hash-portada-{{slug}}" limit="1" as |q|}}{{#foreach q}}<img src="{{img_url feature_image size="m" format="webp"}}" alt="" loading="lazy" width="600" height="375">{{/foreach}}{{/get}}{{#get "posts" filter="tag:hash-empezar-{{slug}}+tag:-hash-oculta" limit="1" order="published_at desc" as |p|}}{{#foreach p}}<img src="{{img_url feature_image size="m" format="webp"}}" alt="" loading="lazy" width="600" height="375">{{/foreach}}{{/get}}
         <h3>{{title}}</h3>
         {{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
         <span>{{#get "posts" filter="tag:hash-{{slug}}+tag:-hash-oculta" limit="1" fields="id" as |x pg|}}{{pg.total}} notas{{/get}}</span>
@@ -23,6 +24,7 @@
 .home-temas { padding: 48px 0 16px; }
 .home-temas-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px 22px; }
 .home-tema { display: block; color: var(--ink); text-decoration: none; }
+.home-tema img + img { display: none; }
 .home-tema img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; display: block; margin-bottom: 12px; }
 .home-tema h3 { font: 800 19px/1.2 var(--sans); margin: 0 0 6px; color: var(--ink); text-transform: none; font-style: normal; }
 .home-tema:hover h3 { text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 3px; }
