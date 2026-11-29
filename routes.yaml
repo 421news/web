@@ -132,6 +132,12 @@ routes:
   /es/temas/videojuegos-retro/:
     template: tema
     data: page.tema-videojuegos-retro
+  /es/temas/videojuegos-argentinos-e-indie/:
+    template: tema
+    data: page.tema-videojuegos-argentinos-e-indie
+  /es/temas/pensar-los-videojuegos/:
+    template: tema
+    data: page.tema-pensar-los-videojuegos
   /es/juan-ruocco-libros/:
     template: libros
     data: page.juan-ruocco-libros
