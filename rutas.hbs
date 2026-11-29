@@ -19,6 +19,11 @@
       <!-- Rutas container: JS will populate this -->
       <div id="rutas-container" data-json="{{asset "data/rutas.json"}}">{{> "basico-rutas" idioma="es"}}</div>
 
+      <section class="c-otros-temas rutas-ver-temas">
+        <div class="c-sec-head"><h2>Leé por tema</h2><a class="c-btn" href="/es/temas/">Ver todos</a></div>
+        <nav class="c-temas" aria-label="Temas">{{> "temas-lista"}}</nav>
+      </section>
+
     </div>
 
   </div>
@@ -30,3 +35,5 @@
 window.__rutasJson = fetch('{{asset "data/rutas.json"}}').then(function(r){return r.json()});
 </script>
 <script src="{{asset "js/rutas.js"}}" defer></script>
+
+<style>.rutas-ver-temas { margin: 3.5rem 0 4rem; }</style>

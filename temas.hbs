@@ -19,6 +19,10 @@
             {{/foreach}}
           {{/get}}
         </div>
+        <section class="c-otros-temas temas-ver-rutas">
+          <div class="c-sec-head"><h2>Rutas de lectura</h2><a class="c-btn" href="/es/rutas/">Ver todas</a></div>
+          <nav class="c-temas" aria-label="Rutas de lectura">{{> "rutas-lista"}}</nav>
+        </section>
       </div>
     </div>
   </main>
@@ -27,5 +31,6 @@
 <style>
   .c-temas-indice { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 2rem 2.4rem; }
   .c-tema-tarjeta h2 { font-size: 1.5rem; margin: 0 0 .5rem; }
+  .temas-ver-rutas, .rutas-ver-temas { margin: 3.5rem 0 4rem; }
   .c-tema-tarjeta h2 a { color: inherit; text-decoration: underline; text-decoration-color: var(--acc-texto); text-underline-offset: 4px; }
 </style>
