@@ -26,7 +26,7 @@ const parseRef = s => JSON.parse(!s ? '{}' : s[0] === '{' ? s : Buffer.from(s, '
 const ACTIVO = (process.env.COBROS || 'on').toLowerCase() !== 'off';
 const RESEND = process.env.RESEND_API_KEY || '';
 const MP_TOKEN = process.env.MERCADOPAGO_ACCESS_TOKEN || process.env.MP_ACCESS_TOKEN || '';
-const FROM = process.env.COBROS_FROM || '421 <admin@421.news>';
+const FROM = process.env.COBROS_FROM || '🌐 421 <admin@421.news>';
 const COPIA = (process.env.COBROS_COPIA || 'admin@421.news').split(',').map(s => s.trim()).filter(Boolean);
 const STORE_SLUG = 'cobros-store';
 const CADA_MS = 12 * 60 * 60 * 1000;      // dos veces por día alcanza: MP reintenta durante días

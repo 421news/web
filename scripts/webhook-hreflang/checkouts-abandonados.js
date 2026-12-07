@@ -21,7 +21,7 @@
 const ACTIVO = (process.env.CHECKOUTS || 'on').toLowerCase() !== 'off';
 const RESEND = process.env.RESEND_API_KEY || '';
 const MP_TOKEN = process.env.MERCADOPAGO_ACCESS_TOKEN || process.env.MP_ACCESS_TOKEN || '';
-const FROM = process.env.CHECKOUTS_FROM || '421 <admin@421.news>';
+const FROM = process.env.CHECKOUTS_FROM || '🌐 421 <admin@421.news>';
 const COPIA = (process.env.CHECKOUTS_COPIA || 'admin@421.news').split(',').map(s => s.trim()).filter(Boolean);
 const STORE_SLUG = 'checkouts-store';
 const CADA_MS = 6 * 60 * 60 * 1000;

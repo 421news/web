@@ -15,7 +15,7 @@
 // Para apagarlo: env AVISOS=off.
 
 const DESTINO = (process.env.AVISOS_TO || 'admin@421.news').split(',').map(s => s.trim()).filter(Boolean);
-const FROM = process.env.AVISOS_FROM || '421 <avisos@421.news>';
+const FROM = process.env.AVISOS_FROM || '🌐 421 <avisos@421.news>';
 const RESEND = process.env.RESEND_API_KEY || '';
 const ACTIVO = (process.env.AVISOS || 'on').toLowerCase() !== 'off';
 const STORE_SLUG = 'avisos-store';

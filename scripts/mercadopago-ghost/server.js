@@ -471,7 +471,7 @@ function avisarFallaSubscribe(email, error) {
   ultimoAvisoSubscribe = Date.now();
   const esc = s => String(s).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
   const body = JSON.stringify({
-    from: '421 <admin@421.news>',
+    from: '🌐 421 <admin@421.news>',
     to: ['admin@421.news'],
     subject: `⚠️ El botón de suscripción de Mercado Pago está fallando (${fallasSubscribe} seguidas)`,
     html: `<p>Van <b>${fallasSubscribe}</b> intentos seguidos de suscribirse por Mercado Pago que fallan.</p>
