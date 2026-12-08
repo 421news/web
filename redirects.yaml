@@ -1,4 +1,6 @@
 301:
+  # Tienda (Tiendanube) en tienda.421.news: la campaña del Anuario difunde 421.news/tienda (2026-12-04)
+  "^/(es/)?tienda/?$": https://tienda.421.news/
   # Duplicados EN consolidados en la versión vinculada al castellano (2026-10-30)
   "^/en/superman-comic-book-reading-guide-for-beginners/?$": /en/superman-comics-reading-guide-for-beginners/
   "^/en/formula-1-the-sound-of-a-heart-at-full-speed/?$": /en/formula-1-race-f1-silverstone/
@@ -1213,7 +1215,7 @@
   "^/en/lina-bo-bardis-legacy-in-sao-paulo-architecture-community-and-lazer/?$": /en/lazer-community-and-architecture-lina-bo-bardis-legacy-in-sao-paulo/
 
   # === LLMs.txt (redirect to theme asset) ===
-  "^/llms\\.txt$": /assets/llms-v4.txt
+  "^/llms\\.txt$": /assets/llms-v5.txt
   "^/llms-full\\.txt$": /assets/llms-full-v4.txt
   # === IndexNow: la clave tiene que leerse en la raiz (webhook indexnow.js, env INDEXNOW_KEY) ===
   "^/81194e2e3e336349f4c90a29603f3ae4\\.txt$": /assets/81194e2e3e336349f4c90a29603f3ae4.txt
