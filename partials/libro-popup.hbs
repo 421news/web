@@ -2,8 +2,7 @@
      suscripción (subscribe-popup.hbs) hasta el fin de la preventa: mientras está vigente y el lector
      no lo cerró, pone window.libroPopupVigente y el de suscripción no corre. Lo ven todos, con o sin
      cuenta (los que pagan son los compradores más probables del libro).
-     Respeta la secuencia barra → cartel → pill (mismas banderas que el de suscripción). Si la barra
-     de abajo es la del Anuario y el lector la cierra, el cartel no sale: ya dijo que no.
+     Respeta la secuencia barra → cartel → pill (mismas banderas que el de suscripción).
      Se apaga solo después de HASTA; para sacarlo antes, borrar el include en post-es.hbs. --}}
 <div id="libro-popup" class="lp421" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="lp421-titulo">
   <div class="lp421-fondo"></div>
@@ -120,12 +119,8 @@ body.light-mode .lp421-badge { color: var(--verde-texto, #0b6450); }
       if (window.scrollY >= SCROLL_TRIGGER_PX) mostrar();
     }
     window.addEventListener('scroll', onScroll, { passive: true });
-    // Cerraron la barra de abajo. Si era la del Anuario, ya dijeron que no: el cartel no sale.
-    var barraAnuario = !!document.querySelector('[id^="pz421-anuario"]');
-    document.addEventListener('pz421-cerrada', function () {
-      if (barraAnuario) { cerrar(); return; }
-      setTimeout(mostrar, 500);
-    });
+    // Cerraron la barra de abajo: el cartel sale enseguida, como el de suscripción (secuencia barra → cartel → pill).
+    document.addEventListener('pz421-cerrada', function () { setTimeout(mostrar, 500); });
   });
 })();
 </script>
