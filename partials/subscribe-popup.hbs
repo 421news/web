@@ -96,6 +96,9 @@
   var SCROLL_TRIGGER_PX = 500; // dispara apenas el lector hace el primer/segundo scroll
   var KEY = 'sub_popup_dismissed';
 
+  // Hasta el 18/12 el turno lo ocupa el cartel del Anuario (libro-popup.hbs, incluido antes que este).
+  if (window.libroPopupVigente) return;
+
   var dismissed = null;
   try { dismissed = localStorage.getItem(KEY); } catch (e) {}
   if (dismissed && (Date.now() - parseInt(dismissed, 10)) < COOLDOWN_DAYS * 86400000) return;

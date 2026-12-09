@@ -1,0 +1,131 @@
+{{!-- Cartel del Anuario 421 (lanzamiento de la tienda, 2026-12-09). Ocupa el turno del cartel de
+     suscripción (subscribe-popup.hbs) hasta el fin de la preventa: mientras está vigente y el lector
+     no lo cerró, pone window.libroPopupVigente y el de suscripción no corre. Lo ven todos, con o sin
+     cuenta (los que pagan son los compradores más probables del libro).
+     Respeta la secuencia barra → cartel → pill (mismas banderas que el de suscripción). Si la barra
+     de abajo es la del Anuario y el lector la cierra, el cartel no sale: ya dijo que no.
+     Se apaga solo después de HASTA; para sacarlo antes, borrar el include en post-es.hbs. --}}
+<div id="libro-popup" class="lp421" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="lp421-titulo">
+  <div class="lp421-fondo"></div>
+  <div class="lp421-card">
+    <button class="lp421-x" type="button" aria-label="Cerrar">&times;</button>
+    <img class="lp421-tapa" src="https://storage.ghost.io/c/2b/7f/2b7f69fc-a243-4d2f-ae8e-db8312c6653a/content/images/2026/12/anuario-tapa-360.jpg" width="120" height="171" alt="Tapa del Anuario 421 · Tomo I" loading="lazy" decoding="async">
+    <span class="lp421-badge">ANUARIO 421 · TOMO I</span>
+    <h3 class="lp421-titulo" id="lp421-titulo">421 llega al papel</h3>
+    <p class="lp421-texto">Publicamos nuestro primer libro: 368 páginas con 50 textos, ordenados en 8 rutas de lectura. Preventa a <strong>$40.000</strong> hasta el 18/12; se retira en la presentación, en Aquilea 57.</p>
+    <a class="lp421-btn" href="https://tienda.421.news/productos/anuario-421/?utm_source=421&utm_medium=popup&utm_campaign=anuario-lanzamiento" data-lp421="click">Reservá el tuyo</a>
+    <button class="lp421-luego" type="button">Ahora no</button>
+  </div>
+</div>
+
+<style>
+.lp421 { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.lp421-fondo { position: absolute; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); }
+.lp421-card {
+  position: relative; max-width: 400px; width: 90%; max-height: 92vh; overflow-y: auto;
+  background: rgba(26, 26, 26, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(234,230,225,0.12); border-radius: var(--radius, 12px);
+  padding: 2rem 1.8rem 1.5rem; text-align: center; animation: lp421In 0.35s ease;
+}
+@keyframes lp421In { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lp421-card { animation: none; } }
+.lp421-x {
+  position: absolute; top: 10px; right: 12px; background: none; border: none;
+  color: var(--crema); opacity: 0.5; font-size: 26px; line-height: 1; cursor: pointer;
+}
+.lp421-x:hover { opacity: 1; }
+.lp421-tapa {
+  display: block; width: 120px; height: auto; margin: 0 auto 1rem;
+  border-radius: 4px; box-shadow: 0 10px 28px rgba(0,0,0,0.5); transform: rotate(-4deg);
+}
+.lp421-badge {
+  display: inline-block; font-size: var(--fs-2xs, 0.7rem); font-weight: 800; letter-spacing: 0.08em;
+  color: var(--amarillo); margin-bottom: 0.4rem;
+}
+.lp421-titulo {
+  font-size: var(--fs-2xl, 1.6rem); font-weight: 900; color: var(--crema);
+  margin: 0 0 0.6rem; line-height: 1.15;
+}
+.lp421-texto {
+  font-family: var(--serif); font-style: italic; font-size: var(--fs-base, 1rem);
+  color: var(--crema); line-height: 1.55; margin: 0 0 1.2rem;
+}
+.lp421-btn {
+  display: block; width: 100%; padding: 13px; border-radius: 999px;
+  border: 1.5px solid var(--amarillo); background: var(--amarillo); color: var(--negro);
+  font-weight: 800; font-size: var(--fs-base, 1rem); text-transform: uppercase; letter-spacing: 0.04em;
+  text-decoration: none; text-align: center; transition: opacity 0.2s;
+}
+.lp421-btn:hover { opacity: 0.9; }
+.lp421-luego {
+  display: block; margin: 0.9rem auto 0; background: none; border: none; color: var(--crema);
+  font-size: var(--fs-xs, 0.85rem); font-family: inherit; cursor: pointer; text-decoration: underline;
+}
+body.light-mode .lp421-card { background: rgba(234, 230, 225, 0.97); border-color: rgba(0,0,0,0.1); }
+body.light-mode .lp421-x, body.light-mode .lp421-titulo, body.light-mode .lp421-texto, body.light-mode .lp421-luego { color: var(--negro); }
+/* En modo claro --amarillo es el verde: encima va blanco (regla de diseño) */
+body.light-mode .lp421-btn { color: #fff; }
+body.light-mode .lp421-badge { color: var(--verde-texto, #0b6450); }
+</style>
+
+<script>
+(function () {
+  var HASTA = new Date('2026-12-18T23:59:59-03:00');
+  var KEY = 'libro_popup_2026_12';
+  var SCROLL_TRIGGER_PX = 500;
+  if (new Date() > HASTA) return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+
+  // Ocupa el turno del cartel de suscripción (que se fija en esta bandera y no corre).
+  window.libroPopupVigente = true;
+  window.subPopupPendiente = true;
+
+  function ga(nombre) { if (typeof gtag === 'function') gtag('event', nombre, { event_category: 'tienda', event_label: 'anuario' }); }
+  function liberar() {
+    window.subPopupPendiente = false;
+    window.subPopupActivo = false;
+    document.dispatchEvent(new Event('sub-popup-cerrado'));
+  }
+  function marcar() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var pop = document.getElementById('libro-popup');
+    if (!pop) { liberar(); return; }
+
+    var mostrado = false, terminado = false;
+    function cerrar() {
+      if (terminado) return;
+      terminado = true;
+      pop.style.display = 'none';
+      marcar();
+      liberar();
+      if (mostrado) ga('libro_popup_dismissed');
+    }
+    pop.querySelector('.lp421-x').addEventListener('click', cerrar);
+    pop.querySelector('.lp421-luego').addEventListener('click', cerrar);
+    pop.querySelector('.lp421-fondo').addEventListener('click', cerrar);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mostrado && !terminado) cerrar(); });
+    pop.querySelector('[data-lp421="click"]').addEventListener('click', function () { marcar(); ga('libro_popup_click'); });
+
+    function mostrar() {
+      if (mostrado || terminado) return;
+      mostrado = true;
+      window.removeEventListener('scroll', onScroll);
+      window.subPopupActivo = true;
+      pop.style.display = 'flex';
+      ga('libro_popup_shown');
+    }
+    function onScroll() {
+      if (mostrado || window.pz421Pendiente) return;
+      if (window.scrollY >= SCROLL_TRIGGER_PX) mostrar();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    // Cerraron la barra de abajo. Si era la del Anuario, ya dijeron que no: el cartel no sale.
+    var barraAnuario = !!document.querySelector('[id^="pz421-anuario"]');
+    document.addEventListener('pz421-cerrada', function () {
+      if (barraAnuario) { cerrar(); return; }
+      setTimeout(mostrar, 500);
+    });
+  });
+})();
+</script>
