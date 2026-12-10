@@ -14,13 +14,13 @@ document.documentElement.classList.add('is-analytics');
   <div class="analytics-page">
     <div class="global-container">
 
-      <!-- Auth: Loading -->
+      {{!-- Auth: Loading --}}
       <div id="auth-loading" class="analytics-auth-state">
         <div class="analytics-auth-icon">&#x23F3;</div>
         <p>Verificando acceso...</p>
       </div>
 
-      <!-- Auth: sin sesion de miembro (distinto de "no sos del equipo") -->
+      {{!-- Auth: sin sesion de miembro (distinto de "no sos del equipo") --}}
       <div id="auth-signin" class="analytics-auth-state" style="display:none;">
         <div class="analytics-auth-icon">&#x1F511;</div>
         <h2>Iniciá sesión</h2>
@@ -29,7 +29,7 @@ document.documentElement.classList.add('is-analytics');
         <a href="/es/" class="analytics-back-link">&larr; Volver al inicio</a>
       </div>
 
-      <!-- Auth: no llegamos al servidor de datos (no es un problema de permisos) -->
+      {{!-- Auth: no llegamos al servidor de datos (no es un problema de permisos) --}}
       <div id="auth-network" class="analytics-auth-state" style="display:none;">
         <div class="analytics-auth-icon">&#x1F4E1;</div>
         <h2>No pudimos verificar tu acceso</h2>
@@ -38,7 +38,7 @@ document.documentElement.classList.add('is-analytics');
         <a href="/es/analytics/" class="analytics-back-link">Reintentar</a>
       </div>
 
-      <!-- Auth: Denied -->
+      {{!-- Auth: Denied --}}
       <div id="auth-denied" class="analytics-auth-state" style="display:none;">
         <div class="analytics-auth-icon">&#x1F512;</div>
         <h2>Acceso restringido</h2>
@@ -47,12 +47,12 @@ document.documentElement.classList.add('is-analytics');
         <a href="/es/" class="analytics-back-link">&larr; Volver al inicio</a>
       </div>
 
-      <!-- Dashboard -->
+      {{!-- Dashboard --}}
       <div id="dashboard" style="display:none;">
 
-        <!-- Cabecera: marca y las cuatro secciones (navegación principal, con el degradé de 421).
+        {{!-- Cabecera: marca y las cuatro secciones (navegación principal, con el degradé de 421).
              Rediseño 2026-09-27: los controles de período van en otra barra, abajo, para que
-             no se peguen con estas pestañas. Mockup: 03_claude/mockups/421-analytics-rediseno.html -->
+             no se peguen con estas pestañas. Mockup: 03_claude/mockups/421-analytics-rediseno.html --}}
         <header class="an-cabecera">
           <a class="an-marca" href="/es/equipo/"><img src="{{asset "images/frame-2.svg"}}" alt="421" width="72" height="34"><span class="an-kicker">Panel del equipo</span></a>
           <nav class="analytics-toptabs" aria-label="Secciones del panel">
@@ -63,9 +63,9 @@ document.documentElement.classList.add('is-analytics');
           </nav>
         </header>
 
-        <!-- ===== ANALYTICS VIEW ===== -->
+        {{!-- ===== ANALYTICS VIEW ===== --}}
         <div id="analytics-view">
-        <!-- Período: vale para toda la pestaña. Fija arriba en la computadora. -->
+        {{!-- Período: vale para toda la pestaña. Fija arriba en la computadora. --}}
         <div class="an-periodo">
           <span class="an-kicker">Per&iacute;odo</span>
           <div class="an-periodo-fila">
@@ -86,10 +86,10 @@ document.documentElement.classList.add('is-analytics');
           <p class="analytics-subtitle">421.news, txt.421.news y mtg.421.news &middot; Datos del <span id="analytics-range"></span> &middot; Actualizado <span id="analytics-generated"></span></p>
         </div>
 
-        <!-- Summary cards -->
+        {{!-- Summary cards --}}
         <div class="analytics-cards" id="analytics-cards"></div>
 
-        <!-- Traffic -->
+        {{!-- Traffic --}}
         <div class="analytics-section">
           <div class="analytics-section-header">
             <div class="analytics-section-titlerow">
@@ -98,8 +98,8 @@ document.documentElement.classList.add('is-analytics');
             </div>
           </div>
           <div id="traffic-body">
-            <!-- Dos gráficos en vez de uno con eje doble: páginas vistas por sitio, y aparte
-                 sesiones y usuarios (otra escala). -->
+            {{!-- Dos gráficos en vez de uno con eje doble: páginas vistas por sitio, y aparte
+                 sesiones y usuarios (otra escala). --}}
             <h3 class="analytics-subhead">P&aacute;ginas vistas por sitio</h3>
             <div class="analytics-chart-container">
               <canvas id="monthly-chart"></canvas>
@@ -118,7 +118,7 @@ document.documentElement.classList.add('is-analytics');
           </div>
         </div>
 
-        <!-- Channels -->
+        {{!-- Channels --}}
         <div class="analytics-section">
           <div class="analytics-section-header">
             <div class="analytics-section-titlerow">
@@ -134,7 +134,7 @@ document.documentElement.classList.add('is-analytics');
           </div>
         </div>
 
-        <!-- Conversions / subscribe funnel -->
+        {{!-- Conversions / subscribe funnel --}}
         <div class="analytics-section" id="conversions-section">
           <div class="analytics-section-header">
             <div class="analytics-section-titlerow">
@@ -154,7 +154,7 @@ document.documentElement.classList.add('is-analytics');
           </div>
         </div>
 
-        <!-- Piezas y CTAs medidos por nosotros (server-side, ver promo-tracking.js) -->
+        {{!-- Piezas y CTAs medidos por nosotros (server-side, ver promo-tracking.js) --}}
         <div class="analytics-section" id="pza-section">
           <div class="analytics-section-header">
             <div class="analytics-section-titlerow">
@@ -173,7 +173,7 @@ document.documentElement.classList.add('is-analytics');
           </div>
         </div>
 
-        <!-- Devices & countries -->
+        {{!-- Devices & countries --}}
         <div class="analytics-section" id="geo-section">
           <div class="analytics-section-header">
             <div class="analytics-section-titlerow">
@@ -196,7 +196,7 @@ document.documentElement.classList.add('is-analytics');
           </div>
         </div>
 
-        <!-- Content: tabs + lang + search -->
+        {{!-- Content: tabs + lang + search --}}
         <div class="analytics-section">
           <div class="analytics-section-header">
             <div class="analytics-section-titlerow">
@@ -234,9 +234,9 @@ document.documentElement.classList.add('is-analytics');
             <div id="content-pagination" class="analytics-pagination"></div>
           </div>
         </div>
-        </div><!-- /#analytics-view -->
+        </div>{{!-- /#analytics-view --}}
 
-        <!-- ===== REVENUE VIEW ===== -->
+        {{!-- ===== REVENUE VIEW ===== --}}
         <div id="revenue-view" style="display:none;">
           <div class="analytics-hero">
             <h2 class="analytics-title">Revenue &amp; Suscriptores</h2>
@@ -244,10 +244,10 @@ document.documentElement.classList.add('is-analytics');
           </div>
           <hr class="analytics-gradient-divider">
 
-          <!-- Summary cards -->
+          {{!-- Summary cards --}}
           <div class="analytics-cards" id="revenue-cards"></div>
 
-          <!-- Growth -->
+          {{!-- Growth --}}
           <div class="analytics-section">
             <div class="analytics-section-header">
               <div class="analytics-section-titlerow">
@@ -260,7 +260,7 @@ document.documentElement.classList.add('is-analytics');
             </div>
           </div>
 
-          <!-- Revenue cobrado -->
+          {{!-- Revenue cobrado --}}
           <div class="analytics-section">
             <div class="analytics-section-header">
               <div class="analytics-section-titlerow">
@@ -273,7 +273,7 @@ document.documentElement.classList.add('is-analytics');
             </div>
           </div>
 
-          <!-- Desglose por plan -->
+          {{!-- Desglose por plan --}}
           <div class="analytics-section">
             <div class="analytics-section-header">
               <div class="analytics-section-titlerow">
@@ -289,7 +289,7 @@ document.documentElement.classList.add('is-analytics');
             </div>
           </div>
 
-          <!-- Histórico semanal -->
+          {{!-- Histórico semanal --}}
           <div class="analytics-section">
             <div class="analytics-section-header">
               <div class="analytics-section-titlerow">
@@ -319,20 +319,20 @@ document.documentElement.classList.add('is-analytics');
               </table>
             </div>
           </div>
-        </div><!-- /#revenue-view -->
+        </div>{{!-- /#revenue-view --}}
 
-        <!-- ===== MOTORES DE BÚSQUEDA ===== -->
-        <!-- Consolida las dos propiedades de Search Console: 421.news y
+        {{!-- ===== MOTORES DE BÚSQUEDA ===== --}}
+        {{!-- Consolida las dos propiedades de Search Console: 421.news y
              cuatroveintiuno.com, el dominio anterior a la migración de octubre
              de 2025. Los datos los sirve el webhook desde un archivo, no en
-             vivo: ver assets/js/buscadores-dashboard.js. -->
+             vivo: ver assets/js/buscadores-dashboard.js. --}}
         <div id="buscadores-view" style="display:none;">
           <div class="analytics-hero">
             <h2 class="analytics-title">Buscadores</h2>
             <p class="analytics-subtitle">Google Search Console, dominio actual y anterior consolidados</p>
           </div>
           <div id="buscadores-body"></div>
-        </div><!-- /#buscadores-view -->
+        </div>{{!-- /#buscadores-view --}}
 
         <div id="autores-view" style="display:none;">
           <div class="analytics-hero">
@@ -361,7 +361,7 @@ document.documentElement.classList.add('is-analytics');
               <table class="analytics-table" id="autores-tabla"></table>
             </div>
           </div>
-        </div><!-- /#autores-view -->
+        </div>{{!-- /#autores-view --}}
       </div>
 
     </div>

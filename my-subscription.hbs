@@ -10,10 +10,10 @@
 
       <div class="sub-page c-cuenta">
 
-          <!-- Loading -->
+          {{!-- Loading --}}
           <div id="account-loading" class="c-cuenta-cargando">Loading…</div>
 
-          <!-- LOGGED IN (rediseño C: cabecera + dos columnas de cajas) -->
+          {{!-- LOGGED IN (rediseño C: cabecera + dos columnas de cajas) --}}
           <div id="account-in" style="display: none;">
             <section class="c-sec-cab">
               <div class="global-container c-cuenta-cab">
@@ -26,7 +26,7 @@
 
             <div class="global-container c-cuenta-grid">
               <div class="c-col">
-                <!-- PAID block -->
+                {{!-- PAID block --}}
                 <div id="block-paid" style="display:none;">
                   <div class="c-caja acento">
                     <span class="c-fino">Your subscription</span>
@@ -37,7 +37,7 @@
                     <p class="c-nota">To switch to the annual plan, change your payment method or anything else, email <a href="mailto:admin@421.news">admin@421.news</a>.</p>
                   </div>
 
-                  <!-- The Council: date + Meet link by hand, update monthly (mirror mi-suscripcion.hbs) -->
+                  {{!-- The Council: date + Meet link by hand, update monthly (mirror mi-suscripcion.hbs) --}}
                   <div class="c-caja concilio">
                     <span class="c-fino">The Council · monthly</span>
                     <a class="concilio-next" id="concilio-next" href="https://meet.google.com/joj-vrcy-swr" target="_blank" rel="noopener">
@@ -72,7 +72,7 @@
                   </div>
                 </div>
 
-                <!-- FREE block -->
+                {{!-- FREE block --}}
                 <div id="block-free" style="display:none;">
                   <div class="c-caja acento">
                     <span class="c-fino">Subscribe</span>
@@ -132,7 +132,7 @@
                   </div>
                 </div>
 
-                <!-- Newsletters (inline, sin modal) -->
+                {{!-- Newsletters (inline, sin modal) --}}
                 <div class="c-caja acct-newsletters" id="acct-newsletters" style="display:none;">
                   <span class="c-fino">421 emails</span>
                   <div id="newsletter-list"></div>
@@ -153,7 +153,7 @@
             </div>
           </div>
 
-          <!-- NOT LOGGED IN -->
+          {{!-- NOT LOGGED IN --}}
           <div id="account-anon" style="display: none;">
             <div class="c-login">
               {{!-- Landing de acceso: el formulario (iniciar sesión / registrarse) lo arma assets/js/acceso.js;

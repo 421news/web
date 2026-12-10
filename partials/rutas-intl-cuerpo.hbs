@@ -16,7 +16,7 @@
   <div class="rutas-page">
     <div class="global-container">
 
-      <!-- Rutas container: JS will populate this -->
+      {{!-- Rutas container: JS will populate this --}}
       <div id="rutas-container" data-json="{{asset "data/rutas.json"}}">{{#page}}{{#match slug "rutas-pt"}}{{> "basico-rutas" idioma="pt"}}{{/match}}{{#match slug "rutas-fr"}}{{> "basico-rutas" idioma="fr"}}{{/match}}{{#match slug "rutas-zh"}}{{> "basico-rutas" idioma="zh"}}{{/match}}{{#match slug "rutas-ja"}}{{> "basico-rutas" idioma="ja"}}{{/match}}{{#match slug "rutas-ko"}}{{> "basico-rutas" idioma="ko"}}{{/match}}{{#match slug "rutas-tr"}}{{> "basico-rutas" idioma="tr"}}{{/match}}{{/page}}</div>
 
     </div>
