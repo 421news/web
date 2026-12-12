@@ -1,0 +1,87 @@
+{{!-- ===========================================================================
+  421 × Ludus: franja "¿Querés jugar? Tuki." en las notas de Magic y Warhammer.
+
+  Ludus Game Store es socio de 421 (2026-12-11), por eso la etiqueta dice
+  "421 × Ludus" y no "Publicidad". Diseño = opción B de
+  mockups/ludus-cta-magic-warhammer.html.
+
+  Se incluye SÓLO desde post-es.hbs y SÓLO si la nota tiene el tag de Magic o el
+  de Warhammer (lo decide post-es). Va en castellano: las notas en inglés e intl
+  no la llevan.
+
+  El bloque viaja dentro de un template y el JS lo pone después del 3.er párrafo
+  del cuerpo (si la nota tiene menos, al final). Sin JS no aparece.
+
+  Logos en un solo color (negro sobre amarillo, blanco sobre verde), subidos a
+  Ghost y no a assets, porque Fastly congela assets un año.
+=========================================================================== --}}
+<template id="ludus421-tpl">
+  <aside class="ludus421" aria-label="421 × Ludus">
+    <img class="ludus421-logo ludus421-logo--oscuro" src="https://storage.ghost.io/c/2b/7f/2b7f69fc-a243-4d2f-ae8e-db8312c6653a/content/images/2026/12/ludus-421-negro.png" width="222" height="255" alt="Ludus" loading="lazy" decoding="async">
+    <img class="ludus421-logo ludus421-logo--claro" src="https://storage.ghost.io/c/2b/7f/2b7f69fc-a243-4d2f-ae8e-db8312c6653a/content/images/2026/12/ludus-421-blanco.png" width="222" height="255" alt="Ludus" loading="lazy" decoding="async">
+    <div class="ludus421-txt">
+      <span class="ludus421-tag">421 × Ludus</span>
+      <strong class="ludus421-tit">¿Querés jugar? Tuki.</strong>
+      <span class="ludus421-sub">Ludus, Olleros 3162, Colegiales: wargames, TCGs y rol.</span>
+    </div>
+    <a class="ludus421-btn" href="https://www.instagram.com/ludusgamestore/" target="_blank" rel="noopener" data-ev="ludus_cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      Seguilos
+    </a>
+  </aside>
+</template>
+
+<style>
+  .rich-text .ludus421 {
+    margin: 1.6em -60px; padding: 22px 60px; border-radius: 4px;
+    background: var(--amarillo-fijo, #fcd221); color: var(--negro, #1a1a1a);
+    display: flex; align-items: center; gap: 18px 20px; flex-wrap: wrap;
+    font-family: var(--sans);
+  }
+  body.light-mode .rich-text .ludus421 { background: var(--verde, #17a583); color: #fff; }
+  .rich-text .ludus421 .ludus421-logo { width: 58px; height: auto; margin: 0 !important; border-radius: 0 !important; flex: none; }
+  .rich-text .ludus421 .ludus421-logo--claro { display: none; }
+  body.light-mode .rich-text .ludus421 .ludus421-logo--oscuro { display: none; }
+  body.light-mode .rich-text .ludus421 .ludus421-logo--claro { display: block; }
+  .rich-text .ludus421-txt { display: flex; flex-direction: column; gap: 6px; flex: 1 1 260px; }
+  .rich-text .ludus421-tag { font: 700 11px/1 var(--sans); text-transform: uppercase; letter-spacing: .1em; opacity: .75; }
+  .rich-text .ludus421-tit { font: italic 900 26px/1.05 var(--sans); text-transform: uppercase; }
+  .rich-text .ludus421-sub { font: 600 15px/1.35 var(--sans); }
+  .rich-text a.ludus421-btn {
+    display: inline-flex; align-items: center; gap: 8px; margin-left: auto;
+    font: 800 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em;
+    padding: 12px 20px; border-radius: 999px; border: 1.5px solid currentColor;
+    color: inherit !important; text-decoration: none !important; background: transparent !important;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .rich-text a.ludus421-btn svg { width: 16px; height: 16px; }
+  .rich-text a.ludus421-btn:hover { background: var(--negro, #1a1a1a) !important; color: var(--amarillo-fijo, #fcd221) !important; border-color: var(--negro, #1a1a1a); }
+  body.light-mode .rich-text a.ludus421-btn:hover { background: #fff !important; color: var(--verde-texto, #0b6450) !important; border-color: #fff; }
+  @media (max-width: 767px) {
+    .rich-text .ludus421 { margin: 1.4em 0; padding: 20px 18px; flex-direction: column; align-items: flex-start; }
+    .rich-text .ludus421-txt { flex: none; }
+    .rich-text .ludus421-tit { font-size: 23px; }
+    .rich-text a.ludus421-btn { margin-left: 0; }
+  }
+</style>
+
+<script>
+(function () {
+  function poner() {
+    var tpl = document.getElementById('ludus421-tpl');
+    var cuerpo = document.querySelector('.rich-text.w-richtext');
+    if (!tpl || !cuerpo || cuerpo.querySelector('.ludus421')) return;
+    var nodo = tpl.content.firstElementChild.cloneNode(true);
+    var ps = Array.prototype.filter.call(cuerpo.children, function (e) { return e.tagName === 'P'; });
+    var ancla = ps.length > 3 ? ps[2] : null;
+    if (ancla) ancla.parentNode.insertBefore(nodo, ancla.nextSibling);
+    else cuerpo.appendChild(nodo);
+    var btn = nodo.querySelector('.ludus421-btn');
+    btn.addEventListener('click', function () {
+      if (typeof window.gtag === 'function') window.gtag('event', 'ludus_cta', { place: 'nota-es' });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poner);
+  else poner();
+})();
+</script>
