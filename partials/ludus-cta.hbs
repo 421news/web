@@ -54,9 +54,13 @@
     color: inherit !important; text-decoration: none !important; background: transparent !important;
     transition: background .15s, color .15s, border-color .15s;
   }
+  /* c-base pinta todos los links del cuerpo (también con body.light-mode, más específico): acá se los gana */
+  body .rich-text a.ludus421-btn, body.light-mode .rich-text a.ludus421-btn {
+    color: inherit !important; text-decoration: none !important; border: 1.5px solid currentColor !important; background: transparent !important;
+  }
   .rich-text a.ludus421-btn svg { width: 16px; height: 16px; }
-  .rich-text a.ludus421-btn:hover { background: var(--negro, #1a1a1a) !important; color: var(--amarillo-fijo, #fcd221) !important; border-color: var(--negro, #1a1a1a); }
-  body.light-mode .rich-text a.ludus421-btn:hover { background: #fff !important; color: var(--verde-texto, #0b6450) !important; border-color: #fff; }
+  body .rich-text a.ludus421-btn:hover { background: var(--negro, #1a1a1a) !important; color: var(--amarillo-fijo, #fcd221) !important; border-color: var(--negro, #1a1a1a) !important; }
+  body.light-mode .rich-text a.ludus421-btn:hover { background: #fff !important; color: var(--verde-texto, #0b6450) !important; border-color: #fff !important; }
   @media (max-width: 767px) {
     .rich-text .ludus421 { margin: 1.4em 0; padding: 20px 18px; flex-direction: column; align-items: flex-start; }
     .rich-text .ludus421-txt { flex: none; }
