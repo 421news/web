@@ -282,10 +282,14 @@ function cors(res) {
 
 // GET /api/revista/estado → qué número está gateado. Público a propósito: es el dato que
 // revista.js necesita para dibujar el candado, y no revela ninguna URL.
-function resumenDescargas() {
+// Las claves del PDF son el número ("22") y las del EPUB llevan prefijo ("epub-22"):
+// Number("epub-22") daba NaN, que el JSON serializa como null, y ya no se sabía de qué
+// número era cada EPUB. Por eso van en dos listas separadas.
+function resumenDescargas(epub) {
   const s = (store && store.stats) || {};
   return Object.keys(s)
-    .map(n => ({ numero: Number(n), descargas: s[n].total, personas: (s[n].uids || []).length }))
+    .filter(k => k.startsWith('epub-') === !!epub)
+    .map(k => ({ numero: Number(epub ? k.slice(5) : k), descargas: s[k].total, personas: (s[k].uids || []).length }))
     .sort((a, b) => b.numero - a.numero);
 }
 
@@ -296,6 +300,7 @@ function estado(req, res) {
       gated: store.gated ? store.gated.numero : null,
       epubs: numerosConEpub(),
       descargas: resumenDescargas(),
+      descargasEpub: resumenDescargas(true),
       lastSync: lastResult
     }))
     .catch(e => res.status(500).json({ error: e.message }));
@@ -394,6 +399,7 @@ function status() {
     gated: store && store.gated ? store.gated.numero : null,
     epubs: numerosConEpub().length,
     descargas: resumenDescargas(),
+    descargasEpub: resumenDescargas(true),
     lastSync: lastResult
   };
 }
