@@ -30,7 +30,7 @@
           <h1 id="gracias-titulo">Ya sos parte de 421</h1>
           <p class="c-dek" id="gracias-dek">Gracias por registrarte. Por dónde empezar:</p>
           <div class="c-pasos3">
-            <a class="c-paso3" href="/es/revista-421/"><span class="n" aria-hidden="true">1</span><b>Bajate las revistas</b><p id="gracias-revista">Los números anteriores de la revista, en PDF, ya son tuyos.</p></a>
+            <a class="c-paso3" href="/es/revista-421/"><span class="n" aria-hidden="true">1</span><b>Bajate las revistas</b><p id="gracias-revista">El archivo de la revista, en PDF.</p></a>
             <a class="c-paso3" href="/es/rutas/"><span class="n" aria-hidden="true">2</span><b>Seguí una ruta</b><p>Recorridos de lectura armados por el equipo para entrar en un tema.</p></a>
             <a class="c-paso3" href="/es/mis-lecturas/"><span class="n" aria-hidden="true">3</span><b>Retomá donde dejaste</b><p>Con tu cuenta, Mis lecturas guarda lo que leíste y por dónde ibas.</p></a>
           </div>
@@ -43,7 +43,7 @@
           if (!(params.get('type') === 'paid' || params.has('preapproval_id') || /portal\/checkout|mercadopago|stripe\.com/.test(document.referrer || ''))) return;
           document.getElementById('gracias-titulo').textContent = 'Gracias por suscribirte';
           document.getElementById('gracias-dek').textContent = 'Tu suscripción es lo que nos deja pagarle a cada persona que escribe en 421. Por dónde empezar:';
-          document.getElementById('gracias-revista').textContent = 'La revista del mes y todos los números en EPUB ya son tuyos.';
+          document.getElementById('gracias-revista').textContent = 'El archivo completo de la revista, en PDF y EPUB.';
           document.getElementById('gracias-sub').hidden = true;
         })();
       </script>

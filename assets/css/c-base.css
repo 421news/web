@@ -986,3 +986,20 @@ body.light-mode .rich-text .home-wizard-cta a.hwc-btn { background: var(--amaril
   .nota-cab-descargar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .nota-cab-acciones { gap: 8px; }
 }
+
+/* ── Plan Apoyo (2026-12-27): a la derecha Apoyo y Mecenas; Registrate pasa abajo, a todo el ancho ── */
+#sub-apoyo-card { padding: 22px !important; border-color: var(--linea) !important; }
+#sub-apoyo-card .tier-name { font-size: 19px !important; }
+#sub-apoyo-card .tier-price-amount { font-size: 30px !important; }
+.sub-page .form-note.mp-aviso, .sub-page .form-note.mp-aviso strong { color: var(--ink) !important; font-size: 15px !important; opacity: 1 !important; }
+@media (min-width: 861px) {
+  .tier-grid.sub-three { grid-template-rows: 1fr 1fr auto !important; }
+  .tier-grid.sub-three > #sub-apoyo-card { grid-column: 2; grid-row: 1; align-self: stretch !important; display: flex !important; flex-direction: column; }
+  .tier-grid.sub-three > #sub-mecenas-card { grid-row: 2; }
+  .tier-grid.sub-three > .tier-secondary { grid-column: 1 / -1; grid-row: 3; }
+  #sub-apoyo-card > .btn-mecenas { margin-top: auto !important; }
+}
+@media (max-width: 860px) {
+  .tier-grid.sub-three > #sub-apoyo-card { grid-column: 1; grid-row: auto; order: 2 !important; }
+  .tier-grid.sub-three > .tier-secondary { order: 4 !important; }
+}

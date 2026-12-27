@@ -30,9 +30,9 @@
       menu: 'Descargar', pdfDesc: 'Para leer en la compu o imprimir', epubDesc: 'Para e-readers y el celular',
       soloSuscriptores: 'Para suscriptores', soloRegistrados: 'Registrate gratis para bajarla',
       nombre: 'Revista 421', subscribeUrl: '/es/suscribite/',
-      etiqueta: 'Revista 421 · sale una vez por mes', anteriores: 'Números anteriores', numeros: 'números',
-      nuevo: 'Número nuevo · para suscriptores',
-      dek: 'Una revista digital que condensa parte de lo que sale en 421, con diseñadores, fotógrafos e ilustradores invitados. Cada mes, un número nuevo para los suscriptores; los anteriores quedan liberados para los registrados.',
+      etiqueta: 'Revista 421 · archivo', anteriores: 'Números anteriores', numeros: 'números',
+      nuevo: 'Último número · para suscriptores',
+      dek: 'Una revista digital que reunió parte de lo que salió en 421, con diseñadores, fotógrafos e ilustradores invitados. Ya no se publica: acá queda el archivo completo.',
       epubTodos: 'Con la suscripción también descargás todos los números en EPUB, para leer en e-readers.'
     },
     en: {
@@ -43,9 +43,9 @@
       menu: 'Download', pdfDesc: 'To read on a computer or print', epubDesc: 'For e-readers and phones',
       soloSuscriptores: 'For subscribers', soloRegistrados: 'Sign up for free to download it',
       nombre: '421 Magazine', subscribeUrl: '/en/subscribe/',
-      etiqueta: '421 Magazine · monthly', anteriores: 'Past issues', numeros: 'issues',
-      nuevo: 'New issue · for subscribers',
-      dek: 'A digital magazine that collects some of the best of 421, with guest designers, photographers and illustrators. A new issue every month for subscribers; past issues are free for registered readers. The magazine is in Spanish.',
+      etiqueta: '421 Magazine · archive', anteriores: 'Past issues', numeros: 'issues',
+      nuevo: 'Last issue · for subscribers',
+      dek: 'A digital magazine that collected some of the best of 421, with guest designers, photographers and illustrators. It is no longer published: this is the full archive. The magazine is in Spanish.',
       epubTodos: 'Subscribers can also download every issue in EPUB, for e-readers.'
     }
   }[LANG];
@@ -476,6 +476,8 @@
         isPaid = member.paid === true ||
           member.status === 'paid' || member.status === 'comped' ||
           !!(member.subscriptions && member.subscriptions.length);
+        // Plan Apoyo (US$3): paga, pero no abre lo cerrado (mismo criterio que revista-gate.js).
+        if ((member.subscriptions || []).length > 0 && member.subscriptions.every(function (s) { return s.tier && s.tier.slug === 'apoyo'; })) isPaid = false;
       }
     })
     .catch(function () {});

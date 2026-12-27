@@ -414,6 +414,8 @@
           if (m.paid === true) member.status = 'paid';
           else if (m.subscriptions && m.subscriptions.length) member.status = 'paid';
           else if (!member.status) member.status = 'free';
+          // Plan Apoyo (US$3): paga, pero no incluye comentar.
+          if ((m.subscriptions || []).length > 0 && m.subscriptions.every(function (s) { return s.tier && s.tier.slug === 'apoyo'; })) member.status = 'apoyo';
         }
       })
       .catch(function () {});

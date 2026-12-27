@@ -52,9 +52,6 @@
 
                 <p class="tier-includes">What&rsquo;s included?</p>
                 <ul class="tier-benefits">
-                  <li class="tier-benefit-featured"><strong>Council</strong>: a monthly video call (in Spanish) with <a href="/author/juan-ruocco/">Juan Ruocco</a>, director of 421, to talk about what we&rsquo;re reading, what&rsquo;s happening in the world and how 421 is doing</li>
-                  <li><strong>421 Magazine</strong> in PDF <strong>one month before</strong> public release</li>
-                  <li><strong>Every issue in EPUB</strong>, to read on an e-reader or your phone. The EPUB is never released publicly: subscribers only</li>
                   <li><strong>Comment</strong> on every article</li>
                   <li>Access to the <a href="https://mtg.421.news">Magic: The Gathering 421 app</a></li>
                 </ul>
@@ -63,6 +60,17 @@
                 <div class="tier-foot">
                   <p class="tier-fine">Pay with an international card in USD through <strong>Stripe</strong>.</p>
                 </div>
+              </div>
+
+              {{!-- APOYO (2026-12-27): US$3, sólo apoyo. Tier "apoyo" en Ghost. --}}
+              <div class="tier tier-apoyo" id="sub-apoyo-card">
+                <h2 class="tier-name">Supporter</h2>
+                <div class="tier-price">
+                  <span class="tier-price-amount" id="price-amount-apoyo">$3</span>
+                  <span class="tier-price-period" id="price-period-apoyo">USD / month</span>
+                </div>
+                <p class="tier-tagline sub-mecenas-resumen">A small contribution that helps us pay the people who write. No extras: every article is open to everyone.</p>
+                <button class="btn-outline btn-mecenas" id="btn-apoyo">Support 421</button>
               </div>
 
               {{!-- MECENAS (patron): premium subscription test, Ghost tier "mecenas" --}}
@@ -77,9 +85,6 @@
 
                 <p class="tier-includes">What&rsquo;s included?</p>
                 <ul class="tier-benefits">
-                  <li><strong>Council</strong>: a monthly video call (in Spanish) with <a href="/author/juan-ruocco/">Juan Ruocco</a>, director of 421, to talk about what we&rsquo;re reading, what&rsquo;s happening in the world and how 421 is doing</li>
-                  <li><strong>421 Magazine</strong> in PDF <strong>one month before</strong> public release</li>
-                  <li><strong>Every issue in EPUB</strong>, to read on an e-reader or your phone. The EPUB is never released publicly: subscribers only</li>
                   <li><strong>Comment</strong> on every article</li>
                   <li>Access to the <a href="https://mtg.421.news">Magic: The Gathering 421 app</a></li>
                   <li class="tier-benefit-featured"><strong>Annual in-person meeting</strong> with <a href="/author/juan-ruocco/">Juan Ruocco</a> at the Ergodic offices in Buenos Aires</li>
@@ -94,7 +99,7 @@
               {{!-- REGISTER + LOGIN (secondary on purpose) --}}
               <div class="tier tier-secondary">
                 <h2 class="tier-name">Sign up</h2>
-                <p class="tier-tagline">Create your account and download every magazine issue except the latest, which is for subscribers. Your session stays saved on any device.</p>
+                <p class="tier-tagline">Create your free account to keep your reading list and pick up where you left off. Your session stays saved on any device.</p>
 
                 <div class="tier-actions">
                   <button class="btn-outline" id="btn-free">Sign up for free</button>
@@ -128,7 +133,7 @@
       document.addEventListener('DOMContentLoaded', function() {
         var currentCadence = 'monthly';
         var tierData = null;
-        var tiersBy = { wizard: null, mecenas: null };
+        var tiersBy = { wizard: null, mecenas: null, apoyo: null };
 
         fetch('https://421bn.ghost.io/ghost/api/content/tiers/?key=420da6f85b5cc903b347de9e33')
           .then(function(r) { return r.json(); })
@@ -138,6 +143,7 @@
             for (var i = 0; i < tiers.length; i++) {
               if (tiers[i].slug === 'supporter') tiersBy.wizard = tiers[i];
               if (tiers[i].slug === 'mecenas') tiersBy.mecenas = tiers[i];
+              if (tiers[i].slug === 'apoyo') tiersBy.apoyo = tiers[i];
             }
             tierData = tiersBy.wizard;
             updatePriceDisplay();
@@ -150,11 +156,12 @@
         }
 
         function updatePriceDisplay() {
-          var mec = tiersBy.mecenas;
-          if (mec) {
-            document.getElementById('price-amount-mecenas').textContent = formatPrice(currentCadence === 'yearly' ? mec.yearly_price : mec.monthly_price);
-            document.getElementById('price-period-mecenas').textContent = currentCadence === 'yearly' ? 'USD / year' : 'USD / month';
-          }
+          ['mecenas', 'apoyo'].forEach(function (k) {
+            var c = tiersBy[k];
+            if (!c) return;
+            document.getElementById('price-amount-' + k).textContent = formatPrice(currentCadence === 'yearly' ? c.yearly_price : c.monthly_price);
+            document.getElementById('price-period-' + k).textContent = currentCadence === 'yearly' ? 'USD / year' : 'USD / month';
+          });
           if (!tierData) return;
           var amountEl = document.getElementById('price-amount');
           var periodEl = document.getElementById('price-period');
@@ -198,14 +205,15 @@
               event_label: tier + '_' + currentCadence + '_en',
               value: currentCadence === 'yearly' ? (t.yearly_price/100) : (t.monthly_price/100),
               currency: 'USD',
-              items: [{ item_id: t.id, item_name: (tier === 'mecenas' ? 'Mecenas ' : 'Wizard ') + currentCadence }]
+              items: [{ item_id: t.id, item_name: ({ mecenas: 'Mecenas ', apoyo: 'Apoyo ' }[tier] || 'Wizard ') + currentCadence }]
             });
-            if (tier === 'mecenas') gtag('event', 'mecenas_click', { event_category: 'subscription', event_label: 'mecenas_' + currentCadence + '_en' });
+            if (tier !== 'wizard') gtag('event', tier + '_click', { event_category: 'subscription', event_label: tier + '_' + currentCadence + '_en' });
           }
           window.location.hash = '#/portal/signup/' + t.id + '/' + currentCadence;
         }
         document.getElementById('btn-suscribirme').addEventListener('click', function() { checkout('wizard'); });
         document.getElementById('btn-mecenas').addEventListener('click', function() { checkout('mecenas'); });
+        document.getElementById('btn-apoyo').addEventListener('click', function() { checkout('apoyo'); });
 
         document.getElementById('btn-free').addEventListener('click', function() {
           if (typeof gtag === 'function') gtag('event', 'sign_up_intent', {

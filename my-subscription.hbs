@@ -37,37 +37,9 @@
                     <p class="c-nota">To switch to the annual plan, change your payment method or anything else, email <a href="mailto:admin@421.news">admin@421.news</a>.</p>
                   </div>
 
-                  {{!-- The Council: date + Meet link by hand, update monthly (mirror mi-suscripcion.hbs) --}}
-                  <div class="c-caja concilio">
-                    <span class="c-fino">The Council · monthly</span>
-                    <a class="concilio-next" id="concilio-next" href="https://meet.google.com/joj-vrcy-swr" target="_blank" rel="noopener">
-                      <p class="concilio-date"><span class="concilio-live">Friday 9/18 &middot; 8:30pm</span> (Buenos Aires time) &middot; join the call</p>
-                    </a>
-                    <p class="c-nota">Monthly video call with Juan Ruocco on Google Meet, about an hour long, in Spanish. Subscribers only, not recorded.</p>
-                  </div>
-                <script>
-                  // Próximos Concilios: se muestra el primero que no terminó. Mismo dato que
-                  // CONCILIO_DETALLES en scripts/webhook-hreflang/emails-automaticos.js.
-                  (function () {
-                    var CONCILIOS = [
-                      { fin: '2026-09-18T22:30:00-03:00', es: 'Viernes 18/9', en: 'Friday 9/18', hora: '20:30', horaEn: '8:30pm', link: 'https://meet.google.com/joj-vrcy-swr' },
-                      { fin: '2026-10-02T22:30:00-03:00', es: 'Viernes 2/10', en: 'Friday 10/2', hora: '20:30', horaEn: '8:30pm', link: 'https://meet.google.com/gbn-otcd-jpf' },
-                      { fin: '2026-11-06T22:30:00-03:00', es: 'Viernes 6/11', en: 'Friday 11/6', hora: '20:30', horaEn: '8:30pm', link: 'https://meet.google.com/ybh-kkwg-hhp' },
-                      { fin: '2026-12-04T22:30:00-03:00', es: 'Viernes 4/12', en: 'Friday 12/4', hora: '20:30', horaEn: '8:30pm', link: 'https://meet.google.com/bqr-qhtt-gor' }
-                    ];
-                    var now = Date.now(), c = null;
-                    for (var i = 0; i < CONCILIOS.length; i++) { if (new Date(CONCILIOS[i].fin).getTime() > now) { c = CONCILIOS[i]; break; } }
-                    var a = document.getElementById('concilio-next');
-                    if (!c || !a) return;
-                    a.href = c.link;
-                    var d = a.querySelector('.concilio-date');
-                    if (d) d.innerHTML = '<span class="concilio-live">' + c.en + ' &middot; ' + c.horaEn + '</span> (Buenos Aires time) &middot; join the call';
-                  })();
-                </script>
-
                   <div class="c-caja">
                     <span class="c-fino">Your magazine</span>
-                    <p class="c-nota" style="margin-top:8px">With your subscription you get each issue as soon as it comes out, and every issue in EPUB.</p>
+                    <p class="c-nota" style="margin-top:8px">The magazine is no longer published. Every past issue is still yours to download in PDF and EPUB.</p>
                     <div class="c-acciones"><a class="c-btn" href="/en/magazine/">See the magazine</a></div>
                   </div>
                 </div>
@@ -79,17 +51,14 @@
                     <h2>No 421 article is behind a paywall</h2>
                     <p class="c-nota">And every contributor is paid for their work. With a subscription you also get:</p>
                     <ul class="c-beneficios">
-                      <li>Each magazine issue as soon as it comes out</li>
-                      <li>Every issue in EPUB</li>
                       <li>Comments on articles</li>
-                      <li>The Council, a monthly call with Juan Ruocco</li>
                       <li>The Magic collection app</li>
                     </ul>
                     <div class="c-acciones"><a href="/en/subscribe/" class="c-btn lleno">Subscribe</a></div>
                   </div>
                   <div class="c-caja">
                     <span class="c-fino">Your magazines</span>
-                    <p class="c-nota" style="margin-top:8px">With your account you can download past issues in PDF. The latest one is for subscribers.</p>
+                    <p class="c-nota" style="margin-top:8px">The magazine is no longer published. With your account you can download past issues in PDF.</p>
                     <div class="c-acciones"><a class="c-btn" href="/en/magazine/">See the magazine</a></div>
                   </div>
                 </div>
@@ -190,9 +159,11 @@
       document.getElementById('input-name').value = name;
       document.getElementById('input-email').value = email;
       var hasPaid = member.paid || (member.subscriptions && member.subscriptions.length > 0);
+      // Plan Apoyo (US$3): paga, sin app de Magic.
+      var soloApoyo = (member.subscriptions || []).length > 0 && member.subscriptions.every(function (s) { return s.tier && s.tier.slug === 'apoyo'; });
       document.getElementById('acct-status').textContent = hasPaid ? 'Active subscription' : 'Free account';
       document.getElementById('acct-dek').textContent = hasPaid ? 'Thanks for supporting 421. Your subscription is what lets us pay everyone who writes for us.' : 'Thanks for being part of 421.';
-      document.getElementById('acceso-mtg').hidden = !hasPaid;
+      document.getElementById('acceso-mtg').hidden = !hasPaid || soloApoyo;
       // Un solo botón para la tarjeta: Stripe si tiene una suscripción paga ahí; si no, paga por MercadoPago.
       var stripe = (member.subscriptions || []).some(function(s) { return s.price && s.price.amount > 0 && s.status !== 'canceled'; });
       if (stripe) {

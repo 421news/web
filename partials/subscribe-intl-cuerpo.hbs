@@ -41,9 +41,6 @@
 
                 <p class="tier-includes" data-i18n="includes">What’s included?</p>
                 <ul class="tier-benefits" data-i18n-list="subscribeBenefits">
-                  <li class="tier-benefit-featured"><strong>Council</strong>: a monthly video call (in Spanish) with <a href="/author/juan-ruocco/">Juan Ruocco</a>, director of 421, to talk about what we’re reading, what’s happening in the world and how 421 is doing</li>
-                  <li><strong>421 Magazine</strong> in PDF <strong>one month before</strong> public release</li>
-                  <li><strong>Every issue in EPUB</strong>, to read on an e-reader or your phone. The EPUB is never released publicly: subscribers only</li>
                   <li><strong>Comment</strong> on every article</li>
                   <li>Access to the <a href="https://mtg.421.news">Magic: The Gathering 421 app</a></li>
                 </ul>
@@ -52,6 +49,17 @@
                 <div class="tier-foot">
                   <p class="tier-fine" data-i18n-html="payNote">Pay with an international card in USD through <strong>Stripe</strong>.</p>
                 </div>
+              </div>
+
+              {{!-- APOYO (2026-12-27): US$3, sólo apoyo. Tier "apoyo" en Ghost. --}}
+              <div class="tier tier-apoyo" id="sub-apoyo-card">
+                <h2 class="tier-name" data-i18n="apoyoName">Supporter</h2>
+                <div class="tier-price">
+                  <span class="tier-price-amount" id="price-amount-apoyo">$3</span>
+                  <span class="tier-price-period" id="price-period-apoyo">USD / month</span>
+                </div>
+                <p class="tier-tagline sub-mecenas-resumen" data-i18n="apoyoTagline">A small contribution that helps us pay the people who write. No extras: every article is open to everyone.</p>
+                <button class="btn-outline btn-mecenas" id="btn-apoyo" data-i18n="apoyoCta">Support 421</button>
               </div>
 
               {{!-- MECENAS: premium subscription test, Ghost tier "mecenas" --}}
@@ -66,9 +74,6 @@
 
                 <p class="tier-includes" data-i18n="includes">What’s included?</p>
                 <ul class="tier-benefits" data-i18n-list="mecenasBenefits">
-                  <li><strong>Council</strong>: a monthly video call (in Spanish) with <a href="/author/juan-ruocco/">Juan Ruocco</a>, director of 421, to talk about what we’re reading, what’s happening in the world and how 421 is doing</li>
-                  <li><strong>421 Magazine</strong> in PDF <strong>one month before</strong> public release</li>
-                  <li><strong>Every issue in EPUB</strong>, to read on an e-reader or your phone. The EPUB is never released publicly: subscribers only</li>
                   <li><strong>Comment</strong> on every article</li>
                   <li>Access to the <a href="https://mtg.421.news">Magic: The Gathering 421 app</a></li>
                   <li class="tier-benefit-featured"><strong>Annual in-person meeting</strong> with <a href="/author/juan-ruocco/">Juan Ruocco</a> at the Ergodic offices in Buenos Aires</li>
@@ -83,7 +88,7 @@
               {{!-- REGISTER + LOGIN (secondary on purpose) --}}
               <div class="tier tier-secondary">
                 <h2 class="tier-name" data-i18n="registerName">Sign up</h2>
-                <p class="tier-tagline" data-i18n="registerTagline">Create your account and download every magazine issue except the latest, which is for subscribers. Your session stays saved on any device.</p>
+                <p class="tier-tagline" data-i18n="registerTagline">Create your free account to keep your reading list and pick up where you left off. Your session stays saved on any device.</p>
 
                 <div class="tier-actions">
                   <button class="btn-outline" id="btn-free" data-i18n="registerCta">Sign up for free</button>
@@ -116,7 +121,7 @@
         var lang = m ? m[1] : 'en';
 
         // EN is canonical fallback; intl strings keep the editorial nuance
-        // (revista anticipada, concilio, magic app) intact across languages.
+        // (comentarios, magic app) intact across languages.
         var i18n = {
           en: {
             eyebrow: "Join 421",
@@ -124,7 +129,7 @@
             subtitle: "421 articles have no paywall. And every contributor gets paid for their work. Both things matter a lot to us. For that to happen, <strong>we need you to subscribe</strong>.",
             proof: "235 subscribers · 5,694 registered",
             registerName: "Sign up",
-            registerTagline: "Create your account and download every magazine issue except the latest, which is for subscribers. Your session stays saved on any device.",
+            registerTagline: "Create your free account to keep your reading list and pick up where you left off. Your session stays saved on any device.",
             registerCta: "Sign up for free",
             or: "or",
             loginToggle: "I have an account · Log in",
@@ -143,13 +148,16 @@
             month: "USD / month",
             save: "save 2 months",
             nocommit: "Save 2 months with the annual plan",
-            subscribeBenefits: ["<strong>Council</strong>: a monthly video call (in Spanish) with <a href=\"/author/juan-ruocco/\">Juan Ruocco</a>, director of 421, to talk about what we’re reading, what’s happening in the world and how 421 is doing","<strong>421 Magazine</strong> in PDF <strong>one month before</strong> public release","<strong>Comment</strong> on every article","Access to the <a href=\"https://mtg.421.news\">Magic: The Gathering 421 app</a>", "<strong>Every issue in EPUB</strong>, to read on an e-reader or your phone. Subscribers only."],
+            subscribeBenefits: ["<strong>Comment</strong> on every article", "Access to the <a href=\"https://mtg.421.news\">Magic: The Gathering 421 app</a>"],
             subscribeCta: "Subscribe",
             includes: "What’s included?",
             payNote: "Pay with an international card in USD through <strong>Stripe</strong>.",
+            apoyoName: "Supporter",
+            apoyoTagline: "A small contribution that helps us pay the people who write. No extras: every article is open to everyone.",
+            apoyoCta: "Support 421",
             mecenasName: "Patron",
             mecenasTagline: "The biggest contribution to help 421 grow.",
-            mecenasBenefits: ["<strong>Council</strong>: a monthly video call (in Spanish) with <a href=\"/author/juan-ruocco/\">Juan Ruocco</a>, director of 421, to talk about what we’re reading, what’s happening in the world and how 421 is doing", "<strong>421 Magazine</strong> in PDF <strong>one month before</strong> public release", "<strong>Comment</strong> on every article", "Access to the <a href=\"https://mtg.421.news\">Magic: The Gathering 421 app</a>", "<strong>Every issue in EPUB</strong>, to read on an e-reader or your phone. Subscribers only.", "<strong>Annual in-person meeting</strong> with <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> at the Ergodic offices in Buenos Aires"],
+            mecenasBenefits: ["<strong>Comment</strong> on every article", "Access to the <a href=\"https://mtg.421.news\">Magic: The Gathering 421 app</a>", "<strong>Annual in-person meeting</strong> with <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> at the Ergodic offices in Buenos Aires"],
             mecenasCta: "Become a patron"
           },
           pt: {
@@ -158,7 +166,7 @@
             subtitle: "As notas da 421 não têm paywall. E cada colaborador é pago pelo seu trabalho. As duas coisas são muito importantes para nós. Para que isso aconteça, <strong>precisamos que você assine</strong>.",
             proof: "235 assinantes · 5.694 cadastrados",
             registerName: "Cadastre-se",
-            registerTagline: "Crie sua conta e baixe todas as revistas, menos a última, que é para assinantes. Sua sessão fica salva em qualquer dispositivo.",
+            registerTagline: "Crie sua conta gratuita para guardar suas leituras e continuar de onde parou. Sua sessão fica salva em qualquer dispositivo.",
             registerCta: "Cadastre-se grátis",
             or: "ou",
             loginToggle: "Já tenho conta · Entrar",
@@ -177,13 +185,16 @@
             month: "USD / mês",
             save: "economize 2 meses",
             nocommit: "No plano anual você economiza 2 meses",
-            subscribeBenefits: ["<strong>Concílio</strong>: uma videochamada por mês (em espanhol) com <a href=\"/author/juan-ruocco/\">Juan Ruocco</a>, diretor da 421, para conversar sobre o que estamos lendo, o que acontece no mundo e como vai a 421","<strong>Revista 421</strong> em PDF <strong>um mês antes</strong> do público","<strong>Comentar</strong> em cada nota","Acesso ao <a href=\"https://mtg.421.news\">app de Magic: The Gathering 421</a>", "<strong>Todas as edições em EPUB</strong>, para ler no e-reader ou no celular. Exclusivo para assinantes."],
+            subscribeBenefits: ["<strong>Comentar</strong> em cada nota", "Acesso ao <a href=\"https://mtg.421.news\">app de Magic: The Gathering 421</a>"],
             subscribeCta: "Assine",
             includes: "O que inclui?",
             payNote: "Pague com cartão internacional em USD pelo <strong>Stripe</strong>.",
+            apoyoName: "Apoio",
+            apoyoTagline: "Uma contribuição pequena que ajuda a pagar quem escreve. Sem benefícios extras: as notas já são para todos.",
+            apoyoCta: "Apoiar a 421",
             mecenasName: "Mecenas",
             mecenasTagline: "A maior contribuição para a 421 crescer.",
-            mecenasBenefits: ["<strong>Concílio</strong>: uma videochamada por mês (em espanhol) com <a href=\"/author/juan-ruocco/\">Juan Ruocco</a>, diretor da 421, para conversar sobre o que estamos lendo, o que acontece no mundo e como vai a 421", "<strong>Revista 421</strong> em PDF <strong>um mês antes</strong> do público", "<strong>Comentar</strong> em cada nota", "Acesso ao <a href=\"https://mtg.421.news\">app de Magic: The Gathering 421</a>", "<strong>Todas as edições em EPUB</strong>, para ler no e-reader ou no celular. Exclusivo para assinantes.", "<strong>Encontro presencial anual</strong> com <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> nos escritórios da Ergodic, em Buenos Aires"],
+            mecenasBenefits: ["<strong>Comentar</strong> em cada nota", "Acesso ao <a href=\"https://mtg.421.news\">app de Magic: The Gathering 421</a>", "<strong>Encontro presencial anual</strong> com <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> nos escritórios da Ergodic, em Buenos Aires"],
             mecenasCta: "Seja mecenas"
           },
           fr: {
@@ -192,7 +203,7 @@
             subtitle: "Les articles de 421 n’ont pas de paywall. Et chaque contributeur est payé pour son travail. Les deux comptent beaucoup pour nous. Pour que cela continue, <strong>nous avons besoin que vous vous abonniez</strong>.",
             proof: "235 abonnés · 5 694 inscrits",
             registerName: "Inscription",
-            registerTagline: "Créez votre compte et téléchargez tous les numéros du magazine, sauf le dernier, réservé aux abonnés. Votre session reste active sur tous vos appareils.",
+            registerTagline: "Créez votre compte gratuit pour garder vos lectures et les reprendre là où vous en étiez. Votre session reste active sur tous vos appareils.",
             registerCta: "Inscription gratuite",
             or: "ou",
             loginToggle: "J'ai déjà un compte · Se connecter",
@@ -211,13 +222,16 @@
             month: "USD / mois",
             save: "économisez 2 mois",
             nocommit: "Avec l’offre annuelle, 2 mois offerts",
-            subscribeBenefits: ["<strong>Concile</strong> : un appel vidéo par mois (en espagnol) avec <a href=\"/author/juan-ruocco/\">Juan Ruocco</a>, directeur de 421, pour parler de ce que nous lisons, de ce qui se passe dans le monde et de la vie de 421","<strong>Revista 421</strong> en PDF <strong>un mois avant</strong> le grand public","<strong>Commenter</strong> chaque article","Accès à l’<a href=\"https://mtg.421.news\">app Magic: The Gathering 421</a>", "<strong>Tous les numéros en EPUB</strong>, à lire sur liseuse ou sur téléphone. Réservé aux abonnés."],
+            subscribeBenefits: ["<strong>Commenter</strong> chaque article", "Accès à l’<a href=\"https://mtg.421.news\">app Magic: The Gathering 421</a>"],
             subscribeCta: "S'abonner",
             includes: "Ce qui est inclus",
             payNote: "Paiement par carte internationale en USD via <strong>Stripe</strong>.",
+            apoyoName: "Soutien",
+            apoyoTagline: "Une petite contribution qui aide à payer celles et ceux qui écrivent. Sans avantages supplémentaires : les articles sont déjà ouverts à tous.",
+            apoyoCta: "Soutenir 421",
             mecenasName: "Mécène",
             mecenasTagline: "La plus grande contribution pour faire grandir 421.",
-            mecenasBenefits: ["<strong>Concile</strong> : un appel vidéo par mois (en espagnol) avec <a href=\"/author/juan-ruocco/\">Juan Ruocco</a>, directeur de 421, pour parler de ce que nous lisons, de ce qui se passe dans le monde et de la vie de 421", "<strong>Revista 421</strong> en PDF <strong>un mois avant</strong> le grand public", "<strong>Commenter</strong> chaque article", "Accès à l’<a href=\"https://mtg.421.news\">app Magic: The Gathering 421</a>", "<strong>Tous les numéros en EPUB</strong>, à lire sur liseuse ou sur téléphone. Réservé aux abonnés.", "<strong>Rencontre annuelle en personne</strong> avec <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> dans les bureaux d’Ergodic, à Buenos Aires"],
+            mecenasBenefits: ["<strong>Commenter</strong> chaque article", "Accès à l’<a href=\"https://mtg.421.news\">app Magic: The Gathering 421</a>", "<strong>Rencontre annuelle en personne</strong> avec <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> dans les bureaux d’Ergodic, à Buenos Aires"],
             mecenasCta: "Devenir mécène"
           },
           zh: {
@@ -226,7 +240,7 @@
             subtitle: "421 的文章没有付费墙，而且每位撰稿人都会获得报酬。这两件事对我们都非常重要。为此，<strong>我们需要你的订阅</strong>。",
             proof: "235 订阅者 · 5,694 注册用户",
             registerName: "注册",
-            registerTagline: "创建账户即可下载除最新一期外的所有杂志（最新一期仅限订阅者）。登录状态会在任何设备上保留。",
+            registerTagline: "免费创建账户，保存你的阅读记录，并从上次停下的地方继续。登录状态会在任何设备上保留。",
             registerCta: "免费注册",
             or: "或",
             loginToggle: "已有账户 · 登录",
@@ -245,13 +259,16 @@
             month: "USD / 月",
             save: "节省2个月",
             nocommit: "选择年付，省下 2 个月",
-            subscribeBenefits: ["<strong>月度议会</strong>：每月一次与 421 主编 <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> 的视频通话（西班牙语），聊我们在读什么、世界上发生了什么，以及 421 的近况","比公众<strong>提前一个月</strong>阅读 <strong>Revista 421</strong> PDF","在每篇文章下<strong>发表评论</strong>","使用 <a href=\"https://mtg.421.news\">Magic: The Gathering 421 应用</a>", "<strong>所有期号的 EPUB 版本</strong>，可在电子阅读器或手机上阅读。仅限订阅者。"],
+            subscribeBenefits: ["在每篇文章下<strong>发表评论</strong>", "使用 <a href=\"https://mtg.421.news\">Magic: The Gathering 421 应用</a>"],
             subscribeCta: "订阅",
             includes: "包含哪些内容？",
             payNote: "通过 <strong>Stripe</strong> 使用国际银行卡以美元支付。",
+            apoyoName: "支持者",
+            apoyoTagline: "一份小额支持，帮助我们向作者支付稿酬。没有额外权益：所有文章本来就向所有人开放。",
+            apoyoCta: "支持 421",
             mecenasName: "赞助人",
             mecenasTagline: "帮助 421 成长的最大支持。",
-            mecenasBenefits: ["<strong>月度议会</strong>：每月一次与 421 主编 <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> 的视频通话（西班牙语），聊我们在读什么、世界上发生了什么，以及 421 的近况", "比公众<strong>提前一个月</strong>阅读 <strong>Revista 421</strong> PDF", "在每篇文章下<strong>发表评论</strong>", "使用 <a href=\"https://mtg.421.news\">Magic: The Gathering 421 应用</a>", "<strong>所有期号的 EPUB 版本</strong>，可在电子阅读器或手机上阅读。仅限订阅者。", "每年一次在布宜诺斯艾利斯 Ergodic 办公室与 <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> <strong>线下见面</strong>"],
+            mecenasBenefits: ["在每篇文章下<strong>发表评论</strong>", "使用 <a href=\"https://mtg.421.news\">Magic: The Gathering 421 应用</a>", "每年一次在布宜诺斯艾利斯 Ergodic 办公室与 <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> <strong>线下见面</strong>"],
             mecenasCta: "成为赞助人"
           },
           ja: {
@@ -260,7 +277,7 @@
             subtitle: "421の記事にはペイウォールがありません。そして、すべての寄稿者に報酬を支払っています。この2つは私たちにとってとても大切です。それを続けるために、<strong>あなたの購読が必要です</strong>。",
             proof: "235 購読者 · 5,694 登録者",
             registerName: "登録",
-            registerTagline: "アカウントを作成すると、購読者向けの最新号を除くすべての雑誌をダウンロードできます。どのデバイスでもログイン状態が保たれます。",
+            registerTagline: "無料アカウントを作成すると、読んだ記事を保存し、続きから読めます。どのデバイスでもログイン状態が保たれます。",
             registerCta: "無料登録",
             or: "または",
             loginToggle: "アカウントを持っている · ログイン",
@@ -279,13 +296,16 @@
             month: "USD / 月",
             save: "2ヶ月分お得",
             nocommit: "年額プランなら 2 ヶ月分お得",
-            subscribeBenefits: ["<strong>月例会議</strong>：421 編集長 <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> との月1回のビデオ通話（スペイン語）。読んでいるもの、世界の出来事、421 の近況について話します","<strong>Revista 421</strong> のPDFを一般公開の<strong>1ヶ月前</strong>に読める","すべての記事に<strong>コメント</strong>できる","<a href=\"https://mtg.421.news\">Magic: The Gathering 421 アプリ</a>へのアクセス", "<strong>全号のEPUB版</strong>。電子書籍リーダーやスマートフォンで読めます。購読者限定です。"],
+            subscribeBenefits: ["すべての記事に<strong>コメント</strong>できる", "<a href=\"https://mtg.421.news\">Magic: The Gathering 421 アプリ</a>へのアクセス"],
             subscribeCta: "購読する",
             includes: "含まれるもの",
             payNote: "<strong>Stripe</strong> で国際カードを使い USD でお支払い。",
+            apoyoName: "サポーター",
+            apoyoTagline: "書き手への報酬を支える、少額のサポートです。追加特典はありません。記事はすべて誰でも読めます。",
+            apoyoCta: "421 を応援する",
             mecenasName: "パトロン",
             mecenasTagline: "421の成長を支える最大の支援。",
-            mecenasBenefits: ["<strong>月例会議</strong>：421 編集長 <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> との月1回のビデオ通話（スペイン語）。読んでいるもの、世界の出来事、421 の近況について話します", "<strong>Revista 421</strong> のPDFを一般公開の<strong>1ヶ月前</strong>に読める", "すべての記事に<strong>コメント</strong>できる", "<a href=\"https://mtg.421.news\">Magic: The Gathering 421 アプリ</a>へのアクセス", "<strong>全号のEPUB版</strong>。電子書籍リーダーやスマートフォンで読めます。購読者限定です。", "ブエノスアイレスの Ergodic オフィスで <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> と会う<strong>年1回の対面ミーティング</strong>"],
+            mecenasBenefits: ["すべての記事に<strong>コメント</strong>できる", "<a href=\"https://mtg.421.news\">Magic: The Gathering 421 アプリ</a>へのアクセス", "ブエノスアイレスの Ergodic オフィスで <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> と会う<strong>年1回の対面ミーティング</strong>"],
             mecenasCta: "パトロンになる"
           },
           ko: {
@@ -294,7 +314,7 @@
             subtitle: "421의 기사에는 페이월이 없습니다. 그리고 모든 기고자는 자신의 작업에 대해 보수를 받습니다. 이 두 가지는 우리에게 매우 중요합니다. 이를 위해 <strong>여러분의 구독이 필요합니다</strong>.",
             proof: "235 구독자 · 5,694 가입자",
             registerName: "가입",
-            registerTagline: "계정을 만들면 구독자 전용인 최신 호를 제외한 모든 잡지를 다운로드할 수 있습니다. 모든 기기에서 로그인이 유지됩니다.",
+            registerTagline: "무료 계정을 만들면 읽은 글을 저장하고 읽던 곳부터 이어서 읽을 수 있습니다. 모든 기기에서 로그인이 유지됩니다.",
             registerCta: "무료 가입",
             or: "또는",
             loginToggle: "이미 계정이 있어요 · 로그인",
@@ -313,13 +333,16 @@
             month: "USD / 월",
             save: "2개월 절약",
             nocommit: "연간 요금제로 2개월 절약",
-            subscribeBenefits: ["<strong>월례 회의</strong>: 421 편집장 <a href=\"/author/juan-ruocco/\">Juan Ruocco</a>와 매달 한 번 화상 통화(스페인어)로, 요즘 읽는 것과 세상 이야기, 421의 근황을 나눕니다","일반 공개보다 <strong>1개월 먼저</strong> <strong>Revista 421</strong> PDF 읽기","모든 기사에 <strong>댓글</strong> 작성","<a href=\"https://mtg.421.news\">Magic: The Gathering 421 앱</a> 이용", "<strong>모든 호의 EPUB</strong>. 전자책 리더기나 휴대폰에서 읽을 수 있습니다. 구독자 전용입니다."],
+            subscribeBenefits: ["모든 기사에 <strong>댓글</strong> 작성", "<a href=\"https://mtg.421.news\">Magic: The Gathering 421 앱</a> 이용"],
             subscribeCta: "구독하기",
             includes: "포함 내용",
             payNote: "<strong>Stripe</strong>를 통해 해외 카드로 USD 결제.",
+            apoyoName: "서포터",
+            apoyoTagline: "글쓴이에게 원고료를 지급하는 데 도움이 되는 소액 후원입니다. 추가 혜택은 없으며, 모든 기사는 누구에게나 열려 있습니다.",
+            apoyoCta: "421 후원하기",
             mecenasName: "후원자",
             mecenasTagline: "421의 성장을 위한 가장 큰 후원.",
-            mecenasBenefits: ["<strong>월례 회의</strong>: 421 편집장 <a href=\"/author/juan-ruocco/\">Juan Ruocco</a>와 매달 한 번 화상 통화(스페인어)로, 요즘 읽는 것과 세상 이야기, 421의 근황을 나눕니다", "일반 공개보다 <strong>1개월 먼저</strong> <strong>Revista 421</strong> PDF 읽기", "모든 기사에 <strong>댓글</strong> 작성", "<a href=\"https://mtg.421.news\">Magic: The Gathering 421 앱</a> 이용", "<strong>모든 호의 EPUB</strong>. 전자책 리더기나 휴대폰에서 읽을 수 있습니다. 구독자 전용입니다.", "부에노스아이레스 Ergodic 사무실에서 <a href=\"/author/juan-ruocco/\">Juan Ruocco</a>와 함께하는 <strong>연 1회 오프라인 만남</strong>"],
+            mecenasBenefits: ["모든 기사에 <strong>댓글</strong> 작성", "<a href=\"https://mtg.421.news\">Magic: The Gathering 421 앱</a> 이용", "부에노스아이레스 Ergodic 사무실에서 <a href=\"/author/juan-ruocco/\">Juan Ruocco</a>와 함께하는 <strong>연 1회 오프라인 만남</strong>"],
             mecenasCta: "후원자 되기"
           },
           tr: {
@@ -328,7 +351,7 @@
             subtitle: "421 yazılarında ödeme duvarı yok. Ve her katkıcıya emeğinin karşılığı ödeniyor. İkisi de bizim için çok önemli. Bunun devam etmesi için <strong>abone olmana ihtiyacımız var</strong>.",
             proof: "235 abone · 5.694 kayıtlı",
             registerName: "Kayıt ol",
-            registerTagline: "Hesabını oluştur ve abonelere ayrılan son sayı hariç tüm dergileri indir. Oturumun her cihazda açık kalır.",
+            registerTagline: "Ücretsiz hesabını oluştur, okuduklarını sakla ve kaldığın yerden devam et. Oturumun her cihazda açık kalır.",
             registerCta: "Ücretsiz kayıt",
             or: "veya",
             loginToggle: "Hesabım var · Giriş yap",
@@ -347,13 +370,16 @@
             month: "USD / ay",
             save: "2 ay tasarruf",
             nocommit: "Yıllık planda 2 ay tasarruf",
-            subscribeBenefits: ["<strong>Aylık Konsey</strong>: 421’in yöneticisi <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> ile ayda bir görüntülü görüşme (İspanyolca); ne okuduğumuzu, dünyada neler olduğunu ve 421’in nasıl gittiğini konuşuyoruz","<strong>Revista 421</strong> PDF’ini halktan <strong>bir ay önce</strong> oku","Her yazıya <strong>yorum</strong> yap","<a href=\"https://mtg.421.news\">Magic: The Gathering 421 uygulamasına</a> erişim", "<strong>Tüm sayılar EPUB olarak</strong>, e-okuyucuda ya da telefonda okumak için. Yalnızca abonelere özel."],
+            subscribeBenefits: ["Her yazıya <strong>yorum</strong> yap", "<a href=\"https://mtg.421.news\">Magic: The Gathering 421 uygulamasına</a> erişim"],
             subscribeCta: "Abone ol",
             includes: "Neler dahil?",
             payNote: "<strong>Stripe</strong> üzerinden uluslararası kartla USD olarak öde.",
+            apoyoName: "Destek",
+            apoyoTagline: "Yazanlara ödeme yapmamıza yardımcı olan küçük bir katkı. Ek avantaj yok: yazılar zaten herkese açık.",
+            apoyoCta: "421’i destekle",
             mecenasName: "Mesen",
             mecenasTagline: "421’in büyümesi için en büyük destek.",
-            mecenasBenefits: ["<strong>Aylık Konsey</strong>: 421’in yöneticisi <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> ile ayda bir görüntülü görüşme (İspanyolca); ne okuduğumuzu, dünyada neler olduğunu ve 421’in nasıl gittiğini konuşuyoruz", "<strong>Revista 421</strong> PDF’ini halktan <strong>bir ay önce</strong> oku", "Her yazıya <strong>yorum</strong> yap", "<a href=\"https://mtg.421.news\">Magic: The Gathering 421 uygulamasına</a> erişim", "<strong>Tüm sayılar EPUB olarak</strong>, e-okuyucuda ya da telefonda okumak için. Yalnızca abonelere özel.", "Buenos Aires’teki Ergodic ofisinde <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> ile <strong>yıllık yüz yüze buluşma</strong>"],
+            mecenasBenefits: ["Her yazıya <strong>yorum</strong> yap", "<a href=\"https://mtg.421.news\">Magic: The Gathering 421 uygulamasına</a> erişim", "Buenos Aires’teki Ergodic ofisinde <a href=\"/author/juan-ruocco/\">Juan Ruocco</a> ile <strong>yıllık yüz yüze buluşma</strong>"],
             mecenasCta: "Mesen ol"
           }
         };
@@ -386,25 +412,10 @@
           }
         });
 
-        // Update revista # dynamically
-        fetch('/ghost/api/content/pages/slug/revista-421/?key=420da6f85b5cc903b347de9e33&formats=html', { headers: { 'Accept-Version': 'v5.0' } })
-          .then(function(r){ return r.json(); })
-          .then(function(d){
-            var p = d.pages && d.pages[0];
-            if (!p || !p.html) return;
-            var doc = new DOMParser().parseFromString(p.html, 'text/html');
-            var h2 = doc.querySelector('h2');
-            if (!h2) return;
-            var mm = h2.textContent.trim().match(/#(\d+)/);
-            if (!mm) return;
-            document.querySelectorAll('[data-revista-numero]').forEach(function(el){ el.textContent = mm[1]; });
-          })
-          .catch(function(){});
-
         // Tier price fetching + toggle logic
         var currentCadence = 'monthly';
         var tierData = null;
-        var tiersBy = { wizard: null, mecenas: null };
+        var tiersBy = { wizard: null, mecenas: null, apoyo: null };
 
         fetch('/ghost/api/content/tiers/?key=420da6f85b5cc903b347de9e33', { headers: { 'Accept-Version': 'v5.0' } })
           .then(function(r) { return r.json(); })
@@ -414,6 +425,7 @@
             for (var i = 0; i < tiers.length; i++) {
               if (tiers[i].slug === 'supporter') tiersBy.wizard = tiers[i];
               if (tiers[i].slug === 'mecenas') tiersBy.mecenas = tiers[i];
+              if (tiers[i].slug === 'apoyo') tiersBy.apoyo = tiers[i];
             }
             tierData = tiersBy.wizard;
             updatePriceDisplay();
@@ -425,11 +437,12 @@
         }
 
         function updatePriceDisplay() {
-          var mec = tiersBy.mecenas;
-          if (mec) {
-            document.getElementById('price-amount-mecenas').textContent = formatPrice(currentCadence === 'yearly' ? mec.yearly_price : mec.monthly_price);
-            document.getElementById('price-period-mecenas').textContent = currentCadence === 'yearly' ? t.year : t.month;
-          }
+          ['mecenas', 'apoyo'].forEach(function (k) {
+            var c = tiersBy[k];
+            if (!c) return;
+            document.getElementById('price-amount-' + k).textContent = formatPrice(currentCadence === 'yearly' ? c.yearly_price : c.monthly_price);
+            document.getElementById('price-period-' + k).textContent = currentCadence === 'yearly' ? t.year : t.month;
+          });
           if (!tierData) return;
           var amountEl = document.getElementById('price-amount');
           var periodEl = document.getElementById('price-period');
@@ -465,13 +478,14 @@
           var tt = tiersBy[tier];
           if (!tt) return;
           if (typeof gtag === 'function') {
-            gtag('event','begin_checkout',{event_category:'subscription',event_label:(tier === 'mecenas' ? 'mecenas_' : 'subscribe_')+currentCadence+'_intl_'+lang});
-            if (tier === 'mecenas') gtag('event','mecenas_click',{event_category:'subscription',event_label:'mecenas_'+currentCadence+'_intl_'+lang});
+            gtag('event','begin_checkout',{event_category:'subscription',event_label:(tier === 'wizard' ? 'subscribe_' : tier + '_')+currentCadence+'_intl_'+lang});
+            if (tier !== 'wizard') gtag('event',tier+'_click',{event_category:'subscription',event_label:tier+'_'+currentCadence+'_intl_'+lang});
           }
           window.location.hash = '#/portal/signup/' + tt.id + '/' + currentCadence;
         }
         document.getElementById('btn-suscribirme').addEventListener('click', function() { checkout('wizard'); });
         document.getElementById('btn-mecenas').addEventListener('click', function() { checkout('mecenas'); });
+        document.getElementById('btn-apoyo').addEventListener('click', function() { checkout('apoyo'); });
 
         document.getElementById('btn-free').addEventListener('click', function() {
           if (typeof gtag === 'function') gtag('event','sign_up_intent',{event_category:'subscription',event_label:'free_register_intl_'+lang});
