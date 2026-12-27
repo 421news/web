@@ -26,27 +26,27 @@
       badgeAdelanto: 'Adelanto suscriptores', descargar: 'Descargar PDF', leer: 'Leer',
       suscribite: 'Suscribite para leerlo ya', registrate: 'Registrate para descargar',
       verTapa: 'Ver tapa', preparando: 'Preparando...', falloDescarga: 'No se pudo, reintentá',
-      epub: 'Bajar EPUB', epubLocked: 'EPUB para suscriptores',
+      epub: 'Bajar EPUB', epubLocked: 'Registrate para el EPUB',
       menu: 'Descargar', pdfDesc: 'Para leer en la compu o imprimir', epubDesc: 'Para e-readers y el celular',
       soloSuscriptores: 'Para suscriptores', soloRegistrados: 'Registrate gratis para bajarla',
       nombre: 'Revista 421', subscribeUrl: '/es/suscribite/',
       etiqueta: 'Revista 421 · archivo', anteriores: 'Números anteriores', numeros: 'números',
       nuevo: 'Último número · para suscriptores',
       dek: 'Una revista digital que reunió parte de lo que salió en 421, con diseñadores, fotógrafos e ilustradores invitados. Ya no se publica: acá queda el archivo completo.',
-      epubTodos: 'Con la suscripción también descargás todos los números en EPUB, para leer en e-readers.'
+      epubTodos: 'Con tu cuenta gratis descargás todos los números en PDF y en EPUB, para leer en e-readers.'
     },
     en: {
       badgeAdelanto: 'Subscriber early access', descargar: 'Download PDF', leer: 'Read',
       suscribite: 'Subscribe to read it now', registrate: 'Sign up to download',
       verTapa: 'View cover', preparando: 'Preparing...', falloDescarga: 'Failed, try again',
-      epub: 'Download EPUB', epubLocked: 'EPUB for subscribers',
+      epub: 'Download EPUB', epubLocked: 'Sign up for the EPUB',
       menu: 'Download', pdfDesc: 'To read on a computer or print', epubDesc: 'For e-readers and phones',
       soloSuscriptores: 'For subscribers', soloRegistrados: 'Sign up for free to download it',
       nombre: '421 Magazine', subscribeUrl: '/en/subscribe/',
       etiqueta: '421 Magazine · archive', anteriores: 'Past issues', numeros: 'issues',
       nuevo: 'Last issue · for subscribers',
       dek: 'A digital magazine that collected some of the best of 421, with guest designers, photographers and illustrators. It is no longer published: this is the full archive. The magazine is in Spanish.',
-      epubTodos: 'Subscribers can also download every issue in EPUB, for e-readers.'
+      epubTodos: 'With a free account you can download every issue in PDF and in EPUB, for e-readers.'
     }
   }[LANG];
 
@@ -222,12 +222,12 @@
         ? '<a href="' + issue.pdf + '" class="revista-btn-download" data-issue="' + issue.numero + '" download title="' + T.descargar + '">' + svgDownload + ' ' + L(T.descargar + (issue.size ? ' (' + issue.size + ')' : ''), 'PDF') + '</a>'
         : '<a href="#" class="revista-btn-download revista-btn-locked" data-signup="1" title="' + T.registrate + '">' + svgLock + ' ' + L(T.registrate, 'PDF') + '</a>';
     }
-    // El EPUB es siempre para los que pagan, esté o no liberado el PDF de ese número.
+    // El EPUB es para cualquier registrado (hasta el 2026-12-27, sólo para los que pagaban).
     var epubBtn = '';
     if (epubNums.indexOf(issue.numero) !== -1) {
-      epubBtn = isPaid
+      epubBtn = isMember
         ? '<a href="#" class="revista-btn-epub" data-epub="' + issue.numero + '" title="' + T.epub + '">' + svgDownload + ' ' + L(T.epub, 'EPUB') + '</a>'
-        : '<a href="' + T.subscribeUrl + '" class="revista-btn-epub revista-btn-epub-locked" data-locked="' + issue.numero + '" title="' + T.epubLocked + '">' + svgLock + ' ' + L(T.epubLocked, 'EPUB') + '</a>';
+        : '<a href="#" class="revista-btn-epub revista-btn-epub-locked" data-signup="1" title="' + T.epubLocked + '">' + svgLock + ' ' + L(T.epubLocked, 'EPUB') + '</a>';
     }
     // Leer: abre el PDF en el visor (partials/visor-pdf.hbs) con las mismas reglas que la
     // descarga. La tapa hace lo mismo que Leer; si no se puede leer, lleva a registrarse
@@ -297,9 +297,9 @@
         : menuItem('PDF', T.soloRegistrados, 'href="#" data-signup="1"', true);
     }
     if (epubNums.indexOf(issue.numero) !== -1) {
-      items += isPaid
+      items += isMember
         ? menuItem('EPUB', T.epubDesc, 'href="#" data-epub="' + issue.numero + '"')
-        : menuItem('EPUB', T.soloSuscriptores, 'href="' + T.subscribeUrl + '" data-locked="' + issue.numero + '"', true);
+        : menuItem('EPUB', T.soloRegistrados, 'href="#" data-signup="1"', true);
     }
     if (!items) return '';
     return '<span class="rev-dls">' +
@@ -449,7 +449,7 @@
       return;
     }
 
-    var locked = e.target.closest('.revista-btn-locked, .rev-menu [data-locked], .rev-menu [data-signup]');
+    var locked = e.target.closest('.revista-btn-locked, .revista-btn-epub-locked, .rev-menu [data-locked], .rev-menu [data-signup]');
     if (locked) {
       if (locked.hasAttribute('data-signup')) {
         e.preventDefault();

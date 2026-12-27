@@ -49,7 +49,7 @@ ${FIRMA}`.trim()
     html: `
 <p>Hola,</p>
 <p>Durante dos años hicimos una revista: un PDF armado y diseñado, con lo mejor de 421 y material que no está en el sitio. Hay números especiales sobre inteligencia artificial, sobre manga, sobre ruinas digitales.</p>
-<p><a href="${REVISTA_URL}">Están casi todos disponibles gratis</a>, así que agarrá el que más te llame y llevátelo.</p>
+<p><a href="${REVISTA_URL}">Están todos disponibles gratis</a>, así que agarrá el que más te llame y llevátelo.</p>
 <p>Con tu cuenta ya alcanza para bajarlos. Ya estás.</p>
 ${FIRMA}`.trim()
   },
