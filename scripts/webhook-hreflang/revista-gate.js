@@ -217,10 +217,12 @@ async function syncPage(reason) {
 async function resolverMember(claims) {
   const email = await deps.emailFromClaims(claims);
   if (!email || /['"\\]/.test(email)) return null; // comilla en el email rompería el NQL
-  const r = await deps.ghostRequest('GET', `/ghost/api/admin/members/?filter=${encodeURIComponent(`email:'${email}'`)}&limit=1`);
+  const r = await deps.ghostRequest('GET', `/ghost/api/admin/members/?filter=${encodeURIComponent(`email:'${email}'`)}&limit=1&include=tiers`);
   const m = r && r.members && r.members[0];
   if (!m) return null;
-  return { email, status: m.status, paga: m.status === 'paid' || m.status === 'comped' };
+  // Plan Apoyo (US$3): paga, pero no incluye el archivo cerrado de la revista.
+  const soloApoyo = (m.tiers || []).length > 0 && m.tiers.every(t => t.slug === 'apoyo');
+  return { email, status: m.status, paga: (m.status === 'paid' || m.status === 'comped') && !soloApoyo };
 }
 
 // --- Conteo de descargas del número gateado ---

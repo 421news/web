@@ -16,6 +16,8 @@ const WIZARD_TIER_ID = process.env.WIZARD_TIER_ID || '66c8fcf131e80b000183e05d';
 // activos esa búsqueda podía devolver Mecenas y cobrarle US$100 a un Wizard.
 const WIZARD_TIER_SLUG = 'supporter';
 const MECENAS_TIER_SLUG = 'mecenas';
+// Tier Apoyo (2026-12-27): US$3/mes · US$30/año, sólo apoyo (sin comentarios ni app de Magic).
+const APOYO_TIER_SLUG = 'apoyo';
 const PORT = process.env.PORT || 10000;
 const ALLOWED_ORIGINS = ['https://www.421.news', 'https://421.news', 'https://421bn.ghost.io'];
 
@@ -25,6 +27,8 @@ const PRICES_USD = {
   'wizard-yearly': 99.90,
   'mecenas-monthly': 100,
   'mecenas-yearly': 1000,
+  'apoyo-monthly': 3,
+  'apoyo-yearly': 30,
   // Oferta de regreso para ex suscriptores (2026-09): 3 meses y vuelve al precio
   // normal. El precio lo fija esta tabla, no el tier de Ghost.
   'promo5-monthly': 5,
@@ -34,6 +38,10 @@ const PROMO_MESES = 3;
 const PROMO_SECRET = process.env.PROMO_SECRET || '';
 const isPromo = t => String(t || '').startsWith('promo');
 const isMecenas = planType => String(planType || '').startsWith('mecenas-');
+const isApoyo = planType => String(planType || '').startsWith('apoyo-');
+// Orden de los planes: un pago de uno más chico nunca baja a quien tiene uno más grande vigente.
+const nivelPlan = planType => (isMecenas(planType) ? 3 : isApoyo(planType) ? 1 : 2);
+const nivelSlug = slug => (slug === MECENAS_TIER_SLUG ? 3 : slug === APOYO_TIER_SLUG ? 1 : 2);
 // Token por persona: el link de la oferta solo sirve para el mail al que se mandó.
 function promoToken(email, tipo) {
   return require('crypto').createHmac('sha256', PROMO_SECRET)
@@ -171,7 +179,7 @@ async function getTierPrices() {
     if (status !== 200 || !data || !data.tiers) throw new Error(`HTTP ${status}`);
 
     const prices = {};
-    for (const [slug, prefix] of [[WIZARD_TIER_SLUG, 'wizard'], [MECENAS_TIER_SLUG, 'mecenas']]) {
+    for (const [slug, prefix] of [[WIZARD_TIER_SLUG, 'wizard'], [MECENAS_TIER_SLUG, 'mecenas'], [APOYO_TIER_SLUG, 'apoyo']]) {
       const tier = data.tiers.find(t => t.slug === slug && t.type === 'paid' && t.active);
       if (!tier || !tier.monthly_price || !tier.yearly_price) {
         console.warn(`[price] tier "${slug}" missing/inactive/no prices — using fallback for ${prefix}`);
@@ -200,14 +208,15 @@ async function getTierPrices() {
 
 // Tier id por plan. Mecenas se resuelve por slug (y se cachea) para no depender
 // de un id hardcodeado; Wizard mantiene el id de siempre.
-let mecenasTierId = process.env.MECENAS_TIER_ID || null;
+const tierIds = { [MECENAS_TIER_SLUG]: process.env.MECENAS_TIER_ID || null, [APOYO_TIER_SLUG]: null };
 async function tierIdFor(planType) {
-  if (!isMecenas(planType)) return WIZARD_TIER_ID;
-  if (mecenasTierId) return mecenasTierId;
+  const slug = isMecenas(planType) ? MECENAS_TIER_SLUG : isApoyo(planType) ? APOYO_TIER_SLUG : null;
+  if (!slug) return WIZARD_TIER_ID;
+  if (tierIds[slug]) return tierIds[slug];
   const { status, data } = await ghostRequest('GET', `/ghost/api/admin/tiers/?limit=all`);
-  const t = status === 200 && data.tiers && data.tiers.find(x => x.slug === MECENAS_TIER_SLUG);
-  if (!t) throw new Error('mecenas tier not found');
-  mecenasTierId = t.id;
+  const t = status === 200 && data.tiers && data.tiers.find(x => x.slug === slug);
+  if (!t) throw new Error(`${slug} tier not found`);
+  tierIds[slug] = t.id;
   return t.id;
 }
 
@@ -329,7 +338,7 @@ async function uncompMember(member) {
 // Membership labels are managed by this webhook; everything else (equipo,
 // original wizard) is preserved. Taxonomy simplified 2026-07-28: dropped
 // payment-method:mercadopago, mp-cancelled, cancelados, Stripe.
-const MEMBERSHIP_LABELS = ['Wizard', 'Mecenas', 'promo regreso', 'mensual', 'anual', 'mp-cancelled', 'cancelados', 'payment-method:mercadopago', 'Stripe'];
+const MEMBERSHIP_LABELS = ['Wizard', 'Mecenas', 'Apoyo', 'promo regreso', 'mensual', 'anual', 'mp-cancelled', 'cancelados', 'payment-method:mercadopago', 'Stripe'];
 
 function buildActiveLabels(planType, existingLabels) {
   // Keep non-membership labels (equipo, original wizard); add Wizard + plan.
@@ -340,6 +349,7 @@ function buildActiveLabels(planType, existingLabels) {
     ...keepLabels,
     { name: 'Wizard' },
     ...(isMecenas(planType) ? [{ name: 'Mecenas' }] : []),
+    ...(isApoyo(planType) ? [{ name: 'Apoyo' }] : []),
     ...(isPromo(planType) ? [{ name: 'promo regreso' }] : []),
     { name: planLabel }
   ];
@@ -354,7 +364,7 @@ function buildCancelledLabels(existingLabels) {
 // --- Routes ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.11.0' });
+  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.12.0' });
 });
 
 // GET /prices — what we will ACTUALLY debit, in ARS.
@@ -413,7 +423,7 @@ app.post('/subscribe', async (req, res) => {
     const frequency = isYearly ? 12 : 1;
     const reason = isPromo(formSubType)
       ? '421 Wizard Mensual (oferta de regreso)'
-      : `421 ${isMecenas(formSubType) ? 'Mecenas' : 'Wizard'} ${isYearly ? 'Anual' : 'Mensual'}`;
+      : `421 ${isMecenas(formSubType) ? 'Mecenas' : isApoyo(formSubType) ? 'Apoyo' : 'Wizard'} ${isYearly ? 'Anual' : 'Mensual'}`;
 
     // Store email + name + plan in external_reference for IPN lookup (en base64url: ver parseRef)
     const externalRef = Buffer.from(JSON.stringify({
@@ -584,6 +594,12 @@ async function handlePreapprovalUpdate(preapprovalId) {
     if (pagadoHasta === undefined) pagadoHasta = data.next_payment_date || null;
   }
   if (mpStatus === 'authorized') {
+    // Con dos subs vivas manda la del plan más grande: si llega un cobro de la chica, no se lo baja.
+    const mayor = isApoyo(planType) ? await otraSubActiva(data, s => nivelPlan(tipoDeSub(s)) > nivelPlan(planType)) : null;
+    if (mayor) {
+      console.log(`[ipn] ${email}: ${planType} al día, pero también paga ${tipoDeSub(mayor)} (${mayor.id}) — queda en el plan más grande`);
+      return;
+    }
     await activateMember(email, name, planType, pagadoHasta);
   } else if (mpStatus === 'cancelled' || mpStatus === 'paused') {
     // 🚨 ¿Sigue pagando por OTRA sub? Pasa cuando le rebota la tarjeta, se suscribe de
@@ -592,6 +608,14 @@ async function handlePreapprovalUpdate(preapprovalId) {
     const otra = await otraSubActiva(data);
     if (otra) {
       console.log(`[ipn] ${email}: se canceló ${preapprovalId}, pero sigue pagando por ${otra.id} — no se lo baja`);
+      // Pasó a un plan más chico: el grande se da de baja como siempre (con fecha, si le queda
+      // período pago) y, si ya no le queda nada, entra ahora en el que sigue pagando.
+      if (nivelPlan(tipoDeSub(otra)) < nivelPlan(planType)) {
+        await deactivateMember(email, planType, pagadoHasta);
+        if (!(pagadoHasta && new Date(pagadoHasta) > new Date())) {
+          await activateMember(email, name, tipoDeSub(otra), await pagadoHastaMP(otra), { bajar: true });
+        }
+      }
       return;
     }
     await deactivateMember(email, planType, pagadoHasta);
@@ -602,11 +626,15 @@ async function handlePreapprovalUpdate(preapprovalId) {
 
 // Otra preapproval autorizada del mismo pagador, o null. Si MP no responde se asume
 // que no hay otra (es el comportamiento de siempre).
-async function otraSubActiva(pre) {
+// Plan de una preapproval. Sin ref legible es una sub vieja, y las viejas son todas Wizard.
+function tipoDeSub(s) {
+  try { return parseRef(s.external_reference).type || 'wizard-monthly'; } catch (e) { return 'wizard-monthly'; }
+}
+async function otraSubActiva(pre, filtro = () => true) {
   if (!pre || !pre.payer_id) return null;
   const { status, data } = await mpRequest('GET', `/preapproval/search?payer_id=${pre.payer_id}&status=authorized&limit=100`);
   if (status !== 200) { console.error(`[mp] otras subs de ${pre.payer_id}: HTTP ${status}`); return null; }
-  return (data.results || []).find(s => s.id !== pre.id && s.status === 'authorized') || null;
+  return (data.results || []).find(s => s.id !== pre.id && s.status === 'authorized' && filtro(s)) || null;
 }
 
 async function handlePaymentNotification(paymentId) {
@@ -718,14 +746,21 @@ function periodoPagoVigente(member) {
   return null;
 }
 
-async function activateMember(email, name, planType, pagadoHasta) {
+async function activateMember(email, name, planType, pagadoHasta, { bajar = false } = {}) {
   console.log(`[ghost] Activating member: ${email} (${planType})`);
 
   const existing = await findMemberByEmail(email);
   // Si ya es Mecenas y llega la autorización (o un pago) de una sub Wizard vieja,
   // no lo bajamos de tier: se queda como Mecenas.
-  const yaMecenas = existing && (existing.tiers || []).some(t => t.slug === MECENAS_TIER_SLUG);
+  const yaMecenas = !bajar && existing && (existing.tiers || []).some(t => t.slug === MECENAS_TIER_SLUG);
   const efectivo = yaMecenas && !isMecenas(planType) ? 'mecenas-monthly' : planType;
+  // Plan Apoyo sobre alguien con un período ya pagado de un plan más grande: no se le acorta.
+  const mayorVigente = !bajar && existing && isApoyo(efectivo)
+    && (existing.tiers || []).some(t => nivelSlug(t.slug) > 1 && t.expiry_at && new Date(t.expiry_at) > new Date());
+  if (mayorVigente) {
+    console.log(`[ghost] ${email}: pagó Apoyo, pero tiene un plan más grande pago y vigente — se le respeta`);
+    return;
+  }
   const labels = buildActiveLabels(efectivo, existing ? existing.labels : []);
   let expiry = expiryAlActivar(efectivo, pagadoHasta);
   // Nunca acortar una fecha que ya estaba más lejos (ej: la puso el backfill).
@@ -775,9 +810,10 @@ async function deactivateMember(email, planType, pagadoHasta) {
   // Dos subs (ej: pasó de Wizard a Mecenas): si se cancela la de un tier que NO es
   // el que tiene hoy, es la vieja — no lo bajamos a free.
   if (planType) {
-    const tieneMecenas = (existing.tiers || []).some(t => t.slug === MECENAS_TIER_SLUG);
-    if (tieneMecenas !== isMecenas(planType)) {
-      console.log(`[ghost] Skipping ${email} — cancelled ${planType} but member is on ${tieneMecenas ? 'Mecenas' : 'Wizard'}`);
+    const niveles = (existing.tiers || []).map(t => nivelSlug(t.slug));
+    const actual = niveles.length ? Math.max(...niveles) : 2;
+    if (actual !== nivelPlan(planType)) {
+      console.log(`[ghost] Skipping ${email} — cancelled ${planType} but member is on another plan (nivel ${actual})`);
       return;
     }
   }
@@ -961,7 +997,9 @@ async function etiquetarStripe() {
       const anual = sub.price.interval === 'year';
       const esMecenas = (sub.tier && sub.tier.slug === MECENAS_TIER_SLUG)
         || (m.tiers || []).some(t => t.slug === MECENAS_TIER_SLUG);
-      const planType = `${esMecenas ? 'mecenas' : 'wizard'}-${anual ? 'yearly' : 'monthly'}`;
+      const esApoyo = !esMecenas && ((sub.tier && sub.tier.slug === APOYO_TIER_SLUG)
+        || ((m.tiers || []).length && m.tiers.every(t => t.slug === APOYO_TIER_SLUG)));
+      const planType = `${esMecenas ? 'mecenas' : esApoyo ? 'apoyo' : 'wizard'}-${anual ? 'yearly' : 'monthly'}`;
       const nuevas = buildActiveLabels(planType, m.labels);
       const antes = (m.labels || []).map(l => l.name).sort().join('|');
       const despues = nuevas.map(l => l.name).sort().join('|');
@@ -1045,6 +1083,13 @@ async function runPricePeg() {
       if (t100 > amt) changes.push({ id: s.id, from: amt, to: t100, ar });
       continue;
     }
+    // Apoyo va aparte: por monto caería en el escalón de US$5 y el ajuste le subiría el precio.
+    if (refType === 'apoyo-monthly') {
+      const t3 = Math.round(3 * oficial / 100) * 100;
+      if (t3 > amt) changes.push({ id: s.id, from: amt, to: t3, ar });
+      continue;
+    }
+    if (isApoyo(refType) || /Apoyo/i.test(s.reason || '')) continue; // anual Apoyo: no se toca
     if (isMecenas(refType) || /Mecenas/i.test(s.reason || '')) continue; // anual Mecenas: no se toca
     const annual = (ar.frequency_type === 'months' && ar.frequency >= 12) || ar.frequency_type === 'years' || amt >= 30000;
     if (annual) continue; // monthly only

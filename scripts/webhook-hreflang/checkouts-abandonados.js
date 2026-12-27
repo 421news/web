@@ -119,6 +119,7 @@ function mailAbandono(c) {
       `<p>Empezaste a suscribirte a 421 por MercadoPago, pero el pago no llegó a completarse. Pasa seguido: se corta la sesión de MercadoPago, la tarjeta pide una validación o simplemente quedó la pestaña abierta.</p>`,
       `<p>Si querés terminarlo, este link te lleva directo al paso donde quedaste:</p>`,
       `<p><a href="${c.link}" style="display:inline-block;background:#fcd221;color:#1a1a1a;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px">Completar la suscripción</a></p>`,
+      `<p><strong>¿MercadoPago te dio error?</strong> Puede ser que el mail que pusiste no sea el de tu cuenta de MercadoPago. En ese caso, <a href="${SUSCRIBITE}">empezá de nuevo acá</a> con el mail que usás en MercadoPago.</p>`,
       `<p>Las notas de 421 no tienen paywall y a cada colaborador se le paga por su trabajo. Las dos cosas dependen de los suscriptores.</p>`,
       `<p>Si tuviste algún problema con el pago, respondé este mail y lo vemos.</p>`,
       `<p>Juan Ruocco</p>`

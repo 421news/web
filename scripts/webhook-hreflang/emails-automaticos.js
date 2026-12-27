@@ -185,21 +185,7 @@ const CAMPANAS = [
   { id: 'bienvenida-2', tipo: 'drip', ventana: [2, 3] },
   { id: 'bienvenida-3', tipo: 'drip', ventana: [4, 5] },
   { id: 'bienvenida-4', tipo: 'drip', ventana: [6, 7] },
-  { id: 'concilio', tipo: 'pre-concilio', filtro: h => `${FREE}+email_open_rate:>10+created_at:<'${semanasAtras(h, 8)}'` },
-
-  // Recordatorio a los que YA pagan. Mismo timing que el del núcleo, pero otro
-  // segmento, otra newsletter y sin venta: solo dónde está el link.
-  { id: 'concilio-suscriptores', tipo: 'pre-concilio',
-    newsletter: 'default-newsletter-2',
-    filtro: () => 'status:-free' },
-
-  // Revista: salen solas cuando se sube un número nuevo (ver estadoRevista).
-  // A suscriptores: cualquier día desde las 9, apenas la página queda quieta.
-  { id: 'revista-suscriptores', tipo: 'revista-suscriptores', diario: true,
-    newsletter: 'default-newsletter-2', filtro: () => 'status:-free' },
-  // A toda la base de registrados: el martes siguiente. Avisa que el número
-  // anterior quedó libre y que salió el nuevo para suscriptores.
-  { id: 'revista-libre', tipo: 'revista-libre', max: 8000, filtro: () => FREE },
+  // Los del Concilio y los de la revista se sacaron el 2026-12-27: las dos cosas se terminaron.
   { id: 'cold', tipo: 'segmento', cada: 12, offset: 4, filtro: h => `${FREE}+email_open_rate:<=10+last_seen_at:<'${semanasAtras(h, 13)}'+created_at:<'${semanasAtras(h, 8)}'` }
 ];
 
