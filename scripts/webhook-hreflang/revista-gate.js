@@ -25,6 +25,9 @@ const crypto = require('crypto');
 
 const STORE_SLUG = 'revista-gate-store';
 const PAGE_SLUG = 'revista-421';
+// La revista terminó en el #22 (2026-12-27): todo el archivo es de los registrados. Con esto en true
+// el último número recupera su PDF y no se vuelve a cerrar ninguno. Si algún día vuelve, pasar a false.
+const ARCHIVO_LIBRE = true;
 
 let deps = null;       // { ghostRequest, verifyMemberToken, emailFromClaims }
 let store = null;      // { gated: {numero, node, capturedAt} | null, history: [] }
@@ -162,7 +165,7 @@ async function syncPage(reason) {
     const newestNum = newestOf(issues).numero;
 
     // 1. Liberar el gateado del mes pasado: le devolvemos su file card a la página.
-    if (store.gated && store.gated.numero !== newestNum) {
+    if (store.gated && (ARCHIVO_LIBRE || store.gated.numero !== newestNum)) {
       const target = issues.find(i => i.numero === store.gated.numero);
       if (target && target.fileIdx === null) {
         const at = (target.imageIdx !== null ? target.imageIdx : target.headingIdx) + 1;
@@ -180,7 +183,7 @@ async function syncPage(reason) {
     //    splice de arriba corrió todos los índices.
     issues = parseIssues(children);
     const newest = newestOf(issues);
-    if (newest.fileIdx !== null) {
+    if (!ARCHIVO_LIBRE && newest.fileIdx !== null) {
       store.gated = {
         numero: newest.numero,
         node: children[newest.fileIdx],
@@ -311,7 +314,7 @@ function estado(req, res) {
 // --- EPUB: un beneficio más de la suscripción (2026-09-20) ---
 // El PDF es una pieza diseñada a página fija; el EPUB es el mismo número en
 // texto que se reacomoda, para leerlo en un e-reader o en el teléfono. A
-// diferencia del PDF, NINGÚN número se libera: es sólo para los que pagan.
+// diferencia del PDF, no tenía liberación: era sólo para los que pagan hasta que la revista terminó.
 // Se genera a mano con contenido/revista/pdf-a-epub.py, se sube a Ghost y se
 // registra acá; la URL vive en el store privado y no aparece en ningún HTML.
 const REVISTA_KEY = process.env.REVISTA_KEY || process.env.EMAILS_RUN_KEY || '';
@@ -341,7 +344,7 @@ async function registrarEpub(req, res) {
   }
 }
 
-// GET /api/revista/epub/:numero → el EPUB, sólo si el member paga.
+// GET /api/revista/epub/:numero → el EPUB, para cualquier registrado (desde 2026-12-27; antes, sólo los que pagan).
 async function descargarEpub(req, res) {
   cors(res);
   const numero = parseInt(req.params.numero, 10);
@@ -354,7 +357,7 @@ async function descargarEpub(req, res) {
     try { claims = await deps.verifyMemberToken(req); } catch (e) { claims = null; }
     if (!claims) { res.status(401).json({ error: 'login requerido' }); return; }
     const member = await resolverMember(claims);
-    if (!member || !member.paga) { res.status(403).json({ error: 'solo suscriptores' }); return; }
+    if (!member || (!ARCHIVO_LIBRE && !member.paga)) { res.status(403).json({ error: 'solo registrados' }); return; }
 
     registrarDescarga(`epub-${numero}`, member.email);
     pipeUpstream(epub.url, res, `Revista 421 #${numero}.epub`, 0, 'application/epub+zip');
