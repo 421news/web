@@ -114,6 +114,7 @@
   /* STAT GRID */
   .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.2rem;margin-top:1rem}
   .stat-grid.cols4{grid-template-columns:repeat(4,1fr);gap:1.6rem}
+  .stat-grid.cols3{grid-template-columns:repeat(3,1fr);gap:1.6rem}
   .stat{border-top:2px solid var(--amarillo);padding-top:1.1rem}
   .stat .num{font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:clamp(2.6rem,5.5vw,4.6rem);line-height:.95}
   .stat .lbl{color:var(--dim);font-size:.95rem;margin-top:.6rem;line-height:1.35}
@@ -178,7 +179,7 @@
   .fmt p{color:var(--dim);font-size:.9rem;line-height:1.45}
 
   @media (max-width:760px){
-    .stat-grid,.stat-grid.cols4,.two-col,.formats{grid-template-columns:1fr 1fr}
+    .stat-grid,.stat-grid.cols4,.stat-grid.cols3,.two-col,.formats{grid-template-columns:1fr 1fr}
     .hbar-row{grid-template-columns:90px 1fr 56px;gap:.6rem}
     .chart{height:34vh}
     .lang-switch{bottom:1rem;right:1rem}
