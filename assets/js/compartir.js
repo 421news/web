@@ -11,10 +11,10 @@
   var T = {
     es: { copiar: 'Copiar link', copiado: 'Link copiado', x: 'Publicar con el título', wa: 'Mandar a un chat', mail: 'Mandar por mail',
           pdf: 'Para imprimir o guardar', epub: 'Para e-readers y el celular', docx: 'Para editar o citar', bloq: 'Registrate gratis para bajarla',
-          bajando: 'Preparando…', error: 'No se pudo bajar. Probá de nuevo.' },
+          bajando: 'Preparando…', error: 'No se pudo bajar. Probá de nuevo.', navegador: 'Abrí la nota en Chrome o Safari para guardarla' },
     en: { copiar: 'Copy link', copiado: 'Link copied', x: 'Post with the title', wa: 'Send to a chat', mail: 'Send by email',
           pdf: 'To print or save', epub: 'For e-readers and phones', docx: 'To edit or quote', bloq: 'Sign up for free to download it',
-          bajando: 'Preparing…', error: 'Couldn’t download. Try again.' }
+          bajando: 'Preparing…', error: 'Couldn’t download. Try again.', navegador: 'Open this article in Chrome or Safari to save it' }
   };
   var t = T[lang] || T.en;
   var svg = function (d) { return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
@@ -71,11 +71,23 @@
     }).join('');
   }
 
+  // Las imágenes diferidas que nadie llegó a ver salían en blanco en el PDF: se piden todas y se esperan (3 s como mucho).
+  function imagenesListas() {
+    var faltan = [].slice.call(document.querySelectorAll('.nota-cab-img img, .featured-post-image img, .rich-text img'))
+      .filter(function (i) { i.loading = 'eager'; return !i.complete; });
+    return Promise.race([
+      Promise.all(faltan.map(function (i) { return new Promise(function (ok) { i.addEventListener('load', ok); i.addEventListener('error', ok); }); })),
+      new Promise(function (ok) { setTimeout(ok, 3000); })
+    ]);
+  }
+
   function bajar(formato, a) {
     track('download', formato);
-    if (formato === 'pdf') { cerrar(false); setTimeout(function () { window.print(); }, 50); return; }
     var chico = a.querySelector('small'), antes = chico.textContent;
+    // Los navegadores de adentro de Instagram, Facebook o X no saben imprimir: window.print() no hace nada.
+    if (formato === 'pdf' && /Instagram|FBAN|FBAV|Twitter|; wv\)/.test(navigator.userAgent)) { chico.textContent = t.navegador; return; }
     chico.textContent = t.bajando;
+    if (formato === 'pdf') { imagenesListas().then(function () { cerrar(false); setTimeout(function () { window.print(); }, 50); }); return; }
     var slug = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop());
     fetch('/members/api/session', { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
