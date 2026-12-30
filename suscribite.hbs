@@ -57,6 +57,8 @@
 
                 {{!-- Pago directo (2026-10-07): sin el paso "Elegí cómo pagar", que perdía 1 de cada 3.
                      El orden lo pone el JS: en Argentina, MercadoPago primero y el precio en pesos. --}}
+                {{!-- Con ?tarjeta=1, un solo botón que abre el modal #pago-modal. --}}
+                <button class="btn-gradient" id="btn-suscribirme" type="button" hidden>Suscribirme</button>
                 <div class="sub-pagos" id="sub-pagos">
                   <button class="btn-gradient" id="btn-pagar-mp" type="button">Pagar con MercadoPago</button>
                   <button class="btn-outline" id="btn-pagar-stripe" type="button">Tarjeta internacional (USD)</button>
@@ -118,6 +120,25 @@
           </div>
 
 
+          {{!-- Modal para elegir cómo pagar (2026-12-29, sólo con ?tarjeta=1): reemplaza a la sección 2. --}}
+          <dialog class="pago-modal" id="pago-modal" aria-labelledby="pago-modal-titulo">
+            <button type="button" class="pago-modal-cerrar" id="pago-modal-cerrar" aria-label="Cerrar">&times;</button>
+            <h2 class="pago-modal-titulo" id="pago-modal-titulo">Eleg&iacute; c&oacute;mo pagar</h2>
+            <p class="pago-modal-plan" id="pago-modal-plan"></p>
+            <div class="pago-modal-opciones" id="pago-modal-opciones">
+              <button type="button" class="pago-opcion" id="pago-op-mp">
+                <span class="pago-opcion-nombre">MercadoPago</span>
+                <span class="pago-opcion-precio" id="pago-op-mp-precio">Pesos argentinos</span>
+                <span class="pago-opcion-detalle">Tarjeta argentina o tu cuenta de MercadoPago</span>
+              </button>
+              <button type="button" class="pago-opcion" id="pago-op-stripe">
+                <span class="pago-opcion-nombre">Stripe</span>
+                <span class="pago-opcion-precio" id="pago-op-stripe-precio">D&oacute;lares</span>
+                <span class="pago-opcion-detalle">Tarjeta internacional</span>
+              </button>
+            </div>
+          </dialog>
+
           {{!-- ===== SECTION 2: PAYMENT METHOD CHOOSER ===== --}}
           <div id="sub-section-chooser" style="display: none;">
 
@@ -172,6 +193,17 @@
               <div class="sub-card-label" id="mp-plan-name"></div>
               <p class="form-note" id="mp-amount-note"></p>
 
+              {{!-- Tarjeta sin salir de 421 (2026-12-29): Card Payment Brick de MercadoPago. El número de la
+                   tarjeta lo toma MP en sus propios campos; a nuestro servidor llega sólo un token.
+                   Mientras se prueba, aparece sólo con ?tarjeta=1. --}}
+              <div id="tarjeta-bloque" class="tarjeta-bloque" hidden>
+                <div id="tarjeta-brick"></div>
+                <p class="form-note tarjeta-carga" id="tarjeta-carga">Cargando el formulario…</p>
+                <div id="tarjeta-mensaje" class="form-message" role="status" aria-live="polite" hidden></div>
+                <p class="tarjeta-legal" id="tarjeta-legal"></p>
+                <button type="button" class="btn-ghost tarjeta-otro" id="tarjeta-otro">Prefiero pagar con mi cuenta de MercadoPago</button>
+              </div>
+
               <form id="mp-form">
                 <input type="hidden" id="mp-sub-type" value="">
                 <div class="form-group">
@@ -208,6 +240,9 @@
         var ITEMS = { wizard: 'Wizard ', mecenas: 'Mecenas ', apoyo: 'Apoyo ' };
         var TIER_SLUGS = { wizard: 'supporter', mecenas: 'mecenas', apoyo: 'apoyo' };
         var arsPrices = null; // { 'wizard-monthly': {usd, ars}, 'wizard-yearly': {usd, ars} }
+
+        // Flujo nuevo (tarjeta en el sitio + modal), en prueba: sólo con ?tarjeta=1.
+        var TARJETA_ON = /[?&]tarjeta=1(&|$)/.test(window.location.search);
 
         // DOM refs
         var sectionPlan = document.getElementById('sub-section-plan');
@@ -398,9 +433,34 @@
             items: [{ item_id: tierData.id, item_name: ITEMS[tier] + currentCadence }]
           });
           if (tier !== 'wizard') track(tier + '_click', tier + '_' + currentCadence);
+          if (TARJETA_ON) { abrirModal(); return; }
           document.getElementById('chooser-plan-name').textContent = getPlanLabel();
           updateArsDisplay();
           showSection(sectionChooser);
+        }
+
+        // Modal de método de pago
+        var modal = document.getElementById('pago-modal');
+        function abrirModal() {
+          var anual = currentCadence === 'yearly', ars = currentARS();
+          document.getElementById('pago-modal-plan').textContent = NOMBRES[currentTier] + (anual ? ' anual' : ' mensual');
+          document.getElementById('pago-op-mp-precio').textContent = ars === null ? 'Pesos argentinos' : formatARS(ars) + ' ARS' + (anual ? ' / año' : ' / mes');
+          document.getElementById('pago-op-stripe-precio').textContent = formatPrice(anual ? tierData.yearly_price : tierData.monthly_price) + ' USD' + (anual ? ' / año' : ' / mes');
+          if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
+        }
+        function cerrarModal() { if (typeof modal.close === 'function') modal.close(); else modal.removeAttribute('open'); }
+        if (TARJETA_ON) {
+          var bUno = document.getElementById('btn-suscribirme');
+          bUno.hidden = false;
+          pagos.hidden = true;
+          bUno.addEventListener('click', function () { startCheckout('wizard'); });
+          document.getElementById('btn-back-chooser').innerHTML = '&larr; Volver';
+          var opMp = document.getElementById('pago-op-mp'), opSt = document.getElementById('pago-op-stripe');
+          if (!esArgentina) opMp.parentNode.insertBefore(opSt, opMp);
+          opMp.addEventListener('click', function () { cerrarModal(); irAMercadoPago(); });
+          opSt.addEventListener('click', function () { cerrarModal(); irAStripe(); });
+          document.getElementById('pago-modal-cerrar').addEventListener('click', cerrarModal);
+          modal.addEventListener('click', function (e) { if (e.target === modal) cerrarModal(); });
         }
         document.getElementById('btn-mecenas').addEventListener('click', function() { startCheckout('mecenas'); });
         document.getElementById('btn-apoyo').addEventListener('click', function() { startCheckout('apoyo'); });
@@ -507,6 +567,7 @@
             if (!n.value && miembro.name) n.value = miembro.name;
           }
           showSection(sectionMp);
+          if (TARJETA_ON) mostrarTarjeta();
         }
         document.getElementById('btn-mp').addEventListener('click', irAMercadoPago);
         var miembro = null;
@@ -520,8 +581,132 @@
           showSection(sectionPlan);
         });
         document.getElementById('btn-back-chooser').addEventListener('click', function() {
-          showSection(sectionChooser);
+          showSection(TARJETA_ON ? sectionPlan : sectionChooser);
         });
+
+        // ===== Tarjeta en el sitio =====
+        var MP_PUBLIC_KEY = 'APP_USR-dc72e194-ce70-4896-a3be-9f952860b69b';
+        var brick = null, brickTurno = 0;
+        var tBloque = document.getElementById('tarjeta-bloque');
+        var tMsg = document.getElementById('tarjeta-mensaje');
+        var tCarga = document.getElementById('tarjeta-carga');
+        var mpForm = document.getElementById('mp-form');
+
+        function tarjetaMensaje(texto) {
+          tMsg.hidden = !texto;
+          tMsg.textContent = texto || '';
+          tMsg.className = 'form-message' + (texto ? ' error' : '');
+        }
+        // Camino de siempre: entrar a MercadoPago. También es la red si el formulario no carga.
+        function usarCuentaMP() {
+          brickTurno++;
+          if (brick) { try { brick.unmount(); } catch (e) {} brick = null; }
+          tBloque.hidden = true;
+          mpForm.hidden = false;
+          document.getElementById('mp-amount-note').hidden = false;
+        }
+        document.getElementById('tarjeta-otro').addEventListener('click', function () {
+          track('tarjeta_prefiere_mp', currentSubType());
+          usarCuentaMP();
+        });
+
+        var sdkMP = null;
+        function cargarSDK() {
+          if (!sdkMP) sdkMP = new Promise(function (ok, mal) {
+            var sc = document.createElement('script');
+            sc.src = 'https://sdk.mercadopago.com/js/v2';
+            sc.onload = ok;
+            sc.onerror = function () { sdkMP = null; mal(new Error('sdk')); };
+            document.head.appendChild(sc);
+          });
+          return sdkMP;
+        }
+
+        function mostrarTarjeta() {
+          var ars = currentARS();
+          if (ars === null) { usarCuentaMP(); return; } // sin precio en pesos no se puede cobrar acá
+          var turno = ++brickTurno;
+          var subType = currentSubType();
+          tBloque.hidden = false;
+          mpForm.hidden = true;
+          document.getElementById('mp-amount-note').hidden = true;
+          tCarga.hidden = false;
+          tarjetaMensaje('');
+          document.getElementById('tarjeta-legal').textContent = 'Se cobran ' + formatARS(ars) + ' ARS ahora y después cada '
+            + (currentCadence === 'yearly' ? 'año' : 'mes') + ', de forma automática. Los datos de la tarjeta los procesa MercadoPago: 421 no los ve ni los guarda.';
+          if (brick) { try { brick.unmount(); } catch (e) {} brick = null; }
+
+          cargarSDK().then(function () {
+            if (turno !== brickTurno) return;
+            var claro = document.body.classList.contains('light-mode');
+            var mp = new window.MercadoPago(MP_PUBLIC_KEY, { locale: 'es-AR' });
+            return mp.bricks().create('cardPayment', 'tarjeta-brick', {
+              initialization: { amount: ars, payer: { email: (miembro && miembro.email) || '' } },
+              customization: {
+                paymentMethods: { minInstallments: 1, maxInstallments: 1 },
+                visual: {
+                  hideFormTitle: true,
+                  texts: { formSubmit: 'Suscribirme', emailSectionTitle: 'Tu cuenta de 421', email: { label: 'Mail', placeholder: 'tu@email.com' } },
+                  style: {
+                    theme: claro ? 'default' : 'dark',
+                    customVariables: {
+                      baseColor: claro ? '#17a583' : '#fcd221',
+                      buttonTextColor: claro ? '#ffffff' : '#1d1d1b',
+                      formBackgroundColor: 'transparent',
+                      inputBackgroundColor: claro ? '#ffffff' : '#1d1d1b',
+                      formPadding: '0px'
+                    }
+                  }
+                }
+              },
+              callbacks: {
+                onReady: function () { if (turno === brickTurno) tCarga.hidden = true; },
+                onError: function (err) {
+                  // Los avisos de campo incompleto también caen acá: sólo importan los críticos.
+                  if (!err || err.type !== 'critical' || turno !== brickTurno) return;
+                  track('purchase_error', 'tarjeta_brick', { error_message: String(err.message || '').slice(0, 100) });
+                  if (!tCarga.hidden) usarCuentaMP();
+                },
+                onSubmit: function (datos, extra) { return pagarConTarjeta(datos, extra, subType, ars); }
+              }
+            }).then(function (b) { if (turno === brickTurno) brick = b; else b.unmount(); });
+          }).catch(function (err) {
+            if (turno !== brickTurno) return;
+            track('purchase_error', 'tarjeta_carga', { error_message: String((err && err.message) || '').slice(0, 100) });
+            usarCuentaMP();
+          });
+        }
+
+        function pagarConTarjeta(datos, extra, subType, ars) {
+          tarjetaMensaje('');
+          track('purchase_initiated', 'tarjeta_' + currentTier + '_' + currentCadence, {
+            value: tierData ? (currentCadence === 'yearly' ? tierData.yearly_price : tierData.monthly_price) / 100 : 0,
+            currency: 'USD'
+          });
+          return fetch('https://mercadopago-ghost.onrender.com/subscribe-card', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              formSubType: subType,
+              formAmount: ars,
+              formEmail: (datos.payer && datos.payer.email) || '',
+              formName: (miembro && miembro.name) || (extra && extra.cardholderName) || '',
+              cardToken: datos.token
+            })
+          }).then(function (r) { return r.json(); }, function () {
+            // Se cortó la conexión: el pago puede haber entrado. El servidor no cobra dos veces si reintenta.
+            return { success: false, code: 'red', message: 'Se cortó la conexión. Esperá unos segundos y volvé a tocar el botón: si el pago ya entró, no se cobra de nuevo.' };
+          }).then(function (data) {
+            if (data.success) { window.location.href = '/gracias/'; return; }
+            track('purchase_error', 'tarjeta_' + (data.code || 'otro'), { error_message: String(data.code || '') });
+            if (data.code === 'precio' && data.ars) {
+              arsPrices[subType].ars = data.ars;
+              irAMercadoPago();
+            }
+            tarjetaMensaje(data.message || 'No pudimos procesar el pago. Probá de nuevo.');
+            throw new Error(data.code || 'error'); // el Brick vuelve a habilitar su botón
+          });
+        }
 
         // MP form submit
         document.getElementById('mp-form').addEventListener('submit', function(e) {

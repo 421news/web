@@ -364,7 +364,7 @@ function buildCancelledLabels(existingLabels) {
 // --- Routes ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.12.0' });
+  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.13.0' });
 });
 
 // GET /prices — what we will ACTUALLY debit, in ARS.
@@ -465,6 +465,111 @@ app.post('/subscribe', async (req, res) => {
     console.error(`[mp] Subscribe error: ${err.message}`);
     avisarFallaSubscribe(formEmail, err.message);
     return res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// --- Tarjeta en el sitio (2026-12-29) ------------------------------------------
+// El formulario de MercadoPago (Card Payment Brick) corre en la página y manda sólo un
+// token de un uso: el número de tarjeta nunca pasa por acá. La suscripción nace
+// `authorized` y MP hace el primer cobro en el momento. Sin plan de MP: así el monto
+// sale del dólar del día y el ajuste mensual la trata igual que a las demás.
+//
+// Frenos contra quien use el endpoint para probar tarjetas robadas: por IP, por mail y
+// un tope general de rechazos por hora.
+const intentosTarjeta = new Map(); // clave -> [timestamps]
+const VENTANA_TARJETA = 15 * 60000;
+function excedeLimite(clave, max, ventana = VENTANA_TARJETA, sumar = true) {
+  const ahora = Date.now();
+  const v = (intentosTarjeta.get(clave) || []).filter(t => ahora - t < ventana);
+  const excede = v.length >= max;
+  if (sumar && !excede) v.push(ahora);
+  intentosTarjeta.set(clave, v);
+  return excede;
+}
+setInterval(() => {
+  const hace1h = Date.now() - 3600000;
+  for (const [k, v] of intentosTarjeta) if (!v.length || v[v.length - 1] < hace1h) intentosTarjeta.delete(k);
+}, 3600000).unref();
+const altasEnCurso = new Set(); // mails con un cobro en vuelo: evita el doble clic
+const altasRecientes = new Map(); // mail|plan -> timestamp del alta que salió bien
+
+app.post('/subscribe-card', async (req, res) => {
+  const { formSubType, formName, cardToken, formAmount } = req.body || {};
+  const email = String((req.body || {}).formEmail || '').toLowerCase().trim();
+  const fallo = (status, code, message, extra) => res.status(status).json({ success: false, code, message, ...extra });
+
+  if (!ALLOWED_ORIGINS.includes(req.headers.origin)) return fallo(403, 'origen', 'Origen no permitido');
+  if (!Object.prototype.hasOwnProperty.call(PRICES_USD, String(formSubType)) || isPromo(formSubType)) return fallo(400, 'plan', 'Plan inválido');
+  if (!/^[^\s@'"\\]+@[^\s@'"\\]+\.[^\s@'"\\]+$/.test(email) || email.length > 200) return fallo(400, 'mail', 'Revisá el mail.');
+  if (typeof cardToken !== 'string' || !/^[\w-]{16,64}$/.test(cardToken)) return fallo(400, 'datos', 'Revisá los datos de la tarjeta.');
+
+  const claveAlta = `${email}|${formSubType}`;
+  // Reintento después de un corte de red: si ya salió bien, no se cobra de nuevo.
+  if (Date.now() - (altasRecientes.get(claveAlta) || 0) < 10 * 60000) return res.json({ success: true });
+  if (altasEnCurso.has(email)) return fallo(409, 'en_curso', 'Ya estamos procesando tu pago. Esperá unos segundos.');
+
+  const ip = req.headers['cf-connecting-ip'] || String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip;
+  if (excedeLimite('rechazos', 40, 3600000, false) || excedeLimite(`ip:${ip}`, 6) || excedeLimite(`mail:${email}`, 6)) {
+    console.warn(`[tarjeta] límite de intentos: ${email} (${ip})`);
+    return fallo(429, 'limite', 'Hubo demasiados intentos. Probá de nuevo en unos minutos o pagá con tu cuenta de MercadoPago.');
+  }
+
+  altasEnCurso.add(email);
+  let pedido = false; // ¿ya salió el pedido de cobro a MP?
+  try {
+    const [tierPrices, oficialRate, miembro] = await Promise.all([getTierPrices(), getOficialRate(), findMemberByEmail(email)]);
+    const amountARS = arsFor(tierPrices[formSubType] || PRICES_USD[formSubType], oficialRate);
+    // Acá no hay pantalla de MP que muestre el monto: se cobra lo que la persona vio, o nada.
+    if (Number(formAmount) !== amountARS) return fallo(409, 'precio', 'El precio se actualizó. Revisalo y confirmá de nuevo.', { ars: amountARS });
+
+    // Ya paga un plan igual o más grande: no cobrarle dos veces. Subir de plan sí se puede.
+    if (miembro && (miembro.status === 'paid' || miembro.status === 'comped')) {
+      const actual = Math.max(0, ...(miembro.tiers || []).map(t => nivelSlug(t.slug)));
+      if (miembro.status === 'paid' || nivelPlan(formSubType) <= actual) {
+        return fallo(409, 'ya_suscripto', 'Ese mail ya tiene una suscripción activa. Si querés cambiar de plan, escribinos a admin@421.news.');
+      }
+    }
+
+    const anual = isYearlyPlan(formSubType);
+    pedido = true;
+    const { status, data } = await mpRequest('POST', '/preapproval', {
+      payer_email: email,
+      back_url: 'https://www.421.news/gracias/',
+      reason: `421 ${isMecenas(formSubType) ? 'Mecenas' : isApoyo(formSubType) ? 'Apoyo' : 'Wizard'} ${anual ? 'Anual' : 'Mensual'}`,
+      auto_recurring: { frequency: anual ? 12 : 1, frequency_type: 'months', transaction_amount: amountARS, currency_id: 'ARS' },
+      external_reference: Buffer.from(JSON.stringify({
+        type: formSubType, email, name: String(formName || '').slice(0, 100), via: 'tarjeta'
+      })).toString('base64url'),
+      card_token_id: cardToken,
+      status: 'authorized'
+    });
+
+    if (status >= 200 && status < 300 && data.id && data.status === 'authorized') {
+      console.log(`[tarjeta] alta ${data.id}: ${email}, ${formSubType}, $${amountARS} ARS`);
+      altasRecientes.set(claveAlta, Date.now());
+      setTimeout(() => altasRecientes.delete(claveAlta), 10 * 60000).unref();
+      fallasSubscribe = 0;
+      // El acceso lo da el IPN de siempre; esto es la red por si el aviso de MP no llega.
+      setTimeout(() => handlePreapprovalUpdate(data.id).catch(e => console.error(`[tarjeta] activar ${data.id}: ${e.message}`)), 45000);
+      return res.json({ success: true });
+    }
+
+    const detalle = JSON.stringify(data).slice(0, 300);
+    console.error(`[tarjeta] MP ${status} para ${email}: ${detalle}`);
+    if (data.code === 'rejected' || /CC_VAL|card|resource not found/i.test(String(data.message || ''))) {
+      excedeLimite('rechazos', Infinity, 3600000);
+      return fallo(402, 'rechazada', 'No pudimos cobrar con esa tarjeta. Revisá los datos o probá con otra.');
+    }
+    avisarFallaSubscribe(email, `tarjeta, MP ${status}: ${detalle}`);
+    return fallo(502, 'mp', 'No pudimos procesar el pago. Probá de nuevo o pagá con tu cuenta de MercadoPago.');
+  } catch (err) {
+    console.error(`[tarjeta] ${email}: ${err.message}`);
+    avisarFallaSubscribe(email, `tarjeta: ${err.message}`);
+    return pedido
+      ? fallo(500, 'sin_confirmar', 'No pudimos confirmar el pago. Escribinos a admin@421.news antes de volver a intentar.')
+      : fallo(500, 'servidor', 'Algo falló de nuestro lado y no se cobró nada. Probá de nuevo en un minuto.');
+  } finally {
+    altasEnCurso.delete(email);
   }
 });
 
