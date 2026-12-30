@@ -364,7 +364,7 @@ function buildCancelledLabels(existingLabels) {
 // --- Routes ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.13.0' });
+  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.13.1' });
 });
 
 // GET /prices — what we will ACTUALLY debit, in ARS.
@@ -491,6 +491,7 @@ setInterval(() => {
   for (const [k, v] of intentosTarjeta) if (!v.length || v[v.length - 1] < hace1h) intentosTarjeta.delete(k);
 }, 3600000).unref();
 const altasEnCurso = new Set(); // mails con un cobro en vuelo: evita el doble clic
+const rechazosSeguidos = new Set(); // mails rechazados desde la última alta con tarjeta
 const altasRecientes = new Map(); // mail|plan -> timestamp del alta que salió bien
 
 app.post('/subscribe-card', async (req, res) => {
@@ -547,6 +548,7 @@ app.post('/subscribe-card', async (req, res) => {
     if (status >= 200 && status < 300 && data.id && data.status === 'authorized') {
       console.log(`[tarjeta] alta ${data.id}: ${email}, ${formSubType}, $${amountARS} ARS`);
       altasRecientes.set(claveAlta, Date.now());
+      rechazosSeguidos.clear();
       setTimeout(() => altasRecientes.delete(claveAlta), 10 * 60000).unref();
       fallasSubscribe = 0;
       // El acceso lo da el IPN de siempre; esto es la red por si el aviso de MP no llega.
@@ -558,6 +560,9 @@ app.post('/subscribe-card', async (req, res) => {
     console.error(`[tarjeta] MP ${status} para ${email}: ${detalle}`);
     if (data.code === 'rejected' || /CC_VAL|card|resource not found/i.test(String(data.message || ''))) {
       excedeLimite('rechazos', Infinity, 3600000);
+      // Un rechazo suelto es normal; 4 personas seguidas sin ningún alta huele a problema nuestro.
+      rechazosSeguidos.add(email);
+      if (rechazosSeguidos.size >= 4) { fallasSubscribe = Math.max(fallasSubscribe, rechazosSeguidos.size - 1); avisarFallaSubscribe(email, `tarjeta: ${rechazosSeguidos.size} personas rechazadas seguidas. ${detalle}`); }
       return fallo(402, 'rechazada', 'No pudimos cobrar con esa tarjeta. Revisá los datos o probá con otra.');
     }
     avisarFallaSubscribe(email, `tarjeta, MP ${status}: ${detalle}`);

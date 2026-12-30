@@ -666,65 +666,6 @@
   margin-top: 1rem;
 }
 
-/* ===== SELECTOR DE MONEDA (pegado al botón de pago) ===== */
-.moneda[hidden],
-.moneda-nota[hidden],
-#btn-suscribirme[hidden],
-#sub-pagos[hidden],
-#sub-pagos-nota[hidden] {
-  display: none;
-}
-#btn-suscribirme {
-  width: 100%;
-}
-.moneda {
-  display: flex;
-  justify-content: center;
-  gap: 1.25rem;
-  margin-top: auto;
-  margin-bottom: 0.35rem;
-}
-/* c-base.css empuja el botón de Apoyo hacia abajo con !important: acá lo que baja es el selector. */
-.moneda:not([hidden]) + #btn-suscribirme,
-#sub-apoyo-card > .moneda:not([hidden]) + #btn-apoyo,
-.sub-page .tier-grid .tier .moneda:not([hidden]) + #btn-mecenas {
-  margin-top: 0 !important;
-}
-.moneda-op {
-  min-height: 40px;
-  padding: 0 0.25rem;
-  border: 0;
-  background: none;
-  color: var(--crema);
-  font-family: inherit;
-  font-size: var(--fs-base);
-  text-decoration: underline transparent 1.5px;
-  text-underline-offset: 6px;
-  cursor: pointer;
-  transition: text-decoration-color 0.25s ease;
-}
-.moneda-op:hover {
-  text-decoration-color: currentColor;
-}
-.moneda-op[aria-pressed="true"] {
-  text-decoration-color: var(--amarillo);
-}
-.moneda-op:focus-visible {
-  outline: 2px solid var(--amarillo);
-  outline-offset: 2px;
-}
-.moneda-nota {
-  margin: 0.75rem 0 0;
-  font-size: var(--fs-base);
-  line-height: 1.5;
-  text-align: center;
-  color: var(--crema);
-}
-.light-mode .moneda-op,
-.light-mode .moneda-nota {
-  color: var(--negro);
-}
-
 /* ===== LIGHT MODE ===== */
 .light-mode .sub-page {
   background: var(--crema);

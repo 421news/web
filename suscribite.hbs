@@ -57,19 +57,11 @@
 
                 {{!-- Pago directo (2026-10-07): sin el paso "Elegí cómo pagar", que perdía 1 de cada 3.
                      El orden lo pone el JS: en Argentina, MercadoPago primero y el precio en pesos. --}}
-                {{!-- Con ?tarjeta=1: selector de moneda pegado a un solo botón (pesos = MercadoPago, dólares = Stripe).
-                     Cada tarjeta elige por su cuenta. --}}
-                <div class="moneda" data-tier="wizard" role="group" aria-label="Moneda" hidden>
-                  <button type="button" class="moneda-op" data-moneda="ars" aria-pressed="false">Pesos</button>
-                  <button type="button" class="moneda-op" data-moneda="usd" aria-pressed="false">D&oacute;lares</button>
-                </div>
-                <button class="btn-gradient" id="btn-suscribirme" type="button" hidden>Suscribirme</button>
-                <p class="moneda-nota" aria-live="polite" hidden></p>
                 <div class="sub-pagos" id="sub-pagos">
                   <button class="btn-gradient" id="btn-pagar-mp" type="button">Pagar con MercadoPago</button>
                   <button class="btn-outline" id="btn-pagar-stripe" type="button">Tarjeta internacional (USD)</button>
                 </div>
-                <div class="tier-foot" id="sub-pagos-nota">
+                <div class="tier-foot">
                   <p class="tier-fine">MercadoPago debita en pesos argentinos; con tarjeta internacional se cobra en dólares (Stripe).</p>
                 </div>
               </div>
@@ -82,12 +74,7 @@
                   <span class="tier-price-period" id="price-period-apoyo">USD / mes</span>
                 </div>
                 <p class="tier-tagline sub-mecenas-resumen">Un aporte chico que ayuda a pagarles a quienes escriben. Sin beneficios extra: las notas ya son para todos.</p>
-                <div class="moneda" data-tier="apoyo" role="group" aria-label="Moneda" hidden>
-                  <button type="button" class="moneda-op" data-moneda="ars" aria-pressed="false">Pesos</button>
-                  <button type="button" class="moneda-op" data-moneda="usd" aria-pressed="false">D&oacute;lares</button>
-                </div>
                 <button class="btn-outline btn-mecenas" id="btn-apoyo">Apoyar a 421</button>
-                <p class="moneda-nota" aria-live="polite" hidden></p>
               </div>
 
               {{!-- MECENAS: testeo de suscripción premium (2026-09). Tier "mecenas" en Ghost. --}}
@@ -102,12 +89,7 @@
 
                 <p class="tier-tagline sub-mecenas-resumen">Todo lo de la suscripción, más una <strong>reunión presencial anual</strong> con Juan Ruocco en las oficinas de Ergodic.</p>
 
-                <div class="moneda" data-tier="mecenas" role="group" aria-label="Moneda" hidden>
-                  <button type="button" class="moneda-op" data-moneda="ars" aria-pressed="false">Pesos</button>
-                  <button type="button" class="moneda-op" data-moneda="usd" aria-pressed="false">D&oacute;lares</button>
-                </div>
                 <button class="btn-outline btn-mecenas" id="btn-mecenas" data-tier="mecenas">Hacete mecenas</button>
-                <p class="moneda-nota" aria-live="polite" hidden></p>
                 
               </div>
 
@@ -191,8 +173,7 @@
               <p class="form-note" id="mp-amount-note"></p>
 
               {{!-- Tarjeta sin salir de 421 (2026-12-29): Card Payment Brick de MercadoPago. El número de la
-                   tarjeta lo toma MP en sus propios campos; a nuestro servidor llega sólo un token.
-                   Mientras se prueba, aparece sólo con ?tarjeta=1. --}}
+                   tarjeta lo toma MP en sus propios campos; a nuestro servidor llega sólo un token. --}}
               <div id="tarjeta-bloque" class="tarjeta-bloque" hidden>
                 <div id="tarjeta-brick"></div>
                 <p class="form-note tarjeta-carga" id="tarjeta-carga">Cargando el formulario…</p>
@@ -238,11 +219,8 @@
         var TIER_SLUGS = { wizard: 'supporter', mecenas: 'mecenas', apoyo: 'apoyo' };
         var arsPrices = null; // { 'wizard-monthly': {usd, ars}, 'wizard-yearly': {usd, ars} }
 
-        // Flujo nuevo (tarjeta en el sitio + selector de moneda), en prueba: sólo con ?tarjeta=1.
-        var TARJETA_ON = /[?&]tarjeta=1(&|$)/.test(window.location.search);
-
-        var monedas = {}; // tier -> 'ars' | 'usd', lo elige el selector de cada tarjeta
-        function enPesos(tier) { return TARJETA_ON ? monedas[tier] === 'ars' : esArgentina; }
+        // Tarjeta en el sitio (2026-12-29). Para volver al flujo anterior: false y deploy.
+        var TARJETA_ON = true;
 
         // DOM refs
         var sectionPlan = document.getElementById('sub-section-plan');
@@ -294,9 +272,9 @@
         // Pinta el monto en pesos en el selector de metodo de pago
         function updateArsDisplay() {
           // En Argentina la tarjeta muestra primero el precio en pesos (el que debita MercadoPago).
-          if (arsPrices) {
+          if (esArgentina && arsPrices) {
             var w = arsPrices['wizard' + (currentCadence === 'yearly' ? '-yearly' : '-monthly')];
-            if (enPesos('wizard') && w && w.ars) {
+            if (w && w.ars) {
               document.getElementById('price-amount').textContent = formatARS(w.ars);
               document.getElementById('price-period').textContent = currentCadence === 'yearly' ? 'ARS / a\u00f1o' : 'ARS / mes';
               var usd = tiersBy.wizard ? formatPrice(currentCadence === 'yearly' ? tiersBy.wizard.yearly_price : tiersBy.wizard.monthly_price) : '';
@@ -304,7 +282,7 @@
             }
             ['mecenas', 'apoyo'].forEach(function (k) {
               var p = arsPrices[k + (currentCadence === 'yearly' ? '-yearly' : '-monthly')];
-              if (!enPesos(k) || !p || !p.ars) return;
+              if (!p || !p.ars) return;
               document.getElementById('price-amount-' + k).textContent = formatARS(p.ars);
               document.getElementById('price-period-' + k).textContent = currentCadence === 'yearly' ? 'ARS / a\u00f1o' : 'ARS / mes';
             });
@@ -345,7 +323,7 @@
             detailEl.textContent = 'Con el plan anual ahorrás 2 meses';
           }
           // En Argentina, el precio en pesos va encima del de dólares (si ya llegó de /prices).
-          if (arsPrices) updateArsDisplay();
+          if (typeof esArgentina !== 'undefined' && esArgentina && arsPrices) updateArsDisplay();
         }
 
         function showSection(section) {
@@ -433,49 +411,11 @@
             items: [{ item_id: tierData.id, item_name: ITEMS[tier] + currentCadence }]
           });
           if (tier !== 'wizard') track(tier + '_click', tier + '_' + currentCadence);
-          if (TARJETA_ON) { if (enPesos(tier)) irAMercadoPago(); else irAStripe(); return; }
           document.getElementById('chooser-plan-name').textContent = getPlanLabel();
           updateArsDisplay();
           showSection(sectionChooser);
         }
 
-        // Selector de moneda: pesos = MercadoPago, dólares = Stripe
-        var NOTAS = {
-          ars: 'Tarjeta argentina o cuenta de MercadoPago.',
-          usd: 'Tarjeta internacional, por Stripe.'
-        };
-        function elegirMoneda(tier, m) {
-          monedas[tier] = m;
-          var grupo = document.querySelector('.moneda[data-tier="' + tier + '"]');
-          grupo.querySelectorAll('.moneda-op').forEach(function (b) {
-            b.setAttribute('aria-pressed', b.getAttribute('data-moneda') === m ? 'true' : 'false');
-          });
-          grupo.parentNode.querySelector('.moneda-nota').textContent = NOTAS[m];
-          updatePriceDisplay();
-        }
-        // Entrada suave del precio y la nota, sólo en la tarjeta que cambió
-        function suavizar(tarjeta) {
-          tarjeta.querySelectorAll('.tier-price, .moneda-nota').forEach(function (e) {
-            if (e.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) e.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
-          });
-        }
-        if (TARJETA_ON) {
-          document.querySelectorAll('.moneda, .moneda-nota, #btn-suscribirme').forEach(function (e) { e.hidden = false; });
-          pagos.hidden = true;
-          document.getElementById('sub-pagos-nota').hidden = true;
-          document.getElementById('btn-back-chooser').innerHTML = '&larr; Volver';
-          document.querySelectorAll('.moneda-op').forEach(function (b) {
-            b.addEventListener('click', function () {
-              var tier = b.parentNode.getAttribute('data-tier'), m = b.getAttribute('data-moneda');
-              if (monedas[tier] === m) return;
-              elegirMoneda(tier, m);
-              suavizar(b.closest('.tier'));
-              track('elegir_moneda', tier + '_' + m);
-            });
-          });
-          document.getElementById('btn-suscribirme').addEventListener('click', function () { startCheckout('wizard'); });
-          Object.keys(TIER_SLUGS).forEach(function (k) { elegirMoneda(k, esArgentina ? 'ars' : 'usd'); });
-        }
         document.getElementById('btn-mecenas').addEventListener('click', function() { startCheckout('mecenas'); });
         document.getElementById('btn-apoyo').addEventListener('click', function() { startCheckout('apoyo'); });
 
@@ -595,7 +535,7 @@
           showSection(sectionPlan);
         });
         document.getElementById('btn-back-chooser').addEventListener('click', function() {
-          showSection(TARJETA_ON ? sectionPlan : sectionChooser);
+          showSection(sectionChooser);
         });
 
         // ===== Tarjeta en el sitio =====
