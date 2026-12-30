@@ -1,5 +1,5 @@
 {{!-- Cartel del Anuario 421 (lanzamiento de la tienda, 2026-12-09). Ocupa el turno del cartel de
-     suscripción (subscribe-popup.hbs) hasta el fin de la preventa: mientras está vigente y el lector
+     suscripción (subscribe-popup.hbs) hasta HASTA (del 9 al 18/12 fue la preventa; volvió el 2026-12-30): mientras está vigente y el lector
      no lo cerró, pone window.libroPopupVigente y el de suscripción no corre. Lo ven todos, con o sin
      cuenta (los que pagan son los compradores más probables del libro).
      Respeta la secuencia barra → cartel → pill (mismas banderas que el de suscripción).
@@ -12,7 +12,7 @@
     <span class="lp421-badge">ANUARIO 421 · TOMO I</span>
     <h3 class="lp421-titulo" id="lp421-titulo">421 llega al papel</h3>
     <p class="lp421-texto">Publicamos nuestro primer libro: 368 páginas con 50 textos, ordenados en 8 rutas de lectura.</p>
-    <a class="lp421-btn" href="https://tienda.421.news/productos/anuario-421/?utm_source=421&utm_medium=popup&utm_campaign=anuario-lanzamiento" data-lp421="click">Reservá el tuyo</a>
+    <a class="lp421-btn" href="https://tienda.421.news/productos/anuario-421/?utm_source=421&utm_medium=popup&utm_campaign=anuario-venta" data-lp421="click">Compralo acá</a>
     <button class="lp421-luego" type="button">Ahora no</button>
   </div>
 </div>
@@ -69,8 +69,8 @@ body.light-mode .lp421-badge { color: var(--verde-texto, #0b6450); }
 
 <script>
 (function () {
-  var HASTA = new Date('2026-12-18T23:59:59-03:00');
-  var KEY = 'libro_popup_2026_12';
+  var HASTA = new Date('2027-01-31T23:59:59-03:00');
+  var KEY = 'libro_popup_2027_01';
   var SCROLL_TRIGGER_PX = 500;
   if (new Date() > HASTA) return;
   try { if (localStorage.getItem(KEY)) return; } catch (e) {}
