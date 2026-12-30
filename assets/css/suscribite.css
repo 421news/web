@@ -678,14 +678,11 @@
   width: 100%;
 }
 .moneda {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
   margin-top: auto;
-  margin-bottom: 0.75rem;
-  padding: 4px;
-  border: 1.5px solid rgba(234, 230, 225, 0.25);
-  border-radius: 999px;
+  margin-bottom: 0.35rem;
 }
 /* c-base.css empuja el botón de Apoyo hacia abajo con !important: acá lo que baja es el selector. */
 .moneda:not([hidden]) + #btn-suscribirme,
@@ -695,19 +692,22 @@
 }
 .moneda-op {
   min-height: 40px;
-  padding: 0 1rem;
+  padding: 0 0.25rem;
   border: 0;
-  border-radius: 999px;
   background: none;
   color: var(--crema);
   font-family: inherit;
   font-size: var(--fs-base);
-  font-weight: 700;
+  text-decoration: underline transparent 1.5px;
+  text-underline-offset: 6px;
   cursor: pointer;
+  transition: text-decoration-color 0.25s ease;
+}
+.moneda-op:hover {
+  text-decoration-color: currentColor;
 }
 .moneda-op[aria-pressed="true"] {
-  background: var(--crema);
-  color: var(--negro);
+  text-decoration-color: var(--amarillo);
 }
 .moneda-op:focus-visible {
   outline: 2px solid var(--amarillo);
@@ -720,16 +720,9 @@
   text-align: center;
   color: var(--crema);
 }
-.light-mode .moneda {
-  border-color: rgba(0, 0, 0, 0.25);
-}
 .light-mode .moneda-op,
 .light-mode .moneda-nota {
   color: var(--negro);
-}
-.light-mode .moneda-op[aria-pressed="true"] {
-  background: var(--negro);
-  color: var(--crema);
 }
 
 /* ===== LIGHT MODE ===== */
