@@ -666,98 +666,70 @@
   margin-top: 1rem;
 }
 
-/* ===== MODAL: ELEGÍ CÓMO PAGAR ===== */
+/* ===== SELECTOR DE MONEDA (pegado al botón de pago) ===== */
+.moneda[hidden],
+.moneda-nota[hidden],
 #btn-suscribirme[hidden],
-#sub-pagos[hidden] {
+#sub-pagos[hidden],
+#sub-pagos-nota[hidden] {
   display: none;
 }
 #btn-suscribirme {
   width: 100%;
 }
-.pago-modal {
-  width: min(460px, calc(100vw - 2rem));
-  margin: auto;
-  padding: 2rem;
-  border: 1px solid rgba(234, 230, 225, 0.18);
-  border-radius: var(--radius);
-  background: #1d1d1b;
-  color: var(--crema);
-}
-.pago-modal::backdrop {
-  background: rgba(0, 0, 0, 0.7);
-}
-.pago-modal-titulo {
-  margin: 0 2.5rem 0.25rem 0;
-  font-size: 1.5rem;
-  line-height: 1.2;
-}
-.pago-modal-plan {
-  margin: 0 0 1.5rem;
-}
-.pago-modal-cerrar {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-size: 1.75rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.pago-modal-opciones {
+.moneda {
   display: grid;
-  gap: 0.75rem;
-}
-.pago-opcion {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.25rem 1rem;
-  width: 100%;
-  padding: 1.1rem 1.25rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: auto;
+  margin-bottom: 0.75rem;
+  padding: 4px;
   border: 1.5px solid rgba(234, 230, 225, 0.25);
-  border-radius: var(--radius);
+  border-radius: 999px;
+}
+/* c-base.css empuja el botón de Apoyo hacia abajo con !important: acá lo que baja es el selector. */
+.moneda:not([hidden]) + #btn-suscribirme,
+#sub-apoyo-card > .moneda:not([hidden]) + #btn-apoyo,
+.sub-page .tier-grid .tier .moneda:not([hidden]) + #btn-mecenas {
+  margin-top: 0 !important;
+}
+.moneda-op {
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
   background: none;
-  color: inherit;
+  color: var(--crema);
   font-family: inherit;
   font-size: var(--fs-base);
-  text-align: left;
+  font-weight: 700;
   cursor: pointer;
 }
-.pago-opcion:hover,
-.pago-opcion:focus-visible {
-  border-color: var(--amarillo);
-  outline: none;
-}
-.pago-opcion-nombre,
-.pago-opcion-precio {
-  font-size: var(--fs-body);
-  font-weight: 700;
-}
-.pago-opcion-detalle {
-  grid-column: 1 / -1;
-}
-@media (max-width: 480px) {
-  .pago-modal {
-    padding: 1.5rem;
-  }
-  .pago-opcion {
-    grid-template-columns: 1fr;
-  }
-}
-.light-mode .pago-modal {
+.moneda-op[aria-pressed="true"] {
   background: var(--crema);
   color: var(--negro);
-  border-color: rgba(0, 0, 0, 0.15);
 }
-.light-mode .pago-opcion {
+.moneda-op:focus-visible {
+  outline: 2px solid var(--amarillo);
+  outline-offset: 2px;
+}
+.moneda-nota {
+  margin: 0.75rem 0 0;
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--crema);
+}
+.light-mode .moneda {
   border-color: rgba(0, 0, 0, 0.25);
 }
-.light-mode .pago-opcion:hover,
-.light-mode .pago-opcion:focus-visible {
-  border-color: var(--verde);
+.light-mode .moneda-op,
+.light-mode .moneda-nota {
+  color: var(--negro);
+}
+.light-mode .moneda-op[aria-pressed="true"] {
+  background: var(--negro);
+  color: var(--crema);
 }
 
 /* ===== LIGHT MODE ===== */
