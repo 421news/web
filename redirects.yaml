@@ -168,13 +168,13 @@
   # === Authors con slug incompleto ===
   "^/author/paula/$": /author/paula-yeyati/
   "^/author/cristobal/$": /author/cristobal-soto/
-  "^/author/marcelo/$": /author/marcelo_acevedo/
-  "^/author/natalia/?$": /author/nataliatorres/
+  "^/author/marcelo/$": /author/marcelo-acevedo/
+  "^/author/natalia/?$": /author/natalia-torres/
   "^/author/dante/?$": /author/dante-sabatto/
   "^/author/coco/?$": /author/coco-polinari-sabattini/
   "^/author/pablo/?$": /author/pablo-gowezniansky/
-  "^/author/pablow/?$": /author/pablowasserman/
-  "^/author/debora/?$": /author/deboraraquel/
+  "^/author/pablow/?$": /author/pablo-wasserman/
+  "^/author/debora/?$": /author/debora-raquel/
   # === Authors sin apellido en el slug (2026-11-23) ===
   "^/author/alex/?$": /author/alex-dan-leibovich/
   "^/author/ines/?$": /author/ines-yasuda/
@@ -283,7 +283,52 @@
 
   # === Migración cuatroveintiuno.com — authors renombrados ===
   "^/author/belu/?$": /author/belu-liendo/
-  "^/author/ndb/?$": /author/juanbn/
+  "^/author/ndb/?$": /author/juan-baez-nudelman/
+  # Slugs de autor a nombre-apellido (2026-11-23). Estaban en Ghost y faltaban acá (repuestas 2027-01-02).
+  "^/author/azul/?$": /author/azul-thomas/
+  "^/author/canci/?$": /author/canciller-de-venecia/
+  "^/author/diego/?$": /author/diego-kingston/
+  "^/author/gabriel/?$": /author/gabriel-osorio/
+  "^/author/german/?$": /author/german-palladino/
+  "^/author/leandro/?$": /author/leandro-ferrigno/
+  "^/author/matias/?$": /author/matias-carnevale/
+  "^/author/valeria/?$": /author/valeria-maurin/
+  "^/author/anavaleriasarra/?$": /author/ana-valeria-sarra/
+  "^/author/deboraraquel/?$": /author/debora-raquel/
+  "^/author/eddiefitte/?$": /author/eddie-fitte/
+  "^/author/eliasfernandezcasella/?$": /author/elias-fernandez-casella/
+  "^/author/emiliomendez/?$": /author/emilio-mendez/
+  "^/author/enzocapocasale/?$": /author/enzo-capocasale/
+  "^/author/francodalloste/?$": /author/franco-dalloste/
+  "^/author/juancarballeda/?$": /author/juan-carballeda/
+  "^/author/julianreynoso/?$": /author/julian-reynoso/
+  "^/author/julietarosell/?$": /author/julieta-rosell/
+  "^/author/lautarocastillo/?$": /author/lautaro-castillo/
+  "^/author/leonardomangialavori/?$": /author/leonardo-mangialavori/
+  "^/author/lugulisano/?$": /author/lu-gulisano/
+  "^/author/luciano_casamajor/?$": /author/luciano-casamajor/
+  "^/author/marcelo_acevedo/?$": /author/marcelo-acevedo/
+  "^/author/marianobusch/?$": /author/mariano-busch/
+  "^/author/marianovilar/?$": /author/mariano-vilar/
+  "^/author/marinaamabile/?$": /author/marina-amabile/
+  "^/author/martinsanzano/?$": /author/martin-sanzano/
+  "^/author/naotonaka/?$": /author/naoto-naka/
+  "^/author/nataliatorres/?$": /author/natalia-torres/
+  "^/author/nicolaspohl/?$": /author/nicolas-pohl/
+  "^/author/pablowasserman/?$": /author/pablo-wasserman/
+  "^/author/rafaelmolinerorosa/?$": /author/rafael-molinero-rosa/
+  "^/author/rickypaumpaum/?$": /author/ricky-paum-paum/
+  "^/author/robertochuitroganovich/?$": /author/roberto-chuit-roganovich/
+  "^/author/victorianacucchio/?$": /author/victoria-nacucchio/
+  "^/author/zipigonzalez/?$": /author/zipi-gonzalez/
+  "^/author/ernstgallegos/?$": /author/ernesto-gallegos/
+  "^/author/franpiaggio/?$": /author/francisco-piaggio/
+  "^/author/guidogiamba/?$": /author/guido-giambartolomei/
+  "^/author/javiergpatino/?$": /author/javier-gonzalez-patino/
+  "^/author/juanbn/?$": /author/juan-baez-nudelman/
+  "^/author/julitoalonso/?$": /author/julio-alonso/
+  "^/author/rosarioproig/?$": /author/rosario-pilar-roig/
+  "^/author/srodriguezrey/?$": /author/santiago-rodriguez-rey/
 
   # === Migración cuatroveintiuno.com — /en/posts/ catch-all (existía /posts/ pero no /en/posts/) ===
   "^/en/posts/(.*)": /en/$1
