@@ -2,7 +2,7 @@
 /**
  * update-social-proof.js
  * Actualiza la línea de social proof ("N wizards · N lectores/readers")
- * en suscribite.hbs y subscribe.hbs con datos vivos de Ghost.
+ * en suscribite.hbs, subscribe.hbs y los 7 idiomas de subscribe-intl-cuerpo.hbs con datos vivos de Ghost.
  *
  * Cálculo de pagos: paid (Stripe) + comped con label `wizard` (MercadoPago).
  * El label `wizard` marca a TODOS los que pagan por MP — los comped de
@@ -98,7 +98,19 @@ function replaceProof(file, regex, replacement) {
     `${paying} subscribers · ${enTotal} registered`
   );
 
-  if (!changedEs && !changedEn) return;
+  // Los otros idiomas: cada uno con su separador de miles (el francés usa espacio) y sus palabras.
+  const intl = 'partials/subscribe-intl-cuerpo.hbs';
+  const srcIntl = fs.readFileSync(path.join(ROOT, intl), 'utf8');
+  let lineas = 0;
+  const nuevoIntl = srcIntl.replace(/(proof(?:: |">)"?)\d+( [^·"<]+ · |\D+ · )(\d+)([., \u00a0\u202f])(\d{3})(?=\D)/g, (_, pre, medio, _m, sep) => {
+    lineas++;
+    return pre + paying + medio + enTotal.replace(/,/g, sep);
+  });
+  if (lineas !== 8) { console.error(`✗ ${intl}: esperaba 8 líneas y encontré ${lineas}; no lo toco`); process.exit(1); }
+  const changedIntl = nuevoIntl !== srcIntl;
+  if (changedIntl) { fs.writeFileSync(path.join(ROOT, intl), nuevoIntl); console.log(`✓ ${intl}: 8 líneas`); }
+
+  if (!changedEs && !changedEn && !changedIntl) return;
 
   if (process.argv.includes('--deploy')) {
     const pkgPath = path.join(ROOT, 'package.json');
@@ -109,7 +121,7 @@ function replaceProof(file, regex, replacement) {
     fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
     console.log(`Version → ${pkg.version}`);
     execSync(
-      `git add suscribite.hbs subscribe.hbs package.json && ` +
+      `git add suscribite.hbs subscribe.hbs partials/subscribe-intl-cuerpo.hbs package.json && ` +
       `git commit -m "Update social proof: ${paying} suscriptores, ${total} registrados" && git push origin main`,
       { cwd: ROOT, stdio: 'inherit' }
     );

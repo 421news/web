@@ -1195,7 +1195,7 @@ async function autoTranslatePost(postId, force = false) {
 // --- Express endpoints ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.31.0', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado(), indexNow: indexNow.estado() });
+  res.json({ status: 'ok', service: 'webhook-hreflang', version: '2.31.1', revista: revistaGate.status(), lecturas: lecturas.estado(), traductorEn: traductorEn.estado(), promo: promo.status(), avisos: avisos.estado(), cobros: cobros.estado(), checkouts: checkouts.estado(), bajas: bajas.estado(), gsc: gscData.estado(), ga4: ga4Data ? 'ready' : 'not loaded', revenue: REVENUE_ENABLED ? (revenueData ? `ready (${revenueData.history.length} weeks)` : 'enabled, loading') : 'disabled', autoTranslate: AUTO_TRANSLATE_ENABLED, focal: FOCAL_ENABLED ? `enabled (${Object.keys(focalMap).length}, ${FOCAL_MODEL})` : `base-only (${Object.keys(focalMap).length})`, xBot: xBot.estado(), indexNow: indexNow.estado() });
 });
 
 app.post('/webhook/hreflang', async (req, res) => {
@@ -1767,18 +1767,17 @@ const GA4_CONVERSION_EVENTS = [
   // Pieza publicitaria de la home (v3.40.0). El nombre lleva la ubicación
   // adentro a propósito: desglosar por parámetro exige registrar una custom
   // dimension en GA4 Admin, que además no es retroactiva.
-  'promo_home_click', 'promo_home_view'
+  'promo_home_click', 'promo_home_view',
+  // La misma barra dentro de las notas.
+  'promo_nota_click', 'promo_nota_view'
 ];
 
-const GA4_MONTH_LABELS = {
-  '202409': 'Sep 2024', '202410': 'Oct 2024', '202411': 'Nov 2024', '202412': 'Dic 2024',
-  '202501': 'Ene 2025', '202502': 'Feb 2025', '202503': 'Mar 2025', '202504': 'Abr 2025',
-  '202505': 'May 2025', '202506': 'Jun 2025', '202507': 'Jul 2025', '202508': 'Ago 2025',
-  '202509': 'Sep 2025', '202510': 'Oct 2025', '202511': 'Nov 2025', '202512': 'Dic 2025',
-  '202601': 'Ene 2026', '202602': 'Feb 2026', '202603': 'Mar 2026', '202604': 'Abr 2026',
-  '202605': 'May 2026', '202606': 'Jun 2026', '202607': 'Jul 2026', '202608': 'Ago 2026',
-  '202609': 'Sep 2026', '202610': 'Oct 2026', '202611': 'Nov 2026', '202612': 'Dic 2026'
-};
+// '202701' → 'Ene 2027'. Calculado, para que no haya que agregar meses a mano.
+const MESES_CORTOS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+function ga4MonthLabel(ym) {
+  const mes = MESES_CORTOS[Number(String(ym).slice(4)) - 1];
+  return mes && /^\d{6}$/.test(ym) ? `${mes} ${String(ym).slice(0, 4)}` : ym;
+}
 
 function isGA4Article(path) { return /^\/(?:es|en)\/[^\/]+\/$/.test(path); }
 function isGA4OldRoot(path) {
@@ -1947,7 +1946,7 @@ function processGA4Results(pageRows, channelRows, monthlyRows, dailyRows, eventR
     const ym = row.dimensionValues[0].value;
     return {
       month: ym,
-      label: GA4_MONTH_LABELS[ym] || ym,
+      label: ga4MonthLabel(ym),
       pv: parseInt(row.metricValues[0].value),
       s: parseInt(row.metricValues[1].value),
       u: parseInt(row.metricValues[2].value),

@@ -23,7 +23,7 @@
               <span class="sub-hero-eyebrow">Sumate a 421</span>
               <h1 class="sub-hero-title">Banc&aacute; 421</h1>
               <p class="sub-hero-subtitle">Las notas de 421 no tienen paywall. Y a cada colaborador se le paga por su trabajo. Ambas cosas son muy importantes para nosotros. Para que eso suceda, <strong>necesitamos que te suscribas</strong>.</p>
-              <div class="sub-hero-proof">255 suscriptores · 6.283 registrados</div>
+              <div class="sub-hero-proof">237 suscriptores · 6.692 registrados</div>
             </div>
             <hr class="sub-gradient-divider">
 
@@ -649,7 +649,7 @@
             // Se cortó la conexión: el pago puede haber entrado. El servidor no cobra dos veces si reintenta.
             return { success: false, code: 'red', message: 'Se cortó la conexión. Esperá unos segundos y volvé a tocar el botón: si el pago ya entró, no se cobra de nuevo.' };
           }).then(function (data) {
-            if (data.success) { window.location.href = '/gracias/'; return; }
+            if (data.success) { window.location.href = '/gracias/?type=paid'; return; } // sin type=paid se mide como registro gratis
             track('purchase_error', 'tarjeta_' + (data.code || 'otro'), { error_message: String(data.code || '') });
             if (data.code === 'precio' && data.ars) {
               arsPrices[subType].ars = data.ars;

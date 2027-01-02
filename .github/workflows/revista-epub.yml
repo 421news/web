@@ -1,7 +1,7 @@
 name: Revista → EPUB
 
-# Genera el EPUB de los números que todavía no lo tienen. Corre solo cada 6 horas,
-# así subir un número nuevo a Ghost es lo único que hay que hacer a mano.
+# Genera el EPUB de los números que todavía no lo tienen. La revista terminó con el #22 y los
+# 22 tienen su EPUB, así que desde el 2027-01-02 corre sólo a mano (antes, cada 6 horas).
 #
 # Es idempotente: pregunta qué números existen y cuáles ya tienen EPUB, y hace la
 # diferencia. Si no falta ninguno, termina en segundos sin tocar nada.
@@ -10,8 +10,6 @@ name: Revista → EPUB
 # de GitHub ya lo trae; el servicio de Render es Node.
 
 on:
-  schedule:
-    - cron: '0 */6 * * *'
   workflow_dispatch:
     inputs:
       numero:

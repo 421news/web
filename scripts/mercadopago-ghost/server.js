@@ -364,7 +364,7 @@ function buildCancelledLabels(existingLabels) {
 // --- Routes ---
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.13.1' });
+  res.json({ status: 'ok', service: 'mercadopago-ghost', version: '1.13.2' });
 });
 
 // GET /prices — what we will ACTUALLY debit, in ARS.
@@ -979,6 +979,34 @@ app.get('/test/rate', async (req, res) => {
   }
 });
 
+// Cuando vence el `expiry_at`, Ghost pasa al miembro a `free` solo y no avisa: nadie le sacaba
+// los labels de plan y `Wizard` contaba gente que ya no paga (26 al 2027-01-02). Sólo cambia labels.
+// No toca a `equipo`, ni a quien sigue pagando por MP, ni a quien tenga una sub de Stripe viva.
+const LABELS_DE_PLAN = ['Wizard', 'Mecenas', 'Apoyo', 'promo regreso', 'mensual', 'anual'];
+function labelsVencidos(m, activeEmails) {
+  if (m.status !== 'free' || (m.tiers || []).length) return null;
+  if (activeEmails.has((m.email || '').toLowerCase().trim())) return null;
+  if ((m.subscriptions || []).some(s => s.id && !['canceled', 'incomplete_expired'].includes(s.status))) return null;
+  const nombres = (m.labels || []).map(l => l.name);
+  if (nombres.includes('equipo') || !nombres.some(n => LABELS_DE_PLAN.includes(n))) return null;
+  return nombres.filter(n => !LABELS_DE_PLAN.includes(n)).map(name => ({ name }));
+}
+
+async function limpiarLabelsVencidos(activeEmails) {
+  // Sin la lista de quiénes pagan (MP caído) no se decide nada.
+  if (!activeEmails.size) { console.error('[labels] sin activos de MP: no toco nada'); return; }
+  try {
+    const { data } = await ghostRequest('GET', `/ghost/api/admin/members/?filter=${encodeURIComponent('status:free+label:[wizard,mecenas,apoyo,mensual,anual]')}&limit=100&include=labels,tiers,subscriptions`);
+    const lista = ((data && data.members) || []).map(m => ({ m, labels: labelsVencidos(m, activeEmails) })).filter(x => x.labels);
+    if (lista.length > 40) { console.error(`[labels] ABORT: ${lista.length} > tope 40`); return; }
+    for (const { m, labels } of lista) {
+      try { await updateMember(m.id, { labels }); } catch (e) { console.error(`[labels] ${m.email}: ${e.message}`); }
+      await sleep(300);
+    }
+    console.log(`[labels] ${lista.length} vencidos sin labels de plan`);
+  } catch (e) { console.error(`[labels] ${e.message}`); }
+}
+
 // --- Weekly reconciliation: catch silent MP lapses that never sent an IPN ---
 // Orphan = comped in Ghost AND cancelled in MP AND no active sub (excludes dual-sub
 // still paying) AND not Stripe AND not `equipo`. Double-evidence + safety cap so a
@@ -1087,6 +1115,7 @@ async function reconcileComped() {
     catch (e) { console.error(`[reconcile] uncomp ${m.email}: ${e.message}`); }
     await sleep(300);
   }
+  await limpiarLabelsVencidos(activeEmails);
   console.log(`[reconcile] done: ${orphans.length} uncomped, ${aExtender.length} extendidos (comped=${comped.length}, active=${activeEmails.size}, cancelled=${cancelledEmails.size})`);
 }
 

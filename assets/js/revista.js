@@ -62,6 +62,9 @@
   // número nuevo hay que agregar una línea. Si falta, cae al título en castellano
   // en vez de romperse — un título sin traducir es mejor que una tarjeta vacía.
   var TITULOS_EN = {
+    // 21 y 22 no llevan título en la página, sólo la fecha.
+    20: 'Anime',
+    19: 'Autonomy #2',
     18: 'Land, Yarvin, Sloterdijk',
     17: 'How to start writing',
     16: 'Behind the veil',
